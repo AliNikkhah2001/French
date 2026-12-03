@@ -44,7 +44,7 @@ Phrases déjà utiles dans le groupe :
 |---|---|---|---|
 | Bonjour ! | Hello! | expression | 👋 jour |
 | Merci beaucoup | Thank you very much | expression | 🙏 |
-| De rien | You're welcome | expression | correction de « Ur wlc » |
+| De rien | You're welcome | expression | réponse à merci |
 | S'il vous plaît | Please (vous) | expression | apostrophe |
 | À plus ! | See you! | expression | familier |
 | Où êtes-vous ? | Where are you? | expression | vous |

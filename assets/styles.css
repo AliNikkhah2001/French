@@ -413,9 +413,9 @@ html.is-standalone .home-stat b { font-size: 1.7rem; }
 .wordlist-stat b { display: block; font: 500 1.4rem Georgia, serif; color: var(--blue-2); }
 .wordlist-stat small { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; }
 .add-word-form { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 9px; padding: 14px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--paper); background: color-mix(in srgb, var(--mint) 30%, var(--paper)); }
-.add-word-form input, .add-word-form select { padding: 11px 12px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.add-word-form input, .add-word-form select { min-width: 0; padding: 11px 12px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--paper); color: var(--ink); }
 .add-word-form button { white-space: nowrap; }
-.wordlist-table { margin-top: 18px; border: 1px solid var(--hairline); border-radius: 14px; overflow: hidden; background: var(--paper); }
+.wordlist-table { margin-top: 18px; border: 1px solid var(--hairline); border-radius: 14px; overflow-x: auto; background: var(--paper); }
 .wordlist-table table { width: 100%; border-collapse: collapse; min-width: 600px; }
 .wordlist-table th, .wordlist-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--hairline); vertical-align: top; font-size: .9rem; }
 .wordlist-table th { background: var(--blue-soft); color: var(--blue-2); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
@@ -515,7 +515,8 @@ html.is-standalone .lesson-main { padding-bottom: calc(96px + env(safe-area-inse
   .nav-button, .dashboard-button { width: 42px; height: 42px; padding: 0; justify-content: center; border-radius: 50%; }
 }
 @media (max-width: 760px) {
-  .topbar { height: 58px; padding: 0 14px; }
+  .topbar { height: 58px; padding: 0 14px; min-width: 0; }
+  .top-actions { min-width: 0; overflow-x: auto; }
   .brand small, .top-actions a { display: none; }
   .mobile-library-button { display: inline-flex; }
   html:not(.view-home) .mobile-library-button { display: inline-flex; }
@@ -709,6 +710,7 @@ html.is-standalone .home-library .search-box { top: calc(48px + env(safe-area-in
   background: var(--paper); cursor: pointer; min-height: 56px;
 }
 .path-lesson-card.current, .path-card:hover, .lesson-card.current-lesson { border-color: var(--blue-2); }
+.path-lesson-card small { display: block; margin-top: 3px; color: var(--muted); font-size: .75rem; }
 .path-card-emoji, .lesson-number { font-size: 1.25rem; }
 .archive-toggle { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .82rem; color: var(--muted); min-height: 44px; }
 .archive-toggle input { width: 18px; height: 18px; }
