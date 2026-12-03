@@ -1,5 +1,7 @@
 # User test — Le Petit Atelier Français
 
+Pull request: https://github.com/AliNikkhah2001/French/pull/2
+
 Tested 3 December 2026, after the Classe A1-1 lessons were added. The tester used a fresh browser profile, then came back after a reload, on desktop (1280×900) and a phone width (390×844). The app was the local build at `http://localhost:8000/`.
 
 Ali’s situation: a Persian speaker, about three months into Français A1-1 (Édito A1, 13 September–1 December 2026). He needs to practise what the class actually did, including the sticky spots (au / à la, negation, mon / ma / mes, moins, être / avoir, apostrophes).
