@@ -11,7 +11,7 @@ const PATH_KEY = 'atelier-active-path';
 const FULL_LIBRARY_KEY = 'atelier-full-library';
 const CUSTOM_PACKS_KEY = 'atelier-custom-packs-v1';
 const DEFAULT_PATH_ID = 'cahier-classe';
-const PRIMARY_PATH_IDS = new Set(['cahier-classe', 'semestre-a1', 'edito-a1-companion', 'mes-devoirs']);
+const PRIMARY_PATH_IDS = new Set(['classe-a1-1', 'cahier-classe', 'semestre-a1', 'edito-a1-companion', 'mes-devoirs']);
 const isPrimaryPath = id => PRIMARY_PATH_IDS.has(id);
 const state = {
   manifest: null,
@@ -524,7 +524,7 @@ function renderPathLibrary() {
   return `
     <section class="home-library">
       <h3>Parcours A1</h3>
-      <p>Cahier interactif + semestre + companion Édito. Les anciens podcasts restent via la bibliothèque complète.</p>
+      <p>Classe A1-1 (13 sept. – 1er déc.), cahier, semestre et companion Édito. Les anciens podcasts restent dans la bibliothèque complète.</p>
       <div class="path-cards">${pathCards}</div>
       ${archiveToggle}
       ${exploreCount ? `<div class="explore-link"><a href="#view=library">🔍 Explore ${exploreCount} more lessons in the library</a></div>` : ''}
@@ -748,7 +748,7 @@ function renderLibraryView() {
       <div>
         <span class="kicker">La bibliothèque</span>
         <h2>${showArchive ? 'Your French bookshelf' : 'Parcours A1'}</h2>
-        <p>${showArchive ? 'Songs, podcasts, books and grammar guides — lessons to study and PDFs to read and mark.' : 'Cahier, semestre et companion Édito. Activez Bibliothèque complète pour les anciens podcasts / PDFs.'}</p>
+        <p>${showArchive ? 'Songs, podcasts, books and grammar guides — lessons to study and PDFs to read and mark.' : 'Classe A1-1, cahier, semestre et companion Édito. Activez Bibliothèque complète pour les anciens podcasts / PDFs.'}</p>
       </div>
       <div class="wordlist-stats"><div class="wordlist-stat"><small>Paths</small><b>${pathCount}</b></div><div class="wordlist-stat"><small>Lessons</small><b>${lessonCount}</b></div><div class="wordlist-stat"><small>Readings & PDFs</small><b>${totalDocs}</b></div></div>
     </header>
