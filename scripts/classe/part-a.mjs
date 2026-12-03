@@ -35,7 +35,7 @@ Phrases déjà utiles dans le groupe :
     vocabulary: [
       v('Bonjour !', 'Hello!', 'expression', '👋 jour'),
       v('Merci beaucoup', 'Thank you very much', 'expression', '🙏'),
-      v('De rien', "You're welcome", 'expression', 'correction de « Ur wlc »'),
+      v('De rien', "You're welcome", 'expression', 'réponse à merci'),
       v("S'il vous plaît", 'Please (vous)', 'expression', 'apostrophe'),
       v('À plus !', 'See you!', 'expression', 'familier'),
       v('Où êtes-vous ?', 'Where are you?', 'expression', 'vous'),
