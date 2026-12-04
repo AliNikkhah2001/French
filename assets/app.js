@@ -11,7 +11,7 @@ const PATH_KEY = 'atelier-active-path';
 const FULL_LIBRARY_KEY = 'atelier-full-library';
 const CUSTOM_PACKS_KEY = 'atelier-custom-packs-v1';
 const DEFAULT_PATH_ID = 'cahier-classe';
-const PRIMARY_PATH_IDS = new Set(['cahier-classe', 'semestre-a1', 'edito-a1-companion', 'mes-devoirs']);
+const PRIMARY_PATH_IDS = new Set(['classe-a1-1', 'cahier-classe', 'semestre-a1', 'edito-a1-companion', 'mes-devoirs']);
 const isPrimaryPath = id => PRIMARY_PATH_IDS.has(id);
 const state = {
   manifest: null,
@@ -38,7 +38,20 @@ const state = {
 
 const $ = id => document.getElementById(id);
 const titleCase = value => String(value || '').replace(/\b\w/g, letter => letter.toUpperCase());
-const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const normalize = value => String(value || '')
+  .replace(/[’‘‛]/g, "'")
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .trim();
+
+function looseAnswer(value) {
+  return normalize(value)
+    .replace(/\s+([.,!?;:…])/g, '$1')
+    .replace(/[.,!?;:…]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 const percent = (value, total) => total ? Math.min(100, Math.round(value / total * 100)) : 0;
 const shuffle = array => {
   const copy = [...array];
@@ -166,7 +179,11 @@ function getPathById(pathId) {
 
 function isLessonCompleted(slug) {
   const progress = getProgress(slug);
-  return progress.quizAttempted === true;
+  if (!progress.quizAttempted) return false;
+  const lesson = state.manifest?.lessons?.find(item => item.slug === slug);
+  const total = Number(lesson?.counts?.exam || 0);
+  if (!total) return true;
+  return (Number(progress.quizScore) || 0) / total >= 0.5;
 }
 
 function getPathProgress(pathId) {
@@ -421,6 +438,7 @@ function renderHomeFilters() {
 }
 
 function renderHomeLibrary() {
+  if (!$('home-count') || !$('home-list')) return;
   if (!state.paths?.paths?.length) {
     const lessons = filteredLessons();
     $('home-count').textContent = `${lessons.length} ${lessons.length === 1 ? 'lesson' : 'lessons'} on today’s menu`;
@@ -524,7 +542,7 @@ function renderPathLibrary() {
   return `
     <section class="home-library">
       <h3>Parcours A1</h3>
-      <p>Cahier interactif + semestre + companion Édito. Les anciens podcasts restent via la bibliothèque complète.</p>
+      <p>Classe A1-1 (13 sept. – 1er déc.), cahier, semestre et companion Édito. Les anciens podcasts restent dans la bibliothèque complète.</p>
       <div class="path-cards">${pathCards}</div>
       ${archiveToggle}
       ${exploreCount ? `<div class="explore-link"><a href="#view=library">🔍 Explore ${exploreCount} more lessons in the library</a></div>` : ''}
@@ -748,7 +766,7 @@ function renderLibraryView() {
       <div>
         <span class="kicker">La bibliothèque</span>
         <h2>${showArchive ? 'Your French bookshelf' : 'Parcours A1'}</h2>
-        <p>${showArchive ? 'Songs, podcasts, books and grammar guides — lessons to study and PDFs to read and mark.' : 'Cahier, semestre et companion Édito. Activez Bibliothèque complète pour les anciens podcasts / PDFs.'}</p>
+        <p>${showArchive ? 'Songs, podcasts, books and grammar guides — lessons to study and PDFs to read and mark.' : 'Classe A1-1, cahier, semestre et companion Édito. Activez Bibliothèque complète pour les anciens podcasts / PDFs.'}</p>
       </div>
       <div class="wordlist-stats"><div class="wordlist-stat"><small>Paths</small><b>${pathCount}</b></div><div class="wordlist-stat"><small>Lessons</small><b>${lessonCount}</b></div><div class="wordlist-stat"><small>Readings & PDFs</small><b>${totalDocs}</b></div></div>
     </header>
@@ -1530,24 +1548,24 @@ function buildPracticeQuestions(mode) {
 
   const addMc = (word) => {
     const options = distractorEnglish(word, pool);
-    questions.push({ type: 'mc', mode: 'mc', question: `What does “${escapeHtml(word.french)}” mean?`, options: shuffle([{ text: word.english, correct: true }, ...options.map(d => ({ text: d.english, correct: false }))]), answer: word.english, points: 10 });
+    questions.push({ type: 'mc', mode: 'mc', question: `What does “${word.french}” mean?`, options: shuffle([{ text: word.english, correct: true }, ...options.map(d => ({ text: d.english, correct: false }))]), answer: word.english, points: 10 });
   };
 
   const addTypingF = (word) => {
-    questions.push({ type: 'typing', mode: 'typing', question: `Type the French for “${escapeHtml(word.english)}”:`, answer: word.french, hint: word.type, points: 12 });
+    questions.push({ type: 'typing', mode: 'typing', question: `Type the French for “${word.english}”:`, answer: word.french, hint: word.type, points: 12 });
   };
 
   const addSynonym = (word) => {
     const alternatives = [...distractorEnglish(word, pool).map(d => d.english)];
     const choices = shuffle([...alternatives, word.english]);
-    questions.push({ type: 'mc', mode: 'synonym', question: `Which word is a close match for “${escapeHtml(word.french)}”?`, options: choices.map(text => ({ text, correct: normalize(text) === normalize(word.english) })), answer: word.english, points: 12 });
+    questions.push({ type: 'mc', mode: 'synonym', question: `Which word is a close match for “${word.french}”?`, options: choices.map(text => ({ text, correct: normalize(text) === normalize(word.english) })), answer: word.english, points: 12 });
   };
 
   const addFill = (word) => {
     const sentence = lines.find(l => l.includes(word.french)) || lines[0];
     if (!sentence) return;
     const blanked = sentence.replace(word.french, '______');
-    questions.push({ type: 'fill', mode: 'fill', question: `Complete: “${escapeHtml(blanked)}”`, answer: word.french, hint: word.english, points: 15 });
+    questions.push({ type: 'fill', mode: 'fill', question: `Complete: “${blanked}”`, answer: word.french, hint: word.english, points: 15 });
   };
 
   const addOrder = () => {
@@ -1560,7 +1578,7 @@ function buildPracticeQuestions(mode) {
     const grammar = grammarQuestions();
     if (!grammar.length) return;
     const item = shuffle(grammar)[0];
-    questions.push({ type: 'grammar', mode: 'grammar', question: `Grammar: what is the concept from “${escapeHtml(item.lesson)}”?`, answer: item.title, hint: item.lesson, points: 15 });
+    questions.push({ type: 'grammar', mode: 'grammar', question: `Grammar: what is the concept from “${item.lesson}”?`, answer: item.title, hint: item.lesson, points: 15 });
   };
 
   const addSpoken = (word) => {
@@ -1840,6 +1858,7 @@ function renderPracticeQuestion() {
   }
   $('practice-check').addEventListener('click', checkPractice);
   $('practice-skip').addEventListener('click', () => { practiceAnswers.push({ q: practiceIndex, correct: null }); advancePractice(); });
+  stage.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 function speakInline(text) {
@@ -1920,10 +1939,8 @@ function gradeAnswerValue(question, element) {
   }
   if (question.type === 'spoken' || question.type === 'fill' || question.type === 'grammar' || question.type === 'typing') {
     const value = element.querySelector('.fill-input')?.value || '';
-    if (question.type === 'grammar') {
-      return normalize(value) === normalize(question.answer);
-    }
-    return normalize(value) === normalize(question.answer);
+    if (question.type === 'grammar') return normalize(value) === normalize(question.answer);
+    return looseAnswer(value) === looseAnswer(question.answer);
   }
   return false;
 }
@@ -1952,7 +1969,7 @@ function checkPractice() {
   field.classList.add(isCorrect ? 'correct' : 'incorrect');
   if (feedback) {
     feedback.hidden = false;
-    feedback.innerHTML = isCorrect ? '✓ Correct.' : `The answer: <b>${inlineMarkdown(escapeHtml(expectedAnswerText(question)))}</b>`;
+    feedback.innerHTML = isCorrect ? '✓ Correct.' : `The answer: <b>${inlineMarkdown(expectedAnswerText(question))}</b>`;
   }
   if (!isCorrect) {
     check.innerHTML = '↺ Try again';
@@ -2230,6 +2247,12 @@ function renderPhonetics() {
 
 async function loadLesson(item, requestedTab = null) {
   if (!item) return;
+  if (!item.custom && !isLessonUnlocked(item.slug)) {
+    showToast('Finish the previous lesson with at least 50% on the exam to unlock this one.');
+    replaceRoute({ view: 'home' });
+    showHome();
+    return;
+  }
   showLoading();
   try {
     state.selected = item;
@@ -2248,7 +2271,8 @@ async function loadLesson(item, requestedTab = null) {
     state.cardRevealed = false;
     hydrateLessonHeader();
     const tabs = availableTabs();
-    state.activeTab = tabs.some(tab => tab.id === requestedTab) ? requestedTab : (tabs.find(tab => tab.id === 'transcript')?.id || tabs[0]?.id);
+    const preferred = item.type === 'guide' ? 'overview' : 'transcript';
+    state.activeTab = tabs.some(tab => tab.id === requestedTab) ? requestedTab : (tabs.find(tab => tab.id === preferred)?.id || tabs[0]?.id);
     renderTabs();
     renderActiveTab();
     updateProgress();
@@ -2580,15 +2604,13 @@ function gradeAnswer(question, element) {
     return answerAlternatives(question.answer).includes(normalize(words));
   }
   const value = element.querySelector('.fill-input, .write-input')?.value || '';
-  const alts = answerAlternatives(question.answer);
+  const alts = String(question.answer || '').split('|').map(part => looseAnswer(part)).filter(Boolean);
   if (!alts.length) return false;
-  // write: accept if non-empty (open production) when explanation marks example-only
   if (question.type === 'write' && value.trim().length >= 12) {
-    if (alts.some(alt => normalize(value) === alt)) return true;
-    // soft pass for open writing when student wrote something substantial
+    if (alts.includes(looseAnswer(value))) return true;
     return value.trim().split(/\s+/).length >= 4;
   }
-  return alts.includes(normalize(value));
+  return alts.includes(looseAnswer(value));
 }
 
 function checkQuiz() {
@@ -2601,7 +2623,7 @@ function checkQuiz() {
     if (isCorrect) score += 1;
     const feedback = element.querySelector('.question-feedback'); feedback.hidden = false;
     const primary = String(correct || '').split('|')[0].trim();
-    const shownAnswer = question.type === 'mc' ? escapeHtml(primary.toUpperCase()) : `<b>${inlineMarkdown(escapeHtml(primary))}</b>`;
+    const shownAnswer = question.type === 'mc' ? escapeHtml(primary.toUpperCase()) : `<b>${inlineMarkdown(primary)}</b>`;
     feedback.innerHTML = `${isCorrect ? '✓ Correct.' : `Not quite. The answer is ${shownAnswer}.`} ${inlineMarkdown(question.explanation || '')}`;
   });
   const progress = getProgress(); progress.quizAttempted = true; progress.quizScore = score;
@@ -3128,8 +3150,8 @@ function wordListRow(word, now) {
   const lookup = `<button class="icon-action" type="button" data-lookup="${escapeHtml(word.french)}" title="Dictionary">📖</button>`;
   const del = `<button class="icon-action danger" type="button" data-delete-word="${escapeHtml(word.id)}" title="Remove">✕</button>`;
   return `<tr>
-    <td class="french-cell" data-label="French"><span class="word-link" data-lookup="${escapeHtml(word.french)}" tabindex="0">${inlineMarkdown(word.french)}</span> ${speak}</td>
-    <td data-label="English">${inlineMarkdown(word.english || '')}</td>
+    <td class="french-cell" dir="auto" data-label="French"><span class="word-link" data-lookup="${escapeHtml(word.french)}" tabindex="0">${inlineMarkdown(word.french)}</span> ${speak}</td>
+    <td dir="auto" data-label="English">${inlineMarkdown(word.english || '')}</td>
     <td data-label="Type">${inlineMarkdown(word.type || '')}</td>
     <td data-label="Status">${status}<br><small style="color:var(--muted)">${due}</small></td>
     <td class="actions" data-label="Actions">${lookup}${del}</td>
