@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { dueMistakes, lessonCompleted, lessonUnlocked, recordMistake, recordMistakeSuccess, streakAfterPractice } from '../assets/progress-rules.js';
 import { pickFrenchVoice, frenchVoices } from '../assets/speech.js';
+import { parseFrontmatter } from '../assets/content-parser.js';
 
 assert.equal(lessonCompleted({ quizAttempted: true, quizScore: 4 }, 10), false);
 assert.equal(lessonCompleted({ quizAttempted: true, quizScore: 5 }, 10), true);
@@ -37,4 +38,7 @@ assert.equal(frenchVoices(voices).length, 3);
 assert.equal(pickFrenchVoice(voices).name, 'Thomas');
 assert.equal(pickFrenchVoice([{ name: 'Samantha', lang: 'en-US' }]), null);
 
+const parsed = parseFrontmatter('---\nemoji: "\\ud83c\\udf92"\ntitle: "Unité 0"\n---\n# Overview\n');
+assert.equal(parsed.attributes.emoji, '🎒');
+assert.equal(parsed.attributes.title, 'Unité 0');
 console.log('progress and speech rules ok');

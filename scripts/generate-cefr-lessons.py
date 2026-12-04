@@ -240,7 +240,7 @@ title: {json.dumps(lesson['title'], ensure_ascii=False)}
 slug: {json.dumps(lesson['slug'])}
 type: "guide"
 level: {json.dumps(lesson['level'])}
-emoji: {json.dumps(lesson['emoji'])}
+emoji: {json.dumps(lesson['emoji'], ensure_ascii=False)}
 description: {json.dumps(lesson['grammar'][:140], ensure_ascii=False)}
 author: "Suite A1–A2"
 duration: "15 min"

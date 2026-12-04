@@ -351,7 +351,7 @@ title: {json.dumps(title, ensure_ascii=False)}
 slug: {json.dumps(slug)}
 type: "guide"
 level: "A1"
-emoji: {json.dumps(EMOJIS.get(number, "📘"))}
+emoji: {json.dumps(EMOJIS.get(number, "📘"), ensure_ascii=False)}
 description: {json.dumps(subtitle or title, ensure_ascii=False)}
 author: "Classe Français A1-1"
 duration: "25 min"
@@ -415,7 +415,7 @@ title: {json.dumps(title, ensure_ascii=False)}
 slug: {json.dumps(slug)}
 type: "guide"
 level: "A1"
-emoji: {json.dumps(emoji)}
+emoji: {json.dumps(emoji, ensure_ascii=False)}
 description: {json.dumps("Point difficile du guide v3 : " + needle, ensure_ascii=False)}
 author: "Classe Français A1-1"
 duration: "20 min"
