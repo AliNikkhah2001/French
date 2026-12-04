@@ -10,7 +10,7 @@ const UNLOCK_KEY = 'atelier-unlocked-lessons';
 const PATH_KEY = 'atelier-active-path';
 const FULL_LIBRARY_KEY = 'atelier-full-library';
 const CUSTOM_PACKS_KEY = 'atelier-custom-packs-v1';
-const DEFAULT_PATH_ID = 'cahier-classe';
+const DEFAULT_PATH_ID = 'classe-a1-1';
 const PRIMARY_PATH_IDS = new Set(['classe-a1-1', 'cahier-classe', 'semestre-a1', 'edito-a1-companion', 'mes-devoirs']);
 const isPrimaryPath = id => PRIMARY_PATH_IDS.has(id);
 const state = {
@@ -89,6 +89,7 @@ function readRoute() {
   if (raw === 'library') return { view: 'library', slug: null, tab: null };
   if (raw === 'practice') return { view: 'practice', slug: null, tab: null };
   if (raw === 'phonetics') return { view: 'phonetics', slug: null, tab: null };
+  if (raw === 'credits') return { view: 'credits', slug: null, tab: null };
   const params = new URLSearchParams(raw);
   return {
     view: params.get('view') || 'lesson',
@@ -292,6 +293,7 @@ async function loadManifest() {
     else if (route.view === 'reader' && route.file) showReader(route.file, route.type);
     else if (route.view === 'practice') showPractice();
     else if (route.view === 'phonetics') showPhonetics();
+    else if (route.view === 'credits') showCredits();
     else if (route.view === 'home' || !route.slug) showHome();
     else {
       const selected = state.manifest.lessons.find(item => item.slug === route.slug);
@@ -542,7 +544,7 @@ function renderPathLibrary() {
   return `
     <section class="home-library">
       <h3>Parcours A1</h3>
-      <p>Classe A1-1 (13 sept. – 1er déc.), cahier, semestre et companion Édito. Les anciens podcasts restent dans la bibliothèque complète.</p>
+      <p>Le cours A1-1, dans l’ordre, plus le cahier et le companion Édito. <a href="#view=credits">Crédits des images</a>.</p>
       <div class="path-cards">${pathCards}</div>
       ${archiveToggle}
       ${exploreCount ? `<div class="explore-link"><a href="#view=library">🔍 Explore ${exploreCount} more lessons in the library</a></div>` : ''}
@@ -568,7 +570,10 @@ function renderHome() {
   const today = activityCount(activity[localDateKey()]);
   const wordList = getWordList();
   const now = Date.now();
-  const due = wordList.filter(word => spacedRepetitionBucket(word, now) === 'due').length;
+  const due = wordList.filter(word => {
+    const bucket = spacedRepetitionBucket(word, now);
+    return bucket === 'due' || bucket === 'fresh';
+  }).length;
   const totals = state.analytics?.totals;
   const hour = new Date().getHours();
   const greeting = hour >= 6 && hour < 18 ? 'Bonjour' : 'Bonsoir';
@@ -766,7 +771,7 @@ function renderLibraryView() {
       <div>
         <span class="kicker">La bibliothèque</span>
         <h2>${showArchive ? 'Your French bookshelf' : 'Parcours A1'}</h2>
-        <p>${showArchive ? 'Songs, podcasts, books and grammar guides — lessons to study and PDFs to read and mark.' : 'Classe A1-1, cahier, semestre et companion Édito. Activez Bibliothèque complète pour les anciens podcasts / PDFs.'}</p>
+        <p>Classe A1-1, cahier et companion Édito. <a href="#view=credits">Crédits des images</a>.</p>
       </div>
       <div class="wordlist-stats"><div class="wordlist-stat"><small>Paths</small><b>${pathCount}</b></div><div class="wordlist-stat"><small>Lessons</small><b>${lessonCount}</b></div><div class="wordlist-stat"><small>Readings & PDFs</small><b>${totalDocs}</b></div></div>
     </header>
@@ -1939,8 +1944,8 @@ function gradeAnswerValue(question, element) {
   }
   if (question.type === 'spoken' || question.type === 'fill' || question.type === 'grammar' || question.type === 'typing') {
     const value = element.querySelector('.fill-input')?.value || '';
-    if (question.type === 'grammar') return normalize(value) === normalize(question.answer);
-    return looseAnswer(value) === looseAnswer(question.answer);
+    if (question.type === 'grammar') return answerKey(value) === answerKey(question.answer);
+    return answerKey(value) === answerKey(question.answer);
   }
   return false;
 }
@@ -2590,8 +2595,20 @@ function mountOrder(index) {
   }
 }
 
+function answerKey(value) {
+  return String(value || '')
+    .replace(/[’‘‛]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+    .normalize('NFC')
+    .replace(/\s+([.,!?;:…])/g, '$1')
+    .replace(/[.,!?;:…]+$/g, '')
+    .trim();
+}
+
 function answerAlternatives(answer) {
-  return String(answer || '').split('|').map(part => normalize(part.trim())).filter(Boolean);
+  return String(answer || '').split('|').map(part => answerKey(part)).filter(Boolean);
 }
 
 function gradeAnswer(question, element) {
@@ -2601,16 +2618,16 @@ function gradeAnswer(question, element) {
   }
   if (question.type === 'order') {
     const words = [...element.querySelectorAll('.order-target .order-chip')].map(node => node.textContent.trim()).join(' ');
-    return answerAlternatives(question.answer).includes(normalize(words));
+    return answerAlternatives(question.answer).includes(answerKey(words));
   }
   const value = element.querySelector('.fill-input, .write-input')?.value || '';
-  const alts = String(question.answer || '').split('|').map(part => looseAnswer(part)).filter(Boolean);
+  const alts = answerAlternatives(question.answer);
   if (!alts.length) return false;
-  if (question.type === 'write' && value.trim().length >= 12) {
-    if (alts.includes(looseAnswer(value))) return true;
-    return value.trim().split(/\s+/).length >= 4;
+  if (alts.includes(answerKey(value))) return true;
+  if (question.type === 'write' && /exemple|libre|personnelle/i.test(question.explanation || '')) {
+    return value.trim().split(/\s+/).filter(Boolean).length >= 4;
   }
-  return alts.includes(looseAnswer(value));
+  return false;
 }
 
 function checkQuiz() {
@@ -2624,7 +2641,15 @@ function checkQuiz() {
     const feedback = element.querySelector('.question-feedback'); feedback.hidden = false;
     const primary = String(correct || '').split('|')[0].trim();
     const shownAnswer = question.type === 'mc' ? escapeHtml(primary.toUpperCase()) : `<b>${inlineMarkdown(primary)}</b>`;
-    feedback.innerHTML = `${isCorrect ? '✓ Correct.' : `Not quite. The answer is ${shownAnswer}.`} ${inlineMarkdown(question.explanation || '')}`;
+    const typed = element.querySelector('.fill-input, .write-input')?.value?.trim() || '';
+    const picked = element.querySelector('input:checked');
+    let attempt = '';
+    if (!isCorrect) {
+      if (question.type === 'mc') attempt = picked ? '' : ' You left this blank.';
+      else if (!typed) attempt = ' You left this blank.';
+      else attempt = ` You wrote <b>${inlineMarkdown(typed)}</b>.`;
+    }
+    feedback.innerHTML = `${isCorrect ? '✓ Correct.' : `Not quite.${attempt} The answer is ${shownAnswer}.`} ${inlineMarkdown(question.explanation || '')}`;
   });
   const progress = getProgress(); progress.quizAttempted = true; progress.quizScore = score;
   recordActivity('exam'); setProgress(progress);
@@ -3261,6 +3286,10 @@ function reviewQueue(filter = state.reviewFilter) {
   const now = Date.now();
   if (filter === 'all') return [...words];
   if (filter === 'fresh') return words.filter(w => !w.lastReviewed);
+  if (filter === 'due') return words.filter(w => {
+    const bucket = spacedRepetitionBucket(w, now);
+    return bucket === 'due' || bucket === 'fresh';
+  });
   return words.filter(w => spacedRepetitionBucket(w, now) === filter);
 }
 
@@ -3285,15 +3314,23 @@ function showReview() {
 function renderReview() {
   const queue = reviewQueue();
   const total = queue.length;
+  const filterChip = (value, label) => `<button class="review-tab ${state.reviewFilter === value ? 'active' : ''}" data-rv-filter="${value}">${label}</button>`;
+  const filters = `<div class="review-tabs">${filterChip('due', 'Due now')} ${filterChip('fresh', 'New')} ${filterChip('soon', 'Soon')} ${filterChip('later', 'Mastered')} ${filterChip('all', 'All')}</div>`;
   if (!total) {
-    $('review-view').innerHTML = `<div class="review-empty"><span>🌿</span><b>No words in this queue.</b><p>Try another filter, or add some words from <a href="#wordlist">My word list</a>.</p></div>`;
+    $('review-view').innerHTML = `<div class="review-empty"><span>🌿</span><b>No words in this queue.</b><p>New words from a lesson show up under Due now. Add words from <a href="#view=wordlist">My word list</a>.</p>${filters}</div>`;
+    $('review-view').querySelectorAll('[data-rv-filter]').forEach(button => button.addEventListener('click', () => {
+      state.reviewFilter = button.dataset.rvFilter;
+      state.reviewIndex = 0;
+      state.reviewRevealed = false;
+      replaceRoute({ reviewFilter: state.reviewFilter });
+      renderReview();
+    }));
     return;
   }
   if (state.reviewIndex >= total) state.reviewIndex = total - 1;
   if (state.reviewIndex < 0) state.reviewIndex = 0;
   const word = queue[state.reviewIndex];
   const dueAt = word.dueAt ? new Date(word.dueAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—';
-  const filterChip = (value, label) => `<button class="review-tab ${state.reviewFilter === value ? 'active' : ''}" data-rv-filter="${value}">${label}</button>`;
   const head = `${state.reviewIndex + 1} of ${total}`;
   const speak = `<button class="speak-button" type="button" id="review-speak" data-speak="${escapeHtml(word.french)}" aria-label="Pronounce" title="Pronounce">🔊</button>`;
   $('review-view').innerHTML = `
@@ -3777,6 +3814,7 @@ window.addEventListener('hashchange', async () => {
   if (route.view === 'phonetics') { showPhonetics(); return; }
   if (route.view === 'reader' && route.file) { showReader(route.file, route.type); return; }
   if (route.view === 'home') { showHome(); return; }
+  if (route.view === 'credits') { showCredits(); return; }
   if (route.wordlistFilter) state.wordlistFilter = route.wordlistFilter;
   if (route.reviewFilter) state.reviewFilter = route.reviewFilter;
   const item = state.manifest.lessons.find(lesson => lesson.slug === route.slug) || state.selected || state.manifest.lessons[0];
@@ -3784,6 +3822,31 @@ window.addEventListener('hashchange', async () => {
   if (item.slug !== state.selected?.slug || $('lesson-view').hidden) await loadLesson(item, route.tab);
   else if (route.tab && availableTabs().some(tab => tab.id === route.tab)) { state.activeTab = route.tab; renderTabs(); renderActiveTab(); }
 });
+
+function showCredits() {
+  window.scrollTo(0, 0);
+  hideAllMainViews();
+  $('home-view').hidden = false;
+  document.documentElement.classList.add('view-home');
+  state.view = 'credits';
+  document.title = 'Crédits · Le Petit Atelier Français';
+  $('home-view').innerHTML = `
+    <article class="credits-page">
+      <span class="kicker">Sources</span>
+      <h2>Crédits</h2>
+      <p>Les leçons reprennent le guide de français A1-1, version 3 (13 septembre – 1er décembre 2026). Les exercices et les réponses sont ceux du guide.</p>
+      <h3>Images de la classe</h3>
+      <p>35 figures : diapositives, affiches et photos du tableau partagées dans le groupe WhatsApp du cours, recadrées pour l’étude personnelle. Les droits restent à leurs auteurs. Les pages de manuel et les cahiers d’autres élèves ne sont pas repris.</p>
+      <h3>Icônes et drapeaux</h3>
+      <p>Twemoji, © Twitter, Inc. et contributeurs (jdecked/twemoji, v15.1), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Converties en WebP, sans autre dessin.</p>
+      <h3>Schémas</h3>
+      <p>Horloges, calendriers, plans, tableaux de nombres et fiches : créés pour le guide (Python, Pillow, police DejaVu) à partir d’icônes Twemoji. Le texte et la mise en page sont originaux. Aucune image n’a été générée par IA.</p>
+      <p>Les figures dont la légende dit <b>Hors cours</b> ne viennent pas d’une diapositive : ce sont des ajouts du guide (aide-mémoire, exemples).</p>
+      <h3>Dialogues et Édito</h3>
+      <p>Dialogues originaux du guide. Édito A1 (Didier FLE, 2022) n’est cité que par le titre d’unité : aucun texte, exercice ou image du livre.</p>
+      <p><a href="#view=home">← Retour</a></p>
+    </article>`;
+}
 
 /* ------------------- Service worker & PWA install ------------------- */
 
@@ -3797,10 +3860,17 @@ if (new URLSearchParams(location.search).has('reset')) {
 }
 
 if ('serviceWorker' in navigator) {
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    location.reload();
+  });
   window.addEventListener('load', () => {
-    // Try root scope first (controls entire /French/ site), fallback to assets scope
     const rootSw = new URL('../sw.js', import.meta.url);
-    navigator.serviceWorker.register(rootSw, { scope: new URL('..', import.meta.url).pathname }).catch(() => {
+    navigator.serviceWorker.register(rootSw, { scope: new URL('..', import.meta.url).pathname }).then(registration => {
+      registration.update().catch(() => {});
+    }).catch(() => {
       navigator.serviceWorker.register(new URL('sw.js', import.meta.url)).catch(error => console.warn('Service worker registration failed:', error));
     });
   });
