@@ -1,6 +1,85 @@
 # User test — Le Petit Atelier Français
 
-Pull request: https://github.com/AliNikkhah2001/French/pull/2
+Retested 4 December 2026 on the v3 build (guide images, class-only library, grading and phone fixes). The 3 December notes below are the before baseline. PR #2 was already merged; this retest is the follow-up branch.
+
+## Retest after guide v3
+
+### What changed in the lessons
+
+30 class lessons, generated from guide v3: units 0–23 plus six sticky-spot ateliers. 527 of the guide’s answer-key items are in the unit exams (the two extra rows are a “type OK” continue step on units 22 and 23, which have no written exercise). Six ateliers repeat the questions tagged au / à la, negation, mon / ma / mes, moins, être / avoir, and apostrophes.
+
+| | 3 Dec (v2 hand lessons) | 4 Dec (v3) |
+|---|---|---|
+| Class lessons | 28 | 30 |
+| Exam rows in class lessons, including drills | 369 | 652 (fill 627, write 24, order 1) |
+| Images | emoji only | 267 WebP (class photos, diagrams, Twemoji), 3.3 MB |
+
+Images sit in the lesson text. Captions that say the figure was added by the guide, or is “hors diapositive”, are marked **Hors cours**. Credits are on `#view=credits` (class photos, Twemoji CC BY 4.0, original diagrams).
+
+![Home after the library cleanup](user-test-screenshots/after-home.png)
+
+![A class photo inside the lesson](user-test-screenshots/after-lesson-images.png)
+
+### UI fixes, before and after
+
+| Problem | Before | After |
+|---|---|---|
+| Passed exam crashed | `textContent` of a missing home node | Guarded. Sidebar updates. |
+| Any score unlocked the next lesson | `quizAttempted` was enough | Needs 50%. |
+| Locked URL opened the exam | Food lesson opened from the hash | Toast, stay on home. |
+| `a` and `à` graded the same | Accents stripped | `a` is wrong for *Nous habitons ___ Chiraz*; `à` is right. Checked in the browser. |
+| Open writing accepted any four words | Every write question | Only when the key is marked Exemple / libre / personnelle. A closed answer must match. |
+| Review empty after a new word | “New” was not “due”, and the empty screen had no filters | A new word (`la pluie`) appears under Due now. |
+| Phone hid the exam tab | Horizontal tab strip, no bottom bar | Tabs wrap. Exam is on screen at 390px. The bottom bar shows. |
+| Feedback | Short label, sometimes `&#39;` | Shows what you wrote, the answer, and the guide’s note, with a green or red panel. |
+
+![Exam feedback: the wrong letter is marked, and the answer is shown](user-test-screenshots/after-exam-feedback.png)
+
+![Review shows a word just added](user-test-screenshots/after-review.png)
+
+![Phone: exam tab and bottom bar](user-test-screenshots/after-phone-exam.png)
+
+### PWA
+
+Lighthouse 11.7.1, category PWA, against `http://localhost:8000/`: **score 100**. Installable manifest and a maskable icon both passed. Viewport audits in Lighthouse 12 also passed.
+
+Checked in Chrome headless, not only by the score:
+
+- Manifest: `display: standalone`, icons 192 and 512 for `any` and `maskable`, `start_url` `/French/` (the dev server accepts that prefix).
+- Service worker registered at `http://localhost:8000/sw.js`, scope `/`.
+- After one online load, the network was turned off and the page reloaded. *Unité 0* still opened, and its diagram painted (`naturalWidth` 1100, same as online).
+
+![Lesson image still painted with the network off](user-test-screenshots/after-offline.png)
+
+A new deploy changes `CACHE_NAME`. The new worker calls `skipWaiting()`, and the page reloads once when the controller changes, so the next visit is not stuck on the old shell.
+
+Install on a phone: Chrome or Safari → Add to Home Screen. The manifest and the 192/512 icons are what that sheet uses. This environment has no phone to tap that sheet; the installability audit is the Lighthouse check above.
+
+### Still open
+
+- Personal answers (`Exemple` / libre) still pass if the text is at least four words. That is the open prompt, not a closed key.
+- Practice can still ask you to type a grammar-card title.
+- There are no Persian glosses. Word-list cells use `dir="auto"`.
+- The progress page is still the corpus dashboard.
+- The class path is still one lock chain: unit 23 waits on the exams before it.
+- `etes` does not match `êtes`. Accents count now, which is what the *à* drill needed.
+
+### How to run and install
+
+```bash
+npm install
+npm test
+npm run build
+npm run dev
+```
+
+Open http://localhost:8000/ . The first path is **Classe Français A1-1**. Crédits: http://localhost:8000/#view=credits . To install, use the browser’s Add to Home Screen / Install app once the service worker is active.
+
+---
+
+## 3 December baseline
+
+Pull request for that pass: https://github.com/AliNikkhah2001/French/pull/2
 
 Tested 3 December 2026, after the Classe A1-1 lessons were added. The tester used a fresh browser profile, then came back after a reload, on desktop (1280×900) and a phone width (390×844). The app was the local build at `http://localhost:8000/`.
 

@@ -3912,9 +3912,10 @@ document.addEventListener('keydown', event => {
 // iOS standalone detection — adds minimal app chrome
 function updateStandalone() {
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || new URLSearchParams(location.search).has('standalone');
+  const narrow = window.matchMedia('(max-width: 760px)').matches;
   document.documentElement.classList.toggle('is-standalone', isStandalone);
   const tabbar = $('ios-tabbar');
-  if (tabbar) tabbar.hidden = !isStandalone;
+  if (tabbar) tabbar.hidden = !(isStandalone || narrow);
   updateIosTab();
 }
 function updateIosTab() {
@@ -3926,6 +3927,7 @@ function updateIosTab() {
   });
 }
 window.matchMedia('(display-mode: standalone)').addEventListener?.('change', updateStandalone);
+window.matchMedia('(max-width: 760px)').addEventListener?.('change', updateStandalone);
 document.querySelectorAll('.ios-tab').forEach(btn => btn.addEventListener('click', () => {
   const tab = btn.dataset.iosTab;
   if (tab === 'home') location.hash = '#home';
