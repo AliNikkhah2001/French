@@ -1,6 +1,6 @@
 # User test — Le Petit Atelier Français
 
-Retested 4 December 2026 on the v3 build (guide images, class-only library, grading and phone fixes). The 3 December notes below are the before baseline. PR #2 was already merged; this retest is the follow-up branch.
+Retested 4 December 2026 on the v3 build (guide images, class-only library, grading and phone fixes). The 3 December notes below are the before baseline. PR #2 was already merged; this retest is https://github.com/AliNikkhah2001/French/pull/3.
 
 ## Retest after guide v3
 
