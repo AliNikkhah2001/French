@@ -199,12 +199,39 @@ html.is-standalone .lesson-main { padding-top: calc(56px + env(safe-area-inset-t
 .hero-poster strong { font: 700 clamp(1.2rem, 3vw, 1.9rem)/1 Georgia, serif; letter-spacing: -.02em; }
 .poster-art { font-size: 3.2rem; line-height: 1; }
 
-.button { border: 1px solid var(--hairline); border-radius: 12px; padding: 11px 16px; cursor: pointer; text-decoration: none; font-weight: 800; font-size: .84rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform .18s ease, box-shadow .18s ease; }
-.button:hover { transform: translateY(-1px); box-shadow: var(--soft-shadow); text-decoration: none; }
+.button { border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; min-height: 44px; cursor: pointer; text-decoration: none; font-weight: 650; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--paper); color: var(--ink); }
+.button:hover { background: var(--blue-soft); text-decoration: none; }
+.button:active { transform: translateY(1px); }
+.button:focus-visible { outline: 3px solid var(--blue-2); outline-offset: 2px; }
 .button.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+.button.blue:hover { background: var(--blue-2); }
 .button.red { background: var(--red); color: #fff; border-color: var(--red); }
-.button.paper { background: var(--paper); color: var(--ink); }
-.button.small { padding: 9px 13px; font-size: .76rem; }
+.button.paper { background: transparent; color: var(--ink); }
+.button.small { padding: 0 12px; font-size: .84rem; }
+.library-list { display: grid; gap: 28px; }
+.library-collection { display: grid; gap: 10px; }
+.library-lessons { display: grid; gap: 8px; }
+.library-item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; }
+.library-item-emoji { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--blue-soft); font-size: 1.25rem; }
+.library-item-copy { min-width: 0; }
+.library-item b, .library-item small { display: block; }
+.library-item b { font-size: 1rem; line-height: 1.25; font-weight: 650; }
+.library-item small { margin-top: 2px; color: #3e4c59; font-size: .8rem; }
+.library-item:hover { border-color: var(--blue-2); }
+.library-item:focus-visible { outline: 3px solid var(--blue-2); outline-offset: 2px; }
+.library-item:active { transform: translateY(1px); }
+.library-item.locked, .library-item:disabled { background: var(--cream); cursor: not-allowed; opacity: 1; color: var(--ink); }
+.library-item.locked small { color: #3e4c59; }
+html[data-theme="dark"] .library-item small,
+html[data-theme="dark"] .library-item.locked small { color: #d5dde6; }
+html[data-theme="dark"] .library-item.locked { background: #243140; }
+.status-pill { font-size: .75rem; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: 6px 10px; border: 1px solid var(--line); }
+.status-pill.open { color: #143a22; background: #d8efe3; border-color: #9fd0b5; }
+.status-pill.done { color: #143a22; background: #d8efe3; border-color: #3d8f66; }
+.status-pill.locked { color: #1d2733; background: #efe8da; border-color: #c9bfae; }
+html[data-theme="dark"] .status-pill.locked { color: #f4eee2; background: #31404d; border-color: #6d7c8a; }
+html[data-theme="dark"] .status-pill.open,
+html[data-theme="dark"] .status-pill.done { color: #e7f6ee; background: #1a3328; border-color: #4b9c73; }
 html.is-standalone .button { min-height: 46px; font-size: .92rem; }
 
 .audio-section { margin-top: 16px; border: 1px solid var(--hairline); border-radius: 16px; padding: 14px; background: var(--paper); display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 16px; }
@@ -529,6 +556,7 @@ html.is-standalone .lesson-main { padding-bottom: calc(96px + env(safe-area-inse
 }
 @media (max-width: 760px) {
   .ios-tabbar { display: grid; }
+  .top-actions .nav-button, .top-actions .dashboard-button { display: none; }
   .topbar { height: 58px; padding: 0 14px; min-width: 0; }
   .top-actions { min-width: 0; overflow-x: auto; }
   .lesson-tabs { top: 58px; }

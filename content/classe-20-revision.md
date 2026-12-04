@@ -3,7 +3,7 @@ title: "Unité 20 — Grammaire transversale : le résumé des points qui revien
 slug: "classe-20-revision"
 type: "guide"
 level: "A1"
-emoji: "\ud83d\udd01"
+emoji: "🔁"
 description: "Cross-cutting grammar and the sticky spots"
 author: "Classe Français A1-1"
 duration: "25 min"

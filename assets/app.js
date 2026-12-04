@@ -14,7 +14,7 @@ const PATH_KEY = 'atelier-active-path';
 const FULL_LIBRARY_KEY = 'atelier-full-library';
 const CUSTOM_PACKS_KEY = 'atelier-custom-packs-v1';
 const DEFAULT_PATH_ID = 'classe-a1-1';
-const PRIMARY_PATH_IDS = new Set(['classe-a1-1', 'cahier-classe', 'semestre-a1', 'edito-a1-companion', 'mes-devoirs']);
+const PRIMARY_PATH_IDS = new Set(['classe-a1-1', 'cahier-classe', 'semestre-a1', 'edito-a1-companion', 'mes-devoirs', 'suite-a1-a2']);
 const isPrimaryPath = id => PRIMARY_PATH_IDS.has(id);
 const state = {
   manifest: null,
@@ -797,7 +797,7 @@ function renderLibraryView() {
         <h2>${showArchive ? 'Your French bookshelf' : 'Parcours A1'}</h2>
         <p>Classe A1-1, cahier et companion Édito. <a href="#view=credits">Crédits des images</a>.</p>
       </div>
-      <div class="wordlist-stats"><div class="wordlist-stat"><small>Paths</small><b>${pathCount}</b></div><div class="wordlist-stat"><small>Lessons</small><b>${lessonCount}</b></div><div class="wordlist-stat"><small>Readings & PDFs</small><b>${totalDocs}</b></div></div>
+      <div class="wordlist-stats"><div class="wordlist-stat"><small>Paths</small><b>${pathCount}</b></div><div class="wordlist-stat"><small>Lessons</small><b>${lessonCount}</b></div>${totalDocs ? `<div class="wordlist-stat"><small>Readings & PDFs</small><b>${totalDocs}</b></div>` : ''}</div>
     </header>
     ${renderContinueReading()}
     <div class="library-list">${allHtml}</div>`;
@@ -812,7 +812,9 @@ function libraryLessonCard(item) {
   const detail = [titleCase(item.type), item.level, item.duration].filter(Boolean).join(' · ');
   const progress = lessonProgress(item);
   const unlocked = isLessonUnlocked(item.slug);
-  return `<button class="library-item ${!unlocked ? 'locked' : ''}" type="button" data-open-lesson="${escapeHtml(item.slug)}" ${!unlocked ? 'disabled' : ''}><span class="library-item-emoji">${unlocked ? escapeHtml(item.emoji) : '🔒'}</span><span><b>${escapeHtml(item.title)}</b><small>${escapeHtml(detail)}${item.has_audio ? ' · 🔊' : ''}${!unlocked ? ' — Locked' : ''}</small>${progress > 0 ? `<span class="card-progress"><i style="width:${progress}%"></i></span>` : ''}</span><span class="lesson-arrow">${unlocked ? '›' : ''}</span></button>`;
+  const done = isLessonCompleted(item.slug);
+  const status = !unlocked ? 'Locked' : done ? 'Done' : 'Open';
+  return `<button class="library-item ${!unlocked ? 'locked' : ''} ${done ? 'done' : ''}" type="button" data-open-lesson="${escapeHtml(item.slug)}" ${!unlocked ? 'disabled' : ''}><span class="library-item-emoji" aria-hidden="true">${escapeHtml(item.emoji || '📘')}</span><span class="library-item-copy"><b>${escapeHtml(item.title)}</b><small>${escapeHtml(detail)}</small>${progress > 0 ? `<span class="card-progress"><i style="width:${progress}%"></i></span>` : ''}</span><span class="status-pill ${status.toLowerCase()}">${status}</span></button>`;
 }
 
 function renderLibraryLessons(lessonItems) {
@@ -3989,7 +3991,7 @@ if ('serviceWorker' in navigator) {
     location.reload();
   });
   window.addEventListener('load', () => {
-    const rootSw = new URL('../sw.js', import.meta.url);
+    const rootSw = new URL('../sw.js?v=17', import.meta.url);
     navigator.serviceWorker.register(rootSw, { scope: new URL('..', import.meta.url).pathname }).then(registration => {
       registration.update().catch(() => {});
     }).catch(() => {
