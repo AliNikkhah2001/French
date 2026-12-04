@@ -2,6 +2,19 @@
 
 Retested 4 December 2026 on the v3 build (guide images, class-only library, grading and phone fixes). The 3 December notes below are the before baseline. PR #2 was already merged; this retest is https://github.com/AliNikkhah2001/French/pull/3.
 
+## Follow-up: speech, suite A1–A2, unlock
+
+4 December, later the same day. Branch `cursor/iphone-practice-a2-8eb2`.
+
+- French speech refuses an English voice and explains how to add Thomas, Amélie, Audrey, or Google français. A **Lent** button slows every speaker button. Dialogue lines still have a speaker button (2 on the articles lesson).
+- The next lesson in a path stays locked until the previous exam is at least 50%. `node scripts/test-progress.mjs` covers that, plus mistake mastery and the streak freeze rule.
+- Wrong exam answers go to **Mes erreurs** and leave after two correct retries.
+- Home shows a daily goal (10 actions), a streak-freeze button, and a reminder button. iPhone web push needs iOS 16.4+ and the installed app; otherwise the in-app streak is the reminder.
+- 100 original A1–A2 lessons were added (path **Suite A1–A2**). Sources: `docs/SOURCES.md`. No Édito text.
+- Smoke test: the articles lesson opened, the phone bar was visible, no page errors. Screenshots: `suite-home.png`, `suite-dialogue.png`, `suite-phone.png`.
+
+GitHub Pages still deploys only from `main` (`.github/workflows/deploy-pages.yml`). The live site updates when this pull request is merged. Expected URL: https://alinikkhah2001.github.io/French/
+
 ## Retest after guide v3
 
 ### What changed in the lessons

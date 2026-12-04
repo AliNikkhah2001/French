@@ -1,8 +1,11 @@
 import { escapeHtml, inlineMarkdown, parseLesson } from './content-parser.js';
 import { dateFromKey, localDateKey, normalizeFrench } from './analytics-utils.js';
+import { FRENCH_VOICE_HINT, frenchVoices, speakFrench } from './speech.js';
+import { dueMistakes, lessonCompleted, lessonUnlocked, recordMistake, recordMistakeSuccess } from './progress-rules.js';
 import * as pdfjsLib from './vendor/pdfjs/pdf.mjs';
 
 const ACTIVITY_KEY = 'atelier-activity-v1';
+const MISTAKES_KEY = 'atelier-mistakes-v1';
 const FREQUENCY_KEY = 'atelier-frequency-known-v1';
 const WORDLIST_KEY = 'atelier-wordlist-v1';
 const LAST_KEY = 'atelier-last-lesson';
@@ -90,6 +93,7 @@ function readRoute() {
   if (raw === 'practice') return { view: 'practice', slug: null, tab: null };
   if (raw === 'phonetics') return { view: 'phonetics', slug: null, tab: null };
   if (raw === 'credits') return { view: 'credits', slug: null, tab: null };
+  if (raw === 'mistakes') return { view: 'mistakes', slug: null, tab: null };
   const params = new URLSearchParams(raw);
   return {
     view: params.get('view') || 'lesson',
@@ -180,11 +184,8 @@ function getPathById(pathId) {
 
 function isLessonCompleted(slug) {
   const progress = getProgress(slug);
-  if (!progress.quizAttempted) return false;
   const lesson = state.manifest?.lessons?.find(item => item.slug === slug);
-  const total = Number(lesson?.counts?.exam || 0);
-  if (!total) return true;
-  return (Number(progress.quizScore) || 0) / total >= 0.5;
+  return lessonCompleted(progress, lesson?.counts?.exam || 0);
 }
 
 function getPathProgress(pathId) {
@@ -213,16 +214,17 @@ function getNextPathId(currentPathId) {
 function isLessonUnlocked(slug) {
   const lesson = state.manifest?.lessons?.find(l => l.slug === slug);
   if (!lesson) return false;
-  if (!lesson.pathId) return true;
+  if (!lesson.pathId) return lessonUnlocked({ hasPath: false });
   const path = getPathById(lesson.pathId);
-  if (!path) return true;
-  // Archived library: freely browsable when revealed.
-  if (path.archived) return true;
-  // Primary paths: sequential unlock within the path only (no cross-path gate).
+  if (!path) return lessonUnlocked({ hasPath: false });
   const pathOrder = lesson.pathOrder ?? 0;
-  if (pathOrder === 0) return true;
-  const prevSlug = path.lessonSlugs[pathOrder - 1];
-  return prevSlug ? isLessonCompleted(prevSlug) : true;
+  const prevSlug = pathOrder > 0 ? path.lessonSlugs[pathOrder - 1] : null;
+  return lessonUnlocked({
+    pathOrder,
+    archived: Boolean(path.archived),
+    hasPath: true,
+    previousCompleted: prevSlug ? isLessonCompleted(prevSlug) : true
+  });
 }
 
 function unlockNextLesson() { /* path-based locking is derived from completion state */ }
@@ -294,6 +296,7 @@ async function loadManifest() {
     else if (route.view === 'practice') showPractice();
     else if (route.view === 'phonetics') showPhonetics();
     else if (route.view === 'credits') showCredits();
+    else if (route.view === 'mistakes') showMistakes();
     else if (route.view === 'home' || !route.slug) showHome();
     else {
       const selected = state.manifest.lessons.find(item => item.slug === route.slug);
@@ -605,11 +608,13 @@ function renderHome() {
       <div class="home-stat"><span>✨ Today</span><b>${today}</b><small>learning actions</small></div>
     </div>
     ${lastItem ? `<button class="home-continue" id="home-continue" type="button"><span class="hc-art">${escapeHtml(lastItem.emoji)}</span><span><small>Continue learning</small><b>${escapeHtml(lastItem.title)}</b></span><span class="hc-cta">›</span></button>` : ''}
+    <p class="voice-hint">Objectif : 10 actions aujourd’hui (${today}/10). Gels de série : ${localStorage.getItem('atelier-freezes') || 0}. <button type="button" id="add-freeze">+ 1 gel</button> <button type="button" id="enable-reminders">Rappels</button></p>
     <div class="home-shortcuts">
       <a class="home-shortcut" href="#view=practice"><span>🎲</span><div><b>Practice</b><small>games, XP &amp; streak</small></div></a>
       <a class="home-shortcut" href="#view=library"><span>📚</span><div><b>${isFullLibraryEnabled() ? 'Books' : 'Parcours'}</b><small>${isFullLibraryEnabled() ? 'PDF &amp; EPUB reader' : 'A1 paths &amp; lessons'}</small></div></a>
       <a class="home-shortcut" href="#view=dashboard"><span>🎓</span><div><b>Exams</b><small>your progress &amp; scores</small></div></a>
       <a class="home-shortcut" href="#view=review"><span>🔁</span><div><b>Review</b><small>spaced repetition</small></div></a>
+      <a class="home-shortcut" href="#view=mistakes"><span>🩹</span><div><b>Erreurs</b><small>${dueMistakes(loadMistakes()).length} à revoir</small></div></a>
     </div>
     ${continueBlock}
     ${renderPathHero()}
@@ -618,7 +623,26 @@ function renderHome() {
   $('home-view').querySelectorAll('[data-continue-doc]').forEach(button => button.addEventListener('click', () => {
     location.hash = `view=reader&file=${encodeURIComponent(button.dataset.continueDoc)}&type=${button.dataset.docKind}`;
   }));
-  const continueButton = $('home-continue');
+  $('add-freeze')?.addEventListener('click', () => {
+  const n = Number(localStorage.getItem('atelier-freezes') || 0) + 1;
+  localStorage.setItem('atelier-freezes', String(n));
+  showToast('Gel de série ajouté. Il couvre un jour manqué.', 'success');
+  renderHome();
+});
+$('enable-reminders')?.addEventListener('click', async () => {
+  if (!('Notification' in window)) {
+    showToast('Pas de notifications ici. Ouvrez l’app chaque jour : c’est le rappel de secours. Sur iPhone, le web push demande iOS 16.4+ et l’app sur l’écran d’accueil.', 'error');
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') {
+    showToast('Notifications refusées. Le rappel dans l’app reste le calendrier de série.', 'error');
+    return;
+  }
+  localStorage.setItem('atelier-reminders', '1');
+  new Notification('Le Petit Atelier', { body: 'Rappel activé. iPhone : installez l’app (iOS 16.4+) pour un rappel hors de Safari.' });
+});
+const continueButton = $('home-continue');
   if (continueButton) continueButton.addEventListener('click', async () => { if (lastItem) await loadLesson(lastItem); });
   $('home-view').querySelectorAll('[data-path-id]').forEach(button => button.addEventListener('click', () => {
     setActivePath(button.dataset.pathId);
@@ -1859,7 +1883,24 @@ function renderPracticeQuestion() {
     renderMatching($('practice-matching'), question);
   } else if (question.type === 'spoken') {
     const speakBtn = $('practice-speak');
-    if (speakBtn) speakBtn.addEventListener('click', () => speakInline(question.audio));
+    if (speakBtn) speakBtn.addEventListener('click', () => speak(question.audio, speakBtn));
+    const repeat = document.createElement('button');
+    repeat.type = 'button';
+    repeat.className = 'button paper';
+    repeat.textContent = '🎤 Répéter';
+    repeat.addEventListener('click', () => {
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Rec) { showToast('Pas de reconnaissance vocale. Écrivez ce que vous entendez.', 'error'); return; }
+      const rec = new Rec();
+      rec.lang = 'fr-FR';
+      rec.onresult = event => {
+        const input = document.querySelector('#practice-stage input');
+        if (input) input.value = event.results[0][0].transcript;
+      };
+      rec.onerror = () => showToast('Micro indisponible. Écrivez la phrase.', 'error');
+      rec.start();
+    });
+    speakBtn?.parentElement?.appendChild(repeat);
   }
   $('practice-check').addEventListener('click', checkPractice);
   $('practice-skip').addEventListener('click', () => { practiceAnswers.push({ q: practiceIndex, correct: null }); advancePractice(); });
@@ -2648,6 +2689,16 @@ function checkQuiz() {
       if (question.type === 'mc') attempt = picked ? '' : ' You left this blank.';
       else if (!typed) attempt = ' You left this blank.';
       else attempt = ` You wrote <b>${inlineMarkdown(typed)}</b>.`;
+      saveMistakes(recordMistake(loadMistakes(), {
+        slug: state.selected?.slug || '',
+        prompt: question.question || '',
+        answer: primary,
+        at: Date.now()
+      }));
+    } else {
+      const store = loadMistakes();
+      const key = `${state.selected?.slug || 'practice'}:${question.question || ''}`;
+      if (store[key]) saveMistakes(recordMistakeSuccess(store, key));
     }
     feedback.innerHTML = `${isCorrect ? '✓ Correct.' : `Not quite.${attempt} The answer is ${shownAnswer}.`} ${inlineMarkdown(question.explanation || '')}`;
   });
@@ -2694,7 +2745,13 @@ function streakStats(activity) {
   let cursor = new Date();
   if (!active.has(localDateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
   let current = 0;
-  while (active.has(localDateKey(cursor))) { current += 1; cursor.setDate(cursor.getDate() - 1); }
+  let freezesLeft = Number(localStorage.getItem('atelier-freezes') || 0);
+  while (true) {
+    const key = localDateKey(cursor);
+    if (active.has(key)) { current += 1; cursor.setDate(cursor.getDate() - 1); continue; }
+    if (freezesLeft > 0) { freezesLeft -= 1; cursor.setDate(cursor.getDate() - 1); continue; }
+    break;
+  }
   return { current, longest };
 }
 
@@ -3396,34 +3453,40 @@ function renderReview() {
 
 let activeUtterance = null;
 
+function speechRate() {
+  return localStorage.getItem('atelier-speech-slow') === '1' ? 0.65 : 0.92;
+}
+
 function speak(text, button) {
   const trimmed = String(text || '').trim();
   if (!trimmed) return;
-  if (!('speechSynthesis' in window)) {
-    showToast('Speech synthesis is not supported in this browser.', 'error');
+  const result = speakFrench(trimmed, { rate: speechRate() });
+  if (!result.ok) {
+    showToast(result.hint || (result.reason === 'unsupported' ? 'La synthèse vocale n’est pas disponible dans ce navigateur.' : 'Impossible de lire cette phrase.'), 'error');
     return;
   }
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(trimmed);
-    utterance.lang = 'fr-FR';
-    utterance.rate = 0.9;
-    const voices = window.speechSynthesis.getVoices();
-    const frenchVoice = voices.find(voice => voice.lang?.toLowerCase().startsWith('fr'));
-    if (frenchVoice) utterance.voice = frenchVoice;
-    utterance.onend = () => button?.classList.remove('playing');
-    utterance.onerror = () => button?.classList.remove('playing');
-    activeUtterance = utterance;
-    if (button) {
-      button.classList.add('playing');
-      button.disabled = true;
-      utterance.onend = () => { button.classList.remove('playing'); button.disabled = false; };
-      utterance.onerror = () => { button.classList.remove('playing'); button.disabled = false; };
-    }
-    window.speechSynthesis.speak(utterance);
-  } catch (error) {
-    showToast('Could not play pronunciation.', 'error');
+  activeUtterance = result.utterance;
+  if (button) {
+    button.classList.add('playing');
+    result.utterance.onend = () => button.classList.remove('playing');
+    result.utterance.onerror = () => button.classList.remove('playing');
   }
+}
+
+function loadMistakes() {
+  try { return JSON.parse(localStorage.getItem(MISTAKES_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveMistakes(store) {
+  localStorage.setItem(MISTAKES_KEY, JSON.stringify(store));
+}
+
+function refreshVoiceHint() {
+  const slot = document.getElementById('voice-hint');
+  if (!slot || !window.speechSynthesis) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+  slot.hidden = frenchVoices(voices).length > 0;
 }
 
 const dictionaryCache = new Map();
@@ -3801,6 +3864,23 @@ $('library-button')?.addEventListener('click', () => { location.hash = 'view=lib
 $('practice-button')?.addEventListener('click', () => { location.hash = 'view=practice'; });
 $('phonetics-button')?.addEventListener('click', () => { location.hash = '#phonetics'; });
 $('theme-button').addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; localStorage.setItem('atelier-theme', next); $('theme-button').textContent = next === 'dark' ? '☀' : '☾'; });
+const slowButton = $('slow-speech');
+if (slowButton) {
+  const syncSlow = () => {
+    const on = localStorage.getItem('atelier-speech-slow') === '1';
+    slowButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+    slowButton.classList.toggle('active', on);
+  };
+  syncSlow();
+  slowButton.addEventListener('click', () => {
+    localStorage.setItem('atelier-speech-slow', localStorage.getItem('atelier-speech-slow') === '1' ? '0' : '1');
+    syncSlow();
+  });
+}
+if (window.speechSynthesis) {
+  window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoiceHint);
+  refreshVoiceHint();
+}
 $('reset-lesson').addEventListener('click', () => { localStorage.removeItem(progressKey()); state.cardIndex = 0; state.cardRevealed = false; updateProgress(); renderActiveTab(); });
 $('retry-button').addEventListener('click', loadManifest);
 window.addEventListener('hashchange', async () => {
@@ -3815,6 +3895,7 @@ window.addEventListener('hashchange', async () => {
   if (route.view === 'reader' && route.file) { showReader(route.file, route.type); return; }
   if (route.view === 'home') { showHome(); return; }
   if (route.view === 'credits') { showCredits(); return; }
+  if (route.view === 'mistakes') { showMistakes(); return; }
   if (route.wordlistFilter) state.wordlistFilter = route.wordlistFilter;
   if (route.reviewFilter) state.reviewFilter = route.reviewFilter;
   const item = state.manifest.lessons.find(lesson => lesson.slug === route.slug) || state.selected || state.manifest.lessons[0];
@@ -3822,6 +3903,43 @@ window.addEventListener('hashchange', async () => {
   if (item.slug !== state.selected?.slug || $('lesson-view').hidden) await loadLesson(item, route.tab);
   else if (route.tab && availableTabs().some(tab => tab.id === route.tab)) { state.activeTab = route.tab; renderTabs(); renderActiveTab(); }
 });
+
+function showMistakes() {
+  window.scrollTo(0, 0);
+  hideAllMainViews();
+  $('home-view').hidden = false;
+  document.documentElement.classList.add('view-home');
+  state.view = 'mistakes';
+  const items = dueMistakes(loadMistakes());
+  const cards = items.map(item => `
+    <article class="mistake-card" data-key="${escapeHtml(`${item.slug}:${item.prompt}`)}">
+      <p>${inlineMarkdown(item.prompt || '')}</p>
+      <button class="speak-button" type="button" data-speak="${escapeHtml(item.answer || '')}">🔊</button>
+      <button class="speak-button" type="button" data-speak-slow="${escapeHtml(item.answer || '')}">🐢</button>
+      <input class="fill-input" type="text" aria-label="Votre réponse" autocomplete="off">
+      <button class="button blue small" type="button" data-retry-mistake>Vérifier</button>
+      <p class="question-feedback" hidden></p>
+    </article>`).join('') || '<p>Aucune erreur en attente. Une réponse fausse revient ici jusqu’à deux réussites.</p>';
+  $('home-view').innerHTML = `<article class="credits-page"><span class="kicker">Révision</span><h2>Mes erreurs</h2>${cards}<p><a href="#view=home">← Retour</a></p></article>`;
+  $('home-view').querySelectorAll('[data-speak]').forEach(button => button.addEventListener('click', event => speak(button.dataset.speak, event.currentTarget)));
+  $('home-view').querySelectorAll('[data-speak-slow]').forEach(button => button.addEventListener('click', () => {
+    localStorage.setItem('atelier-speech-slow', '1');
+    speak(button.dataset.speakSlow, button);
+  }));
+  $('home-view').querySelectorAll('[data-retry-mistake]').forEach(button => button.addEventListener('click', () => {
+    const card = button.closest('.mistake-card');
+    const key = card.dataset.key;
+    const store = loadMistakes();
+    const item = store[key];
+    const value = card.querySelector('input').value;
+    const feedback = card.querySelector('.question-feedback');
+    feedback.hidden = false;
+    const ok = answerKey(value) === answerKey(item?.answer || '');
+    feedback.textContent = ok ? '✓ Correct.' : `Pas encore. Réponse : ${item?.answer || ''}`;
+    saveMistakes(ok ? recordMistakeSuccess(store, key) : recordMistake(store, { ...item, prompt: item.prompt, slug: item.slug, answer: item.answer }));
+    if (ok && dueMistakes(loadMistakes()).every(row => `${row.slug}:${row.prompt}` !== key || row.mastered)) showMistakes();
+  }));
+}
 
 function showCredits() {
   window.scrollTo(0, 0);
@@ -3844,6 +3962,10 @@ function showCredits() {
       <p>Les figures dont la légende dit <b>Hors cours</b> ne viennent pas d’une diapositive : ce sont des ajouts du guide (aide-mémoire, exemples).</p>
       <h3>Dialogues et Édito</h3>
       <p>Dialogues originaux du guide. Édito A1 (Didier FLE, 2022) n’est cité que par le titre d’unité : aucun texte, exercice ou image du livre.</p>
+      <h3>Suite A1–A2</h3>
+      <p>Cent leçons originales. Le plan suit les descripteurs publics du CECR. Pas de phrase copiée d’un manuel. Voir aussi docs/SOURCES.md.</p>
+      <h3>Rappels</h3>
+      <p>Sur iPhone, une notification hors de Safari demande iOS 16.4 ou plus et l’app ajoutée à l’écran d’accueil. Sans ça, le rappel est la série et l’objectif du jour dans l’app.</p>
       <p><a href="#view=home">← Retour</a></p>
     </article>`;
 }

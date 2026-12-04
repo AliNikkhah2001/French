@@ -1,0 +1,14 @@
+# Sources and licenses
+
+The class path (units 0–23 and the sticky-spot drills) comes from Ali’s own study guide, version 3, written for his Français A1-1 course. Class photos are the teacher’s slides, used for personal study; rights stay with their authors. Diagrams in that guide were drawn for it (Python, Pillow, DejaVu, Twemoji icons). Twemoji is © Twitter, Inc. and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The suite **A1–A2** (100 lessons) is original text written for this app. The list of topics follows the public CEFR can-do descriptors (Council of Europe). No sentence is copied from Édito or from any other copyrighted textbook.
+
+Not copied, but useful if you want to read further under an open license:
+
+- Français interactif, University of Texas at Austin, Creative Commons (open textbook).
+- Tatoeba example sentences, CC BY 2.0 FR. This version of the app does not embed a Tatoeba export.
+- Wiktionary definitions, CC BY-SA.
+- Lexique frequency data is already used only as the optional practice word bank under its own terms in `data/`.
+
+The in-app page is `#view=credits`.

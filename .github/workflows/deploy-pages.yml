@@ -23,6 +23,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
+      - name: Test unlock, mistakes, and French voice selection
+        run: node scripts/test-progress.mjs
+
       - name: Build lesson manifest and static site
         run: node scripts/build-content.mjs
         env:
