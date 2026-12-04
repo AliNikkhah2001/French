@@ -1,106 +1,95 @@
 ---
-title: "L'alphabet et les accents"
+title: "Unité 2 — L'alphabet et la prononciation"
 slug: "classe-02-alphabet"
 type: "guide"
 level: "A1"
-emoji: "🔤"
-description: "26 lettres, épeler un nom, accents (guide) et le -s de « tu »."
+emoji: "\ud83d\udd24"
+description: "The alphabet and pronunciation"
 author: "Classe Français A1-1"
-duration: "20 min"
+duration: "25 min"
 order: 52
 series: "Classe A1-1"
-tags: ["A1", "classe", "alphabet", "accents", "septembre"]
+tags: ["A1", "classe", "v3", "u2"]
 draft: false
 ---
 
 # Overview
 
-Épeler son nom : **26 lettres**. Affiche d’alphabet en classe le **14 septembre**.
+**Unité 2 — L'alphabet et la prononciation.** The alphabet and pronunciation
 
-🔤 A B C … Z · é è ê ë · ç · « Tu promènes ton **S** en laisse »
+Leçon du cours Français A1-1, reprise du guide v3 (explications, images, exercices corrigés).
 
-Les nasales et la liaison sont seulement dans le guide personnel, pas sur une diapositive de classe.
+![L'alphabet — fiche de classe (14 sept.) — matériel de la classe](assets/classe/class/2026-09-14_2201_img_a6895b8d_v2.webp)
+
+*L'alphabet — fiche de classe (14 sept.) — matériel de la classe* Matériel de la classe.
+
+Les images marquées **Hors cours** ne viennent pas d’une diapositive de la classe.
 
 # Grammar
 
-## Épeler
+## Points du guide
 
-- L’alphabet français a **26 lettres**.
-- *Vous pouvez épeler, s'il vous plaît ?*
-- Exemple du dialogue : *Nikkhah* → N – I – **deux K** – H – A – H.
-- *Téhéran* : le **E** a un accent aigu (é).
+Relisez les images et le vocabulaire, puis faites l’examen.
+## Images
 
-## Accents (guide personnel)
+![A à Z : les 6 voyelles a, e, i, o, u, y (le h est muet)](assets/classe/gen/u2_alpha.webp)
 
-- aigu : **é**
-- grave : **è, à, ù**
-- circonflexe : **ê, î, ô, û, â**
-- tréma : **ï, ë, ü**
-- cédille : **ç**
+*A à Z : les 6 voyelles a, e, i, o, u, y (le h est muet)* Schéma original du guide.
 
-## Un rappel de prononciation vu en classe
+![Les accents avec des mots de la classe](assets/classe/gen/u2_accents.webp)
 
-- Mnémonique sur la slide des verbes en *-er* : **« Tu promènes ton S en laisse »** — la forme *tu* prend **-s** (*tu parles*).
-- *nous parlons*, *vous parlez* : le *-ons* et le *-ez* s’entendent.
+*Les accents avec des mots de la classe* Schéma original du guide.
+
 
 # Vocabulary
 
 | French | English | Type | Note |
 |---|---|---|---|
-| épeler | to spell | verb | 🔤 |
-| l'alphabet | the alphabet | noun | 26 lettres |
-| une lettre | a letter | noun |  |
-| le prénom | first name | noun | Ali |
-| le nom | last name / name | noun | Nikkhah |
-| accent aigu | acute accent (é) | noun | é |
-| accent grave | grave accent (è, à, ù) | noun | guide |
-| cédille | cedilla (ç) | noun | ç |
-| Pardon ? | Sorry? (I didn't hear) | expression |  |
-| Tu parles | You speak | verb | tu + -s |
+| épeler | to spell | vocab |  |
+| le prénom | first name | vocab |  |
 
 # Transcript
 
 | French | English | Notes |
 |---|---|---|
-| Secrétaire : Bonjour, monsieur. Votre nom, s'il vous plaît ? | Hello, sir. Your last name, please? |  |
-| Ali : Nikkhah. | Nikkhah. |  |
-| Secrétaire : Pardon ? Vous pouvez épeler, s'il vous plaît ? | Sorry? Can you spell it, please? | épeler |
-| Ali : Oui : N – I – deux K – H – A – H. | Yes: N – I – double K – H – A – H. | deux K |
-| Secrétaire : Merci. Et votre prénom ? | Thank you. And your first name? | prénom |
-| Ali : Ali : A – L – I. | Ali: A – L – I. |  |
-| Secrétaire : Parfait. Et votre ville ? | Perfect. And your city? |  |
-| Ali : Téhéran : T – E accent aigu – H – E accent aigu – R – A – N. | Tehran: T – E acute accent – H – E acute accent – R – A – N. | é |
+| Secrétaire : Bonjour, monsieur. Votre nom, s'il vous plaît ? |  | Secrétaire |
+| Ali : Nikkhah. |  | Ali |
+| Secrétaire : Pardon ? Vous pouvez épeler, s'il vous plaît ? |  | Secrétaire |
+| Ali : Oui : N – I – deux K – H – A – H. |  | Ali |
+| Secrétaire : Merci. Et votre prénom ? |  | Secrétaire |
+| Ali : Ali : A – L – I. |  | Ali |
+| Secrétaire : Parfait. Et votre ville ? |  | Secrétaire |
+| Ali : Téhéran : T – E accent aigu – H – E accent aigu – R – A – N. |  | Ali |
 
 # Important notes
 
-**À vérifier.** Les accents détaillés (aigu, grave, circonflexe, tréma, cédille) viennent du guide, chapitre 1.2, pas d’une diapositive datée. Les messages vocaux du groupe n’ont pas été écoutés : on ne sait pas ce qu’ils couvrent.
+## À vérifier
 
-**Point difficile — apostrophe.** Dans *Téhéran* on épelle l’accent : « E accent aigu ».
+- Les noms des accents et l'exemple « a / à, ou / où » viennent du guide d'Ali (ch. 1.2) ; la classe a surtout montré les accents dans les mots (français, février…).
+- Les messages vocaux du groupe (30 sept., 1er nov., 7 nov.) n'ont pas pu être écoutés : ils parlent peut-être d'autres sons. Les nasales et la liaison sont seulement dans le guide d'Ali (ch. 1).
+
+Crédits : photos de classe du groupe (étude personnelle) · schémas originaux du guide · icônes Twemoji CC BY 4.0. Détail dans Crédits.
 
 # Flashcards
 
 | Front | Back | Hint |
 |---|---|---|
-| 26 | lettres de l'alphabet | A à Z |
-| é | accent aigu | Téhéran |
-| ç | cédille | ça |
-| Nikkhah | N-I-deux K-H-A-H | deux K |
-| tu + verbe en -er | tu parles | le S |
-| épeler | to spell | 🔤 |
+| épeler | to spell |  |
+| le prénom | first name |  |
 
 # Exam practice
 
 | Type | Question | A | B | C | D | Answer | Explanation |
 |---|---|---|---|---|---|---|---|
-| mc | Combien de lettres a l'alphabet français ? | 24 | 25 | 26 | 29 | C | comme l'alphabet latin |
-| mc | Combien de K dans Nikkhah ? | Un | Deux | Trois | Zéro | B | dialogue |
-| mc | Quelle lettre a un accent aigu dans Téhéran ? | Le T | Le H | Le E | Le R | C | é |
-| mc | La forme « tu » d'un verbe en -er prend : | -ons | -ez | -s | -ent | C | Tu promènes ton S en laisse. |
-| fill | Épelez MERCI en lettres séparées. |  |  |  |  | M-E-R-C-I\|M E R C I | exercice 2.1 |
-| fill | Épelez IRAN. |  |  |  |  | I-R-A-N\|I R A N |  |
-| fill | Ajoutez l'accent : preferee → ___ |  |  |  |  | préférée | aigu |
-| fill | Ajoutez les accents : Ou etes-vous ? → ___ |  |  |  |  | Où êtes-vous ? | où + êtes |
-| fill | Ajoutez la cédille : Ca va ? → ___ |  |  |  |  | Ça va ? | ç |
-| fill | tu + parler = tu ___ |  |  |  |  | parles | -es / -s |
-| order | Remettez dans l'ordre. |  |  |  |  | Vous pouvez épeler, s'il vous plaît ? | secrétaire |
-| write | Épelez votre prénom, puis écrivez : Je m'appelle … |  |  |  |  | A-L-I. Je m'appelle Ali. | réponse personnelle possible |
+| fill | Exercice 2.1-A : épelez. Épelez le mot « merci ». |  |  |  |  | M-E-R-C-I | Exercice 2.1-A : épelez. |
+| fill | Exercice 2.1-A : épelez. Épelez le mot « Iran ». |  |  |  |  | I-R-A-N | Exercice 2.1-A : épelez. |
+| fill | Exercice 2.1-A : épelez. Combien de lettres y a-t-il dans l'alphabet français ? |  |  |  |  | 26 | Exercice 2.1-A : épelez. |
+| fill | Exercice 2.2-A : ajoutez l'accent. Quelle est votre saison preferee ? (preferee) |  |  |  |  | préférée | Exercice 2.2-A : ajoutez l'accent. |
+| fill | Exercice 2.2-A : ajoutez l'accent. Ou etes-vous ? |  |  |  |  | Où êtes-vous ? | Exercice 2.2-A : ajoutez l'accent. |
+| fill | Exercice 2.2-A : ajoutez l'accent. Ca va ? |  |  |  |  | Ça va ? | Exercice 2.2-A : ajoutez l'accent. |
+| fill | Exercice 2.3-A : questions courtes. Quelles formes de « parler » se disent pareil ? |  |  |  |  | je parle, tu parles, il/elle parle, ils/elles parlent | Exercice 2.3-A : questions courtes. |
+| fill | Exercice 2.3-A : questions courtes. Quelle forme finit toujours par -s avec « tu » ? |  |  |  |  | tu parles (tu + verbe en -er : -es) | Exercice 2.3-A : questions courtes. |
+| fill | Exercice 2.3-A : questions courtes. Quelles formes de « parler » sont différentes à l'oral ? |  |  |  |  | nous parlons, vous parlez | Exercice 2.3-A : questions courtes. |
+| fill | Exercice 2.4-D : compréhension du dialogue. Quel est le nom de famille d'Ali ? |  |  |  |  | Nikkhah | Exercice 2.4-D : compréhension du dialogue. |
+| fill | Exercice 2.4-D : compréhension du dialogue. Combien de K dans Nikkhah ? |  |  |  |  | Deux K | Exercice 2.4-D : compréhension du dialogue. |
+| fill | Exercice 2.4-D : compréhension du dialogue. Quelle lettre a un accent aigu dans Téhéran ? |  |  |  |  | Le E (é) | Exercice 2.4-D : compréhension du dialogue. |

@@ -1,111 +1,112 @@
 ---
-title: "Les nombres"
+title: "Unité 4 — Les nombres"
 slug: "classe-04-nombres"
 type: "guide"
 level: "A1"
-emoji: "🔢"
-description: "0–20, les dizaines, 70 / 80 / 90, et les nombres du guide (21, 71…)."
+emoji: "\ud83d\udd22"
+description: "Numbers"
 author: "Classe Français A1-1"
 duration: "25 min"
 order: 54
 series: "Classe A1-1"
-tags: ["A1", "classe", "nombres", "septembre"]
+tags: ["A1", "classe", "v3", "u4"]
 draft: false
 ---
 
 # Overview
 
-Nombres vus avec l’heure, les prix et le téléphone.
+**Unité 4 — Les nombres.** Numbers
 
-🔢 0–20 · 🔟 dizaines · 70 soixante-dix · 80 quatre-vingts · 90 quatre-vingt-dix · 💯 cent
+Leçon du cours Français A1-1, reprise du guide v3 (explications, images, exercices corrigés).
 
-**70, 80, 90** ne ressemblent pas à l’anglais. *Ça coûte 60 euros.*
+![Les nombres de 0 à 100 (d'après l'affiche de la classe, 20 sept.)](assets/classe/gen/u4_numbers.webp)
+
+*Les nombres de 0 à 100 (d'après l'affiche de la classe, 20 sept.)* Schéma original du guide.
+
+Les images marquées **Hors cours** ne viennent pas d’une diapositive de la classe.
 
 # Grammar
 
-## 0 à 20
+## Points du guide
 
-zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt.
+### Point difficile — nombres
 
-## Dizaines
+Attention : 70, 80 et 90 sont spéciaux : soixante-dix (60+10), quatre-vingts (4×20), quatre-vingt-dix (4×20+10).
 
-trente, quarante, cinquante, soixante, **soixante-dix** (70), **quatre-vingts** (80), **quatre-vingt-dix** (90), cent.
+## Images
 
-Sur la slide de l’heure : 40 quarante, 45 quarante-cinq, 50 cinquante, 55 cinquante-cinq, 60 soixante.
+![Compter de 1 à 10 avec des objets (un, deux, trois… dix)](assets/classe/gen/u4_count.webp)
 
-## Prix
+*Compter de 1 à 10 avec des objets (un, deux, trois… dix)* Schéma original du guide.
 
-*Ça coûte 60 euros.* (*coûter* = to cost)
+![Affiche « Les nombres en français » (20 sept.) — matériel de la classe](assets/classe/class/2026-09-20_2308_img_d40009f5_v2.webp)
 
-## 21 et après (guide + cahier)
+*Affiche « Les nombres en français » (20 sept.) — matériel de la classe* Matériel de la classe.
 
-Le guide écrit : *vingt et un* (21), *trente-cinq* (35), *soixante et onze* (71), *quatre-vingt-dix-neuf* (99). Le cahier a *le vingt-un mars*.
+![Hors cours — Les nombres 70, 80, 90 se construisent en additionnant et en multipliant (aide-mémoire de ce guide, hors diapositive)](assets/classe/gen/u4_seventy.webp)
 
-**À vérifier :** il n’y a pas de diapositive claire pour 21–69 dans les images sauvegardées. On pratique la forme du guide.
+*Hors cours. Les nombres 70, 80, 90 se construisent en additionnant et en multipliant (aide-mémoire de ce guide, hors diapositive)* Schéma original du guide.
+
+![Les nombres dans la vie : téléphone, âge, prix, date](assets/classe/gen/u4_phone.webp)
+
+*Les nombres dans la vie : téléphone, âge, prix, date* Schéma original du guide.
+
 
 # Vocabulary
 
 | French | English | Type | Note |
 |---|---|---|---|
-| zéro | zero | number | 0 |
-| onze | eleven | number | 11 |
-| seize | sixteen | number | 16 |
-| vingt | twenty | number | 20 |
-| trente | thirty | number | 30 |
-| quarante | forty | number | 40 |
-| cinquante | fifty | number | 50 |
-| soixante | sixty | number | 60 |
-| soixante-dix | seventy | number | 70 |
-| quatre-vingts | eighty | number | 80 + s |
-| quatre-vingt-dix | ninety | number | 90 |
-| cent | one hundred | number | 100 |
-| vingt et un | twenty-one | number | guide |
-| Ça coûte… | It costs… | expression | 💶 |
+| d'accord | OK | vocab |  |
 
 # Transcript
 
 | French | English | Notes |
 |---|---|---|
-| Léa : Ali, tu as un numéro de téléphone français ? | Ali, do you have a French phone number? |  |
-| Ali : Non, j'ai un numéro iranien. | No, I have an Iranian number. |  |
-| Léa : D'accord. C'est quoi, ton numéro ? | OK. What's your number? |  |
-| Ali : C'est le zéro neuf, douze, trente-quatre, cinquante-six, dix-huit. | It's zero nine, twelve, thirty-four, fifty-six, eighteen. | 09 12 34 56 18 |
-| Léa : Zéro neuf, douze, trente-quatre… pardon, après ? | Zero nine, twelve, thirty-four… sorry, after that? | après |
-| Ali : Cinquante-six, dix-huit. | Fifty-six, eighteen. | 56 18 |
-| Léa : Merci ! Mon numéro, c'est le zéro six, vingt, quinze, quarante, onze. | Thanks! My number is zero six, twenty, fifteen, forty, eleven. | 06 20 15 40 11 |
-| Ali : Merci, Léa. À bientôt ! | Thanks, Léa. See you soon! | à bientôt |
+| quatre-vingt-dix : cent |  | quatre-vingt-dix |
+| Léa : Ali, tu as un numéro de téléphone français ? |  | Léa |
+| Ali : Non, j'ai un numéro iranien. |  | Ali |
+| Léa : D'accord. C'est quoi, ton numéro ? |  | Léa |
+| Ali : C'est le zéro neuf, douze, trente-quatre, cinquante-six, dix-huit. |  | Ali |
+| Léa : Zéro neuf, douze, trente-quatre… pardon, après ? |  | Léa |
+| Ali : Cinquante-six, dix-huit. |  | Ali |
+| Léa : Merci ! Mon numéro, c'est le zéro six, vingt, quinze, quarante, onze. |  | Léa |
+| Ali : Merci, Léa. À bientôt ! |  | Ali |
 
 # Important notes
 
-**Quatre-vingts** prend un **-s**. **Quatre-vingt-dix** n’en prend pas.
+## À vérifier
 
-**Et** seulement pour 21, 31, 41, 51, 61, 71 : *vingt et un*, *soixante et onze*. Pas *vingt et deux* : *vingt-deux* (forme du guide pour les autres).
+- Cette partie vient du guide d'Ali (ch. 4.3) et du cahier : 21 vingt et un, 31 trente et un, mais 22 vingt-deux, 35 trente-cinq, 71 soixante et onze, 81 quatre-vingt-un, 91 quatre-vingt-onze. Aucune diapositive de classe trouvée.
+
+Crédits : photos de classe du groupe (étude personnelle) · schémas originaux du guide · icônes Twemoji CC BY 4.0. Détail dans Crédits.
 
 # Flashcards
 
 | Front | Back | Hint |
 |---|---|---|
-| 70 | soixante-dix | 60+10 |
-| 80 | quatre-vingts | avec s |
-| 90 | quatre-vingt-dix | sans s |
-| 16 | seize | pas dix-six |
-| 21 | vingt et un | et |
-| 60 euros | Ça coûte soixante euros. | coûter |
+| d'accord | OK |  |
 
 # Exam practice
 
 | Type | Question | A | B | C | D | Answer | Explanation |
 |---|---|---|---|---|---|---|---|
-| mc | 16 s'écrit : | dix-six | seize | six-dix | soixante | B | seize est irrégulier |
-| mc | 70 s'écrit : | septante | soixante-dix | quarante-dix | dix-sept | B | forme du cours |
-| mc | 80 s'écrit : | quatre-vingt | huitante | quatre-vingts | quatre-vingt-dix | C | avec s |
-| mc | Ali a un numéro français ? | Oui | Non, iranien | Oui, 06 | Il n'a pas de numéro | B | dialogue |
-| fill | 12 en lettres : ___ |  |  |  |  | douze |  |
-| fill | 19 en lettres : ___ |  |  |  |  | dix-neuf |  |
-| fill | 45 en lettres : ___ |  |  |  |  | quarante-cinq | slide de l'heure |
-| fill | 90 en lettres : ___ |  |  |  |  | quatre-vingt-dix | sans s |
-| fill | 100 en lettres : ___ |  |  |  |  | cent |  |
-| fill | 21 en lettres : ___ |  |  |  |  | vingt et un | guide |
-| fill | 71 en lettres : ___ |  |  |  |  | soixante et onze | et + onze |
-| order | Remettez dans l'ordre. |  |  |  |  | Ça coûte soixante euros. | transport |
-| write | Écrivez en lettres : 55 et 99. |  |  |  |  | cinquante-cinq et quatre-vingt-dix-neuf | guide |
+| fill | Exercice 4.1-A : écrivez en lettres. 3 |  |  |  |  | trois | Exercice 4.1-A : écrivez en lettres. |
+| fill | Exercice 4.1-A : écrivez en lettres. 12 |  |  |  |  | douze | Exercice 4.1-A : écrivez en lettres. |
+| fill | Exercice 4.1-A : écrivez en lettres. 16 |  |  |  |  | seize | Exercice 4.1-A : écrivez en lettres. |
+| fill | Exercice 4.1-A : écrivez en lettres. 19 |  |  |  |  | dix-neuf | Exercice 4.1-A : écrivez en lettres. |
+| fill | Exercice 4.1-A : écrivez en lettres. 20 |  |  |  |  | vingt | Exercice 4.1-A : écrivez en lettres. |
+| fill | Exercice 4.2-A : écrivez en lettres. 70 |  |  |  |  | soixante-dix | Point difficile — nombres. Exercice 4.2-A : écrivez en lettres. |
+| fill | Exercice 4.2-A : écrivez en lettres. 80 |  |  |  |  | quatre-vingts | Point difficile — nombres. Exercice 4.2-A : écrivez en lettres. |
+| fill | Exercice 4.2-A : écrivez en lettres. 90 |  |  |  |  | quatre-vingt-dix | Point difficile — nombres. Exercice 4.2-A : écrivez en lettres. |
+| fill | Exercice 4.2-A : écrivez en lettres. 100 |  |  |  |  | cent | Point difficile — nombres. Exercice 4.2-A : écrivez en lettres. |
+| fill | Exercice 4.2-A : écrivez en lettres. 60 |  |  |  |  | soixante | Point difficile — nombres. Exercice 4.2-A : écrivez en lettres. |
+| fill | Exercice 4.3-A : lisez. 45 |  |  |  |  | quarante-cinq | Exercice 4.3-A : lisez. |
+| fill | Exercice 4.3-A : lisez. 55 |  |  |  |  | cinquante-cinq | Exercice 4.3-A : lisez. |
+| fill | Exercice 4.3-A : lisez. Combien coûte un billet pour Chiraz ? Réponse : 60 € |  |  |  |  | Ça coûte soixante euros | Exercice 4.3-A : lisez. |
+| fill | Exercice 4.4-A (facultatif). 21 |  |  |  |  | vingt et un | Exercice 4.4-A (facultatif). |
+| fill | Exercice 4.4-A (facultatif). 35 |  |  |  |  | trente-cinq | Exercice 4.4-A (facultatif). |
+| fill | Exercice 4.4-A (facultatif). 71 |  |  |  |  | soixante et onze | Exercice 4.4-A (facultatif). |
+| fill | Exercice 4.4-A (facultatif). 99 |  |  |  |  | quatre-vingt-dix-neuf | Exercice 4.4-A (facultatif). |
+| fill | Exercice 4.5-D : compréhension du dialogue. Ali a un numéro français ? |  |  |  |  | Non, il a un numéro iranien | Exercice 4.5-D : compréhension du dialogue. |
+| fill | Exercice 4.5-D : compréhension du dialogue. Écrivez en chiffres : cinquante-six, dix-huit. |  |  |  |  | 56, 18 | Exercice 4.5-D : compréhension du dialogue. |
+| fill | Exercice 4.5-D : compréhension du dialogue. Écrivez en chiffres le numéro de Léa. |  |  |  |  | 06 20 15 40 11 | Exercice 4.5-D : compréhension du dialogue. |

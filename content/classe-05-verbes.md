@@ -1,142 +1,137 @@
 ---
-title: "Être, avoir, aller, prendre, mettre, faire"
+title: "Unité 5 — Les verbes essentiels"
 slug: "classe-05-verbes"
 type: "guide"
 level: "A1"
-emoji: "⚙️"
-description: "Verbes essentiels du cours. Points difficiles : être / avoir, et l’apostrophe de j’ai."
+emoji: "\u2699\ufe0f"
+description: "Key verbs (être, avoir, aller, prendre, mettre, faire…)"
 author: "Classe Français A1-1"
-duration: "30 min"
+duration: "25 min"
 order: 55
 series: "Classe A1-1"
-tags: ["A1", "classe", "verbes", "etre", "avoir"]
+tags: ["A1", "classe", "v3", "u5"]
 draft: false
 ---
 
 # Overview
 
-Les verbes irréguliers vus en classe, plus les tableaux du guide quand la slide ne donne pas toute la conjugaison.
+**Unité 5 — Les verbes essentiels.** Key verbs (être, avoir, aller, prendre, mettre, faire…)
 
-⚙️ être · avoir · aller · prendre · mettre · faire
+Leçon du cours Français A1-1, reprise du guide v3 (explications, images, exercices corrigés).
 
-**être** = nationalité, métier, identité. **avoir** = âge, faim, soif, famille. *j'ai* prend une apostrophe ; *je suis* non.
+![Affiche du verbe être (20 sept.) — matériel de la classe](assets/classe/class/2026-09-20_2309_img_7490407c_v2.webp)
+
+*Affiche du verbe être (20 sept.) — matériel de la classe* Matériel de la classe.
+
+Les images marquées **Hors cours** ne viennent pas d’une diapositive de la classe.
 
 # Grammar
 
-## être
+## Points du guide
 
-je **suis**, tu **es**, il/elle **est**, nous **sommes**, vous **êtes**, ils/elles **sont**.
+### Point difficile — être / avoir
 
-Poster : passé composé *avoir été*, participe présent *étant* (à reconnaître, pas à produire).
+avoir pour : l'âge (j'ai 25 ans), la faim (j'ai faim), la soif (j'ai soif), la famille (j'ai un frère). être pour : la nationalité, la profession, l'identité (je suis, c'est).
 
-## avoir
+### Point difficile — apostrophe
 
-j'**ai**, tu **as**, il/elle **a**, nous **avons**, vous **avez**, ils/elles **ont**.
+j'ai (je + ai) prend une apostrophe ; je suis n'en prend pas.
 
-Le tableau complet est dans le guide. En classe : *j'ai 25 ans*, *tu as un frère ?*, *j'ai faim*, *j'ai soif*.
+## Images
 
-## aller
+![être, avoir, aller, prendre, mettre, faire : une scène pour chaque verbe](assets/classe/gen/u5_verbs.webp)
 
-je **vais**, tu **vas**, il/elle **va**, nous **allons**, vous **allez**, ils/elles **vont**.
+*être, avoir, aller, prendre, mettre, faire : une scène pour chaque verbe* Schéma original du guide.
 
-Seul verbe en *-er* **irrégulier** (« sauf aller »). Sert au futur proche et aux transports.
+![Hors cours — avoir : une scène pour chaque personne (phrases-exemples ajoutées par ce guide)](assets/classe/gen/u5_avoir.webp)
 
-## prendre
+*Hors cours. avoir : une scène pour chaque personne (phrases-exemples ajoutées par ce guide)* Schéma original du guide.
 
-je **prends**, tu **prends**, il/elle **prend**, nous **prenons**, vous **prenez**, ils/elles **prennent**.
+![Hors cours — aller + à / au / à la / aux + lieu (phrases-exemples ajoutées par ce guide)](assets/classe/gen/u5_aller.webp)
 
-*prendre un rendez-vous*, *prendre le petit-déjeuner*, *prendre le train*.
+*Hors cours. aller + à / au / à la / aux + lieu (phrases-exemples ajoutées par ce guide)* Schéma original du guide.
 
-## mettre
+![Hors cours — prendre : le bus, le train, un café, une douche… (phrases-exemples ajoutées par ce guide)](assets/classe/gen/u5_prendre.webp)
 
-je **mets**, tu **mets**, il/elle **met**, nous **mettons**, vous **mettez**, ils/elles **mettent**.
+*Hors cours. prendre : le bus, le train, un café, une douche… (phrases-exemples ajoutées par ce guide)* Schéma original du guide.
 
-Poster : passé composé *avoir mis*, participe présent *mettant*.
+![Hors cours — faire : le ménage, les courses, la cuisine, le sport… (phrases-exemples ajoutées par ce guide)](assets/classe/gen/u5_faire.webp)
 
-## faire
+*Hors cours. faire : le ménage, les courses, la cuisine, le sport… (phrases-exemples ajoutées par ce guide)* Schéma original du guide.
 
-je **fais**, tu **fais**, il/elle **fait**, nous **faisons**, vous **faites**, ils/elles **font**.
-
-En classe : *nous faisons les courses*, *faire du jogging*, *faire le lit*. Le tableau complet est dans le guide.
-
-## Formes seulement reconnues
-
-- *Je voudrais…* / *J'aimerais…* (politesse). Pas de conjugaison de *vouloir* en classe.
-- *Je viens de…* / *D'où viens-tu ?*
-- Futur simple, lecture seule : *je mangerai, elle ira, nous ferons, tu prendras*. En A1-1 on dit le **futur proche**.
 
 # Vocabulary
 
 | French | English | Type | Note |
 |---|---|---|---|
-| être | to be | verb | suis, es, est… |
-| avoir | to have | verb | ai, as, a… |
-| aller | to go | verb | vais, vas, va… |
-| prendre | to take | verb | prends, prenons… |
-| mettre | to put | verb | mets, mettons… |
-| faire | to do / to make | verb | fais, faisons, font |
-| j'ai faim | I'm hungry | expression | avoir |
-| j'ai soif | I'm thirsty | expression | avoir |
-| Je voudrais… | I would like… | expression | politesse |
-| J'aimerais… | I would like… | expression | politesse |
-| Je viens de… | I come from… | expression | venir |
-| fatigué | tired | adjective | être |
+| avant | before | vocab |  |
 
 # Transcript
 
 | French | English | Notes |
 |---|---|---|
-| Sara : Salut, Ali ! Tu vas bien ? | Hi, Ali! Are you well? | aller |
-| Ali : Oui, je vais bien. Je suis un peu fatigué. | Yes, I'm well. I'm a bit tired. | être |
-| Sara : Tu as un cours aujourd'hui ? | Do you have class today? | avoir |
-| Ali : Oui, j'ai un cours de français à 18 h. | Yes, I have a French class at 6 p.m. |  |
-| Sara : On va au café avant ? | Shall we go to the café before? | aller |
-| Ali : Bonne idée ! Je prends un café. Et toi ? | Good idea! I'll have a coffee. And you? | prendre |
-| Sara : Moi, je prends un thé. Et je mets mon sac ici. | I'll have a tea. And I put my bag here. | mettre |
-| Ali : Parfait. Nous sommes en avance ! | Perfect. We're early! | être |
+| Sara : Salut, Ali ! Tu vas bien ? |  | Sara |
+| Ali : Oui, je vais bien. Je suis un peu fatigué. |  | Ali |
+| Sara : Tu as un cours aujourd'hui ? |  | Sara |
+| Ali : Oui, j'ai un cours de français à 18 h. |  | Ali |
+| Sara : On va au café avant ? |  | Sara |
+| Ali : Bonne idée ! Je prends un café. Et toi ? |  | Ali |
+| Sara : Moi, je prends un thé. Et je mets mon sac ici. |  | Sara |
+| Ali : Parfait. Nous sommes en avance ! |  | Ali |
 
 # Important notes
 
-**Point difficile — être / avoir.** *J'ai faim. J'ai soif. J'ai 20 ans. J'ai un frère.* *Je suis allemand. Elle est infirmière. C'est…*
+## À vérifier
 
-**Point difficile — apostrophe.** *j'ai* (je + ai). *je suis* ne prend pas d’apostrophe.
+- Le tableau complet de « avoir » vient du guide d'Ali (ch. 10.4) ; en classe : j'ai 25 ans, tu as quel âge ?, j'ai faim / j'ai soif (IMG 2026-11-22).
+- La conjugaison complète vient du guide d'Ali (ch. 10.5). En classe on a vu surtout nous faisons les courses et faire + sport.
+- « vouloir » et « venir » n'ont pas été conjugués en classe ; seulement ces formes. Tableaux dans le guide (ch. 10.5) : venir viens, viens, vient, venons, venez, viennent.
 
-**À vérifier.** Les tableaux complets d’*avoir* et de *faire* viennent du guide (ch. 10), pas d’une affiche. Aucun temps du passé n’est à produire : *avoir été* et *avoir mis* sont des étiquettes sur les posters.
+Crédits : photos de classe du groupe (étude personnelle) · schémas originaux du guide · icônes Twemoji CC BY 4.0. Détail dans Crédits.
 
 # Flashcards
 
 | Front | Back | Hint |
 |---|---|---|
-| je / être | je suis |  |
-| nous / être | nous sommes |  |
-| vous / être | vous êtes |  |
-| j' / avoir | j'ai | apostrophe |
-| ils / avoir | ils ont |  |
-| je / aller | je vais | irrégulier |
-| nous / aller | nous allons |  |
-| ils / prendre | ils prennent | deux n |
-| nous / faire | nous faisons | cours |
-| je mangerai | infinitif : manger | lecture seule |
+| avant | before |  |
 
 # Exam practice
 
 | Type | Question | A | B | C | D | Answer | Explanation |
 |---|---|---|---|---|---|---|---|
-| mc | Nationalité : Je ___ iranien. | ai | suis | vais | fais | B | être |
-| mc | Âge : Je ___ 20 ans. | suis | ai | es | est | B | avoir |
-| mc | Faim : Nous ___ faim. | sommes | allons | avons | faisons | C | avoir |
-| mc | « elle ira » vient du verbe : | être | avoir | aller | faire | C | ira → aller |
-| fill | Tu ___ française ? (être) |  |  |  |  | es |  |
-| fill | Vous ___ où ? (être) |  |  |  |  | êtes\|etes |  |
-| fill | Ils ___ allemands. (être) |  |  |  |  | sont |  |
-| fill | Tu ___ un frère ? (avoir) |  |  |  |  | as |  |
-| fill | J'___ soif. |  |  |  |  | ai | apostrophe déjà dans J' |
-| fill | Je ___ au café. (aller) |  |  |  |  | vais |  |
-| fill | Nous ___ à Paris. (aller) |  |  |  |  | allons |  |
-| fill | Vous ___ au travail. (aller) |  |  |  |  | allez |  |
-| fill | Je ___ un café. (prendre) |  |  |  |  | prends |  |
-| fill | Nous ___ la table. (mettre) |  |  |  |  | mettons |  |
-| fill | Ils ___ la vaisselle. (faire) |  |  |  |  | font |  |
-| fill | Nous ___ les courses. (faire) |  |  |  |  | faisons | vu en classe |
-| order | Remettez dans l'ordre. |  |  |  |  | Je voudrais un rendez-vous. | politesse |
-| write | Traduisez : Where do you come from? (tu) I come from France. |  |  |  |  | D'où viens-tu ? Je viens de France. | venir |
+| fill | Exercice 5.1-A : complétez avec « être ». Je ___ iranien. |  |  |  |  | suis | Exercice 5.1-A : complétez avec « être ». |
+| fill | Exercice 5.1-A : complétez avec « être ». Tu ___ française ? |  |  |  |  | es | Exercice 5.1-A : complétez avec « être ». |
+| fill | Exercice 5.1-A : complétez avec « être ». Nous ___ en classe. |  |  |  |  | sommes | Exercice 5.1-A : complétez avec « être ». |
+| fill | Exercice 5.1-A : complétez avec « être ». Vous ___ où ? |  |  |  |  | êtes | Exercice 5.1-A : complétez avec « être ». |
+| fill | Exercice 5.1-A : complétez avec « être ». Ils ___ allemands. |  |  |  |  | sont | Exercice 5.1-A : complétez avec « être ». |
+| fill | Exercice 5.2-A : être ou avoir ? Je ___ 20 ans. |  |  |  |  | ai | Point difficile — apostrophe. Exercice 5.2-A : être ou avoir ? |
+| fill | Exercice 5.2-A : être ou avoir ? Il ___ allemand. |  |  |  |  | est | Point difficile — apostrophe. Exercice 5.2-A : être ou avoir ? |
+| fill | Exercice 5.2-A : être ou avoir ? Nous ___ faim. |  |  |  |  | avons | Point difficile — apostrophe. Exercice 5.2-A : être ou avoir ? |
+| fill | Exercice 5.2-A : être ou avoir ? Tu ___ un frère ? |  |  |  |  | as | Point difficile — apostrophe. Exercice 5.2-A : être ou avoir ? |
+| fill | Exercice 5.2-A : être ou avoir ? Elle ___ infirmière. |  |  |  |  | est | Point difficile — apostrophe. Exercice 5.2-A : être ou avoir ? |
+| fill | Exercice 5.2-A : être ou avoir ? J'___ soif. |  |  |  |  | ai | Point difficile — apostrophe. Exercice 5.2-A : être ou avoir ? |
+| fill | Exercice 5.3-A : conjuguez « aller ». Je ___ au café. |  |  |  |  | vais | Exercice 5.3-A : conjuguez « aller ». |
+| fill | Exercice 5.3-A : conjuguez « aller ». Nous ___ à Paris. |  |  |  |  | allons | Exercice 5.3-A : conjuguez « aller ». |
+| fill | Exercice 5.3-A : conjuguez « aller ». Ils ___ à l'école. |  |  |  |  | vont | Exercice 5.3-A : conjuguez « aller ». |
+| fill | Exercice 5.3-A : conjuguez « aller ». Tu ___ au cinéma ? |  |  |  |  | vas | Exercice 5.3-A : conjuguez « aller ». |
+| fill | Exercice 5.3-A : conjuguez « aller ». Vous ___ au travail. |  |  |  |  | allez | Exercice 5.3-A : conjuguez « aller ». |
+| fill | Exercice 5.4-A : complétez. Je ___ un rendez-vous. |  |  |  |  | prends | Exercice 5.4-A : complétez. |
+| fill | Exercice 5.4-A : complétez. Nous ___ le train. |  |  |  |  | prenons | Exercice 5.4-A : complétez. |
+| fill | Exercice 5.4-A : complétez. Elles ___ un café. |  |  |  |  | prennent | Exercice 5.4-A : complétez. |
+| fill | Exercice 5.4-A : complétez. Vous ___ le petit-déjeuner à 8 h. |  |  |  |  | prenez | Exercice 5.4-A : complétez. |
+| fill | Exercice 5.5-A : complétez. Je ___ la table. |  |  |  |  | mets | Exercice 5.5-A : complétez. |
+| fill | Exercice 5.5-A : complétez. Nous ___ la table. |  |  |  |  | mettons | Exercice 5.5-A : complétez. |
+| fill | Exercice 5.5-A : complétez. Ils ___ la table. |  |  |  |  | mettent | Exercice 5.5-A : complétez. |
+| fill | Exercice 5.6-A : complétez avec « faire ». Je ___ du jogging. |  |  |  |  | fais | Exercice 5.6-A : complétez avec « faire ». |
+| fill | Exercice 5.6-A : complétez avec « faire ». Nous ___ les courses. |  |  |  |  | faisons | Exercice 5.6-A : complétez avec « faire ». |
+| fill | Exercice 5.6-A : complétez avec « faire ». Ils ___ la vaisselle. |  |  |  |  | font | Exercice 5.6-A : complétez avec « faire ». |
+| fill | Exercice 5.7-A : traduisez. I would like an appointment. |  |  |  |  | Je voudrais un rendez-vous | Exercice 5.7-A : traduisez. |
+| fill | Exercice 5.7-A : traduisez. Where do you come from? (tu) |  |  |  |  | D'où viens-tu ? | Exercice 5.7-A : traduisez. |
+| fill | Exercice 5.7-A : traduisez. I come from France. |  |  |  |  | Je viens de France | Exercice 5.7-A : traduisez. |
+| fill | Exercice 5.8-A : quel est l'infinitif ? je mangerai |  |  |  |  | manger | Exercice 5.8-A : quel est l'infinitif ? |
+| fill | Exercice 5.8-A : quel est l'infinitif ? elle ira |  |  |  |  | aller | Exercice 5.8-A : quel est l'infinitif ? |
+| fill | Exercice 5.8-A : quel est l'infinitif ? nous ferons |  |  |  |  | faire | Exercice 5.8-A : quel est l'infinitif ? |
+| fill | Exercice 5.8-A : quel est l'infinitif ? tu prendras |  |  |  |  | prendre | Exercice 5.8-A : quel est l'infinitif ? |
+| fill | Exercice 5.9-D : compréhension du dialogue. Comment va Ali ? |  |  |  |  | Il va bien, mais il est un peu fatigué | Exercice 5.9-D : compréhension du dialogue. |
+| fill | Exercice 5.9-D : compréhension du dialogue. À quelle heure est le cours d'Ali ? |  |  |  |  | À 18 h | Exercice 5.9-D : compréhension du dialogue. |
+| fill | Exercice 5.9-D : compréhension du dialogue. Qu'est-ce que Sara prend ? |  |  |  |  | Elle prend un thé | Exercice 5.9-D : compréhension du dialogue. |

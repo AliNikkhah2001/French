@@ -1,119 +1,155 @@
 ---
-title: "Métiers, lieux, négation"
+title: "Unité 7 — Métiers, lieux de travail, négation, questions"
 slug: "classe-07-professions"
 type: "guide"
 level: "A1"
-emoji: "💼"
-description: "27–29 sept. : métiers, où on travaille, ne… pas, questions avec vous. Point difficile : la négation."
+emoji: "\ud83d\udcbc"
+description: "Jobs, workplaces, negation, questions (27–29 sept.)"
 author: "Classe Français A1-1"
-duration: "30 min"
+duration: "25 min"
 order: 57
 series: "Classe A1-1"
-tags: ["A1", "classe", "metiers", "negation", "septembre"]
+tags: ["A1", "classe", "v3", "u7"]
 draft: false
 ---
 
 # Overview
 
-**27–29 septembre.** Dire son métier et son lieu de travail. Mettre une phrase au négatif.
+**Unité 7 — Métiers, lieux de travail, négation, questions.** Jobs, workplaces, negation, questions (27–29 sept.)
 
-💼 médecin · 🏥 hôpital · 🍞 boulanger · 🍽️ restaurant
+Leçon du cours Français A1-1, reprise du guide v3 (explications, images, exercices corrigés).
 
-**Négation :** *ne* + verbe + *pas*. *Je ne travaille pas à l'hôpital.*
+![Les professions — diapositive (27 sept.) — matériel de la classe](assets/classe/class/2026-09-27_2249_img_93dcd20e_v2.webp)
+
+*Les professions — diapositive (27 sept.) — matériel de la classe* Matériel de la classe.
+
+Les images marquées **Hors cours** ne viennent pas d’une diapositive de la classe.
 
 # Grammar
 
-## Métiers (masc. / fém.)
+## Points du guide
 
-- médecin (pareil) · infirmier / infirmière · enseignant / enseignante
-- serveur / serveuse · cuisinier / cuisinière · boulanger / boulangère
-- policier / policière · acteur / actrice · chanteur / chanteuse · vendeur / vendeuse
+### Point difficile — négation
 
-Modèles : *-ier → -ière*, *-eur → -euse*, *-teur → -trice*, *-ant → -ante*.
+ne … pas entoure le verbe : je ne travaille pas. Avec une voyelle : n' (je n'habite pas, ce n'est pas, il n'y a pas).
 
-Le guide dit : *Je suis enseignant* — **sans article**. (Cette règle précise est marquée guide.)
+## Images
 
-## Lieux
+![Les professions de la diapositive du 27 septembre, en images](assets/classe/gen/u7_jobs.webp)
 
-bureau, hôpital, école, restaurant, usine, chantier, magasin, ferme, bibliothèque, laboratoire, aéroport, atelier.
+*Les professions de la diapositive du 27 septembre, en images* Schéma original du guide.
 
-## Où ?
+![Les lieux de travail — diapositive (29 sept.) — matériel de la classe](assets/classe/class/2026-09-29_2035_img_4d7a375c_v2.webp)
 
-- *travailler **à** l'hôpital*
-- *travailler **dans** une banque / une usine*
-- *travailler **chez** « Picret »*
+*Les lieux de travail — diapositive (29 sept.) — matériel de la classe* Matériel de la classe.
 
-Texte « Sophie infirmière / Bertrand employé / Eric ouvrier » : clinique « les Marronniers », banque suisse, usine.
+![Qui travaille où ? (à + lieu · dans + lieu)](assets/classe/gen/u7_where.webp)
 
-## Négation et questions
+*Qui travaille où ? (à + lieu · dans + lieu)* Schéma original du guide.
 
-- *Je ne travaille pas à l'hôpital central.*
-- *Travaillez-vous à l'hôpital ?* · *Où travaillez-vous ?* (inversion avec **vous**)
 
 # Vocabulary
 
 | French | English | Type | Note |
 |---|---|---|---|
-| médecin | doctor | noun | m = f 🩺 |
-| infirmier / infirmière | nurse | noun | 🏥 |
-| enseignant / enseignante | teacher | noun | école |
-| serveur / serveuse | waiter / waitress | noun |  |
-| cuisinier / cuisinière | cook | noun | 🍳 |
-| boulanger / boulangère | baker | noun | 🍞 |
-| policier / policière | police officer | noun |  |
-| acteur / actrice | actor | noun |  |
-| l'hôpital | hospital | noun | à l'hôpital |
-| une usine | a factory | noun | dans |
-| un bureau | an office | noun |  |
-| chez | at (someone's / a firm) | preposition | chez Picret |
-| ne… pas | not | grammar | négation |
-| ingénieur | engineer | noun | dialogue, m = f ici |
+| l'hôpital | hospital | vocab |  |
+| l'école | school | vocab |  |
+| le restaurant | restaurant | vocab |  |
+| l'usine | factory | vocab |  |
+| le chantier | building site | vocab |  |
+| un jour | one day | vocab |  |
+| médecin | médecin (même mot) | vocab |  |
+| infirmier | infirmière | vocab |  |
+| enseignant | enseignante | vocab |  |
+| serveur | serveuse | vocab |  |
+| cuisinier | cuisinière | vocab |  |
+| boulanger | boulangère | vocab |  |
+| policier | policière | vocab |  |
+| acteur | actrice | vocab |  |
+| chanteur | chanteuse | vocab |  |
+| vendeur | vendeuse | vocab |  |
+| -ier | -ière | vocab |  |
+| -eur | -euse | vocab |  |
+| -teur | -trice | vocab |  |
+| -ant | -ante | vocab |  |
+| travailler à + lieu | Je travaille à la clinique. | vocab |  |
+| travailler dans + lieu | Je travaille dans une usine. | vocab |  |
+| travailler chez + nom d'entreprise | Je travaille chez Picret. | vocab |  |
+| ![un médecin](assets/classe/tw/1f9d1-200d-2695-fe0f.webp) un médecin | un médecin | vocab |  |
+| ![une infirmière](assets/classe/tw/1f469-200d-2695-fe0f.webp) une infirmière | une infirmière | vocab |  |
+| ![un enseignant](assets/classe/tw/1f9d1-200d-1f3eb.webp) un enseignant | un enseignant | vocab |  |
+| ![un cuisinier](assets/classe/tw/1f9d1-200d-1f373.webp) un cuisinier | un cuisinier | vocab |  |
+| ![un policier](assets/classe/tw/1f46e.webp) un policier | un policier | vocab |  |
+| ![une chanteuse](assets/classe/tw/1f9d1-200d-1f3a4.webp) une chanteuse | une chanteuse | vocab |  |
+| ![la banque](assets/classe/tw/1f3e6.webp) la banque | la banque | vocab |  |
+| ![l'aéroport](assets/classe/tw/2708.webp) l'aéroport | l'aéroport | vocab |  |
+| ![la bibliothèque](assets/classe/tw/1f4da.webp) la bibliothèque | la bibliothèque | vocab |  |
 
 # Transcript
 
 | French | English | Notes |
 |---|---|---|
-| Marc : Ali, tu es enseignant ? | Ali, are you a teacher? |  |
-| Ali : Non, je ne suis pas enseignant. Je suis ingénieur. | No, I'm not a teacher. I'm an engineer. | négation |
-| Marc : Ah ! Tu travailles dans une usine ? | Ah! Do you work in a factory? |  |
-| Ali : Non, je ne travaille pas dans une usine. Je travaille dans un bureau. | No, I don't work in a factory. I work in an office. |  |
-| Marc : Et ta sœur ? | And your sister? |  |
-| Ali : Elle est infirmière. Elle travaille à l'hôpital. | She is a nurse. She works at the hospital. | à |
-| Marc : Moi, je suis cuisinier. Je travaille dans un restaurant, chez « Chez Paul ». | I'm a cook. I work in a restaurant, at Chez Paul. | chez |
-| Ali : Super ! Je viens manger un jour ! | Great! I'll come and eat one day! |  |
+| A : Eric, voici Sophie et Bertrand Royer. Sophie est infirmière, elle travaille dans un hôpital et Bertrand est employé, il travaille dans une banque. |  | A |
+| B : Bonjour, Sophie, travaillez-vous à l'hôpital central ? |  | B |
+| C : Non, je ne travaille pas à l'hôpital central ; je travaille à la clinique « les Marronniers ». |  | C |
+| B : Et vous, Bertrand, travaillez-vous dans une banque française ? |  | B |
+| Bertrand : Non, je ne travaille pas dans une banque française. Je travaille chez « Picret », c'est une banque suisse. |  | Bertrand |
+| B : Et vous, Eric, où travaillez-vous ? |  | B |
+| Eric : Moi, je suis ouvrier, je travaille dans une usine. |  | Eric |
+| Marc : Ali, tu es enseignant ? |  | Marc |
+| Ali : Non, je ne suis pas enseignant. Je suis ingénieur. |  | Ali |
+| Marc : Ah ! Tu travailles dans une usine ? |  | Marc |
+| Ali : Non, je ne travaille pas dans une usine. Je travaille dans un bureau. |  | Ali |
+| Marc : Et ta sœur ? |  | Marc |
 
 # Important notes
 
-**Point difficile — négation.** *ne* devant le verbe, *pas* après. Pas « je ne travaille à l’hôpital pas ».
+## À vérifier
 
-Devant une voyelle : *je n'habite pas*. On y revient dans l’atelier négation.
+- Seulement dans le guide d'Ali (ch. 9.3 et quiz) : Il est enseignant, elle est infirmière. — pas d'article après être + métier. Pas de diapositive de classe.
 
-**À vérifier.** « Pas d’article devant le métier » vient du guide, ch. 9.3.
+Crédits : photos de classe du groupe (étude personnelle) · schémas originaux du guide · icônes Twemoji CC BY 4.0. Détail dans Crédits.
 
 # Flashcards
 
 | Front | Back | Hint |
 |---|---|---|
-| infirmier | infirmière | -ier → -ière |
-| serveur | serveuse | -eur → -euse |
-| acteur | actrice | -teur → -trice |
-| à l'hôpital | at the hospital | à |
-| dans une banque | in a bank | dans |
-| Je ne travaille pas. | I don't work. | ne… pas |
+| l'hôpital | hospital |  |
+| l'école | school |  |
+| le restaurant | restaurant |  |
+| l'usine | factory |  |
+| le chantier | building site |  |
+| un jour | one day |  |
+| médecin | médecin (même mot) |  |
+| infirmier | infirmière |  |
 
 # Exam practice
 
 | Type | Question | A | B | C | D | Answer | Explanation |
 |---|---|---|---|---|---|---|---|
-| mc | infirmier au féminin : | infirmier | infirmière | infirmièreuse | infirmeuse | B | -ière |
-| mc | acteur au féminin : | acteuse | actrice | chanteuse | acteur | B | -teur → -trice |
-| mc | Où travaille une infirmière, dans le dialogue ? | dans une usine | à l'hôpital | dans un bureau | chez Paul | B | sœur d'Ali |
-| mc | Marc est… | médecin | enseignant | cuisinier | ingénieur | C | dialogue |
-| fill | serveur → féminin : ___ |  |  |  |  | serveuse |  |
-| fill | enseignant → féminin : ___ |  |  |  |  | enseignante |  |
-| fill | boulanger → féminin : ___ |  |  |  |  | boulangère\|boulangere |  |
-| fill | Je ___ travaille pas à l'hôpital. |  |  |  |  | ne | ne… pas |
-| fill | Il ne travaille ___ dans une banque. |  |  |  |  | pas | après le verbe |
-| order | Mettez à la forme négative, dans l'ordre. |  |  |  |  | Je ne travaille pas à l'hôpital. | Sophie |
-| order | Question avec vous. |  |  |  |  | Où travaillez-vous ? | inversion |
-| write | Traduisez : He is a teacher. She is a nurse. |  |  |  |  | Il est enseignant. Elle est infirmière. | sans article |
+| fill | Exercice 7.1-A : mettez au féminin. infirmier |  |  |  |  | infirmière | Exercice 7.1-A : mettez au féminin. |
+| fill | Exercice 7.1-A : mettez au féminin. serveur |  |  |  |  | serveuse | Exercice 7.1-A : mettez au féminin. |
+| fill | Exercice 7.1-A : mettez au féminin. acteur |  |  |  |  | actrice | Exercice 7.1-A : mettez au féminin. |
+| fill | Exercice 7.1-A : mettez au féminin. policier |  |  |  |  | policière | Exercice 7.1-A : mettez au féminin. |
+| fill | Exercice 7.1-A : mettez au féminin. enseignant |  |  |  |  | enseignante | Exercice 7.1-A : mettez au féminin. |
+| fill | Exercice 7.1-A : mettez au féminin. boulanger |  |  |  |  | boulangère | Exercice 7.1-A : mettez au féminin. |
+| fill | Exercice 7.1-B : complétez. Sophie est ___ . Elle travaille à l'hôpital. (infirmier) |  |  |  |  | infirmière | Exercice 7.1-B : complétez. |
+| fill | Exercice 7.1-B : complétez. Marc est ___ . Il fait du pain. (boulanger) |  |  |  |  | boulanger | Exercice 7.1-B : complétez. |
+| fill | Exercice 7.1-B : complétez. Léa est ___ au restaurant. (serveur) |  |  |  |  | serveuse | Exercice 7.1-B : complétez. |
+| fill | Exercice 7.2-A : où travaille-t-il / elle ? Une infirmière travaille à ___ . |  |  |  |  | l'hôpital | Exercice 7.2-A : où travaille-t-il / elle ? |
+| fill | Exercice 7.2-A : où travaille-t-il / elle ? Un serveur travaille dans un ___ . |  |  |  |  | restaurant | Exercice 7.2-A : où travaille-t-il / elle ? |
+| fill | Exercice 7.2-A : où travaille-t-il / elle ? Un enseignant travaille à ___ . |  |  |  |  | l'école | Exercice 7.2-A : où travaille-t-il / elle ? |
+| fill | Exercice 7.2-A : où travaille-t-il / elle ? Un ouvrier travaille dans une ___ . |  |  |  |  | usine | Exercice 7.2-A : où travaille-t-il / elle ? |
+| fill | Exercice 7.3-A : mettez à la forme négative. Je travaille à l'hôpital. |  |  |  |  | Je ne travaille pas à l'hôpital | Point difficile — négation. Exercice 7.3-A : mettez à la forme négative. |
+| fill | Exercice 7.3-A : mettez à la forme négative. Il travaille dans une banque. |  |  |  |  | Il ne travaille pas dans une banque | Point difficile — négation. Exercice 7.3-A : mettez à la forme négative. |
+| fill | Exercice 7.3-A : mettez à la forme négative. Nous travaillons chez Picret. |  |  |  |  | Nous ne travaillons pas chez Picret | Point difficile — négation. Exercice 7.3-A : mettez à la forme négative. |
+| fill | Exercice 7.3-B : posez la question avec « vous ». Vous travaillez dans une banque. |  |  |  |  | Travaillez-vous dans une banque ? | Exercice 7.3-B : posez la question avec « vous ». |
+| fill | Exercice 7.3-B : posez la question avec « vous ». Vous travaillez où ? |  |  |  |  | Où travaillez-vous ? | Exercice 7.3-B : posez la question avec « vous ». |
+| fill | Exercice 7.3-C : questions sur le texte. Où travaille Sophie ? |  |  |  |  | Elle travaille à la clinique « les Marronniers » | Exercice 7.3-C : questions sur le texte. |
+| fill | Exercice 7.3-C : questions sur le texte. Où travaille Bertrand ? |  |  |  |  | Il travaille chez Picret (une banque suisse) | Exercice 7.3-C : questions sur le texte. |
+| fill | Exercice 7.3-C : questions sur le texte. Quel est le métier d'Eric ? |  |  |  |  | Il est ouvrier | Exercice 7.3-C : questions sur le texte. |
+| fill | Exercice 7.4-A : traduisez. He is a teacher. |  |  |  |  | Il est enseignant | Exercice 7.4-A : traduisez. |
+| fill | Exercice 7.4-A : traduisez. She is a nurse. |  |  |  |  | Elle est infirmière | Exercice 7.4-A : traduisez. |
+| fill | Exercice 7.6-D : compréhension du dialogue. Ali est enseignant ? |  |  |  |  | Non, il n'est pas enseignant. Il est ingénieur | Exercice 7.6-D : compréhension du dialogue. |
+| fill | Exercice 7.6-D : compréhension du dialogue. Où travaille la sœur d'Ali ? |  |  |  |  | Elle travaille à l'hôpital | Exercice 7.6-D : compréhension du dialogue. |
+| fill | Exercice 7.6-D : compréhension du dialogue. Quel est le métier de Marc ? |  |  |  |  | Il est cuisinier | Exercice 7.6-D : compréhension du dialogue. |

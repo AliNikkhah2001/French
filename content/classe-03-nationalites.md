@@ -1,126 +1,130 @@
 ---
-title: "Nationalités, pays, âge"
+title: "Unité 3 — Nationalités, pays, habiter, âge"
 slug: "classe-03-nationalites"
 type: "guide"
 level: "A1"
-emoji: "🌍"
-description: "19–22 sept. : nationalités, j’habite en / au / aux / à, âge avec avoir. Point difficile : au / à la et être / avoir."
+emoji: "\ud83c\udf0d"
+description: "Nationalities, countries, living somewhere, age (19–22 sept. ; 8 nov.)"
 author: "Classe Français A1-1"
-duration: "30 min"
+duration: "25 min"
 order: 53
 series: "Classe A1-1"
-tags: ["A1", "classe", "nationalites", "habiter", "au", "septembre"]
+tags: ["A1", "classe", "v3", "u3"]
 draft: false
 ---
 
 # Overview
 
-**19–22 septembre.** D’où venez-vous ? Quelle nationalité ? Quel âge ? Où habitez-vous ?
+**Unité 3 — Nationalités, pays, habiter, âge.** Nationalities, countries, living somewhere, age (19–22 sept. ; 8 nov.)
 
-🌍 France · 🇨🇦 Canada · 🇩🇪 Allemagne · 🇮🇹 Italie · 🇮🇷 Iran · 🏙️ Chiraz
+Leçon du cours Français A1-1, reprise du guide v3 (explications, images, exercices corrigés).
 
-**Points difficiles :** âge = **avoir** (*j'ai 25 ans*). Pays : **en / au / aux**. Ville : **à**.
+![Affiche « Les nationalités (prononciation) » (19 sept.) — matériel de la classe](assets/classe/class/2026-09-19_0953_img_399e8d53_v2.webp)
+
+*Affiche « Les nationalités (prononciation) » (19 sept.) — matériel de la classe* Matériel de la classe.
+
+Les images marquées **Hors cours** ne viennent pas d’une diapositive de la classe.
 
 # Grammar
 
-## Nationalités (masc. / fém.)
+## Points du guide
 
-Féminin = masculin + **-e** (souvent). *-ien → -ienne*, *-ois → -oise*.
+### Point difficile — être / avoir
 
-- Royaume-Uni : anglais / anglaise
-- Canada : canadien / canadienne
-- France : français / française
-- Allemagne : allemand / allemande
-- Italie : italien / italienne
-- Portugal : portugais / portugaise
-- Autriche : autrichien / autrichienne
-- Luxembourg : luxembourgeois / luxembourgeoise
-- Brésil : brésilien / brésilienne
-- Danemark : danois / danoise
+Âge = avoir : J'ai 25 ans (jamais « je suis 25 ans »). Nationalité = être : Je suis allemand.
 
-## Âge et origine
+### Point difficile — au / à la
 
-- *Quel âge as-tu ?* / *Tu as quel âge ?* / *Quel âge avez-vous ?*
-- *J'ai … ans.* (avoir, pas être)
-- *Je suis* + nationalité. *Je viens de* + pays / ville. *D'où viens-tu ?*
+au = à + le (masculin) ; aux = à + les. J'habite au Canada mais j'habite en France. Pour une ville : à Paris (jamais en/au).
 
-## Habiter
+## Images
 
-- **en** + pays féminin ou qui commence par une voyelle : *en France, en Allemagne, en Iran, en Suisse*
-- **au** + pays masculin : *au Canada, au Japon, au Mexique*
-- **aux** + pays pluriel : *aux États-Unis*
-- **à** + ville : *j'habite à Chiraz, à Téhéran, à Paris*
+![Hors cours — Pays et nationalités avec les drapeaux (l'Iran et les États-Unis : ajoutés par ce guide)](assets/classe/gen/u3_flags.webp)
 
-## Habiter au présent
+*Hors cours. Pays et nationalités avec les drapeaux (l'Iran et les États-Unis : ajoutés par ce guide)* Schéma original du guide.
 
-*j'habite, tu habites, il/elle habite, nous habitons, vous habitez, ils/elles habitent* — on enlève **-er** et on ajoute la terminaison.
+![Tableau de classe : habiter + en / au / aux (22 sept.) — matériel de la classe](assets/classe/class/2026-09-22_1958_img_db388143_v2.webp)
+
+*Tableau de classe : habiter + en / au / aux (22 sept.) — matériel de la classe* Matériel de la classe.
+
+![Choisir la bonne préposition : en (féminin ou voyelle), au (masculin), aux (pluriel), à + ville](assets/classe/gen/u3_prep.webp)
+
+*Choisir la bonne préposition : en (féminin ou voyelle), au (masculin), aux (pluriel), à + ville* Schéma original du guide.
+
 
 # Vocabulary
 
 | French | English | Type | Note |
 |---|---|---|---|
-| français / française | French | adjective | 🇫🇷 |
-| anglais / anglaise | English | adjective | 🇬🇧 |
-| canadien / canadienne | Canadian | adjective | 🇨🇦 |
-| allemand / allemande | German | adjective | 🇩🇪 |
-| italien / italienne | Italian | adjective | 🇮🇹 |
-| portugais / portugaise | Portuguese | adjective | 🇵🇹 |
-| iranien / iranienne | Iranian | adjective | 🇮🇷 dialogue |
-| habiter | to live | verb | en / au / à |
-| en France | in France | expression | en + féminin |
-| au Canada | in Canada | expression | au + masculin |
-| aux États-Unis | in the United States | expression | aux |
-| à Téhéran | in Tehran | expression | à + ville |
-| J'ai … ans | I am … years old | expression | avoir |
-| Je viens de… | I come from… | expression | venir |
+| moi, c'est… | I'm… (informal) | vocab |  |
+| Quel âge as-tu ? / Tu as quel âge ? | J'ai … ans. | vocab |  |
+| D'où viens-tu ? | Je viens de + pays / ville. | vocab |  |
+| De quelle nationalité es-tu ? | Je suis + nationalité. | vocab |  |
 
 # Transcript
 
 | French | English | Notes |
 |---|---|---|
-| Emma : Salut ! Je suis Emma. Je suis française. | Hi! I'm Emma. I'm French. |  |
-| Ali : Salut, Emma ! Moi, c'est Ali. Je suis iranien. | Hi, Emma! I'm Ali. I'm Iranian. | moi, c'est |
-| Emma : Tu habites où ? | Where do you live? |  |
-| Ali : J'habite à Téhéran, en Iran. Et toi ? | I live in Tehran, in Iran. And you? | à + en |
-| Emma : J'habite à Lyon, en France. Mais ma mère habite au Canada. | I live in Lyon, in France. But my mother lives in Canada. | au Canada |
-| Ali : Ah, super ! Quel âge as-tu ? | Oh, great! How old are you? |  |
-| Emma : J'ai 26 ans. Et toi ? | I'm 26. And you? | avoir |
-| Ali : J'ai 30 ans. | I'm 30. |  |
+| Coco : Salut, Frank, je m'appelle Coco. J'ai 25 ans. Je viens de France, de Paris exactement. |  | Coco |
+| Frank : Ah, tu es française ! |  | Frank |
+| Coco : Oui, et toi, de quelle nationalité es-tu ? |  | Coco |
+| Frank : Je suis allemand et je viens de Stuttgart. |  | Frank |
+| Coco : Parfait ! Quel âge as-tu, Frank ? |  | Coco |
+| Frank : J'ai 30 ans. |  | Frank |
+| Coco : Et toi, John, d'où viens-tu ? |  | Coco |
+| John : Je suis anglais. Je viens d'Angleterre, de Manchester. |  | John |
+| Emma : Salut ! Je suis Emma. Je suis française. |  | Emma |
+| Ali : Salut, Emma ! Moi, c'est Ali. Je suis iranien. |  | Ali |
+| Emma : Tu habites où ? |  | Emma |
+| Ali : J'habite à Téhéran, en Iran. Et toi ? |  | Ali |
 
 # Important notes
 
-**Point difficile — au / à.** *au Canada* (pays masculin), *en France* (féminin ou voyelle), *à Chiraz* (ville). Ce n’est pas *à le Canada*.
+## À vérifier
 
-**Point difficile — être / avoir.** *J'ai 25 ans.* *Je suis iranien.* Jamais « je suis 25 ans ».
+- L'écriture à la main sur la diapositive de la règle est difficile à lire (« J'habite (la/l') en + pays »). La règle ci-dessus correspond aux exemples de la diapositive.
 
-**À vérifier.** La slide écrit la règle avec « (la/l') » devant *en* : la formulation exacte du tableau n’est pas nette. Les exemples *en France / au Canada / aux États-Unis / à Chiraz* sont clairs.
+Crédits : photos de classe du groupe (étude personnelle) · schémas originaux du guide · icônes Twemoji CC BY 4.0. Détail dans Crédits.
 
 # Flashcards
 
 | Front | Back | Hint |
 |---|---|---|
-| J'ai 25 ans. | I am 25. | avoir |
-| Je suis française. | I am French. (f.) | être |
-| J'habite en Iran. | I live in Iran. | en + voyelle |
-| J'habite au Canada. | I live in Canada. | au |
-| J'habite à Chiraz. | I live in Shiraz. | à + ville |
-| aux États-Unis | in the USA | aux |
+| moi, c'est… | I'm… (informal) |  |
+| Quel âge as-tu ? | J'ai … ans. |  |
+| D'où viens-tu ? | Je viens de + pays / ville. |  |
+| De quelle nationalité es-tu ? | Je suis + nationalité. |  |
 
 # Exam practice
 
 | Type | Question | A | B | C | D | Answer | Explanation |
 |---|---|---|---|---|---|---|---|
-| mc | Emma est… | allemande | française | iranienne | canadienne | B | dialogue |
-| mc | La mère d'Emma habite… | en Iran | à Lyon | au Canada | aux États-Unis | C | au + masculin |
-| mc | Ali a… | 25 ans | 26 ans | 30 ans | 20 ans | C | dialogue |
-| mc | J'habite ___ France. | à | au | en | aux | C | pays féminin |
-| mc | J'habite ___ Japon. | en | à | au | aux | C | pays masculin |
-| mc | J'habite ___ Chiraz. | en | au | à | aux | C | ville |
-| fill | allemand → féminin : ___ |  |  |  |  | allemande | + e |
-| fill | brésilien → féminin : ___ |  |  |  |  | brésilienne | -ien → -ienne |
-| fill | portugais → féminin : ___ |  |  |  |  | portugaise | -ois → -oise |
-| fill | Je ___ 20 ans. |  |  |  |  | ai | avoir |
-| fill | Nous ___ à Téhéran. (habiter) |  |  |  |  | habitons | -ons |
-| fill | Ils ___ en Allemagne. (habiter) |  |  |  |  | habitent | -ent |
-| order | Remettez dans l'ordre. |  |  |  |  | J'habite à Téhéran, en Iran. | ville + pays |
-| write | Traduisez : I am Iranian. I am 30. |  |  |  |  | Je suis iranien. J'ai 30 ans. | être + avoir |
+| fill | Exercice 3.1-A : mettez au féminin. français |  |  |  |  | française | Exercice 3.1-A : mettez au féminin. |
+| fill | Exercice 3.1-A : mettez au féminin. allemand |  |  |  |  | allemande | Exercice 3.1-A : mettez au féminin. |
+| fill | Exercice 3.1-A : mettez au féminin. portugais |  |  |  |  | portugaise | Exercice 3.1-A : mettez au féminin. |
+| fill | Exercice 3.1-A : mettez au féminin. brésilien |  |  |  |  | brésilienne | Exercice 3.1-A : mettez au féminin. |
+| fill | Exercice 3.1-A : mettez au féminin. danois |  |  |  |  | danoise | Exercice 3.1-A : mettez au féminin. |
+| fill | Exercice 3.1-B : complétez. Marie est de Paris. Elle est ___ . |  |  |  |  | française | Exercice 3.1-B : complétez. |
+| fill | Exercice 3.1-B : complétez. John est de Manchester. Il est ___ . |  |  |  |  | anglais | Exercice 3.1-B : complétez. |
+| fill | Exercice 3.1-B : complétez. Sara est de Rome. Elle est ___ . |  |  |  |  | italienne | Exercice 3.1-B : complétez. |
+| fill | Exercice 3.2-A : questions courtes. Quel âge a Coco ? |  |  |  |  | Elle a 25 ans | Point difficile — être / avoir. Exercice 3.2-A : questions courtes. |
+| fill | Exercice 3.2-A : questions courtes. De quelle nationalité est Frank ? |  |  |  |  | Il est allemand | Point difficile — être / avoir. Exercice 3.2-A : questions courtes. |
+| fill | Exercice 3.2-A : questions courtes. D'où vient John ? |  |  |  |  | Il vient d'Angleterre, de Manchester | Point difficile — être / avoir. Exercice 3.2-A : questions courtes. |
+| fill | Exercice 3.2-A : questions courtes. Quel âge a Frank ? |  |  |  |  | Il a 30 ans | Point difficile — être / avoir. Exercice 3.2-A : questions courtes. |
+| fill | Exercice 3.2-B : traduisez. I am 20 years old. |  |  |  |  | J'ai 20 ans | Exercice 3.2-B : traduisez. |
+| fill | Exercice 3.2-B : traduisez. I am Iranian. (m.) |  |  |  |  | Je suis iranien | Exercice 3.2-B : traduisez. |
+| fill | Exercice 3.2-B : traduisez. Where are you from? (tu) |  |  |  |  | D'où viens-tu ?\|Tu viens d'où ? | Autre forme acceptée. |
+| fill | Exercice 3.3-A : en, au, aux ou à ? J'habite ___ France. |  |  |  |  | en | Point difficile — au / à la. Exercice 3.3-A : en, au, aux ou à ? |
+| fill | Exercice 3.3-A : en, au, aux ou à ? Il habite ___ Japon. |  |  |  |  | au | Point difficile — au / à la. Exercice 3.3-A : en, au, aux ou à ? |
+| fill | Exercice 3.3-A : en, au, aux ou à ? Elles habitent ___ États-Unis. |  |  |  |  | aux | Point difficile — au / à la. Exercice 3.3-A : en, au, aux ou à ? |
+| fill | Exercice 3.3-A : en, au, aux ou à ? Nous habitons ___ Chiraz. |  |  |  |  | à | Point difficile — au / à la. Exercice 3.3-A : en, au, aux ou à ? |
+| fill | Exercice 3.3-A : en, au, aux ou à ? Tu habites ___ Iran ? |  |  |  |  | en | Point difficile — au / à la. Exercice 3.3-A : en, au, aux ou à ? |
+| fill | Exercice 3.3-A : en, au, aux ou à ? J'habite ___ Canada. |  |  |  |  | au | Point difficile — au / à la. Exercice 3.3-A : en, au, aux ou à ? |
+| fill | Exercice 3.4-A : conjuguez « habiter ». Je ___ à Chiraz. |  |  |  |  | habite | Exercice 3.4-A : conjuguez « habiter ». |
+| fill | Exercice 3.4-A : conjuguez « habiter ». Tu ___ en Iran ? |  |  |  |  | habites | Exercice 3.4-A : conjuguez « habiter ». |
+| fill | Exercice 3.4-A : conjuguez « habiter ». Nous ___ à Téhéran. |  |  |  |  | habitons | Exercice 3.4-A : conjuguez « habiter ». |
+| fill | Exercice 3.4-A : conjuguez « habiter ». Vous ___ où ? |  |  |  |  | habitez | Exercice 3.4-A : conjuguez « habiter ». |
+| fill | Exercice 3.4-A : conjuguez « habiter ». Ils ___ au Canada. |  |  |  |  | habitent | Exercice 3.4-A : conjuguez « habiter ». |
+| fill | Exercice 3.5-D : compréhension du dialogue. Quelle est la nationalité d'Emma ? |  |  |  |  | Elle est française | Exercice 3.5-D : compréhension du dialogue. |
+| fill | Exercice 3.5-D : compréhension du dialogue. Où habite la mère d'Emma ? |  |  |  |  | Elle habite au Canada | Exercice 3.5-D : compréhension du dialogue. |
+| fill | Exercice 3.5-D : compréhension du dialogue. Quel âge a Ali ? |  |  |  |  | Il a 30 ans | Exercice 3.5-D : compréhension du dialogue. |
