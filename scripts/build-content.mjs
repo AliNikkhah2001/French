@@ -498,6 +498,16 @@ async function build() {
     await makeWritable(destination);
     console.log(`Copied ${relative(projectRoot, addedRoot)} into dist/ for the PDF reader.`);
   }
+  const precache = [];
+  const lessonFiles = await walk(contentRoot);
+  for (const file of lessonFiles) precache.push(publicPath(file));
+  const mediaRoot = join(projectRoot, 'assets', 'classe');
+  if (await pathExists(mediaRoot)) {
+    const media = await walkAll(mediaRoot, file => file.endsWith('.webp'));
+    for (const file of media) precache.push(publicPath(file));
+  }
+  await writeFile(join(distRoot, 'content', 'precache.json'), `${JSON.stringify(precache)}\n`);
+  console.log(`Precache list: ${precache.length} lesson and image files.`);
   console.log(`Built ${records.length} lessons, ${library.collections.reduce((sum, c) => sum + c.items.length, 0)} library items and analytics into ${relative(projectRoot, distRoot)}/.`);
 }
 

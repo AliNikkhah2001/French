@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v15';
+const CACHE_NAME = 'atelier-francais-v16';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -23,8 +23,20 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener('install', event => {
-  const toCache = PRECACHE_URLS.map(url => new URL(url, self.location).href);
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(toCache)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(PRECACHE_URLS.map(url => new URL(url, self.location).href));
+    try {
+      const extra = await fetch(new URL('content/precache.json', self.location));
+      if (extra.ok) {
+        const urls = await extra.json();
+        await Promise.all(urls.map(async url => {
+          try { await cache.add(new URL(url, self.location)); } catch { /* skip a missing file */ }
+        }));
+      }
+    } catch { /* shell still works offline */ }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {

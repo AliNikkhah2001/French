@@ -1,119 +1,151 @@
 ---
-title: "Les aliments et les partitifs"
+title: "Unité 19 — Les aliments et les partitifs"
 slug: "classe-19-aliments"
 type: "guide"
 level: "A1"
-emoji: "🍎"
-description: "1er déc. : légumes, fruits, du / de la / de l’ / des, un / une, pas de."
+emoji: "\ud83c\udf4e"
+description: "Food and partitive articles (1 déc.)"
 author: "Classe Français A1-1"
-duration: "30 min"
+duration: "25 min"
 order: 69
 series: "Classe A1-1"
-tags: ["A1", "classe", "aliments", "partitif", "negation", "decembre"]
+tags: ["A1", "classe", "v3", "u19"]
 draft: false
 ---
 
 # Overview
 
-**1er décembre.** Au marché : compter ou ne pas compter.
+**Unité 19 — Les aliments et les partitifs.** Food and partitive articles (1 déc.)
 
-🥕 légumes · 🍎 fruits · 🧀 lait · 🍞 pain · 🍗 poulet · 💧 eau
+Leçon du cours Français A1-1, reprise du guide v3 (explications, images, exercices corrigés).
 
-**du · de la · de l' · des** pour une quantité. **un / une** pour compter. *Je n'ai pas **de** pain.*
+![Au marché : commander avec des partitifs](assets/classe/gen/u19_market.webp)
+
+*Au marché : commander avec des partitifs* Schéma original du guide.
+
+Les images marquées **Hors cours** ne viennent pas d’une diapositive de la classe.
 
 # Grammar
 
-## Légumes
+## Points du guide
 
-une carotte, une tomate, une pomme de terre, un concombre, un oignon, un poivron, une laitue, un brocoli, un chou-fleur, une aubergine.
+### Point difficile — au / à la
 
-## Fruits
+Même famille que au / à la : du = de + le, de la, de l'. Pour la météo (il y a du vent) et le sport (faire du yoga), c'est la même forme.
 
-une pomme, une banane, une orange, une fraise, une cerise, un raisin, une poire, une pêche, un kiwi, une pastèque.
+## Images
 
-## Laitages, féculents, protéines, boissons
+![Affiche « Les aliments en français » (1er déc.) — matériel de la classe](assets/classe/class/2026-12-01_1940_a_v2.webp)
 
-du lait, du fromage, du yaourt, du beurre, de la crème, une glace, du fromage blanc, un œuf / des œufs.
+*Affiche « Les aliments en français » (1er déc.) — matériel de la classe* Matériel de la classe.
 
-du pain, du riz, des pâtes, des céréales, de la farine, un croissant, une baguette, des biscuits, des frites, une pizza.
+![Affiche « Les aliments en français » — par catégorie (1er déc.) — matériel de la classe](assets/classe/class/2026-12-01_1940_b_v2.webp)
 
-de la viande, du poulet, du poisson, du saumon, des haricots, des lentilles, des pois chiches, des noix, un steak, un jambon.
+*Affiche « Les aliments en français » — par catégorie (1er déc.) — matériel de la classe* Matériel de la classe.
 
-de l'eau, du jus d'orange, du thé, du café, de la soupe, du sucre, du chocolat, du miel, de la confiture, une salade.
+![Hors cours — Les articles partitifs avec des aliments (* de l'huile : exemple ajouté par ce guide)](assets/classe/gen/u19_part.webp)
 
-## Partitifs (affiches)
+*Hors cours. Les articles partitifs avec des aliments (* de l'huile : exemple ajouté par ce guide)* Schéma original du guide.
 
-- **du** : masculin non comptable (*du pain, du lait*)
-- **de la** : féminin (*de la viande, de la farine*)
-- **de l'** : voyelle (*de l'eau*)
-- **des** : pluriel (*des pâtes, des tomates*)
-- **un / une** : on peut compter (*une carotte, un œuf, une banane*)
-
-Au marché : *Je n'ai pas de pain.* (négation → **de**).
 
 # Vocabulary
 
 | French | English | Type | Note |
 |---|---|---|---|
-| une tomate | a tomato | noun | 🍅 |
-| une carotte | a carrot | noun | 🥕 |
-| une pomme | an apple | noun | 🍎 |
-| une banane | a banana | noun | 🍌 |
-| du pain | some bread | expression | 🍞 |
-| du fromage | some cheese | expression | 🧀 |
-| de l'eau | some water | expression | 💧 |
-| du café | some coffee | expression | ☕ |
-| de la viande | some meat | expression |  |
-| des pâtes | some pasta | expression |  |
-| un œuf | an egg | noun | 🥚 |
-| une baguette | a baguette | noun |  |
-| pas de | not any | grammar | négation |
+| une tomate | tomato | vocab |  |
+| une pomme de terre | potato | vocab |  |
+| un concombre | cucumber | vocab |  |
+| un oignon | onion | vocab |  |
+| une banane | banana | vocab |  |
+| une orange | orange | vocab |  |
+| une fraise | strawberry | vocab |  |
+| une cerise | cherry | vocab |  |
+| du fromage | cheese | vocab |  |
+| du yaourt | yoghurt | vocab |  |
+| du beurre | butter | vocab |  |
+| de la crème | cream | vocab |  |
+| du riz | rice | vocab |  |
+| des pâtes | pasta | vocab |  |
+| des céréales | cereal | vocab |  |
+| de la farine | flour | vocab |  |
+| du poulet | chicken | vocab |  |
+| du poisson | fish | vocab |  |
+| du saumon | salmon | vocab |  |
+| des haricots | beans | vocab |  |
+| du jus d'orange | orange juice | vocab |  |
+| du thé | tea | vocab |  |
+| du café | coffee | vocab |  |
+| de la soupe | soup | vocab |  |
+| le marchand | stallholder | vocab |  |
+| ![une carotte](assets/classe/tw/1f955.webp) une carotte | une carotte | vocab |  |
+| ![un poivron](assets/classe/tw/1fad1.webp) un poivron | un poivron | vocab |  |
+| ![une laitue](assets/classe/tw/1f96c.webp) une laitue | une laitue | vocab |  |
+| ![un brocoli](assets/classe/tw/1f966.webp) un brocoli | un brocoli | vocab |  |
+| ![une aubergine](assets/classe/tw/1f346.webp) une aubergine | une aubergine | vocab |  |
+| ![une pomme](assets/classe/tw/1f34e.webp) une pomme | une pomme | vocab |  |
+| ![du raisin](assets/classe/tw/1f347.webp) du raisin | du raisin | vocab |  |
+| ![une poire](assets/classe/tw/1f350.webp) une poire | une poire | vocab |  |
+| ![une pêche](assets/classe/tw/1f351.webp) une pêche | une pêche | vocab |  |
+| ![un kiwi](assets/classe/tw/1f95d.webp) un kiwi | un kiwi | vocab |  |
+| ![une pastèque](assets/classe/tw/1f349.webp) une pastèque | une pastèque | vocab |  |
+| ![du lait](assets/classe/tw/1f95b.webp) du lait | du lait | vocab |  |
+| ![une glace](assets/classe/tw/1f368.webp) une glace | une glace | vocab |  |
+| ![un œuf](assets/classe/tw/1f95a.webp) un œuf | un œuf | vocab |  |
+| ![du pain](assets/classe/tw/1f35e.webp) du pain | du pain | vocab |  |
 
 # Transcript
 
 | French | English | Notes |
 |---|---|---|
-| Marchand : Bonjour, monsieur ! Qu'est-ce que vous voulez ? | Hello, sir! What would you like? | marché |
-| Ali : Bonjour ! Je voudrais des tomates et une salade, s'il vous plaît. | Hello! I would like some tomatoes and a salad, please. | des / une |
-| Marchand : Voilà. Et avec ça ? | Here you are. Anything else? |  |
-| Ali : Des pommes et du raisin. | Some apples and some grapes. |  |
-| Marchand : Vous voulez du fromage aussi ? Il est très bon ! | Would you like some cheese too? It's very good! | du |
-| Ali : Oui, du fromage, merci. Et du pain, vous avez ? | Yes, some cheese, thanks. And bread, do you have any? |  |
-| Marchand : Non, désolé, je n'ai pas de pain. Le boulanger est à côté. | No, sorry, I don't have any bread. The baker is next door. | pas de |
-| Ali : D'accord. C'est combien ? | OK. How much is it? |  |
-| Marchand : Ça fait 15 euros. | That comes to 15 euros. |  |
+| du : masculin, on ne compte pas & du pain, du lait |  | du |
+| de la : féminin, on ne compte pas & de la viande, de la soupe |  | de la |
+| de l' : devant une voyelle & de l'eau |  | de l' |
+| des : pluriel & des pâtes, des frites |  | des |
+| un / une : on peut compter & une pomme, un œuf |  | un / une |
+| Marchand : Bonjour, monsieur ! Qu'est-ce que vous voulez ? |  | Marchand |
+| Ali : Bonjour ! Je voudrais des tomates et une salade, s'il vous plaît. |  | Ali |
+| Marchand : Voilà. Et avec ça ? |  | Marchand |
+| Ali : Des pommes et du raisin. |  | Ali |
+| Marchand : Vous voulez du fromage aussi ? Il est très bon ! |  | Marchand |
+| Ali : Oui, du fromage, merci. Et du pain, vous avez ? |  | Ali |
+| Marchand : Non, désolé, je n'ai pas de pain. Le boulanger est à côté. |  | Marchand |
 
 # Important notes
 
-**À vérifier.** L’explication parlée du 1er décembre (quand choisir *du* ou *un*, et *pas de*) n’est pas sur les deux affiches sauvegardées. Les affiches montrent les articles devant chaque aliment. Le dialogue du guide donne *des tomates, une salade, du fromage, je n'ai pas de pain*.
+## À vérifier
 
-**Point difficile — négation.** *pas de* + nom, comme *je n'ai pas de frère* et *il n'y a pas de*.
+- Les affiches montrent seulement les articles. L'explication orale du 1er décembre n'est pas dans les fichiers, et les 5 images envoyées après le cours ne sont pas téléchargées. La règle ci-dessus est donc un résumé de ce qui est visible : à confirmer avec le professeur.
+- « pas de » après une négation (je ne mange pas de pain) : même logique que il n'y a pas de (unité 15), mais ce n'est pas expliqué en classe pour la nourriture dans mes fichiers.
+
+Crédits : photos de classe du groupe (étude personnelle) · schémas originaux du guide · icônes Twemoji CC BY 4.0. Détail dans Crédits.
 
 # Flashcards
 
 | Front | Back | Hint |
 |---|---|---|
-| du pain | some bread (m.) | du |
-| de la farine | some flour (f.) | de la |
-| de l'eau | some water | de l' |
-| des tomates | some tomatoes | des |
-| une banane | one banana (count) | une |
-| je n'ai pas de pain | I have no bread | de |
+| une tomate | tomato |  |
+| une pomme de terre | potato |  |
+| un concombre | cucumber |  |
+| un oignon | onion |  |
+| une banane | banana |  |
+| une orange | orange |  |
+| une fraise | strawberry |  |
+| une cerise | cherry |  |
 
 # Exam practice
 
 | Type | Question | A | B | C | D | Answer | Explanation |
 |---|---|---|---|---|---|---|---|
-| mc | Ali achète comme légumes… | des pommes | des tomates et une salade | du pain | un steak | B | dialogue |
-| mc | Le marchand a du pain ? | Oui | Non | Seulement du riz | 15 pains | B | pas de pain |
-| mc | Ali paie… | 60 euros | 15 euros | 8 euros | rien | B | ça fait |
-| mc | de l'eau : article | du | de la | de l' | des | C | voyelle |
-| fill | ___ pain (m., quantité) |  |  |  |  | du |  |
-| fill | ___ eau |  |  |  |  | de l' | voyelle |
-| fill | ___ viande (f.) |  |  |  |  | de la |  |
-| fill | ___ pâtes (pluriel) |  |  |  |  | des |  |
-| fill | ___ banane (on compte) |  |  |  |  | une |  |
-| fill | ___ œuf (on compte) |  |  |  |  | un |  |
-| fill | Je n'ai pas ___ pain. |  |  |  |  | de | négation |
-| order | Remettez dans l'ordre. |  |  |  |  | Je voudrais des tomates et une salade. | marché |
-| write | Dites ce que vous mangez et ce que vous buvez, avec du / de la. |  |  |  |  | Je mange du pain et du fromage. Je bois du thé. | oral |
+| fill | Exercice 19.7-A : du, de la, de l', des ou un / une ? Je mange ___ pain. |  |  |  |  | du | Point difficile — au / à la. Exercice 19.7-A : du, de la, de l', des ou un / une ? |
+| fill | Exercice 19.7-A : du, de la, de l', des ou un / une ? Je bois ___ eau. |  |  |  |  | de l' | Point difficile — au / à la. Exercice 19.7-A : du, de la, de l', des ou un / une ? |
+| fill | Exercice 19.7-A : du, de la, de l', des ou un / une ? Je mange ___ pomme. |  |  |  |  | une | Point difficile — au / à la. Exercice 19.7-A : du, de la, de l', des ou un / une ? |
+| fill | Exercice 19.7-A : du, de la, de l', des ou un / une ? Je mange ___ pâtes. |  |  |  |  | des | Point difficile — au / à la. Exercice 19.7-A : du, de la, de l', des ou un / une ? |
+| fill | Exercice 19.7-A : du, de la, de l', des ou un / une ? Je mange ___ viande. |  |  |  |  | de la | Point difficile — au / à la. Exercice 19.7-A : du, de la, de l', des ou un / une ? |
+| fill | Exercice 19.7-A : du, de la, de l', des ou un / une ? Je prends ___ café. |  |  |  |  | du | Point difficile — au / à la. Exercice 19.7-A : du, de la, de l', des ou un / une ? |
+| fill | Exercice 19.7-A : du, de la, de l', des ou un / une ? Il mange ___ œuf. |  |  |  |  | un | Point difficile — au / à la. Exercice 19.7-A : du, de la, de l', des ou un / une ? |
+| fill | Exercice 19.7-B : classez dans votre tête : compte ou ne compte pas ? une carotte / du riz / une banane / de la farine |  |  |  |  | carotte et banane : on compte (un/une) ; riz et farine : on ne compte pas (du / de la) | Exercice 19.7-B : classez dans votre tête : compte ou ne compte pas ? |
+| write | Exercice 19.7-C : répondez pour vous (libre). Qu'est-ce que tu manges le matin ? |  |  |  |  | Réponse personnelle\|Je mange du pain et du fromage | Autre forme acceptée. Exemple. |
+| write | Exercice 19.7-C : répondez pour vous (libre). Qu'est-ce que tu bois ? |  |  |  |  | Réponse personnelle\|Je bois du thé | Autre forme acceptée. Exemple. |
+| fill | Exercice 19.9-D : compréhension du dialogue. Qu'est-ce qu'Ali achète comme légumes ? |  |  |  |  | Des tomates et une salade | Exercice 19.9-D : compréhension du dialogue. |
+| fill | Exercice 19.9-D : compréhension du dialogue. Le marchand a du pain ? |  |  |  |  | Non, il n'a pas de pain | Exercice 19.9-D : compréhension du dialogue. |
+| fill | Exercice 19.9-D : compréhension du dialogue. Combien Ali paie ? |  |  |  |  | 15 euros | Exercice 19.9-D : compréhension du dialogue. |

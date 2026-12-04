@@ -1,116 +1,133 @@
 ---
-title: "L'heure et les moments"
+title: "Unité 8 — L'heure et les moments de la journée"
 slug: "classe-08-heure"
 type: "guide"
 level: "A1"
-emoji: "🕐"
-description: "4–11 oct. : quelle heure est-il, et quart, et demie, moins le quart, moins dix. Point difficile : moins."
+emoji: "\ud83d\udd50"
+description: "Telling time (4–11 oct.)"
 author: "Classe Français A1-1"
 duration: "25 min"
 order: 58
 series: "Classe A1-1"
-tags: ["A1", "classe", "heure", "moins", "octobre"]
+tags: ["A1", "classe", "v3", "u8"]
 draft: false
 ---
 
 # Overview
 
-**4–11 octobre.** Demander et dire l’heure. Situer un cours, un film, un train.
+**Unité 8 — L'heure et les moments de la journée.** Telling time (4–11 oct.)
 
-🕐 Il est sept heures · 🕒 et quart · 🕡 et demie · 🕖 moins le quart · 🕛 midi · 🌑 minuit
+Leçon du cours Français A1-1, reprise du guide v3 (explications, images, exercices corrigés).
 
-**Point difficile :** *moins le quart*, *moins dix*. Après *heure*, on écrit **demie** (pas « demi »).
+![Tableau de classe : l'heure (4 oct.) — matériel de la classe](assets/classe/class/2026-10-04_2128_img_ce0f8825_v2.webp)
+
+*Tableau de classe : l'heure (4 oct.) — matériel de la classe* Matériel de la classe.
+
+Les images marquées **Hors cours** ne viennent pas d’une diapositive de la classe.
 
 # Grammar
 
-## Demander
+## Points du guide
 
-- *Quelle heure est-il ?* · *Il est quelle heure ?*
-- *À quelle heure est le cours ?* → *Le cours est à 7 h.*
-- *Le cours commence à 10 h* → *À quelle heure commence le cours ?*
+### Point difficile — moins
 
-## Dire l’heure
+moins en heure = on enlève des minutes à l'heure suivante : 7:45 = 8 h moins le quart. Attention à ne pas confondre avec moins des comparatifs (unité 18).
 
-- *Il est une heure* / *deux heures* / *sept heures*
-- 4:10 *quatre heures dix* · 5:05 *cinq heures cinq* · 10:20 *dix heures vingt*
-- **et quart** = :15 (*huit heures et quart*)
-- **et demie** = :30 (*sept heures et demie* ou *sept heures trente*)
-- **moins le quart** = :45 (*huit heures moins le quart* = 7:45)
-- **moins dix** = 10 minutes avant (*huit heures moins dix* = 7:50)
-- *midi* (12:00) · *minuit* (00:00)
+## Images
 
-Devoir : 12:45 *douze heures quarante-cinq* · 16:20 *seize heures vingt* · 21:50 *vingt et une heures cinquante*.
+![Dire l'heure avec des horloges (heure pile, et quart, et demie, moins le quart, moins dix)](assets/classe/gen/u8_clocks.webp)
 
-## à + heure
+*Dire l'heure avec des horloges (heure pile, et quart, et demie, moins le quart, moins dix)* Schéma original du guide.
 
-*Le cours commence à 9 h. Le film commence à 20 h 30. Je dîne à 21 h. Le train arrive à 14 h 15. Le restaurant ouvre à midi.*
+![« à » + heure : un événement, une heure](assets/classe/gen/u8_events.webp)
 
-## Moments
+*« à » + heure : un événement, une heure* Schéma original du guide.
 
-le matin / au matin · à midi · l'après-midi · le soir · la nuit · demain · hier · aujourd'hui.
+![Les moments de la journée](assets/classe/gen/u8_moments.webp)
+
+*Les moments de la journée* Schéma original du guide.
+
 
 # Vocabulary
 
 | French | English | Type | Note |
 |---|---|---|---|
-| Quelle heure est-il ? | What time is it? | expression | 🕐 |
-| Il est sept heures. | It is seven o'clock. | expression |  |
-| et quart | quarter past | expression | :15 |
-| et demie | half past | expression | :30 |
-| moins le quart | quarter to | expression | :45 |
-| moins dix | ten to | expression | :50 |
-| midi | noon | noun | 12:00 |
-| minuit | midnight | noun | 00:00 |
-| le matin | the morning | noun | 🌅 |
-| l'après-midi | the afternoon | noun |  |
-| le soir | the evening | noun | 🌆 |
-| la nuit | the night | noun | 🌙 |
-| aujourd'hui | today | adverb |  |
-| en retard | late | expression | dialogue |
+| à midi | at noon | vocab |  |
+| l'après-midi | the afternoon | vocab |  |
+| le soir | the evening | vocab |  |
+| en retard | late | vocab |  |
+| 7:00 | Il est sept heures. | vocab |  |
+| 1:00 | Il est une heure. | vocab |  |
+| 4:10 | Il est quatre heures dix. | vocab |  |
+| 5:05 | Il est cinq heures cinq. | vocab |  |
+| 10:20 | Il est dix heures vingt. | vocab |  |
+| 8:15 | Il est huit heures et quart. | vocab |  |
+| 7:30 | Il est sept heures trente / sept heures et demie. | vocab |  |
+| 7:45 | Il est huit heures moins le quart. | vocab |  |
+| 7:50 | Il est huit heures moins dix. | vocab |  |
+| 12:00 | midi | vocab |  |
+| 00:00 | minuit | vocab |  |
+| ![une heure](assets/classe/tw/1f550.webp) une heure | une heure | vocab |  |
+| ![quatre heures](assets/classe/tw/1f553.webp) quatre heures | quatre heures | vocab |  |
+| ![huit heures et quart](assets/classe/tw/1f55d.webp) huit heures et quart | huit heures et quart | vocab |  |
+| ![sept heures et demie](assets/classe/tw/1f562.webp) sept heures et demie | sept heures et demie | vocab |  |
+| ![midi / minuit](assets/classe/tw/1f55b.webp) midi / minuit | midi / minuit | vocab |  |
+| ![le réveil](assets/classe/tw/23f0.webp) le réveil | le réveil | vocab |  |
 
 # Transcript
 
 | French | English | Notes |
 |---|---|---|
-| Ali : Pardon, madame, quelle heure est-il ? | Excuse me, madam, what time is it? |  |
-| Dame : Il est sept heures moins le quart. | It is a quarter to seven. | 6:45 |
-| Ali : Merci ! Mon cours commence à sept heures. | Thanks! My class starts at seven. | à |
-| Dame : Ah, vous êtes presque en retard ! | Ah, you are almost late! | presque |
-| Ali : Oui ! Et le bus arrive à quelle heure ? | Yes! And what time does the bus arrive? |  |
-| Dame : Le bus arrive à sept heures moins dix. | The bus arrives at ten to seven. | 6:50 |
-| Ali : Parfait. Merci beaucoup, madame ! | Perfect. Thank you very much, madam! |  |
-| Dame : Je vous en prie. Bon cours ! | You're welcome. Have a good class! | je vous en prie |
+| Ali : Pardon, madame, quelle heure est-il ? |  | Ali |
+| Dame : Il est sept heures moins le quart. |  | Dame |
+| Ali : Merci ! Mon cours commence à sept heures. |  | Ali |
+| Dame : Ah, vous êtes presque en retard ! |  | Dame |
+| Ali : Oui ! Et le bus arrive à quelle heure ? |  | Ali |
+| Dame : Le bus arrive à sept heures moins dix. |  | Dame |
+| Ali : Parfait. Merci beaucoup, madame ! |  | Ali |
+| Dame : Je vous en prie. Bon cours ! |  | Dame |
 
 # Important notes
 
-**Point difficile — moins.** On recule depuis l’heure suivante : 7:45 = *huit heures moins le quart*. 7:50 = *huit heures moins dix*.
+## À vérifier
 
-**Diapositive.** Une slide écrit « demi ». Le féminin après *heure* est **demie** (*et demie*), comme dans le cahier.
+- La diapositive écrit « et demi » ; le cahier écrit et demie (heure est féminin). J'utilise et demie.
+
+Crédits : photos de classe du groupe (étude personnelle) · schémas originaux du guide · icônes Twemoji CC BY 4.0. Détail dans Crédits.
 
 # Flashcards
 
 | Front | Back | Hint |
 |---|---|---|
-| 08:15 | huit heures et quart | et quart |
-| 07:30 | sept heures et demie | demie |
-| 07:45 | huit heures moins le quart | moins |
-| 07:50 | huit heures moins dix | moins dix |
-| 12:00 | midi |  |
-| 00:00 | minuit |  |
-| à 9 h | à + heure | commence à |
+| à midi | at noon |  |
+| l'après-midi | the afternoon |  |
+| le soir | the evening |  |
+| en retard | late |  |
+| 7:00 | Il est sept heures. |  |
+| 1:00 | Il est une heure. |  |
+| 4:10 | Il est quatre heures dix. |  |
+| 5:05 | Il est cinq heures cinq. |  |
 
 # Exam practice
 
 | Type | Question | A | B | C | D | Answer | Explanation |
 |---|---|---|---|---|---|---|---|
-| mc | 7:00 | Il est six heures. | Il est sept heures. | Il est huit heures. | Il est midi. | B |  |
-| mc | 8:15 | huit heures et demie | huit heures et quart | neuf heures moins le quart | huit heures vingt | B | et quart |
-| mc | 7:45 | sept heures et quart | sept heures et demie | huit heures moins le quart | sept heures moins dix | C | moins le quart |
-| mc | Dans le dialogue, le bus arrive à | 7:00 | 6:45 | 6:50 | 7:15 | C | moins dix |
-| fill | 10:30 → Il est dix heures et ___. |  |  |  |  | demie | pas demi |
-| fill | Le cours commence ___ 9 h. |  |  |  |  | à\|a | à + heure |
-| fill | 12:00 → Il est ___. |  |  |  |  | midi |  |
-| fill | 5:05 → Il est cinq heures ___. |  |  |  |  | cinq | heures + minutes |
-| order | Remettez dans l'ordre. |  |  |  |  | Quelle heure est-il ? |  |
-| order | Remettez dans l'ordre. |  |  |  |  | À quelle heure commence le cours ? | transformer |
-| write | Écrivez 21:50 en lettres (devoir). |  |  |  |  | Il est vingt et une heures cinquante. | 24 h |
+| fill | Exercice 8.1-A : traduisez. What time is it? |  |  |  |  | Quelle heure est-il ? | Exercice 8.1-A : traduisez. |
+| fill | Exercice 8.1-A : traduisez. At what time is the class? |  |  |  |  | À quelle heure est le cours ? | Exercice 8.1-A : traduisez. |
+| fill | Exercice 8.2-A : écrivez l'heure en lettres. 7:00 |  |  |  |  | Il est sept heures | Point difficile — moins. Exercice 8.2-A : écrivez l'heure en lettres. |
+| fill | Exercice 8.2-A : écrivez l'heure en lettres. 8:15 |  |  |  |  | Il est huit heures et quart | Point difficile — moins. Exercice 8.2-A : écrivez l'heure en lettres. |
+| fill | Exercice 8.2-A : écrivez l'heure en lettres. 10:30 |  |  |  |  | Il est dix heures et demie | Point difficile — moins. Exercice 8.2-A : écrivez l'heure en lettres. |
+| fill | Exercice 8.2-A : écrivez l'heure en lettres. 7:45 |  |  |  |  | Il est huit heures moins le quart | Point difficile — moins. Exercice 8.2-A : écrivez l'heure en lettres. |
+| fill | Exercice 8.2-A : écrivez l'heure en lettres. 5:05 |  |  |  |  | Il est cinq heures cinq | Point difficile — moins. Exercice 8.2-A : écrivez l'heure en lettres. |
+| fill | Exercice 8.2-A : écrivez l'heure en lettres. 12:00 |  |  |  |  | Il est midi | Point difficile — moins. Exercice 8.2-A : écrivez l'heure en lettres. |
+| fill | Exercice 8.3-A : complétez avec « à ». Le cours commence ___ 9 h. |  |  |  |  | à | Exercice 8.3-A : complétez avec « à ». |
+| fill | Exercice 8.3-A : complétez avec « à ». Je dîne ___ 21 h. |  |  |  |  | à | Exercice 8.3-A : complétez avec « à ». |
+| fill | Exercice 8.3-A : complétez avec « à ». Le restaurant ouvre ___ midi. |  |  |  |  | à | Exercice 8.3-A : complétez avec « à ». |
+| fill | Exercice 8.4-A : quel moment ? Je me réveille à 7 h. C'est ___ . |  |  |  |  | le matin | Exercice 8.4-A : quel moment ? |
+| fill | Exercice 8.4-A : quel moment ? Je dîne à 21 h. C'est ___ . |  |  |  |  | le soir | Exercice 8.4-A : quel moment ? |
+| fill | Exercice 8.4-A : quel moment ? Je me couche à minuit. C'est ___ . |  |  |  |  | la nuit | Exercice 8.4-A : quel moment ? |
+| fill | Exercice 8.5-A : transformez en question. Le train arrive à 14 h 15. |  |  |  |  | À quelle heure arrive le train ? | Exercice 8.5-A : transformez en question. |
+| fill | Exercice 8.5-A : transformez en question. Le dîner est à 21 h. |  |  |  |  | À quelle heure est le dîner ? | Exercice 8.5-A : transformez en question. |
+| fill | Exercice 8.7-D : compréhension du dialogue. Quelle heure est-il ? (en chiffres) |  |  |  |  | 6 h 45 | Exercice 8.7-D : compréhension du dialogue. |
+| fill | Exercice 8.7-D : compréhension du dialogue. À quelle heure commence le cours ? |  |  |  |  | À sept heures | Exercice 8.7-D : compréhension du dialogue. |
+| fill | Exercice 8.7-D : compréhension du dialogue. À quelle heure arrive le bus ? |  |  |  |  | À 6 h 50 (sept heures moins dix) | Exercice 8.7-D : compréhension du dialogue. |

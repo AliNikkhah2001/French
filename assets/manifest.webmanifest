@@ -1,7 +1,7 @@
 {
   "name": "Le Petit Atelier Français",
   "short_name": "Atelier Français",
-  "description": "A playful, Markdown-powered French learning platform for podcasts, books, articles, audio, flashcards, and exams.",
+  "description": "Le cours de français A1-1 : leçons, images, exercices et révision.",
   "id": "/French/",
   "start_url": "/French/",
   "scope": "/French/",
@@ -18,13 +18,25 @@
       "src": "/French/assets/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/French/assets/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/French/assets/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/French/assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/French/assets/icons/icon.svg",

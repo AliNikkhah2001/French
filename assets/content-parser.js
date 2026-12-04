@@ -52,6 +52,12 @@ export function inlineMarkdown(value = '') {
   output = output.replace(/`([^`]+)`/g, '<code>$1</code>');
   output = output.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   output = output.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
+  output = output.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+    const src = url.trim();
+    if (!/^(https?:|assets\/)/i.test(src)) return alt;
+    const hors = /hors cours/i.test(alt);
+    return `<img class="lesson-img${hors ? ' hors' : ''}" alt="${alt}" src="${src}" loading="lazy">`;
+  });
   output = output.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => `<a href="${safeUrl(url)}" target="_blank" rel="noopener">${label}</a>`);
   return output;
 }

@@ -1,104 +1,127 @@
 ---
-title: "Les tâches ménagères et mettre"
+title: "Unité 16 — Les tâches ménagères et le verbe mettre"
 slug: "classe-16-menage"
 type: "guide"
 level: "A1"
-emoji: "🧹"
-description: "22 nov. : faire le lit, la vaisselle, les courses ; le verbe mettre ; j’ai faim / soif."
+emoji: "\ud83e\uddf9"
+description: "Chores and « mettre » (22 nov.)"
 author: "Classe Français A1-1"
-duration: "20 min"
+duration: "25 min"
 order: 66
 series: "Classe A1-1"
-tags: ["A1", "classe", "menage", "mettre", "avoir", "novembre"]
+tags: ["A1", "classe", "v3", "u16"]
 draft: false
 ---
 
 # Overview
 
-**22 novembre.** Qui fait quoi à la maison ?
+**Unité 16 — Les tâches ménagères et le verbe mettre.** Chores and « mettre » (22 nov.)
 
-🧹 passer l’aspirateur · 🍽️ faire la vaisselle · 🛏️ faire le lit · 🛒 faire les courses · 🗑️ sortir les poubelles
+Leçon du cours Français A1-1, reprise du guide v3 (explications, images, exercices corrigés).
 
-*J'ai faim ! J'ai soif !* — avec **avoir**, pas être.
+![Affiche « Les tâches ménagères » (22 nov.) — matériel de la classe](assets/classe/class/2026-11-22_2150_a_v2.webp)
+
+*Affiche « Les tâches ménagères » (22 nov.) — matériel de la classe* Matériel de la classe.
+
+Les images marquées **Hors cours** ne viennent pas d’une diapositive de la classe.
 
 # Grammar
 
-## Tâches (affiche)
+## Points du guide
 
-passer l'aspirateur · laver le sol · dépoussiérer · nettoyer la table / les vitres · faire le lit · changer les draps · faire la lessive · étendre / plier le linge · repasser · ranger le linge / les vêtements · faire la vaisselle · vider le lave-vaisselle · cuisiner · mettre la table · débarrasser la table · faire les courses · sortir les poubelles · trier les déchets · arroser les plantes.
+### Point difficile — être / avoir
 
-## mettre
+J'ai faim, j'ai soif : on dit avoir, pas être. Je suis faim ✗.
 
-je **mets**, tu **mets**, il/elle **met**, nous **mettons**, vous **mettez**, ils/elles **mettent**.
+## Images
 
-*mettre la table* · *faire le ménage* · *préparer un sandwich* · *le linge*.
+![Les tâches ménagères en images](assets/classe/gen/u16_chores.webp)
 
-## Phrases de classe
+*Les tâches ménagères en images* Schéma original du guide.
 
-*Chez moi, c'est à moi de faire le lit.* *Est-ce que vous faites la vaisselle chez vous ?*
+![Mettre et phrases de classe (22 nov.) — matériel de la classe](assets/classe/class/2026-11-22_2150_b_v2.webp)
 
-**avoir** : *J'ai faim. J'ai soif.*
+*Mettre et phrases de classe (22 nov.) — matériel de la classe* Matériel de la classe.
+
+![Qui fait quoi ? (dialogue de la séance) · J'ai faim / J'ai soif (avoir)](assets/classe/gen/u16_who.webp)
+
+*Qui fait quoi ? (dialogue de la séance) · J'ai faim / J'ai soif (avoir)* Schéma original du guide.
+
 
 # Vocabulary
 
 | French | English | Type | Note |
 |---|---|---|---|
-| faire le lit | to make the bed | expression | 🛏️ |
-| faire la vaisselle | to do the dishes | expression | 🍽️ |
-| faire la lessive | to do the laundry | expression |  |
-| faire les courses | to do the shopping | expression | 🛒 |
-| mettre la table | to set the table | expression | mettre |
-| passer l'aspirateur | to vacuum | expression | 🧹 |
-| sortir les poubelles | to take out the rubbish | expression | 🗑️ |
-| repasser | to iron | verb |  |
-| cuisiner | to cook | verb |  |
-| arroser les plantes | to water the plants | expression | 🌱 |
-| j'ai faim | I'm hungry | expression | avoir |
-| j'ai soif | I'm thirsty | expression | avoir |
+| laver le sol | to wash the floor | vocab |  |
+| dépoussiérer | to dust | vocab |  |
+| nettoyer la table / les vitres | to clean the table / windows | vocab |  |
+| faire le lit | to make the bed | vocab |  |
+| changer les draps | to change the sheets | vocab |  |
+| faire la lessive | to do the laundry | vocab |  |
+| étendre / plier le linge | to hang out / fold the laundry | vocab |  |
+| repasser | to iron | vocab |  |
+| ranger le linge / les vêtements | to put away laundry / clothes | vocab |  |
+| qui fait quoi ? | who does what? | vocab |  |
+| ![nettoyer / balayer](assets/classe/tw/1f9f9.webp) nettoyer / balayer | nettoyer / balayer | vocab |  |
+| ![laver](assets/classe/tw/1f9fc.webp) laver | laver | vocab |  |
+| ![mettre la table](assets/classe/tw/1f37d.webp) mettre la table | mettre la table | vocab |  |
+| ![faire les courses](assets/classe/tw/1f6d2.webp) faire les courses | faire les courses | vocab |  |
+| ![sortir les poubelles](assets/classe/tw/1f5d1.webp) sortir les poubelles | sortir les poubelles | vocab |  |
+| ![arroser les plantes](assets/classe/tw/1fab4.webp) arroser les plantes | arroser les plantes | vocab |  |
+| ![J'ai faim !](assets/classe/tw/1f60b.webp) J'ai faim ! | J'ai faim ! | vocab |  |
+| ![J'ai soif !](assets/classe/tw/1f964.webp) J'ai soif ! | J'ai soif ! | vocab |  |
 
 # Transcript
 
 | French | English | Notes |
 |---|---|---|
-| Sara : Ali, chez toi, qui fait la vaisselle ? | Ali, at your place, who does the dishes? |  |
-| Ali : C'est moi ! Et ma sœur fait la lessive. | I do! And my sister does the laundry. |  |
-| Sara : Et qui fait les courses ? | And who does the shopping? |  |
-| Ali : Mon père. Et ma mère cuisine. Elle cuisine très bien ! | My father. And my mother cooks. She cooks very well! |  |
-| Sara : Et toi, tu mets la table ? | And you, do you set the table? | mettre |
-| Ali : Oui, je mets la table et je sors les poubelles. | Yes, I set the table and I take out the rubbish. |  |
-| Sara : Bravo ! Moi, je fais le lit le matin. C'est tout ! | Well done! I make the bed in the morning. That's all! |  |
-| Ali : Ha ha ! J'ai faim maintenant… | Ha ha! I'm hungry now… | avoir |
+| Sara : Ali, chez toi, qui fait la vaisselle ? |  | Sara |
+| Ali : C'est moi ! Et ma sœur fait la lessive. |  | Ali |
+| Sara : Et qui fait les courses ? |  | Sara |
+| Ali : Mon père. Et ma mère cuisine. Elle cuisine très bien ! |  | Ali |
+| Sara : Et toi, tu mets la table ? |  | Sara |
+| Ali : Oui, je mets la table et je sors les poubelles. |  | Ali |
+| Sara : Bravo ! Moi, je fais le lit le matin. C'est tout ! |  | Sara |
+| Ali : Ha ha ! J'ai faim maintenant… |  | Ali |
 
 # Important notes
 
-**Point difficile — être / avoir.** On a **faim** et on a **soif**. *Je suis faim* n’est pas la phrase du cours.
+## À vérifier
 
-Le dialogue de l’unité dit *je sors les poubelles* (*sortir*). Le poster dit *sortir les poubelles*. On ne conjugue pas tout *sortir* en classe : la forme du dialogue est *je sors*.
+- La conjugaison complète de mettre est dans l'unité 5 (affiche de classe). Les phrases exemples ici sont les miennes, construites avec le vocabulaire de la leçon.
+
+Crédits : photos de classe du groupe (étude personnelle) · schémas originaux du guide · icônes Twemoji CC BY 4.0. Détail dans Crédits.
 
 # Flashcards
 
 | Front | Back | Hint |
 |---|---|---|
-| je mets | I put | mettre |
-| nous mettons | we put |  |
-| ils mettent | they put | deux t |
-| j'ai faim | I'm hungry | avoir |
-| faire la vaisselle | do the dishes |  |
-| faire les courses | do the shopping |  |
+| laver le sol | to wash the floor |  |
+| dépoussiérer | to dust |  |
+| nettoyer la table | to clean the table / windows |  |
+| faire le lit | to make the bed |  |
+| changer les draps | to change the sheets |  |
+| faire la lessive | to do the laundry |  |
+| étendre | to hang out / fold the laundry |  |
+| repasser | to iron |  |
 
 # Exam practice
 
 | Type | Question | A | B | C | D | Answer | Explanation |
 |---|---|---|---|---|---|---|---|
-| mc | Qui fait la vaisselle chez Ali ? | sa sœur | Ali | son père | Sara | B | dialogue |
-| mc | Qui fait les courses ? | Ali | la mère | le père | Sara | C | dialogue |
-| mc | Sara, le matin : | fait la lessive | fait le lit | cuit | sort les poubelles | B | dialogue |
-| mc | « I'm hungry » : | Je suis faim. | J'ai faim. | Je fais faim. | Je vais faim. | B | avoir |
-| fill | Je ___ la table. (mettre) |  |  |  |  | mets |  |
-| fill | Nous ___ la table. (mettre) |  |  |  |  | mettons |  |
-| fill | Ils ___ la table. (mettre) |  |  |  |  | mettent |  |
-| fill | Vous ___ la table. (mettre) |  |  |  |  | mettez |  |
-| fill | Tu ___ soif. (avoir) |  |  |  |  | as |  |
-| fill | Nous ___ faim. (avoir) |  |  |  |  | avons |  |
-| order | Remettez dans l'ordre. |  |  |  |  | J'ai faim et j'ai soif. | avoir |
-| write | Dites deux tâches que vous faites à la maison. |  |  |  |  | Je fais la vaisselle et je mets la table. | chez moi |
+| fill | Exercice 16.1-A : quelle tâche ? On utilise un aspirateur. |  |  |  |  | passer l'aspirateur | Exercice 16.1-A : quelle tâche ? |
+| fill | Exercice 16.1-A : quelle tâche ? On lave les assiettes. |  |  |  |  | faire la vaisselle | Exercice 16.1-A : quelle tâche ? |
+| fill | Exercice 16.1-A : quelle tâche ? On prépare le lit. |  |  |  |  | faire le lit | Exercice 16.1-A : quelle tâche ? |
+| fill | Exercice 16.1-A : quelle tâche ? On achète du pain et du lait. |  |  |  |  | faire les courses | Exercice 16.1-A : quelle tâche ? |
+| fill | Exercice 16.2-A : conjuguez mettre. Je ___ la table. |  |  |  |  | mets | Exercice 16.2-A : conjuguez mettre. |
+| fill | Exercice 16.2-A : conjuguez mettre. Nous ___ la table. |  |  |  |  | mettons | Exercice 16.2-A : conjuguez mettre. |
+| fill | Exercice 16.2-A : conjuguez mettre. Ils ___ les assiettes. |  |  |  |  | mettent | Exercice 16.2-A : conjuguez mettre. |
+| fill | Exercice 16.2-A : conjuguez mettre. Vous ___ les verres. |  |  |  |  | mettez | Exercice 16.2-A : conjuguez mettre. |
+| fill | Exercice 16.3-A : être ou avoir ? Je ___ faim. |  |  |  |  | ai | Point difficile — être / avoir. Exercice 16.3-A : être ou avoir ? |
+| fill | Exercice 16.3-A : être ou avoir ? Tu ___ soif. |  |  |  |  | as | Point difficile — être / avoir. Exercice 16.3-A : être ou avoir ? |
+| fill | Exercice 16.3-A : être ou avoir ? Nous ___ faim. |  |  |  |  | avons | Point difficile — être / avoir. Exercice 16.3-A : être ou avoir ? |
+| fill | Exercice 16.3-A : être ou avoir ? Il ___ soif. |  |  |  |  | a | Point difficile — être / avoir. Exercice 16.3-A : être ou avoir ? |
+| write | Exercice 16.3-B : répondez pour vous (libre). Est-ce que vous faites la vaisselle chez vous ? |  |  |  |  | Réponse personnelle\|Oui, je fais la vaisselle. / Non, je ne fais pas la vaisselle | Autre forme acceptée. Exemple. |
+| fill | Exercice 16.5-D : compréhension du dialogue. Qui fait la vaisselle chez Ali ? |  |  |  |  | C'est Ali | Exercice 16.5-D : compréhension du dialogue. |
+| fill | Exercice 16.5-D : compréhension du dialogue. Qui fait les courses ? |  |  |  |  | Le père d'Ali | Exercice 16.5-D : compréhension du dialogue. |
+| fill | Exercice 16.5-D : compréhension du dialogue. Qu'est-ce que Sara fait le matin ? |  |  |  |  | Elle fait le lit | Exercice 16.5-D : compréhension du dialogue. |
