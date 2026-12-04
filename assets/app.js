@@ -608,6 +608,7 @@ function renderHome() {
       <div class="home-stat"><span>✨ Today</span><b>${today}</b><small>learning actions</small></div>
     </div>
     ${lastItem ? `<button class="home-continue" id="home-continue" type="button"><span class="hc-art">${escapeHtml(lastItem.emoji)}</span><span><small>Continue learning</small><b>${escapeHtml(lastItem.title)}</b></span><span class="hc-cta">›</span></button>` : ''}
+    <p class="voice-hint">Objectif : 10 actions aujourd’hui (${today}/10). Gels de série : ${localStorage.getItem('atelier-freezes') || 0}. <button type="button" id="add-freeze">+ 1 gel</button> <button type="button" id="enable-reminders">Rappels</button></p>
     <div class="home-shortcuts">
       <a class="home-shortcut" href="#view=practice"><span>🎲</span><div><b>Practice</b><small>games, XP &amp; streak</small></div></a>
       <a class="home-shortcut" href="#view=library"><span>📚</span><div><b>${isFullLibraryEnabled() ? 'Books' : 'Parcours'}</b><small>${isFullLibraryEnabled() ? 'PDF &amp; EPUB reader' : 'A1 paths &amp; lessons'}</small></div></a>
@@ -622,7 +623,26 @@ function renderHome() {
   $('home-view').querySelectorAll('[data-continue-doc]').forEach(button => button.addEventListener('click', () => {
     location.hash = `view=reader&file=${encodeURIComponent(button.dataset.continueDoc)}&type=${button.dataset.docKind}`;
   }));
-  const continueButton = $('home-continue');
+  $('add-freeze')?.addEventListener('click', () => {
+  const n = Number(localStorage.getItem('atelier-freezes') || 0) + 1;
+  localStorage.setItem('atelier-freezes', String(n));
+  showToast('Gel de série ajouté. Il couvre un jour manqué.', 'success');
+  renderHome();
+});
+$('enable-reminders')?.addEventListener('click', async () => {
+  if (!('Notification' in window)) {
+    showToast('Pas de notifications ici. Ouvrez l’app chaque jour : c’est le rappel de secours. Sur iPhone, le web push demande iOS 16.4+ et l’app sur l’écran d’accueil.', 'error');
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') {
+    showToast('Notifications refusées. Le rappel dans l’app reste le calendrier de série.', 'error');
+    return;
+  }
+  localStorage.setItem('atelier-reminders', '1');
+  new Notification('Le Petit Atelier', { body: 'Rappel activé. iPhone : installez l’app (iOS 16.4+) pour un rappel hors de Safari.' });
+});
+const continueButton = $('home-continue');
   if (continueButton) continueButton.addEventListener('click', async () => { if (lastItem) await loadLesson(lastItem); });
   $('home-view').querySelectorAll('[data-path-id]').forEach(button => button.addEventListener('click', () => {
     setActivePath(button.dataset.pathId);
@@ -1863,7 +1883,24 @@ function renderPracticeQuestion() {
     renderMatching($('practice-matching'), question);
   } else if (question.type === 'spoken') {
     const speakBtn = $('practice-speak');
-    if (speakBtn) speakBtn.addEventListener('click', () => speakInline(question.audio));
+    if (speakBtn) speakBtn.addEventListener('click', () => speak(question.audio, speakBtn));
+    const repeat = document.createElement('button');
+    repeat.type = 'button';
+    repeat.className = 'button paper';
+    repeat.textContent = '🎤 Répéter';
+    repeat.addEventListener('click', () => {
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Rec) { showToast('Pas de reconnaissance vocale. Écrivez ce que vous entendez.', 'error'); return; }
+      const rec = new Rec();
+      rec.lang = 'fr-FR';
+      rec.onresult = event => {
+        const input = document.querySelector('#practice-stage input');
+        if (input) input.value = event.results[0][0].transcript;
+      };
+      rec.onerror = () => showToast('Micro indisponible. Écrivez la phrase.', 'error');
+      rec.start();
+    });
+    speakBtn?.parentElement?.appendChild(repeat);
   }
   $('practice-check').addEventListener('click', checkPractice);
   $('practice-skip').addEventListener('click', () => { practiceAnswers.push({ q: practiceIndex, correct: null }); advancePractice(); });
@@ -2708,7 +2745,13 @@ function streakStats(activity) {
   let cursor = new Date();
   if (!active.has(localDateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
   let current = 0;
-  while (active.has(localDateKey(cursor))) { current += 1; cursor.setDate(cursor.getDate() - 1); }
+  let freezesLeft = Number(localStorage.getItem('atelier-freezes') || 0);
+  while (true) {
+    const key = localDateKey(cursor);
+    if (active.has(key)) { current += 1; cursor.setDate(cursor.getDate() - 1); continue; }
+    if (freezesLeft > 0) { freezesLeft -= 1; cursor.setDate(cursor.getDate() - 1); continue; }
+    break;
+  }
   return { current, longest };
 }
 
@@ -3919,6 +3962,10 @@ function showCredits() {
       <p>Les figures dont la légende dit <b>Hors cours</b> ne viennent pas d’une diapositive : ce sont des ajouts du guide (aide-mémoire, exemples).</p>
       <h3>Dialogues et Édito</h3>
       <p>Dialogues originaux du guide. Édito A1 (Didier FLE, 2022) n’est cité que par le titre d’unité : aucun texte, exercice ou image du livre.</p>
+      <h3>Suite A1–A2</h3>
+      <p>Cent leçons originales. Le plan suit les descripteurs publics du CECR. Pas de phrase copiée d’un manuel. Voir aussi docs/SOURCES.md.</p>
+      <h3>Rappels</h3>
+      <p>Sur iPhone, une notification hors de Safari demande iOS 16.4 ou plus et l’app ajoutée à l’écran d’accueil. Sans ça, le rappel est la série et l’objectif du jour dans l’app.</p>
       <p><a href="#view=home">← Retour</a></p>
     </article>`;
 }
