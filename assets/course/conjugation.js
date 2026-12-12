@@ -10,7 +10,9 @@ export const IRREGULAR = {
   'faire': ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'],
   'prendre': ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'],
   'mettre': ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'],
-  'venir': ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent']
+  'venir': ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
+  'vouloir': ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'],
+  'pouvoir': ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent']
 };
 
 const ENDINGS = ['e', 'es', 'e', 'ons', 'ez', 'ent'];

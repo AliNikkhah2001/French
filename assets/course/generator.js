@@ -2,6 +2,10 @@
 import { norm, tokensOf, makeRng } from './text.js';
 import { numberToFrench, phoneToFrench, formatPhone, priceToFrench, formatPrice, priceDigits } from './fr-numbers.js';
 import { forms, subjectFor, negative } from './conjugation.js';
+import { timeInformal, timeOfficial, itIs, clockText, hText, dateToFrench, MONTHS, WEEKDAYS, weekdayIndex, daysInMonth } from './fr-time.js';
+
+export const CAL_YEAR = 2027;
+export const MINUTE_STEPS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
 
 export const SESSION_MAX = 20;
 export const SESSION_MIN = 12;
@@ -142,7 +146,7 @@ export function exGap(gap, rng) {
     type: 'gap', fmt: 'use', itemIds: gap.uses || [],
     prompt: { sit: gap.sit, ctx: gap.ctx, fr: gap.fr, text: gap.en, label: 'Complétez' },
     options: rng.shuffle([opt(gap.ans, true), ...gap.opts.map(o => opt(o, false))]),
-    answerFr: gap.fr.replace('___', gap.ans).replace(/' /, "'"), why: gap.why
+    answerFr: gap.fr.replace('___', gap.ans).replace(/' /, "'"), why: gap.why, tags: gap.tags
   };
 }
 
@@ -151,7 +155,7 @@ export function exReply(reply, rng, listen = false) {
     type: listen ? 'reply-listen' : 'reply', fmt: listen ? 'listen' : 'use', itemIds: reply.uses || [],
     prompt: { sit: reply.sit, ctx: reply.ctx, listen, label: 'Que répondez-vous ?' },
     options: rng.shuffle([opt(reply.ans, true, { audio: reply.ans }), ...reply.opts.map(o => opt(o, false, { audio: o }))]),
-    answerFr: reply.ans, why: reply.why
+    answerFr: reply.ans, why: reply.why, tags: reply.tags
   };
 }
 
@@ -160,12 +164,12 @@ export function exChoose(choice, rng) {
     type: 'choose', fmt: 'produce', itemIds: choice.uses || [],
     prompt: { text: choice.en, label: 'Choisissez la bonne phrase' },
     options: rng.shuffle([opt(choice.ans, true, { audio: choice.ans }), ...choice.opts.map(o => opt(o, false))]),
-    answerFr: choice.ans, why: choice.why
+    answerFr: choice.ans, why: choice.why, tags: choice.tags
   };
 }
 
 export function exSort(sort, rng) {
-  return { type: 'sort', fmt: 'use', itemIds: sort.uses || [], prompt: { text: sort.q, label: 'Classez' }, buckets: sort.buckets, cards: rng.shuffle(sort.cards).slice(0, 6), why: sort.why };
+  return { type: 'sort', fmt: 'use', itemIds: sort.uses || [], prompt: { text: sort.q, label: 'Classez' }, buckets: sort.buckets, cards: rng.shuffle(sort.cards).slice(0, 6), why: sort.why, tags: sort.tags };
 }
 
 export function exSpell(word, rng) {
@@ -234,6 +238,53 @@ export function exSpeak(text, en, itemIds = []) {
   return { type: 'speak', fmt: 'speak', itemIds, prompt: { fr: text, text: en, audio: text, label: 'Dites-le à voix haute' }, answerFr: text };
 }
 
+/* ---------------- Clock and calendar (Phase 2) ---------------- */
+
+export function exClock(h24, m, rng) {
+  const words = timeInformal(h24, m);
+  const h12 = (h24 % 12) || 12;
+  return { type: 'clock', fmt: 'listen', itemIds: ['time'], drillKey: 'clock:' + h12 + ':' + m, time: true, prompt: { audio: itIs(words), label: 'Réglez l’horloge' }, answerH: h12, answerM: m, answerFr: itIs(words) + ' (' + clockText(h12, m) + ')' };
+}
+
+export function exTimeKeypad(h24, m) {
+  return { type: 'keypad', fmt: 'listen', itemIds: ['time'], drillKey: 'time24:' + h24 + ':' + m, time: true, prompt: { audio: itIs(timeOfficial(h24, m)), label: 'Notez l’heure (24 h)' }, answerDigits: String(h24) + String(m).padStart(2, '0'), answerFr: hText(h24, m) + ' — ' + timeOfficial(h24, m) };
+}
+
+export function exTimeWords(h24, m, rng, official = false) {
+  const say = official ? timeOfficial : timeInformal;
+  const right = itIs(say(h24, m));
+  const cands = [[(h24 + 23) % 24, m], [(h24 + 1) % 24, m], [h24, (m + 30) % 60], [h24, (m + 15) % 60], [(h24 + 2) % 24, (m + 45) % 60]];
+  const seen = new Set([right]);
+  const wrong = [];
+  rng.shuffle(cands.slice(0, 2)).concat(cands.slice(2)).forEach(([h, mm]) => { const t = itIs(say(h, mm)); if (!seen.has(t) && wrong.length < 3) { seen.add(t); wrong.push(t); } });
+  if (wrong.length < 2) return null;
+  const shown = official ? hText(h24, m) : clockText((h24 % 12) || 12, m);
+  return { type: 'pick-french', fmt: 'produce', itemIds: ['time'], drillKey: 'tw:' + (official ? 'o' : 'i') + ':' + h24 + ':' + m, time: true, prompt: { text: shown, big: true, label: official ? 'Heure officielle : comment dit-on… ?' : 'Comment dit-on cette heure ?' }, options: rng.shuffle([opt(right, true, { audio: right }), ...wrong.map(w => opt(w, false, { audio: w }))]), answerFr: right };
+}
+
+export function spokenDate(day, month, weekday = false) {
+  if (!weekday) return dateToFrench(day, month);
+  const wd = WEEKDAYS[weekdayIndex(CAL_YEAR, month, day)];
+  return 'le ' + wd + ' ' + (day === 1 ? 'premier' : numberToFrench(day)) + ' ' + MONTHS[month];
+}
+
+export function exCalendar(day, month, rng, weekday = false) {
+  const spoken = spokenDate(day, month, weekday);
+  return { type: 'calendar', fmt: 'listen', itemIds: ['date'], drillKey: 'cal:' + day + ':' + month, prompt: { audio: spoken, label: 'Touchez la date' }, year: CAL_YEAR, month, answerDay: day, answerFr: spoken + ' (' + day + '/' + (month + 1) + ')' };
+}
+
+export function exDateWords(day, month, rng) {
+  const right = dateToFrench(day, month);
+  const max = daysInMonth(CAL_YEAR, month);
+  const pool = [];
+  if (day === 1) pool.push('le un ' + MONTHS[month]);
+  [day + 10 <= max ? day + 10 : day - 10, day < max ? day + 1 : day - 1, day > 12 ? day - 10 : day + 2].forEach(d => { if (d >= 1 && d <= max && d !== day) pool.push(dateToFrench(d, month)); });
+  pool.push(dateToFrench(Math.min(day, 28), (month + 1) % 12));
+  const wrong = Array.from(new Set(pool.filter(t => t !== right))).slice(0, 3);
+  if (wrong.length < 2) return null;
+  return { type: 'pick-french', fmt: 'produce', itemIds: ['date'], drillKey: 'dw:' + day + ':' + month, prompt: { text: day + '/' + (month + 1), big: true, label: 'Comment dit-on cette date ?' }, options: rng.shuffle([opt(right, true, { audio: right }), ...wrong.map(w => opt(w, false, { audio: w }))]), answerFr: right };
+}
+
 /* ---------------- Variant for re-queued mistakes (always a different format) ---------------- */
 
 export function variantOf(ex, index, nodeId, rng) {
@@ -256,6 +307,8 @@ export function variantOf(ex, index, nodeId, rng) {
     next = exNumberWord(n, numbersKnown(index, nodeId), rng);
   }
   if (!next && ex.type === 'conj') next = { ...ex, options: rng.shuffle(ex.options), prompt: { ...ex.prompt, audioAfter: true } };
+  if (!next && ex.type === 'clock') next = exTimeWords(ex.answerH, ex.answerM, rng);
+  if (!next && ex.type === 'calendar') next = exDateWords(ex.answerDay, ex.month, rng);
   if (!next && ex.type === 'match') {
     const ids = ex.itemIds || [];
     const its = ids.map(id => index.items.get(id)).filter(Boolean);
@@ -328,6 +381,9 @@ export function buildLesson(index, nodeId, seed = Date.now(), opts = {}) {
     rng.shuffle(sample).slice(0, 4).forEach(n => candidates.push(exKeypad(lesson.numbers.age ? 'age' : 'num', n)));
   }
   (lesson.keypads || []).forEach(k => candidates.push(exKeypad(k.kind, k.value)));
+  (lesson.clocks || []).forEach((t, k) => candidates.push(k % 2 ? exTimeWords(t.h, t.m, rng) : exClock(t.h, t.m, rng)));
+  (lesson.times24 || []).forEach((t, k) => candidates.push(k % 2 ? exTimeWords(t.h, t.m, rng, true) : exTimeKeypad(t.h, t.m)));
+  (lesson.dates || []).forEach((d, k) => candidates.push(k % 2 ? exDateWords(d.d, d.m, rng) : exCalendar(d.d, d.m, rng, d.wd)));
 
   const uncovered = new Set(items.map(i => i.id));
   const pool = candidates.filter(Boolean);
@@ -385,6 +441,9 @@ export function buildCheckpoint(index, nodeId, seed = Date.now(), opts = {}) {
     (l.replies || []).forEach(r => ctx.push(() => exReply(r, rng)));
     (l.chooses || []).forEach(c => ctx.push(() => exChoose(c, rng)));
     (l.conj || []).forEach(v => ctx.push(() => exConj(v, rng.pick(PERSON_SET), rng)));
+    (l.clocks || []).forEach(t => ctx.push(() => exClock(t.h, t.m, rng)));
+    (l.times24 || []).forEach(t => ctx.push(() => exTimeKeypad(t.h, t.m)));
+    (l.dates || []).forEach(d => ctx.push(() => exCalendar(d.d, d.m, rng, d.wd)));
   });
   const known = numbersKnown(index, nodeId);
   if (unit.numberCheck && known.length) {
@@ -450,6 +509,13 @@ export function buildDrill(index, domainId, uptoNodeId, seed = Date.now(), count
       ex = f === 0 ? exListenPick(index, uptoNodeId, item, rng) : f === 1 ? exPickFrench(index, uptoNodeId, item, rng) : exPickMeaning(index, uptoNodeId, item, rng);
       if (i % 6 === 5) ex = exMatch(rng.shuffle(pool).slice(0, 5), rng, domain.matchSide || 'en');
       if (ex && !ex.drillKey) ex.drillKey = 'item:' + item.id;
+    } else if (domain.kind === 'clock' || (domain.kind === 'datetime' && i % 2 === 0)) {
+      const h = rng.int(24); const m = rng.pick(MINUTE_STEPS);
+      if (domain.official) ex = f === 0 ? exTimeKeypad(h, m) : exTimeWords(h, m, rng, true);
+      else ex = f === 1 ? exTimeWords(h, m, rng) : (domain.kind === 'datetime' && f === 2 ? exTimeKeypad(h, m) : exClock(h, m, rng));
+    } else if (domain.kind === 'dates' || domain.kind === 'datetime') {
+      const mo = rng.int(12); const d = 1 + rng.int(daysInMonth(CAL_YEAR, mo));
+      ex = f === 1 ? exDateWords(d, mo, rng) : exCalendar(d, mo, rng, f === 2);
     } else if (domain.kind === 'gaps') {
       const g = rng.pick(domain.gaps);
       ex = exGap(g, rng);
