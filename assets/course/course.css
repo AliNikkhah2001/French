@@ -119,3 +119,50 @@ html.lpf-open .ios-tabbar { display: none !important; }
 .lpf-modal-card { background: var(--bg, #fff); color: var(--ink, #1f2430); border-radius: 22px 22px 0 0; padding: 20px; width: 100%; max-width: 620px; max-height: 80vh; overflow-y: auto; }
 .lpf-toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 2200; background: #1f2430; color: #fff; padding: 10px 14px; border-radius: 12px; max-width: 90vw; font-size: .9rem; }
 @media (prefers-color-scheme: dark) { .lpf-sheet.ok { background: #143d27; color: #c9f2d7; } .lpf-sheet.ko { background: #4a1c1c; color: #ffd6d6; } .lpf-note { background: #3d3410; color: #fbeec0; border-color: #6b5a1a; } }
+
+/* ---- Phase 2: challenges, hearts, teaching cards, Corrige l'erreur, clock, calendar ---- */
+.lpf-mini-banner { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 14px; border-radius: 16px; background: #eef4ff; border: 1px solid #c9dafc; color: #1d3a7a; }
+.lpf-mini-banner > div:first-child { display: grid; gap: 2px; }
+.lpf-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.lpf-challenges { display: grid; gap: 8px; }
+.lpf-ch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lpf-ch { display: grid; gap: 2px; text-align: left; padding: 12px; border-radius: 16px; border: 1px solid var(--lpf-line); background: var(--lpf-card); color: var(--lpf-ink); font: inherit; cursor: pointer; }
+.lpf-ch:disabled { opacity: .5; cursor: default; }
+.lpf-ch-icon { font-size: 1.4rem; }
+.lpf-ch small { opacity: .7; font-size: .75rem; }
+.lpf-weak ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
+.lpf-weak li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--lpf-line); }
+.lpf-hearts, .lpf-combo { font-size: .85rem; white-space: nowrap; }
+.lpf-itembar { height: 4px; margin: 0 16px; background: var(--lpf-line); border-radius: 4px; overflow: hidden; }
+.lpf-itemfill { height: 100%; width: 100%; background: #f0a020; transition: width .1s linear; }
+.lpf-teach { border: 2px solid #c9dafc; }
+.lpf-teach-en { margin: 6px 0; }
+.lpf-teach-rule { font-weight: 700; padding: 8px 10px; border-radius: 10px; background: #eef4ff; color: #1d3a7a; }
+.lpf-teach-rows { display: grid; gap: 6px; margin: 8px 0; }
+.lpf-teach-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.lpf-teach-row .bad { color: var(--lpf-red); }
+.lpf-teach-row .good { color: var(--lpf-green); }
+.lpf-teach-ex { display: grid; gap: 6px; margin: 8px 0; }
+.lpf-teach-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lpf-fix-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0; font-size: 1.15rem; }
+.lpf-fix-tok { padding: 8px 10px; border-radius: 10px; border: 2px dashed var(--lpf-line); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.lpf-fix-tok.picked { border-color: var(--lpf-red); background: var(--lpf-red-soft); }
+.lpf-fix-chips { margin-top: 8px; }
+.lpf-clock { display: flex; justify-content: center; }
+.lpf-clock-face { width: 168px; height: 168px; }
+.lpf-clock-face .rim { fill: #fff; stroke: #2f6fde; stroke-width: 4; }
+.lpf-clock-face .num { font-size: 15px; fill: #1f2430; font-family: inherit; }
+.lpf-clock-face .hour { stroke: #1f2430; stroke-width: 7; stroke-linecap: round; }
+.lpf-clock-face .min { stroke: #2f6fde; stroke-width: 4; stroke-linecap: round; }
+.lpf-clock-face .pin { fill: #1f2430; }
+.lpf-clock-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.lpf-clock-row small { width: 100%; }
+.lpf-clock-row .lpf-chip { min-width: 44px; }
+.lpf-cal { border: 1px solid var(--lpf-line); border-radius: 14px; padding: 10px; }
+.lpf-cal-head { text-align: center; font-weight: 700; margin-bottom: 6px; text-transform: capitalize; }
+.lpf-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.lpf-cal-wd { text-align: center; font-size: .75rem; opacity: .6; }
+.lpf-cal-day { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--lpf-line); background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+.lpf-cal-day.picked { background: var(--lpf-blue); color: #fff; border-color: var(--lpf-blue); }
+.lpf-madness .lpf-option[hidden] { display: none; }
+.lpf-slipped { display: grid; gap: 6px; justify-items: center; }

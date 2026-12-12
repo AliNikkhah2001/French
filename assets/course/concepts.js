@@ -1,0 +1,389 @@
+/**
+ * Concept tags, teaching cards and "Corrige l'erreur" sentences.
+ * Rules, tables and traps are taken from Ali's own class guide (guide-francais-a1-1 v3, his class notes):
+ * section numbers point into that guide. Example sentences are original. No textbook (Édito) text.
+ * practice: tap items (gap or choose) shown after a card; each has 'after' = the first path node where its words are known.
+ */
+
+const IRREGULAR_VERBS = new Set(['aller', 'faire', 'prendre', 'mettre', 'venir', 'vouloir', 'pouvoir']);
+
+export const CONCEPTS = {
+  'etre-avoir': {
+    title: 'être ou avoir ?', guide: '§5.1, §5.2, §20.8', after: 'u4.l2',
+    en: 'Age, hunger and thirst use avoir. Nationality, job, state and where you are use être.',
+    rule: 'âge, faim, soif = avoir · nationalité, métier, état = être',
+    rows: [["je suis faim", "j'ai faim"], ['je suis 25 ans', "j'ai 25 ans"]],
+    examples: [{ fr: "J'ai faim.", en: "I'm hungry." }, { fr: "J'ai vingt-cinq ans.", en: "I'm 25." }, { fr: 'Je suis iranien.', en: "I'm Iranian." }],
+    practice: [
+      { fr: 'Il ___ trente ans.', ans: 'a', opts: ['est', 'ai'], en: 'He is thirty.', after: 'u4.l2' },
+      { fr: 'Nous ___ soif.', ans: 'avons', opts: ['sommes', 'avez'], en: "We're thirsty.", after: 'u4.l2' },
+      { fr: 'Je ___ fatigué.', ans: 'suis', opts: ['ai', 'es'], en: "I'm tired.", after: 'u4.l2' },
+      { fr: 'Elle ___ une sœur.', ans: 'a', opts: ['est', 'es'], en: 'She has a sister.', after: 'u4.l2' },
+      { fr: 'Vous ___ iranien ?', ans: 'êtes', opts: ['avez', 'est'], en: 'Are you Iranian?', after: 'u4.l2' },
+      { fr: 'Ils ___ faim.', ans: 'ont', opts: ['sont', 'a'], en: "They're hungry.", after: 'u4.l2' }
+    ]
+  },
+  'contraction-a': {
+    title: 'au, à la, à l’, aux', guide: '§10.4, §20.8', after: 'u4.l3',
+    en: 'à + le becomes au, à + les becomes aux. à la and à l’ stay as they are.',
+    rule: 'à + le = au ; à + la = à la ; à + l’ = à l’ ; à + les = aux',
+    rows: [['à le café', 'au café'], ['à le cinéma', 'au cinéma']],
+    examples: [{ fr: 'On va au café ?', en: 'Shall we go to the café?' }, { fr: "Ils vont à l'école.", en: 'They go to school.' }],
+    practice: [
+      { fr: 'On va ___ café ?', ans: 'au', opts: ['à le', 'à la'], en: 'Shall we go to the café?', after: 'u4.l3' },
+      { fr: 'Tu vas ___ cinéma ce soir ?', ans: 'au', opts: ['à le', 'aux'], en: 'Are you going to the cinema tonight?', after: 'u4.l3' },
+      { fr: 'Ils vont ___ école.', ans: "à l'", opts: ['au', 'à le'], en: 'They go to school.', after: 'u4.l3' },
+      { fr: 'Je vais ___ restaurant.', ans: 'au', opts: ['à le', 'à la'], en: "I'm going to the restaurant.", after: 'u5.l3' },
+      { fr: 'Elle travaille ___ banque.', ans: 'à la', opts: ['au', 'à le'], en: 'She works at the bank.', after: 'u5.l3' },
+      { fr: 'Il travaille ___ hôpital.', ans: "à l'", opts: ['au', 'à le'], en: 'He works at the hospital.', after: 'u5.l3' },
+      { fr: 'On va ___ musée samedi ?', ans: 'au', opts: ['à le', 'à la'], en: 'Shall we go to the museum on Saturday?', after: 'u8.l5' }
+    ]
+  },
+  'prep-country': {
+    title: 'en, au, aux, à + lieu', guide: '§3.3', after: 'u2.l2',
+    en: 'en + feminine country, au + masculine country, aux + plural country, à + city.',
+    rule: 'en France · au Canada · aux États-Unis · à Téhéran',
+    rows: [['à France', 'en France'], ['en Canada', 'au Canada']],
+    examples: [{ fr: "J'habite en Iran, à Téhéran.", en: 'I live in Iran, in Tehran.' }, { fr: 'Elle habite au Canada.', en: 'She lives in Canada.' }],
+    practice: [
+      { fr: "J'habite ___ France.", ans: 'en', opts: ['au', 'à'], en: 'I live in France.', after: 'u2.l2' },
+      { fr: "J'habite ___ Canada.", ans: 'au', opts: ['en', 'aux'], en: 'I live in Canada.', after: 'u2.l2' },
+      { fr: "J'habite ___ États-Unis.", ans: 'aux', opts: ['au', 'en'], en: 'I live in the United States.', after: 'u2.l2' },
+      { fr: "J'habite ___ Téhéran.", ans: 'à', opts: ['en', 'au'], en: 'I live in Tehran.', after: 'u2.l2' },
+      { fr: "J'habite ___ Japon.", ans: 'au', opts: ['en', 'à'], en: 'I live in Japan.', after: 'u2.l2' },
+      { fr: "J'habite ___ Italie.", ans: 'en', opts: ['au', 'aux'], en: 'I live in Italy.', after: 'u2.l2' }
+    ]
+  },
+  'neg-ne-pas': {
+    title: 'ne … pas autour du verbe', guide: '§7.3, §10.1, §20.2', after: 'u4.l7',
+    en: 'ne goes before the verb and pas right after it. Before a vowel, ne becomes n’.',
+    rule: 'ne … pas autour du verbe · n’ devant une voyelle',
+    rows: [['je suis pas', 'je ne suis pas'], ['je ne suis dispo pas', 'je ne suis pas dispo']],
+    examples: [{ fr: 'Je ne suis pas fatigué.', en: "I'm not tired." }, { fr: "Elle n'habite pas à Paris.", en: "She doesn't live in Paris." }],
+    practice: [
+      { en: "I'm not tired.", ans: 'Je ne suis pas fatigué.', opts: ['Je suis pas fatigué.', 'Je ne suis fatigué pas.'], after: 'u4.l7' },
+      { en: "She doesn't live in Paris.", ans: "Elle n'habite pas à Paris.", opts: ['Elle ne habite pas à Paris.', 'Elle habite ne pas à Paris.'], after: 'u4.l7' },
+      { fr: 'Je ___ parle pas allemand.', ans: 'ne', opts: ["n'", 'pas'], en: "I don't speak German.", after: 'u4.l7' },
+      { fr: "Il n'est ___ en retard.", ans: 'pas', opts: ['ne', 'non'], en: "He isn't late.", after: 'u4.l7' },
+      { en: "I don't work in a factory.", ans: 'Je ne travaille pas dans une usine.', opts: ['Je travaille pas dans une usine.', 'Je ne pas travaille dans une usine.'], after: 'u5.l5' },
+      { en: "I'm not available.", ans: 'Je ne suis pas disponible.', opts: ['Je ne suis disponible pas.', 'Je suis ne pas disponible.'], after: 'u8.l2' }
+    ]
+  },
+  'neg-pas-de': {
+    title: 'pas de après la négation', guide: '§12.4, §20.8', after: 'u4.l7',
+    en: 'After a negative, un, une and des become de (d’ before a vowel).',
+    rule: 'un / une / des → de après ne … pas',
+    rows: [["je n'ai pas un frère", "je n'ai pas de frère"]],
+    examples: [{ fr: "Je n'ai pas de frère.", en: "I don't have a brother." }, { fr: "Tu n'as pas de sœur ?", en: "You don't have a sister?" }],
+    practice: [
+      { fr: "Je n'ai pas ___ frère.", ans: 'de', opts: ['un', 'une'], en: "I don't have a brother.", after: 'u4.l7' },
+      { fr: "Tu n'as pas ___ sœur ?", ans: 'de', opts: ['une', 'la'], en: "You don't have a sister?", after: 'u4.l7' },
+      { fr: "Il n'a pas ___ cours aujourd'hui.", ans: 'de', opts: ['un', 'le'], en: "He doesn't have a class today.", after: 'u4.l7' },
+      { fr: "Nous n'avons pas ___ rendez-vous.", ans: 'de', opts: ['un', 'le'], en: "We don't have an appointment.", after: 'u8.l1' }
+    ]
+  },
+  'elision': {
+    title: 'L’apostrophe : j’, m’, n’, s’il', guide: '§2.3, §20.8, §21.2', after: 'u1.l3',
+    en: 'je, me, ne, le, la and si drop their vowel before a vowel or a silent h: j’habite, s’il vous plaît.',
+    rule: 'je + voyelle = j’ · si + il = s’il',
+    rows: [["je habite", "j'habite"], ['Sil vous plaît', "S'il vous plaît"]],
+    examples: [{ fr: "J'habite à Téhéran.", en: 'I live in Tehran.' }, { fr: "S'il vous plaît.", en: 'Please. (polite)' }],
+    practice: [
+      { fr: '___ habite à Téhéran.', ans: "J'", opts: ['Je', 'Me'], en: 'I live in Tehran.', after: 'u2.l2' },
+      { fr: "Je ___ appelle Léa.", ans: "m'", opts: ['me', 'ma'], en: 'My name is Léa.', after: 'u1.l3' },
+      { fr: '___ il vous plaît.', ans: "S'", opts: ['Si', 'Se'], en: 'Please. (polite)', after: 'u1.l5' },
+      { fr: 'Je ___ habite pas ici.', ans: "n'", opts: ['ne', 'pas'], en: "I don't live here.", after: 'u4.l7' }
+    ]
+  },
+  'accents-cedilla': {
+    title: 'Accents et cédille', guide: '§2.2, §21.2', after: 'u1.l4',
+    en: 'Accents change the word: ou (or) / où (where). ç sounds like s before a, o, u: ça.',
+    rule: 'ça (cédille) · où (accent grave) · très, êtes',
+    rows: [['Ca va.', 'Ça va.'], ['Ou êtes-vous ?', 'Où êtes-vous ?']],
+    examples: [{ fr: 'Ça va ?', en: 'All good?' }, { fr: 'Où êtes-vous ?', en: 'Where are you? (polite)' }],
+    practice: [
+      { en: 'All good? (casual)', ans: 'Ça va ?', opts: ['Ca va ?', 'Sa va ?'], after: 'u1.l4' },
+      { en: 'Where are you? (polite)', ans: 'Où êtes-vous ?', opts: ['Ou êtes-vous ?', 'Où etes-vous ?'], after: 'u1.l5' },
+      { en: 'Very well, thanks.', ans: 'Très bien, merci.', opts: ['Tres bien, merci.', 'Trés bien, merci.'], after: 'u1.l4' },
+      { en: 'Hello!', ans: 'Bonjour !', opts: ['Bojour !', 'Bonjours !'], after: 'u1.l4' }
+    ]
+  },
+  'tu-vous': {
+    title: 'tu ou vous ?', guide: '§1.1, §1.4', after: 'u1.l3',
+    en: 'tu for friends, family and children; vous for strangers, staff, teachers, and for several people.',
+    rule: 'tu = ami · vous = politesse ou pluriel',
+    rows: [['Salut, madame !', 'Bonjour, madame !'], ['Comment tu vas, monsieur ?', 'Comment allez-vous, monsieur ?']],
+    examples: [{ fr: 'Comment allez-vous ?', en: 'How are you? (polite)' }, { fr: "Tu t'appelles comment ?", en: "What's your name? (to a friend)" }],
+    practice: [
+      { en: 'How are you? (to your teacher)', ans: 'Comment allez-vous ?', opts: ['Ça va, toi ?', 'Et toi, ça va ?'], after: 'u1.l3' },
+      { en: 'And you? (to a friend)', ans: 'Et toi ?', opts: ['Et vous, madame ?', 'Et vous, monsieur ?'], after: 'u1.l3' },
+      { en: "What's your name? (to a new classmate, casual)", ans: "Tu t'appelles comment ?", opts: ['Comment vous appelez-vous, monsieur ?', 'Vous vous appelez comment, madame ?'], after: 'u1.l3' },
+      { en: 'Goodbye! (to a shopkeeper)', ans: 'Au revoir, madame !', opts: ['Salut, madame !', 'Coucou, madame !'], after: 'u1.l3' }
+    ]
+  },
+  'num-70-99': {
+    title: 'Les nombres 70–99', guide: '§4.2, §4.4', after: 'u3.l4',
+    en: '70 = soixante-dix (60 + 10), 80 = quatre-vingts (4 × 20), 90 = quatre-vingt-dix (4 × 20 + 10).',
+    rule: '77 = soixante-dix-sept · 80 = quatre-vingts · 91 = quatre-vingt-onze',
+    rows: [['soixante-dix-sept = 67', 'soixante-dix-sept = 77']],
+    examples: [{ fr: 'soixante et onze', en: '71' }, { fr: 'quatre-vingt-dix-neuf', en: '99' }],
+    practice: [], practiceKind: { numbers: [70, 99] }
+  },
+  'num-phone-price': {
+    title: 'Téléphone et prix', guide: '§4.3, §4.5', after: 'u3.l7',
+    en: 'Phone numbers are read in pairs: 06 12 34 56 78. Prices: euros, then centimes: 3,50 € = trois euros cinquante.',
+    rule: 'zéro six, douze, trente-quatre… · trois euros cinquante',
+    rows: [['zéro, six, un, deux…', 'zéro six, douze…']],
+    examples: [{ fr: 'Ça fait trois euros cinquante.', en: "That's €3.50." }],
+    practice: [], practiceKind: { phone: true }
+  },
+  'er-endings': {
+    title: 'Les verbes en -ER', guide: '§6.1, §6.2', after: 'u4.l6',
+    en: 'Drop -er and add -e, -es, -e, -ons, -ez, -ent. je parle, tu parles, il parle and ils parlent sound the same.',
+    rule: '-e, -es, -e, -ons, -ez, -ent',
+    rows: [['tu parle', 'tu parles'], ['ils parlont', 'ils parlent']],
+    examples: [{ fr: 'Nous parlons français.', en: 'We speak French.' }, { fr: 'Ils travaillent à Paris.', en: 'They work in Paris.' }],
+    practice: [], practiceKind: { conj: ['parler', 'aimer', 'habiter', 'travailler', 'regarder', 'écouter'] }
+  },
+  'verb-forms': {
+    title: 'Les verbes irréguliers', guide: '§5.3–§5.7', after: 'u4.l5',
+    en: 'aller, faire, prendre and mettre have their own forms. Learn them as a little song: je vais, tu vas, il va…',
+    rule: 'je vais · je fais · je prends · je mets',
+    rows: [['je va', 'je vais'], ['vous faisez', 'vous faites']],
+    examples: [{ fr: 'Nous allons au café.', en: "We're going to the café." }, { fr: 'Vous faites du sport ?', en: 'Do you do sport?' }],
+    practice: [], practiceKind: { conj: ['aller', 'faire', 'prendre', 'mettre'] }
+  },
+  'gender-agreement': {
+    title: 'Masculin et féminin', guide: '§3.1, §7.1, §20.5', after: 'u2.l3',
+    en: 'Nationalities and jobs agree with the person: -ien → -ienne, -ier → -ière, -eur → -euse, -teur → -trice.',
+    rule: 'iranien → iranienne · infirmier → infirmière · serveur → serveuse · acteur → actrice',
+    rows: [['elle est canadien', 'elle est canadienne'], ['une infirmier', 'une infirmière']],
+    examples: [{ fr: 'Elle est iranienne.', en: 'She is Iranian.' }, { fr: 'Sophie est infirmière.', en: 'Sophie is a nurse.' }],
+    practice: [
+      { fr: 'Léa est ___.', ans: 'canadienne', opts: ['canadien', 'canadiens'], en: 'Léa is Canadian.', after: 'u2.l3' },
+      { fr: 'Paul est ___.', ans: 'italien', opts: ['italienne', 'italiennes'], en: 'Paul is Italian.', after: 'u2.l3' },
+      { fr: 'Sophie est ___.', ans: 'infirmière', opts: ['infirmier', 'infirmiers'], en: 'Sophie is a nurse.', after: 'u5.l1' },
+      { fr: 'Marc est ___.', ans: 'serveur', opts: ['serveuse', 'serveurs'], en: 'Marc is a waiter.', after: 'u5.l1' },
+      { fr: 'Elle est ___.', ans: 'actrice', opts: ['acteur', 'acteurs'], en: 'She is an actress.', after: 'u5.l1' },
+      { fr: 'Nina est ___.', ans: 'vendeuse', opts: ['vendeur', 'vendeurs'], en: 'Nina is a sales assistant.', after: 'u5.l1' }
+    ]
+  },
+  'job-no-article': {
+    title: 'Il est médecin / c’est un médecin', guide: '§7.4', after: 'u5.l2',
+    en: 'After il est / elle est / je suis, no article before a job. With c’est, use un / une.',
+    rule: 'il est enseignant · c’est un enseignant',
+    rows: [['il est un enseignant', 'il est enseignant'], ["c'est médecin", "c'est un médecin"]],
+    examples: [{ fr: 'Elle est infirmière.', en: 'She is a nurse.' }, { fr: "C'est un cuisinier.", en: "He's a cook." }],
+    practice: [
+      { en: 'He is a teacher.', ans: 'Il est enseignant.', opts: ['Il est un enseignant.', 'Il a enseignant.'], after: 'u5.l2' },
+      { en: 'She is a nurse.', ans: 'Elle est infirmière.', opts: ['Elle est une infirmière.', 'Elle est infirmier.'], after: 'u5.l2' },
+      { en: "He's a doctor. (pointing him out)", ans: "C'est un médecin.", opts: ["C'est médecin.", 'Il est un médecin.'], after: 'u5.l2' },
+    ]
+  },
+  'work-prep': {
+    title: 'à, dans, chez + lieu de travail', guide: '§7.2, §7.3', after: 'u5.l3',
+    en: 'travailler à + a known place (à l’hôpital), dans + un/une (dans une usine), chez + a company or a person (chez Picret).',
+    rule: 'à l’hôpital · dans une banque · chez Picret',
+    rows: [['je travaille chez une usine', 'je travaille dans une usine']],
+    examples: [{ fr: 'Je travaille dans un bureau.', en: 'I work in an office.' }, { fr: 'Il travaille chez Picret.', en: 'He works at Picret.' }],
+    practice: [
+      { fr: 'Je travaille ___ une usine.', ans: 'dans', opts: ['chez', 'à'], en: 'I work in a factory.', after: 'u5.l3' },
+      { fr: 'Il travaille ___ Picret.', ans: 'chez', opts: ['dans', 'à la'], en: 'He works at Picret.', after: 'u5.l3' },
+      { fr: "Elle travaille ___ l'hôpital.", ans: 'à', opts: ['chez', 'dans'], en: 'She works at the hospital.', after: 'u5.l3' },
+      { fr: 'Tu travailles ___ un restaurant ?', ans: 'dans', opts: ['chez', 'à'], en: 'Do you work in a restaurant?', after: 'u5.l3' }
+    ]
+  },
+  'question-forms': {
+    title: 'Trois façons de poser une question', guide: '§7.3, §8.5, §20.3', after: 'u5.l4',
+    en: 'Rising voice (Tu travailles où ?), est-ce que (Est-ce que tu travailles ?) or inversion with a hyphen (Travaillez-vous ?).',
+    rule: 'intonation · est-ce que · verbe-sujet',
+    rows: [['Travaillez vous ?', 'Travaillez-vous ?'], ['Est-ce que vous travaillez-vous ?', 'Est-ce que vous travaillez ?']],
+    examples: [{ fr: 'Où travaillez-vous ?', en: 'Where do you work? (polite)' }, { fr: 'Est-ce que tu es enseignant ?', en: 'Are you a teacher?' }],
+    practice: [
+      { en: 'Do you work in a bank? (polite)', ans: 'Travaillez-vous dans une banque ?', opts: ['Travaillez vous dans une banque ?', 'Est-ce que travaillez-vous dans une banque ?'], after: 'u5.l4' },
+      { en: 'Are you a teacher? (friend)', ans: 'Est-ce que tu es enseignant ?', opts: ['Est-ce que es-tu enseignant ?', 'Est-ce tu es enseignant ?'], after: 'u5.l4' },
+      { fr: 'À quelle heure ___ le cours ?', ans: 'commence', opts: ['commencez', 'commençons'], en: 'What time does the class start?', after: 'u6.l5' }
+    ]
+  },
+  'question-words': {
+    title: 'Où, quand, combien, quel', guide: '§20.3', after: 'u5.l4',
+    en: 'où = where · quand = when · combien = how much / how many · quel / quelle = which, what.',
+    rule: 'où ? lieu · quand ? moment · combien ? quantité · quelle heure ?',
+    rows: [['Quand habites-tu ?', 'Où habites-tu ?']],
+    examples: [{ fr: 'Où travaillez-vous ?', en: 'Where do you work?' }, { fr: 'Quelle heure est-il ?', en: 'What time is it?' }],
+    practice: [
+      { fr: '___ habites-tu ?', ans: 'Où', opts: ['Quand', 'Combien'], en: 'Where do you live?', after: 'u5.l4' },
+      { fr: '___ heure est-il ?', ans: 'Quelle', opts: ['Quel', 'Quand'], en: 'What time is it?', after: 'u6.l1' },
+      { fr: '___ est ton anniversaire ?', ans: 'Quand', opts: ['Où', 'Combien'], en: 'When is your birthday?', after: 'u7.l5' },
+      { fr: '___ de mois y a-t-il dans une année ?', ans: 'Combien', opts: ['Quand', 'Où'], en: 'How many months are there in a year?', after: 'u7.l5' }
+    ]
+  },
+  'time-telling': {
+    title: 'Dire l’heure : et demie, moins le quart', guide: '§8.2, §20.8', after: 'u6.l2',
+    en: 'heure is feminine: et demie. moins takes minutes off the NEXT hour: 7:45 = huit heures moins le quart. midi et demi (midi is masculine).',
+    rule: '7:30 = sept heures et demie · 7:45 = huit heures moins le quart',
+    rows: [['sept heures et demi', 'sept heures et demie'], ['huit heures moins le quart = 8:15', '= 7:45']],
+    examples: [{ fr: 'Il est sept heures et demie.', en: "It's half past seven." }, { fr: 'Il est huit heures moins le quart.', en: "It's a quarter to eight." }],
+    practice: [
+      { fr: 'Il est sept heures et ___.', ans: 'demie', opts: ['demi', 'demis'], en: "It's half past seven.", after: 'u6.l2' },
+      { fr: 'Il est huit heures moins le ___.', ans: 'quart', opts: ['demie', 'quarts'], en: "It's a quarter to eight.", after: 'u6.l3' },
+      { fr: 'Le cours commence ___ neuf heures.', ans: 'à', opts: ['en', 'au'], en: 'The class starts at nine.', after: 'u6.l5' }
+    ],
+    practiceKind: { clock: true }
+  },
+  'dates': {
+    title: 'Dire la date', guide: '§9.3', after: 'u7.l4',
+    en: 'le + number + month: le quatorze février. Only the 1st is different: le premier janvier.',
+    rule: 'le premier mars · le deux mars · le vingt et un mars',
+    rows: [['le un mars', 'le premier mars']],
+    examples: [{ fr: 'Noël, c’est le vingt-cinq décembre.', en: 'Christmas is on 25 December.' }, { fr: 'Aujourd’hui, c’est le premier avril.', en: "Today is 1 April." }],
+    practice: [
+      { fr: 'Aujourd’hui, c’est le ___ mars.', ans: 'premier', opts: ['un', 'une'], en: 'Today is 1 March.', after: 'u7.l4' },
+      { fr: 'Noël, c’est le ___ décembre.', ans: 'vingt-cinq', opts: ['vingt-cinquième', 'vingt et cinq'], en: 'Christmas is on 25 December.', after: 'u7.l4' }
+    ],
+    practiceKind: { calendar: true }
+  },
+  'seasons': {
+    title: 'au printemps, en été', guide: '§9.1', after: 'u7.l3',
+    en: 'au printemps, but en été, en automne, en hiver (they start with a vowel sound).',
+    rule: 'au printemps · en été · en automne · en hiver',
+    rows: [['en printemps', 'au printemps'], ['au hiver', 'en hiver']],
+    examples: [{ fr: 'Il fait froid en hiver.', en: "It's cold in winter." }, { fr: 'Les fleurs poussent au printemps.', en: 'Flowers grow in spring.' }],
+    practice: [
+      { fr: 'Mon anniversaire est ___ printemps.', ans: 'au', opts: ['en', 'à la'], en: 'My birthday is in spring.', after: 'u7.l3' },
+      { fr: 'Il fait chaud ___ été.', ans: 'en', opts: ['au', 'à'], en: "It's hot in summer.", after: 'u7.l3' },
+      { fr: 'Il fait froid ___ hiver.', ans: 'en', opts: ['au', 'à'], en: "It's cold in winter.", after: 'u7.l3' },
+      { fr: 'Les feuilles tombent ___ automne.', ans: 'en', opts: ['au', 'à la'], en: 'Leaves fall in autumn.', after: 'u7.l3' }
+    ]
+  },
+  'presence': {
+    title: 'Être là : tu es ici ?', guide: '§21.2', after: 'u4.l1',
+    en: 'To say where someone is, French uses être, never avoir: Tu es là ? Vous êtes ici ?',
+    rule: 'présence = être',
+    rows: [['Tu as ici ?', 'Tu es ici ?']],
+    examples: [{ fr: 'Tu es ici ?', en: 'Are you here?' }, { fr: 'Vous êtes où ?', en: 'Where are you? (polite)' }],
+    practice: [
+      { en: 'Are you here? (to a friend)', ans: 'Tu es ici ?', opts: ['Tu as ici ?', 'Tu es à ici ?'], after: 'u4.l1' },
+      { en: 'Where are you? (polite)', ans: 'Vous êtes où ?', opts: ['Vous avez où ?', 'Vous est où ?'], after: 'u4.l1' },
+      { en: 'She is in class.', ans: 'Elle est en classe.', opts: ['Elle a en classe.', 'Elle es en classe.'], after: 'u4.l1' }
+    ]
+  },
+  'rdv-pour': {
+    title: 'Un rendez-vous pour mardi', guide: '§10.1, §20.8', after: 'u8.l1',
+    en: 'You book an appointment pour a day: un rendez-vous pour mardi (not de mardi).',
+    rule: 'rendez-vous pour + jour',
+    rows: [['rendez-vous de mardi', 'rendez-vous pour mardi']],
+    examples: [{ fr: 'Je voudrais un rendez-vous pour mardi.', en: "I'd like an appointment for Tuesday." }],
+    practice: [
+      { fr: 'Je voudrais un rendez-vous ___ mardi.', ans: 'pour', opts: ['de', 'en'], en: "I'd like an appointment for Tuesday.", after: 'u8.l1' },
+      { fr: 'Un rendez-vous ___ demain, c’est possible ?', ans: 'pour', opts: ['de', 'en'], en: 'An appointment for tomorrow, is that possible?', after: 'u8.l1' }
+    ]
+  },
+  'sounds': {
+    title: 'Des sons proches', guide: '§2.3', after: 'u1.l4',
+    en: 'Some French sounds are close: u / ou, deux / douze, il / ils with a liaison. Listen to the vowel and the ending.',
+    rule: 'ils ont (z) ≠ ils sont (s)',
+    rows: [['ils sont = they have', 'ils ont = they have']],
+    examples: [{ fr: 'ils ont', en: 'they have' }, { fr: 'ils sont', en: 'they are' }],
+    practice: [], practiceKind: { minimal: true }
+  },
+  'spelling': {
+    title: 'Épeler en français', guide: '§2.1–§2.3', after: 'u1.l4',
+    en: 'E sounds like "euh", I like "ee", G like "jé", J like "ji". Say accents aloud: E accent aigu.',
+    rule: 'G = jé · J = ji · E = euh · I = i',
+    rows: [['G = ji', 'G = jé']],
+    examples: [{ fr: 'A, L, I', en: 'Ali' }],
+    practice: [], practiceKind: { spell: true }
+  },
+  /* Future units: cards ready, practice arrives with their lessons. */
+  'poss-gender': { title: 'mon, ma, mes', guide: '§12.3, §20.8', after: null, en: 'The possessive agrees with the thing owned: mon père, ma mère, mes parents.', rule: 'genre du nom possédé', rows: [['ma père', 'mon père']], examples: [{ fr: 'Mon père est médecin.', en: 'My father is a doctor.' }], practice: [] },
+  'poss-son-sa': { title: 'son, sa, ses', guide: '§12.3, §20.8', after: null, en: 'son / sa / ses mean his AND her; they agree with the thing owned.', rule: 'pas le possesseur', rows: [['il aime son sœur', 'il aime sa sœur']], examples: [{ fr: 'Il aime sa sœur.', en: 'He loves his sister.' }], practice: [] },
+  'comparatif': { title: 'plus, moins, aussi … que', guide: '§18.1, §20.8', after: null, en: 'moins is spelt with -s.', rule: 'moins cher', rows: [['moin cher', 'moins cher']], examples: [{ fr: 'Paris est moins grande que Téhéran.', en: 'Paris is smaller than Tehran.' }], practice: [] },
+  'prep-transport': { title: 'en bus, à pied', guide: '§17.2, §20.8', after: null, en: 'en + vehicle you get into (en bus, en métro); à for pied and vélo.', rule: 'à pied · en métro', rows: [['en pied', 'à pied']], examples: [{ fr: 'Je vais au travail à pied.', en: 'I walk to work.' }], practice: [] }
+};
+
+/** Items that carry a tag directly (Units 1–4 were written before tags existed). */
+export const TAG_ITEMS = {
+  'tu-vous': ['u1.ettoi', 'u1.etvous', 'u1.tutappelles', 'u1.vousappelez', 'u1.commentallezvous', 'u1.cava', 'u1.svp', 'u1.stp'],
+  'elision': ['u1.jemappelle', 'u1.svp'],
+  'accents-cedilla': ['u1.cava', 'u1.ouetesvous'],
+  'presence': ['u1.ouetesvous'],
+  'etre-avoir': ['u4.jesuis', 'u4.tues', 'u4.ilest', 'u4.noussommes', 'u4.vousetes', 'u4.ilssont', 'u4.jai', 'u4.tuas', 'u4.ila', 'u4.nousavons', 'u4.vousavez', 'u4.ilsont', 'u4.faim', 'u4.soif'],
+  'contraction-a': ['u4.aucafe', 'u4.alecole', 'u4.aucinema'],
+  'verb-forms': ['u4.jevais', 'u4.tuvas', 'u4.ilva', 'u4.nousallons', 'u4.vousallez', 'u4.ilsvont']
+};
+
+const ETRE = new Set(['suis', 'es', 'est', 'sommes', 'êtes', 'sont']);
+const AVOIR = new Set(['ai', 'as', 'a', 'avons', 'avez', 'ont']);
+const words = s => String(s || '').toLowerCase().split(/[\s'’]+/).filter(Boolean);
+
+/** Concept tags for an exercise: explicit tags, the tags of its items, and rules read off its answer and options. */
+export function tagsOf(ex, itemLookup = () => null) {
+  const tags = new Set(ex.tags || []);
+  (ex.itemIds || []).forEach(id => {
+    const item = itemLookup(id);
+    (item?.tags || []).forEach(t => tags.add(t));
+    Object.entries(TAG_ITEMS).forEach(([tag, ids]) => { if (ids.includes(id)) tags.add(tag); });
+    if (id.startsWith('num:')) { const n = Number(id.slice(4)); if (n >= 70 && n <= 99) tags.add('num-70-99'); }
+    if (id === 'phone' || id === 'price') tags.add('num-phone-price');
+    if (id.startsWith('letter:')) tags.add('spelling');
+    if (id.startsWith('time')) tags.add('time-telling');
+    if (id.startsWith('date')) tags.add('dates');
+  });
+  const opts = (ex.options || []).map(o => String(o.text).toLowerCase());
+  const optWords = opts.flatMap(words);
+  if (optWords.some(w => ETRE.has(w)) && optWords.some(w => AVOIR.has(w)) && ['gap', 'choose', 'fix'].includes(ex.type)) tags.add('etre-avoir');
+  if (opts.includes('en') && opts.some(o => o === 'au' || o === 'aux') && opts.length <= 4 && !opts.some(o => /^à l/.test(o))) tags.add(opts.includes('à') || opts.includes('aux') ? 'prep-country' : 'seasons');
+  if (opts.some(o => /(^|\s)à le(\s|$)/.test(o))) tags.add('contraction-a');
+  const ans = String(ex.answerFr || '').toLowerCase();
+  if (['gap', 'choose', 'build', 'listen-build', 'fix'].includes(ex.type)) {
+    if (/(^|\s)pas d(e\s|')/.test(ans)) tags.add('neg-pas-de');
+    else if (/(^|\s)(ne\s|n')\S.*\spas(\s|$|[.!?])/.test(ans)) tags.add('neg-ne-pas');
+  }
+  if (ex.type === 'conj') {
+    const verb = ex.prompt?.text;
+    if (verb === 'être' || verb === 'avoir') tags.add('etre-avoir');
+    else if (IRREGULAR_VERBS.has(verb)) tags.add('verb-forms');
+    else tags.add('er-endings');
+  }
+  if (ex.type === 'spell') tags.add('spelling');
+  if (ex.type === 'minimal') tags.add('sounds');
+  if (ex.type === 'clock' || ex.time) tags.add('time-telling');
+  if (ex.type === 'calendar') tags.add('dates');
+  if (ex.prompt?.label === 'Masculin ↔ féminin') tags.add('gender-agreement');
+  return [...tags];
+}
+
+/**
+ * Corrige l'erreur: one wrong word per sentence. tokens (no final punctuation), bad = index of the wrong token,
+ * fix = the right token, opts = other wrong fixes. Sources: guide §20.8 (classic errors) and §21.2 (Ali's own messages).
+ * after = first node where the sentence's words are known (null = a future unit).
+ */
+export const FIXES = [
+  { id: 'f-nepas', tokens: ['Je', 'suis', 'pas', 'fatigué'], end: '.', bad: 1, fix: 'ne suis', opts: ['sommes', 'suis ne'], en: "I'm not tired.", tag: 'neg-ne-pas', after: 'u4.l7', src: '§20.8' },
+  { id: 'f-nepas-dispo', tokens: ['Je', 'suis', 'pas', 'disponible'], end: '.', bad: 1, fix: 'ne suis', opts: ['sommes', 'suis ne'], en: "I'm not available.", tag: 'neg-ne-pas', after: 'u8.l2', src: '§20.8' },
+  { id: 'f-alecafe', tokens: ['On', 'va', 'à le', 'café'], end: ' ?', bad: 2, fix: 'au', opts: ['à la', 'aux'], en: 'Shall we go to the café?', tag: 'contraction-a', after: 'u4.l3', src: '§20.8' },
+  { id: 'f-pasun', tokens: ['Je', "n'ai", 'pas', 'un', 'frère'], end: '.', bad: 3, fix: 'de', opts: ['une', 'le'], en: "I don't have a brother.", tag: 'neg-pas-de', after: 'u4.l7', src: '§20.8' },
+  { id: 'f-jehabite', tokens: ['Je habite', 'à', 'Téhéran'], end: '.', bad: 0, fix: "J'habite", opts: ['Je habites', 'Jhabite'], en: 'I live in Tehran.', tag: 'elision', after: 'u2.l2', src: '§20.8' },
+  { id: 'f-demi', tokens: ['Il', 'est', 'sept', 'heures', 'et', 'demi'], end: '.', bad: 5, fix: 'demie', opts: ['demis', 'quart'], en: "It's half past seven.", tag: 'time-telling', after: 'u6.l2', src: '§20.8' },
+  { id: 'f-suisfaim', tokens: ['Je suis', 'faim'], end: '.', bad: 0, fix: "J'ai", opts: ['Je es', 'Je sommes'], en: "I'm hungry.", tag: 'etre-avoir', after: 'u4.l2', src: '§20.8' },
+  { id: 'f-suisans', tokens: ['Je suis', 'vingt-cinq', 'ans'], end: '.', bad: 0, fix: "J'ai", opts: ['Je es', 'Je sommes'], en: "I'm 25.", tag: 'etre-avoir', after: 'u4.l2', src: '§20.8' },
+  { id: 'f-rdvde', tokens: ["J'ai", 'un', 'rendez-vous', 'de', 'mardi'], end: '.', bad: 3, fix: 'pour', opts: ['en', 'au'], en: 'I have an appointment for Tuesday.', tag: 'rdv-pour', after: 'u8.l1', src: '§20.8' },
+  { id: 'f-mapere', tokens: ['Ma', 'père', 'est', 'médecin'], end: '.', bad: 0, fix: 'Mon', opts: ['Mes', 'Ta'], en: 'My father is a doctor.', tag: 'poss-gender', after: null, src: '§20.8' },
+  { id: 'f-sonsoeur', tokens: ['Il', 'aime', 'son', 'sœur'], end: '.', bad: 2, fix: 'sa', opts: ['ses', 'ma'], en: 'He loves his sister.', tag: 'poss-son-sa', after: null, src: '§20.8' },
+  { id: 'f-moin', tokens: ['Paris', 'est', 'moin', 'grande'], end: '.', bad: 2, fix: 'moins', opts: ['mois', 'moint'], en: 'Paris is less big.', tag: 'comparatif', after: null, src: '§20.8' },
+  { id: 'f-enpied', tokens: ['Je', 'vais', 'au', 'travail', 'en', 'pied'], end: '.', bad: 4, fix: 'à', opts: ['au', 'de'], en: 'I walk to work.', tag: 'prep-transport', after: null, src: '§20.8' },
+  { id: 'f-bojour', tokens: ['Bojour'], end: ' !', bad: 0, fix: 'Bonjour', opts: ['Bonjours', 'Bonjur'], en: 'Hello!', tag: 'spelling', after: 'u1.l4', src: '§21.2' },
+  { id: 'f-tuas', tokens: ['Tu', 'as', 'ici'], end: ' ?', bad: 1, fix: 'es', opts: ['a', 'ai'], en: 'Are you here?', tag: 'presence', after: 'u4.l1', src: '§21.2' },
+  { id: 'f-sil', tokens: ['Sil', 'vous', 'plaît'], end: '.', bad: 0, fix: "S'il", opts: ['Si il', 'Cil'], en: 'Please.', tag: 'elision', after: 'u1.l5', src: '§21.2' },
+  { id: 'f-ca', tokens: ['Ca', 'va'], end: '.', bad: 0, fix: 'Ça', opts: ['Sa', 'Çà'], en: "I'm fine.", tag: 'accents-cedilla', after: 'u1.l4', src: '§21.2' },
+  { id: 'f-ou', tokens: ['Ou', 'êtes-vous'], end: ' ?', bad: 0, fix: 'Où', opts: ['Oú', 'Hou'], en: 'Where are you?', tag: 'accents-cedilla', after: 'u1.l5', src: '§21.2' },
+  { id: 'f-vousest', tokens: ['Vous', 'est', 'où'], end: ' ?', bad: 1, fix: 'êtes', opts: ['es', 'avez'], en: 'Where are you? (polite)', tag: 'presence', after: 'u4.l1', src: '§21.2' },
+  { id: 'f-voila', tokens: ['Voila', 'mon', 'numéro'], end: '.', bad: 0, fix: 'Voilà', opts: ['Voilá', 'Voilas'], en: "Here's my number.", tag: 'accents-cedilla', after: null, src: '§21.2' }
+];
+
+export function fixSentence(f) { const t = f.tokens.slice(); t[f.bad] = f.fix; return t.join(' ').replace(/^./, c => c.toUpperCase()) + f.end; }
+export function wrongSentence(f) { return f.tokens.join(' ') + f.end; }
+
+/** Ali's own slips from the group chat (§21.2), preloaded into the mistake queue once. */
+export const SEED_21_2 = ['u1.bonjour', 'u1.svp', 'u1.cava', 'u1.ouetesvous'];

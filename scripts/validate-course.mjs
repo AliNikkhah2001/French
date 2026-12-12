@@ -12,7 +12,13 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { COURSE } from '../assets/course/content.js';
 import { buildIndex, buildLesson, buildCheckpoint, buildDrill, variantOf, numbersKnown, SESSION_MAX, SESSION_MIN } from '../assets/course/generator.js';
-import { norm, tokensOf, sameTokens, makeRng } from '../assets/course/text.js';
+import { norm, normKeepAccents, tokensOf, sameTokens, makeRng } from '../assets/course/text.js';
+import { composeLesson, mixOf, MISTAKE_CAP } from '../assets/course/composer.js';
+import { MODES, madnessPairs, blitzSet, comboSet, fixSet, miniLesson, teachableTags, buildBoss } from '../assets/course/challenges.js';
+import { CONCEPTS, FIXES, SEED_21_2, fixSentence, wrongSentence, tagsOf } from '../assets/course/concepts.js';
+import { emptyRecord, review, PRODUCTION } from '../assets/course/srs.js';
+import { daysInMonth } from '../assets/course/fr-time.js';
+import { MINUTE_STEPS } from '../assets/course/generator.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const index = buildIndex(COURSE);
@@ -20,7 +26,7 @@ const errors = [];
 const warnings = [];
 const err = (where, msg) => errors.push(where + ': ' + msg);
 
-const TYPES = new Set(['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'match', 'build', 'listen-build', 'gap', 'reply', 'reply-listen', 'choose', 'sort', 'spell', 'keypad', 'minimal', 'conj', 'speak', 'story-read', 'story-q']);
+const TYPES = new Set(['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'match', 'build', 'listen-build', 'gap', 'reply', 'reply-listen', 'choose', 'sort', 'spell', 'keypad', 'minimal', 'conj', 'speak', 'story-read', 'story-q', 'teach', 'fix', 'clock', 'calendar', 'madness']);
 const BANNED = ['unite', 'unites', 'lecon', 'lecons', 'lesson', 'lessons', 'grammaire', 'grammar', 'concept', 'concepts', 'section', 'overview', 'explication', 'tableau', 'exercice', 'exercices', 'chapitre', 'chapter'];
 const TITLES = [...COURSE.units.map(u => u.title), ...index.nodes.map(n => n.title)].map(norm).filter(t => t.length >= 12);
 const SPEAKER = /^[A-ZÀ-Ý][\p{L}-]{1,15}\s?:\s/u;
@@ -64,7 +70,7 @@ function checkExercise(ex, where, nodeId) {
     const right = ex.options.filter(o => o.correct).length;
     if (right !== 1) err(where, right + ' correct options');
     const seen = new Set();
-    ex.options.forEach(o => { const k = (ex.type === 'spell' || o.text.length <= 2) ? o.text : norm(o.text) + '|' + (o.gloss || ''); if (seen.has(k)) err(where, 'duplicate option "' + o.text + '"'); seen.add(k); });
+    ex.options.forEach(o => { const k = (ex.type === 'spell' || o.text.length <= 2) ? o.text : normKeepAccents(o.text) + '|' + (o.gloss || ''); if (seen.has(k)) err(where, 'duplicate option "' + o.text + '"'); seen.add(k); });
     if (ex.options.length < 2) err(where, 'fewer than 2 options');
   }
   if (ex.tiles) {
@@ -82,6 +88,18 @@ function checkExercise(ex, where, nodeId) {
   }
   if (ex.cards) ex.cards.forEach(c => { if (!(c.b >= 0 && c.b < ex.buckets.length)) err(where, 'sort card without bucket'); });
   if (ex.type === 'keypad' && !/^[0-9]+(,[0-9]+)?$/.test(ex.answerDigits || '')) err(where, 'keypad answer not digits');
+  if (ex.type === 'clock') {
+    if (!(ex.answerH >= 1 && ex.answerH <= 12)) err(where, 'clock hour out of range: ' + ex.answerH);
+    if (!MINUTE_STEPS.includes(ex.answerM)) err(where, 'clock minutes not tappable: ' + ex.answerM);
+  }
+  if (ex.type === 'calendar' && !(ex.answerDay >= 1 && ex.answerDay <= daysInMonth(ex.year, ex.month))) err(where, 'calendar day out of range');
+  if (ex.type === 'fix') {
+    if (!(ex.bad >= 0 && ex.bad < ex.tokens.length)) err(where, 'fix: bad token index');
+    if (ex.choices.filter(c => c === ex.fix).length !== 1) err(where, 'fix: correction not exactly once among choices');
+    if (new Set(ex.choices.map(normKeepAccents)).size !== ex.choices.length) err(where, 'fix: duplicate choices');
+    if (ex.tokens[ex.bad] === ex.fix) err(where, 'fix: correction equals the wrong token');
+  }
+  if (ex.type === 'teach' && !(ex.card && ex.card.examples && ex.card.examples.length)) err(where, 'teaching card without examples');
   // R6
   const introduced = index.introduced.get(nodeId) || new Set();
   const known = new Set(numbersKnown(index, nodeId));
@@ -95,6 +113,8 @@ function checkExercise(ex, where, nodeId) {
     if (kind === 'letter') { if (!flags.has('letters')) err(where, 'letters not introduced yet'); return; }
     if (kind === 'conj') { if (!verbs.has(value)) err(where, 'verb not introduced yet: ' + value); return; }
     if (kind === 'phone' || kind === 'price') { if (!flags.has(kind)) err(where, kind + ' not introduced yet'); return; }
+    if (kind === 'time') { if (!flags.has('time')) err(where, 'clock time not introduced yet'); return; }
+    if (kind === 'date') { if (!flags.has('dates')) err(where, 'dates not introduced yet'); return; }
     err(where, 'unknown item id ' + id);
   });
   if (ex.type === 'keypad' && ex.groups && !flags.has('phone')) err(where, 'phone keypad before phone numbers');
@@ -184,6 +204,104 @@ COURSE.drills.forEach(d => {
   list.forEach((ex, i) => { stats.exercisesChecked += 1; checkExercise(ex, 'drill ' + d.id + ' #' + i, d.unlockAt); });
 });
 
+// ---- Phase 2: composer, challenges, Boss, concepts ----
+const p2 = { composed: 0, bosses: 0, minis: 0, fixes: FIXES.length, concepts: Object.keys(CONCEPTS).length, spacingNotes: 0, madnessMin: Infinity };
+function synthStore(nodeId, seed) {
+  const rng = makeRng(seed * 13 + 5);
+  const store = {};
+  const t0 = Date.UTC(2027, 0, 4);
+  [...(index.introduced.get(nodeId) || [])].forEach((id, i) => {
+    let rec = review(emptyRecord(t0), { correct: true, rtMs: 2500, fmt: 'see', now: t0 });
+    if (rng.next() < 0.3) rec = review(rec, { correct: false, rtMs: 4000, fmt: 'produce', now: t0 + 86400000 * 2, code: 'wrong-choice' });
+    store['item:' + id] = rec;
+  });
+  return store;
+}
+const lessonNodes = index.nodes.filter(n => n.kind === 'lesson' || n.kind === 'story');
+lessonNodes.forEach(node => {
+  for (let seed = 1; seed <= 8; seed += 1) {
+    [null, synthStore(node.id, seed)].forEach((store, si) => {
+      const where = node.id + ' composed seed ' + seed + (si ? ' (memory)' : ' (fresh)');
+      let list;
+      try { list = composeLesson(index, node.id, seed, { store, speaking: true, now: Date.UTC(2027, 0, 20) }); } catch (e) { err(where, 'composeLesson threw: ' + e.message); return; }
+      p2.composed += 1;
+      if (list.length < SESSION_MIN || list.length > SESSION_MAX) err(where, 'composed length ' + list.length);
+      const mix = mixOf(list);
+      const baseTypes = new Set(buildLesson(index, node.id, seed, { speaking: true }).map(e => e.type));
+      ['clock', 'calendar'].forEach(t => { if (baseTypes.has(t) && !list.some(e => e.type === t)) err(where, 'composer dropped every ' + t + ' question'); });
+      const core = mix.new + mix.mistake + mix.review;
+      if (mix.mistake > Math.max(2, Math.round(core * MISTAKE_CAP) + 1)) err(where, 'mistake share above cap: ' + JSON.stringify(mix));
+      if (!list.some(e => e.fmt === 'listen' || /listen/.test(e.type) || e.type === 'story-read')) err(where, 'no listening exercise');
+      if (!node.numbers) (node.items || []).forEach(id => { if (list.filter(e => (e.itemIds || []).includes(id)).length < 2) err(where, 'new item ' + id + ' seen fewer than 2 times'); });
+      list.forEach((ex, i) => {
+        stats.exercisesChecked += 1;
+        checkExercise(ex, where + ' #' + i + ' ' + ex.type, node.id);
+        const a = list[i - 1];
+        if (a && a.type === ex.type && ex.type !== 'story-q' && ex.fmt !== 'story') p2.spacingNotes += 1;
+        if (i >= 2 && [list[i - 2], a, ex].every(e => PRODUCTION.has(e.fmt))) p2.spacingNotes += 1;
+      });
+    });
+  }
+  teachableTags(index, node.id).forEach(tag => {
+    const list = miniLesson(index, tag, node.id, 3);
+    p2.minis += 1;
+    if (!list.length || list[0].type !== 'teach') err(node.id + ' mini ' + tag, 'mini-lesson must open with its card');
+    if (list.length < 3) err(node.id + ' mini ' + tag, 'mini-lesson has only ' + list.length + ' items');
+    list.forEach((ex, i) => { stats.exercisesChecked += 1; checkExercise(ex, node.id + ' mini ' + tag + ' #' + i + ' ' + ex.type, node.id); });
+  });
+});
+index.nodes.filter(n => n.kind === 'checkpoint').forEach(node => {
+  for (let seed = 1; seed <= 12; seed += 1) {
+    [null, synthStore(node.id, seed)].forEach((store, si) => {
+      const where = node.id + ' boss seed ' + seed + (si ? ' (memory)' : '');
+      const list = buildBoss(index, node.id, seed, { store, speaking: true });
+      p2.bosses += 1;
+      if (list.length < 18 || list.length > MODES.boss.size) err(where, 'boss length ' + list.length);
+      list.forEach((ex, i) => { stats.exercisesChecked += 1; checkExercise(ex, where + ' #' + i + ' ' + ex.type, node.id); });
+    });
+  }
+});
+// Concept cards and Corrige l'erreur sentences
+Object.entries(CONCEPTS).forEach(([tag, c]) => {
+  if (c.after && !index.byId.get(c.after)) err('concept ' + tag, 'after node missing: ' + c.after);
+  if (!c.title || !c.en || !c.guide) err('concept ' + tag, 'card missing title/en/guide');
+  if (c.after && !(c.examples || []).length) err('concept ' + tag, 'card without examples');
+  (c.practice || []).forEach((p, i) => { if (p.after && !index.byId.get(p.after)) err('concept ' + tag + ' practice ' + i, 'after node missing: ' + p.after); });
+});
+FIXES.forEach(f => {
+  const where = 'fix ' + f.id;
+  if (f.after && !index.byId.get(f.after)) err(where, 'after node missing: ' + f.after);
+  if (!(f.bad >= 0 && f.bad < f.tokens.length)) err(where, 'bad index out of range');
+  if (f.opts.map(normKeepAccents).includes(normKeepAccents(f.fix))) err(where, 'correction repeated among distractors');
+  if (fixSentence(f) === wrongSentence(f)) err(where, 'wrong sentence equals the fixed one');
+  if (!CONCEPTS[f.tag]) err(where, 'unknown tag ' + f.tag);
+  if (!f.en) err(where, 'missing English gloss');
+});
+SEED_21_2.forEach(id => { if (!index.items.has(id)) err('seed 21.2', 'unknown item ' + id); });
+// Challenge sets at their unlock points and at the end of the course
+const lastNode = index.nodes[index.nodes.length - 1].id;
+const unlocks = [MODES.madness.unlockAt, MODES.fix.unlockAt, index.course.units.find(u => u.id === MODES.combo.unlockUnit).nodes.slice(-1)[0].id, lastNode];
+unlocks.forEach(at => {
+  for (let seed = 1; seed <= 6; seed += 1) {
+    const pairs = madnessPairs(index, at, seed);
+    p2.madnessMin = Math.min(p2.madnessMin, pairs.length);
+    if (pairs.length < 10) err('madness at ' + at, 'only ' + pairs.length + ' pairs');
+    if (new Set(pairs.map(p => norm(p.left))).size !== pairs.length || new Set(pairs.map(p => norm(p.right))).size !== pairs.length) err('madness at ' + at, 'duplicate pair text');
+    const combo = comboSet(index, at, seed);
+    if (combo.length < 20) err('combo at ' + at, 'too short: ' + combo.length);
+    combo.forEach((ex, i) => { stats.exercisesChecked += 1; checkExercise(ex, 'combo at ' + at + ' #' + i + ' ' + ex.type, at); });
+    const blitz = blitzSet(index, at, synthStore(at, seed), seed);
+    blitz.forEach((ex, i) => { stats.exercisesChecked += 1; checkExercise(ex, 'blitz at ' + at + ' #' + i + ' ' + ex.type, at); });
+    if (at !== MODES.madness.unlockAt) {
+      const fixes = fixSet(index, at, seed);
+      if (fixes.length < 4) err('fix at ' + at, 'only ' + fixes.length + ' sentences');
+      fixes.forEach((ex, i) => { stats.exercisesChecked += 1; checkExercise(ex, 'fix at ' + at + ' #' + i, at); });
+    }
+  }
+});
+// Every exercise type maps to at least one concept tag where the content allows it
+const untagged = index.nodes.filter(n => n.kind === 'lesson').flatMap(n => buildLesson(index, n.id, 1)).filter(e => e.type !== 'speak' && e.type !== 'story-read' && !tagsOf(e, id => index.items.get(id)).length).length;
+
 // R3 static scan: no free-typing inputs in the course UI or the app's practice/exam UI
 const scanned = ['assets/course/engine.js', 'assets/app.js'];
 scanned.forEach(file => {
@@ -200,9 +318,11 @@ const counts = {
   replies: index.nodes.reduce((n, x) => n + (x.replies || []).length, 0),
   chooses: index.nodes.reduce((n, x) => n + (x.chooses || []).length, 0),
   storyLines: index.nodes.reduce((n, x) => n + (x.story ? x.story.lines.length : 0), 0),
-  exercisesChecked: stats.exercisesChecked
+  exercisesChecked: stats.exercisesChecked,
+  composedSessions: p2.composed, bossSessions: p2.bosses, miniLessons: p2.minis, concepts: p2.concepts, fixSentences: p2.fixes, madnessMinPairs: p2.madnessMin, untaggedLessonExercises: untagged
 };
-console.log('Course v4 counts: ' + JSON.stringify(counts));
+console.log('Spacing notes (soft rule, braid fallback): ' + p2.spacingNotes + ' over ' + p2.composed + ' composed sessions');
+console.log('Course v5 counts: ' + JSON.stringify(counts));
 console.log('Exercise types: ' + JSON.stringify(stats.typesSeen));
 const uniqWarn = Array.from(new Set(warnings));
 if (uniqWarn.length) console.log('Warnings (' + uniqWarn.length + '):\n  ' + uniqWarn.slice(0, 30).join('\n  '));
@@ -212,4 +332,5 @@ if (uniq.length) {
   process.exit(1);
 }
 console.log('validate-course: 0 errors');
+
 

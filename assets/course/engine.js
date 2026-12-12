@@ -1,15 +1,25 @@
 /** Le Petit Français — parcours v4: path screen, full-screen lesson runner, exercises, sprints, checkpoints. */
 import { COURSE } from './content.js';
 import { buildIndex, buildLesson, buildCheckpoint, buildDrill, variantOf } from './generator.js';
+import { composeLesson, mixOf } from './composer.js';
+import { MODES, madnessPairs, blitzSet, comboSet, fixSet, buildBoss, miniLesson, conceptPractice, teachableTags, reached } from './challenges.js';
+import { CONCEPTS, FIXES, SEED_21_2, tagsOf } from './concepts.js';
+import { recordAttempt, remediationTags, weakPoints, recentAccuracy, store as errStore, appendCapped, LOG_KEY, PATTERN_KEY, SESSION_KEY } from './errors.js';
+import { MONTHS, WEEKDAYS, daysInMonth, weekdayIndex } from './fr-time.js';
 import { norm, normKeepAccents, sameTokens, speechAccepted, makeRng } from './text.js';
-import { review as srsReview, storage as srsStorage, dueKeys, mastered } from './srs.js';
+import { review as srsReview, storage as srsStorage, dueKeys, mastered, mistakeQueue } from './srs.js';
 import { speakFrench, FRENCH_VOICE_HINT } from '../speech.js';
 
 export const index = buildIndex(COURSE);
 const PROGRESS_KEY = 'lpf-course-v4';
 const SETTINGS_KEY = 'lpf-course-settings';
 const NOTE_KEY = 'lpf-course-v4-note-seen';
-const srs = srsStorage('lpf-srs-v1');
+const srs = srsStorage('lpf-srs-v2');
+const patterns = errStore(PATTERN_KEY);
+const sessionsLog = errStore(SESSION_KEY);
+const SEED_KEY = 'lpf-seed-21-2';
+const BEST_KEY = 'lpf-best-v1';
+const MINI_SKIP_KEY = 'lpf-mini-skip';
 let hooks = {};
 let homeContainer = null;
 let voiceWarned = false;
@@ -115,11 +125,41 @@ function dueCount(p) {
   return Object.values(store).filter(r => r.due <= now).length;
 }
 
+/** Ali's own group-chat slips (guide §21.2) go into the mistake queue once, from day one. */
+export function seedOwnSlips() {
+  if (localStorage.getItem(SEED_KEY)) return;
+  const store = srs.load();
+  const now = Date.now();
+  SEED_21_2.forEach(id => { const key = 'item:' + id; if (index.items.has(id) && !store[key]) store[key] = { ...srsReview(undefined, { correct: false, fmt: 'see', now, code: '§21.2' }), seeded: '§21.2' }; });
+  FIXES.filter(f => f.src === '§21.2' && f.after).forEach(f => { const key = 'fix:' + f.id; if (!store[key]) store[key] = { ...srsReview(undefined, { correct: false, fmt: 'fix', now, code: '§21.2' }), seeded: '§21.2' }; });
+  srs.save(store);
+  localStorage.setItem(SEED_KEY, String(now));
+}
+
+function uptoNode(p) {
+  const done = index.nodes.filter(n => p.done[n.id]);
+  return done.length ? done[done.length - 1].id : index.nodes[0].id;
+}
+function unitComplete(p, unitId) { const u = COURSE.units.find(x => x.id === unitId); return Boolean(u) && u.nodes.filter(n => GATING.has(n.kind)).every(n => p.done[n.id]); }
+function queueSize(p) {
+  const upto = uptoNode(p);
+  return blitzSet(index, upto, srs.load(), 1, 50).reduce((set, ex) => set.add(ex.blitz), new Set()).size;
+}
+function bests() { return readJson(BEST_KEY, {}); }
+function saveBest(mode, score) { const b = bests(); const prev = b[mode] || 0; if (score > prev) { b[mode] = score; writeJson(BEST_KEY, b); } return Math.max(prev, score); }
+function miniOffer(p) {
+  const upto = uptoNode(p);
+  const skip = readJson(MINI_SKIP_KEY, {});
+  const ok = new Set(teachableTags(index, upto));
+  return remediationTags(patterns.load()).find(tag => ok.has(tag) && !skip[tag]) || null;
+}
+
 /* ---------------- home / path ---------------- */
 
 export function mountCourseHome(container, options = {}) {
   hooks = options;
   homeContainer = container;
+  try { seedOwnSlips(); } catch { /* storage unavailable */ }
   const existing = container.querySelector('#lpf-home');
   if (existing) existing.remove();
   const root = el('section', { id: 'lpf-home', class: 'lpf-home', 'aria-label': 'Parcours' });
@@ -151,7 +191,7 @@ function renderHome(root) {
     el('div', { class: 'lpf-hero-top' },
       el('div', null,
         el('span', { class: 'lpf-kicker', text: 'Votre parcours' }),
-        el('h2', { text: front ? front.title : 'Unités 1–4 terminées 🎉' }),
+        el('h2', { text: front ? front.title : 'Unités 1–' + COURSE.units.length + ' terminées 🎉' }),
         el('p', { class: 'lpf-muted', text: unit.emoji + ' ' + unit.title + ' · ' + up.done + '/' + up.total })),
       el('div', { class: 'lpf-facts' },
         streak !== null ? el('div', null, el('b', { text: String(streak) }), el('small', { text: '🔥 jours' })) : null,
@@ -163,6 +203,8 @@ function renderHome(root) {
     el('div', { class: 'lpf-settings' },
       toggle('Exercices oraux', s.speaking, (v) => { const n = settings(); n.speaking = v; saveSettings(n); }),
       toggle('Voix lente', s.slow, (v) => { const n = settings(); n.slow = v; saveSettings(n); }))));
+
+  renderExtras(root, p);
 
   COURSE.units.forEach((u, ui) => {
     const prog = unitProgress(p, u);
@@ -190,7 +232,38 @@ function renderHome(root) {
     unitEl.appendChild(list);
     root.appendChild(unitEl);
   });
-  root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Les unités suivantes (5–14) et la Suite A1–A2 arrivent dans les prochaines phases.' }));
+  root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Les unités suivantes (9–17, puis A2) arrivent dans les prochaines phases.' }));
+}
+
+function renderExtras(root, p) {
+  const mini = miniOffer(p);
+  if (mini) {
+    const c = CONCEPTS[mini];
+    root.appendChild(el('div', { class: 'lpf-mini-banner', id: 'lpf-mini-banner' },
+      el('div', null, el('span', { class: 'lpf-kicker', text: 'Mini-leçon · 5 min' }), el('b', { text: c.title }), el('small', { class: 'lpf-muted', text: 'Ce point revient souvent dans vos erreurs. Une fiche, puis quelques questions.' })),
+      el('div', { class: 'lpf-row' },
+        el('button', { class: 'lpf-btn primary small', type: 'button', id: 'lpf-mini', onClick: () => startMini(mini) }, 'Commencer'),
+        el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { const s = readJson(MINI_SKIP_KEY, {}); s[mini] = Date.now(); writeJson(MINI_SKIP_KEY, s); refreshHome(); } }, 'Plus tard'))));
+  }
+  const q = queueSize(p);
+  const b = bests();
+  const cards = [];
+  if (p.done[MODES.madness.unlockAt]) cards.push(['madness', '🧩', 'Match Madness', '90 s · record ' + (b.madness || 0)]);
+  if (unitComplete(p, MODES.combo.unlockUnit)) cards.push(['combo', '🔥', 'Combo Run', '3 vies · record ' + (b.combo || 0)]);
+  if (p.done[MODES.fix.unlockAt]) cards.push(['fix', '🔎', 'Corrige l’erreur', '8 phrases']);
+  cards.push(['blitz', '⚡', 'Mistake Blitz', q >= MODES.blitz.minQueue ? q + ' erreurs à revoir' : 'Dès 5 erreurs (' + q + ')']);
+  root.appendChild(el('section', { class: 'lpf-challenges', 'aria-label': 'Défis' },
+    el('span', { class: 'lpf-kicker', text: 'Défis' }),
+    el('div', { class: 'lpf-ch-grid' }, cards.map(([id, icon, title, sub]) => el('button', { class: 'lpf-ch', type: 'button', id: 'lpf-ch-' + id, disabled: id === 'blitz' && q < MODES.blitz.minQueue, onClick: () => startChallenge(id) },
+      el('span', { class: 'lpf-ch-icon', text: icon }), el('b', { text: title }), el('small', { text: sub }))))));
+  const weak = weakPoints(patterns.load()).filter(w => CONCEPTS[w.tag]).slice(0, 4);
+  if (weak.length) {
+    root.appendChild(el('section', { class: 'lpf-weak', id: 'lpf-weak' },
+      el('span', { class: 'lpf-kicker', text: 'Mes points faibles' }),
+      el('ul', null, weak.map(w => el('li', null,
+        el('span', null, el('b', { text: CONCEPTS[w.tag].title }), el('small', { class: 'lpf-muted', text: ' · ' + Math.round(100 * w.rate) + ' % d’erreurs · ' + CONCEPTS[w.tag].guide + (w.confusions.length ? ' · « ' + w.confusions[0].code + ' » ×' + w.confusions[0].n : '') })),
+        el('button', { class: 'lpf-btn small', type: 'button', onClick: () => startMini(w.tag) }, 'Fiche'))))));
+  }
 }
 
 function toggle(label, value, onChange) {
@@ -225,8 +298,30 @@ export function startNode(nodeId, opts = {}) {
     const domain = COURSE.drills.find(d => d.id === node.domain);
     return openSession({ node, mode: 'drill', title: node.title, exercises: prioritise(buildDrill(index, domain.id, nodeId, seed, 80)), seconds: 60 });
   }
-  if (node.kind === 'checkpoint') return openSession({ node, mode: 'checkpoint', title: node.title, exercises: buildCheckpoint(index, nodeId, seed, { speaking: s.speaking }) });
-  return openSession({ node, mode: 'lesson', title: node.title, exercises: buildLesson(index, nodeId, seed, { speaking: s.speaking }) });
+  if (node.kind === 'checkpoint') return openSession({ node, mode: 'checkpoint', title: node.title, exercises: buildBoss(index, nodeId, seed, { speaking: s.speaking, store: srs.load() }), hearts: MODES.boss.hearts });
+  const recentAcc = recentAccuracy(sessionsLog.load());
+  const exercises = composeLesson(index, nodeId, seed, { speaking: s.speaking, store: srs.load(), recentAcc });
+  return openSession({ node, mode: 'lesson', title: node.title, exercises, mix: mixOf(exercises) });
+}
+
+export function startChallenge(kind, opts = {}) {
+  const p = loadProgress();
+  const upto = opts.upto || uptoNode(p);
+  const seed = opts.seed ?? (Date.now() ^ Math.floor(Math.random() * 1e9));
+  const node = { id: 'challenge:' + kind, kind: 'challenge', title: MODES[kind].title };
+  if (kind === 'madness') return openSession({ node, mode: 'madness', title: node.title, exercises: [{ type: 'madness', fmt: 'match', itemIds: [], uid: 'madness#0', prompt: { label: 'Associez vite les paires' }, pairs: madnessPairs(index, upto, seed) }], seconds: MODES.madness.seconds });
+  if (kind === 'blitz') { const list = blitzSet(index, upto, srs.load(), seed); if (!list.length) return toast('Pas d’erreurs à revoir. Bravo !'); return openSession({ node, mode: 'blitz', title: node.title, exercises: list, perItem: MODES.blitz.perItem }); }
+  if (kind === 'combo') return openSession({ node, mode: 'combo', title: node.title, exercises: comboSet(index, upto, seed), hearts: MODES.combo.hearts });
+  if (kind === 'fix') { const list = fixSet(index, upto, seed); if (!list.length) return; return openSession({ node, mode: 'fix', title: node.title, exercises: list }); }
+}
+
+export function startMini(tag, opts = {}) {
+  const p = loadProgress();
+  const upto = opts.upto || uptoNode(p);
+  const seed = opts.seed ?? Date.now();
+  const c = CONCEPTS[tag];
+  if (!c) return;
+  return openSession({ node: { id: 'mini:' + tag, kind: 'mini', title: 'Mini-leçon : ' + c.title, tag }, mode: 'mini', title: 'Mini-leçon', exercises: miniLesson(index, tag, upto, seed) });
 }
 
 function prioritise(list) {
@@ -258,12 +353,17 @@ function openSession(cfg) {
   const s = {
     ...cfg, queue: cfg.exercises.slice(), pos: 0, answered: 0, correct: 0, wrong: 0, skipped: 0,
     missed: new Set(), started: Date.now(), shownAt: Date.now(), rng: makeRng(Date.now()), ended: false,
-    deadline: cfg.seconds ? Date.now() + cfg.seconds * 1000 : null, timer: null
+    deadline: cfg.seconds ? Date.now() + cfg.seconds * 1000 : null, timer: null,
+    sid: 's' + Date.now().toString(36), hearts: cfg.hearts || 0, combo: 0, score: 0, tagMiss: {}, cardShown: false, wrongTags: {}
   };
+  s.hearts0 = s.hearts;
   session = s;
   document.documentElement.classList.add('lpf-open');
   const bar = el('div', { class: 'lpf-fill' });
   const counter = el('span', { class: 'lpf-counter' });
+  const heartsEl = el('span', { class: 'lpf-hearts', id: 'lpf-hearts', 'aria-label': 'Vies', hidden: !cfg.hearts });
+  const comboEl = el('span', { class: 'lpf-combo', id: 'lpf-combo', hidden: cfg.mode !== 'combo' && cfg.mode !== 'madness' });
+  const itemBar = el('div', { class: 'lpf-itembar', hidden: !cfg.perItem }, el('div', { class: 'lpf-itemfill' }));
   const stage = el('main', { class: 'lpf-stage' });
   const check = el('button', { class: 'lpf-btn primary lpf-check', type: 'button', disabled: true, onClick: () => doCheck() }, 'Vérifier');
   const foot = el('footer', { class: 'lpf-foot' }, check);
@@ -272,10 +372,11 @@ function openSession(cfg) {
     el('header', { class: 'lpf-top' },
       el('button', { class: 'lpf-close', type: 'button', 'aria-label': 'Quitter', onClick: () => { closeSession(); } }, '✕'),
       el('div', { class: 'lpf-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100' }, bar),
-      counter),
-    stage, foot, sheet);
+      heartsEl, comboEl, counter),
+    itemBar, stage, foot, sheet);
   document.body.appendChild(overlay);
-  Object.assign(s, { overlay, bar, counter, stage, check, sheet, foot });
+  Object.assign(s, { overlay, bar, counter, stage, check, sheet, foot, heartsEl, comboEl, itemBar });
+  paintStatus();
   if (s.deadline) {
     s.timer = setInterval(() => {
       const left = Math.max(0, s.deadline - Date.now());
@@ -287,9 +388,17 @@ function openSession(cfg) {
   showExercise();
 }
 
+function paintStatus() {
+  const s = session;
+  if (!s) return;
+  if (s.hearts || s.heartsEl && !s.heartsEl.hidden) s.heartsEl.textContent = '❤️'.repeat(Math.max(0, s.hearts)) + '🤍'.repeat(Math.max(0, (s.hearts0 ?? s.hearts) - s.hearts));
+  if (s.comboEl && !s.comboEl.hidden) s.comboEl.textContent = s.mode === 'combo' ? '×' + s.combo + ' · ' + s.score : s.score + ' pts';
+}
+
 export function closeSession(silent) {
   if (!session) return;
   if (session.timer) clearInterval(session.timer);
+  if (session.itemTimer) clearInterval(session.itemTimer);
   if (session.autoTimer) clearInterval(session.autoTimer);
   session.overlay?.remove();
   session = null;
@@ -310,8 +419,17 @@ function updateBar() {
 function showExercise() {
   const s = session;
   updateBar();
-  if (s.pos >= s.queue.length || s.timeUp) { finishSession(); return; }
+  if (s.pos >= s.queue.length || s.timeUp || (s.hearts0 && s.hearts <= 0)) { finishSession(); return; }
   const ex = s.queue[s.pos];
+  if (s.itemTimer) { clearInterval(s.itemTimer); s.itemTimer = null; }
+  if (s.perItem) {
+    const t0 = Date.now(); const fill = s.itemBar.firstChild;
+    s.itemTimer = setInterval(() => {
+      const left = Math.max(0, s.perItem * 1000 - (Date.now() - t0));
+      fill.style.width = (100 * left / (s.perItem * 1000)) + '%';
+      if (left <= 0 && session === s && s.sheet.hidden) { clearInterval(s.itemTimer); s.itemTimer = null; s.getResult = () => ({ correct: false, timeout: true, given: '⏱' }); doCheck(); }
+    }, 100);
+  }
   if (localStorage.getItem('lpf-test') === '1') window.__lpfCurrent = ex;
   s.getResult = null;
   s.check.disabled = true;
@@ -342,6 +460,7 @@ function doCheck() {
   const ex = s.queue[s.pos];
   const result = s.getResult();
   const rt = Date.now() - s.shownAt;
+  if (s.itemTimer) { clearInterval(s.itemTimer); s.itemTimer = null; }
   s.check.hidden = true;
   if (result.neutral) { s.answered += 1; s.pos += 1; showExercise(); return; }
   if (result.skipped) {
@@ -351,7 +470,12 @@ function doCheck() {
   }
   s.answered += 1;
   if (result.correct) s.correct += 1; else { s.wrong += 1; s.missed.add(ex.uid); }
-  recordMemory(ex, result.correct, rt);
+  const code = !result.correct && result.given ? norm(result.given) + ' → ' + norm(ex.fix || ex.answerFr || '') : '';
+  recordMemory(ex, result.correct, rt, code);
+  noteTags(ex, result.correct, code);
+  if (s.hearts0 && !result.correct) { s.hearts -= 1; }
+  if (result.correct) { s.combo += 1; s.score += s.mode === 'combo' ? s.combo : 1; } else s.combo = 0;
+  paintStatus();
   if (!result.correct && s.mode === 'lesson' && !ex.noRequeue) {
     const v = variantOf(ex, index, ex.nodeId, s.rng);
     v.uid = ex.uid + 'r' + s.pos;
@@ -363,11 +487,32 @@ function doCheck() {
   showFeedback(ex, result);
 }
 
-function recordMemory(ex, correct, rt) {
+function recordMemory(ex, correct, rt, code = '') {
   const store = srs.load();
-  const keys = ex.drillKey ? [ex.drillKey] : (ex.itemIds || []).map(id => 'item:' + id);
-  keys.forEach(key => { store[key] = srsReview(store[key], { correct, rtMs: rt, fmt: ex.fmt }); });
+  const keys = ex.drillKey ? [ex.drillKey] : (ex.itemIds || []).filter(id => index.items.has(id)).map(id => 'item:' + id);
+  keys.forEach(key => { store[key] = srsReview(store[key], { correct, rtMs: rt, fmt: ex.fmt, code }); });
   if (keys.length) srs.save(store);
+}
+
+/** Concept tags: pattern log, error log, and the in-lesson trigger (same tag missed twice → card + 2 targeted items). */
+function noteTags(ex, ok, code) {
+  const s = session;
+  const tags = tagsOf(ex, id => index.items.get(id));
+  if (!tags.length) return;
+  const pats = patterns.load();
+  recordAttempt(pats, { tags, ok, sid: s.sid, code });
+  patterns.save(pats);
+  if (ok) return;
+  appendCapped(LOG_KEY, { t: Date.now(), tags, ids: ex.itemIds || [], type: ex.type, code, sid: s.sid }, 500);
+  tags.forEach(tag => { s.wrongTags[tag] = (s.wrongTags[tag] || 0) + 1; });
+  if (s.mode !== 'lesson' || s.cardShown) return;
+  const tag = tags.find(t => s.wrongTags[t] >= 2 && CONCEPTS[t] && reached(index, CONCEPTS[t].after, ex.nodeId));
+  if (!tag) return;
+  const extra = conceptPractice(index, tag, ex.nodeId, Date.now(), 2).slice(0, 2);
+  const card = { type: 'teach', fmt: 'teach', itemIds: [], tags: [tag], prompt: { label: CONCEPTS[tag].title }, card: { tag, ...CONCEPTS[tag] }, answerFr: CONCEPTS[tag].examples[0]?.fr || '' };
+  const items = [card, ...extra].map((x, i) => ({ ...x, uid: ex.uid + 'card' + i, nodeId: ex.nodeId, noRequeue: true }));
+  s.queue.splice(s.pos + 1, 0, ...items);
+  s.cardShown = tag;
 }
 
 const PRAISE = ['Bravo !', 'Excellent !', 'Parfait !', 'Super !', 'Très bien !'];
@@ -389,7 +534,7 @@ function showFeedback(ex, result) {
     el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-next', onClick: () => { sheet.hidden = true; showExercise(); } }, 'Continuer')].filter(Boolean));
   sheet.hidden = false;
   if (answer && !result.skipped && (!ok || !['listen-pick', 'listen-build', 'keypad', 'minimal', 'reply-listen'].includes(ex.type))) say(answer);
-  if (s.mode === 'drill' && ok) setTimeout(() => { if (session === s && !sheet.hidden) { sheet.hidden = true; showExercise(); } }, 650);
+  if (['drill', 'blitz', 'combo'].includes(s.mode) && ok) setTimeout(() => { if (session === s && !sheet.hidden) { sheet.hidden = true; showExercise(); } }, 650);
 }
 
 function finishSession() {
@@ -404,7 +549,7 @@ function finishSession() {
   const xp = s.correct * 2 + (s.mode === 'lesson' ? 10 : s.mode === 'checkpoint' ? 20 : 5);
   let passed = true;
   if (s.mode === 'checkpoint') {
-    passed = accuracy >= 80;
+    passed = accuracy >= MODES.boss.pass && (!s.hearts0 || s.hearts > 0) && s.pos >= s.queue.length;
     if (passed) {
       const unit = COURSE.units.find(u => u.id === s.node.unitId);
       unit.nodes.forEach(n => { if (GATING.has(n.kind) && !p.done[n.id]) p.done[n.id] = { at: Date.now(), viaCheckpoint: true }; });
@@ -412,30 +557,41 @@ function finishSession() {
   } else if (s.mode === 'lesson') {
     p.done[s.node.id] = { at: Date.now(), accuracy };
     p.lessonsFinished += 1;
-  } else if (s.node.id !== 'daily') {
+  } else if (s.mode === 'drill' && s.node.id !== 'daily') {
     const prev = p.drills[s.node.id];
     p.drills[s.node.id] = { at: Date.now(), best: Math.max(prev?.best || 0, s.correct) };
   }
-  if (passed) p.xp += xp;
+  const scored = s.mode === 'madness' || s.mode === 'combo';
+  const best = scored ? saveBest(s.mode, s.score) : 0;
+  if (passed) p.xp += scored ? Math.round(s.score / 2) + 5 : xp;
   saveProgress(p);
+  try { const log = sessionsLog.load(); log.push({ t: Date.now(), mode: s.mode, node: s.node.id, acc: accuracy, n: graded, score: s.score, mix: s.mix || null }); sessionsLog.save(log.slice(-60)); } catch { /* ignore */ }
+  let cleared = 0;
+  if (s.mode === 'blitz') { const st = srs.load(); cleared = new Set(s.queue.map(x => x.blitz).filter(k => k && st[k] && st[k].state !== 'relearning')).size; }
+  if (s.mode === 'mini') { const pats = patterns.load(); if (pats[s.node.tag]) { pats[s.node.tag].cardAt = Date.now(); patterns.save(pats); } const sk = readJson(MINI_SKIP_KEY, {}); sk[s.node.tag] = Date.now(); writeJson(MINI_SKIP_KEY, sk); }
   hooks.onActivity?.('course');
-  const next = passed && s.mode !== 'drill' ? nextGatingAfter(p, s.node.id) : null;
+  const next = passed && (s.mode === 'lesson' || s.mode === 'checkpoint') ? nextGatingAfter(p, s.node.id) : null;
   s.check.hidden = true;
   s.sheet.hidden = true;
   s.bar.style.width = '100%';
   const minutes = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   const countdown = el('p', { class: 'lpf-countdown', id: 'lpf-countdown' });
-  const titleText = s.mode === 'checkpoint' ? (passed ? 'Checkpoint réussi ! 🏁' : 'Pas encore — on reprend ?') : s.mode === 'drill' ? 'Sprint terminé ⚡' : 'Leçon terminée ! 🎉';
+  const titleText = s.mode === 'checkpoint' ? (passed ? 'Checkpoint réussi ! 🏁' : (s.hearts0 && s.hearts <= 0 ? 'Plus de vies — on reprend ?' : 'Pas encore — on reprend ?'))
+    : s.mode === 'drill' ? 'Sprint terminé ⚡' : s.mode === 'madness' ? 'Temps écoulé ! 🧩' : s.mode === 'combo' ? 'Combo Run terminé 🔥' : s.mode === 'blitz' ? 'Blitz terminé ⚡' : s.mode === 'fix' ? 'Bien corrigé ! 🔎' : s.mode === 'mini' ? 'Mini-leçon terminée ✨' : 'Leçon terminée ! 🎉';
   const stats = el('div', { class: 'lpf-stats' },
     el('div', null, el('b', { text: accuracy + '%' }), el('small', { text: 'précision' })),
-    el('div', null, el('b', { text: s.mode === 'drill' ? String(s.correct) : minutes }), el('small', { text: s.mode === 'drill' ? 'bonnes réponses' : 'temps' })),
+    el('div', null, el('b', { id: scored ? 'lpf-score' : null, text: scored ? String(s.score) : s.mode === 'blitz' ? String(cleared) : s.mode === 'drill' ? String(s.correct) : minutes }), el('small', { text: scored ? 'score · record ' + best : s.mode === 'blitz' ? 'sorties de la file' : s.mode === 'drill' ? 'bonnes réponses' : 'temps' })),
     el('div', null, el('b', { text: passed ? '+' + xp : '0' }), el('small', { text: 'XP' })));
   const buttons = el('div', { class: 'lpf-done-actions' });
+  let slipped = Object.entries(s.wrongTags).filter(([t]) => CONCEPTS[t] && reached(index, CONCEPTS[t].after, s.node.id)).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  if (s.mode === 'checkpoint' && !slipped.length) { const unitIds = new Set((COURSE.units.find(u => u.id === s.node.unitId)?.nodes || []).map(n => n.id)); slipped = Object.entries(CONCEPTS).filter(([, c]) => c.after && unitIds.has(c.after)).slice(0, 3).map(([t]) => [t, 0]); }
   s.stage.replaceChildren(el('div', { class: 'lpf-done', id: 'lpf-done' },
     el('div', { class: 'lpf-done-emoji', text: passed ? '🥐' : '🌱' }),
     el('h2', { text: titleText }),
     s.mode === 'checkpoint' && !passed ? el('p', { class: 'lpf-muted', text: 'Il faut 80 %. Vous avez ' + accuracy + ' %. Les leçons de l’unité sont toujours là.' }) : null,
-    s.mode === 'lesson' && s.node.items?.length ? el('p', { class: 'lpf-muted', text: s.node.items.length + ' nouvelles expressions dans votre mémoire.' }) : null,
+    s.mode === 'lesson' && s.node.items?.length ? el('p', { class: 'lpf-muted', text: s.node.items.length + ' nouvelles expressions dans votre mémoire.' + (s.mix ? ' Révision : ' + s.mix.mistake + ' erreurs, ' + s.mix.review + ' anciens mots.' : '') }) : null,
+    s.mode === 'checkpoint' && !passed && slipped.length ? el('div', { class: 'lpf-slipped', id: 'lpf-slipped' }, el('p', { class: 'lpf-muted', text: 'Les points qui ont glissé :' }),
+      ...slipped.map(([t]) => el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { closeSession(true); startMini(t); } }, '📘 ' + CONCEPTS[t].title))) : null,
     stats, countdown, buttons));
   s.foot.hidden = true;
   const goHome = () => closeSession();
@@ -454,6 +610,7 @@ function finishSession() {
   } else {
     buttons.append(el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-back', onClick: goHome }, 'Retour au parcours'));
   }
+  if (s.mode === 'lesson' && queueSize(p) >= MODES.blitz.minQueue) buttons.append(el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-offer-blitz', onClick: () => { clearInterval(s.autoTimer); closeSession(true); startChallenge('blitz'); } }, '⚡ Mistake Blitz'));
 }
 
 /* ---------------- exercise renderers ---------------- */
@@ -496,6 +653,11 @@ function renderExercise(card, ex, ctx) {
     case 'keypad': return renderKeypad(card, ex, ctx);
     case 'speak': return renderSpeak(card, ex, ctx);
     case 'story-read': return renderStory(card, ex, ctx);
+    case 'teach': return renderTeach(card, ex, ctx);
+    case 'fix': return renderFix(card, ex, ctx);
+    case 'clock': return renderClock(card, ex, ctx);
+    case 'calendar': return renderCalendar(card, ex, ctx);
+    case 'madness': return renderMadness(card, ex, ctx);
     default: return renderChoices(card, ex, ctx);
   }
 }
@@ -630,7 +792,7 @@ function renderKeypad(card, ex, ctx) {
   let value = '';
   const display = el('div', { class: 'lpf-display', 'aria-live': 'polite' });
   const paint = () => {
-    const shown = ex.groups ? (value.match(/.{1,2}/g) || []).join(' ') : value;
+    const shown = ex.groups ? (value.match(/.{1,2}/g) || []).join(' ') : ex.time && value.length >= 3 ? value.slice(0, -2) + ' h ' + value.slice(-2) : value;
     display.textContent = (shown || '…') + (ex.prompt.unit ? ' ' + ex.prompt.unit : '');
     ctx.ready(value ? () => {
       const want = ex.answerDigits;
@@ -721,6 +883,136 @@ function renderStory(card, ex, ctx) {
   showLine();
 }
 
+function renderTeach(card, ex, ctx) {
+  ctx.hideCheck();
+  const c = ex.card;
+  card.classList.add('lpf-teach');
+  card.append(
+    el('p', { class: 'lpf-teach-en', text: c.en }),
+    c.rule ? el('p', { class: 'lpf-teach-rule', lang: 'fr', text: c.rule }) : null,
+    c.rows?.length ? el('div', { class: 'lpf-teach-rows' }, c.rows.map(([bad, good]) => el('div', { class: 'lpf-teach-row' }, el('s', { class: 'bad', lang: 'fr', text: '✗ ' + bad }), el('b', { class: 'good', lang: 'fr', text: '✓ ' + good })))) : null,
+    el('div', { class: 'lpf-teach-ex' }, (c.examples || []).map(x => el('div', { class: 'lpf-teach-line' }, el('span', { lang: 'fr', text: x.fr }), speakerButton(x.fr), el('small', { class: 'lpf-muted', text: x.en })))),
+    el('p', { class: 'lpf-muted lpf-small', text: 'Dans votre guide : ' + c.guide }),
+    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-teach-ok', onClick: () => ctx.finish({ neutral: true }) }, 'Compris ▸'));
+  if (c.examples?.[0]) setTimeout(() => say(c.examples[0].fr), 300);
+}
+
+function renderFix(card, ex, ctx) {
+  let tok = null; let chip = null;
+  const line = el('div', { class: 'lpf-fix-line', lang: 'fr' });
+  const chips = el('div', { class: 'lpf-chips lpf-fix-chips', hidden: true });
+  const ready = () => ctx.ready(tok !== null && chip !== null ? () => ({ correct: tok === ex.bad && chip === ex.fix, given: ex.tokens[tok] + ' → ' + chip }) : null);
+  ex.tokens.forEach((t, i) => {
+    const b = el('button', { class: 'lpf-fix-tok', type: 'button', 'data-tok': String(i), text: t });
+    b.addEventListener('click', () => { line.querySelectorAll('.lpf-fix-tok').forEach(x => x.classList.remove('picked')); b.classList.add('picked'); tok = i; chips.hidden = false; ready(); });
+    line.appendChild(b);
+  });
+  if (ex.end) line.appendChild(el('span', { class: 'lpf-fix-end', text: ex.end.trim() }));
+  ex.choices.forEach(cText => {
+    const b = el('button', { class: 'lpf-chip', type: 'button', 'data-fix': cText, text: cText });
+    b.addEventListener('click', () => { chips.querySelectorAll('.lpf-chip').forEach(x => x.classList.remove('picked')); b.classList.add('picked'); chip = cText; ready(); });
+    chips.appendChild(b);
+  });
+  card.append(el('p', { class: 'lpf-muted lpf-small', text: '1. Touchez le mot faux. 2. Choisissez la correction.' }), line, chips);
+}
+
+function clockFace(h, m) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '-100 -100 200 200'); svg.setAttribute('class', 'lpf-clock-face'); svg.setAttribute('aria-hidden', 'true');
+  const add = (tag, attrs) => { const n = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v))); svg.appendChild(n); return n; };
+  add('circle', { r: 95, class: 'rim' });
+  for (let k = 1; k <= 12; k += 1) { const a = k * Math.PI / 6; const t = add('text', { x: 78 * Math.sin(a), y: -78 * Math.cos(a) + 6, 'text-anchor': 'middle', class: 'num' }); t.textContent = String(k); }
+  const hand = (len, angle, cls) => add('line', { x1: 0, y1: 0, x2: len * Math.sin(angle), y2: -len * Math.cos(angle), class: cls });
+  if (h !== null) hand(48, ((h % 12) + (m || 0) / 60) * Math.PI / 6, 'hour');
+  if (m !== null) hand(70, m * Math.PI / 30, 'min');
+  add('circle', { r: 5, class: 'pin' });
+  return svg;
+}
+
+function renderClock(card, ex, ctx) {
+  let h = null; let m = null;
+  const faceBox = el('div', { class: 'lpf-clock' });
+  const paint = () => { faceBox.replaceChildren(clockFace(h, m)); ctx.ready(h !== null && m !== null ? () => ({ correct: h === ex.answerH && m === ex.answerM, given: h + ':' + String(m).padStart(2, '0') }) : null); };
+  const hours = el('div', { class: 'lpf-clock-row hours' }, el('small', { class: 'lpf-muted', text: 'Heure' }));
+  const mins = el('div', { class: 'lpf-clock-row mins' }, el('small', { class: 'lpf-muted', text: 'Minutes' }));
+  for (let k = 1; k <= 12; k += 1) hours.appendChild(el('button', { class: 'lpf-chip', type: 'button', 'data-h': String(k), text: String(k), onClick: (ev) => { hours.querySelectorAll('.lpf-chip').forEach(x => x.classList.remove('picked')); ev.currentTarget.classList.add('picked'); h = k; paint(); } }));
+  for (let k = 0; k < 60; k += 5) mins.appendChild(el('button', { class: 'lpf-chip', type: 'button', 'data-m': String(k), text: ':' + String(k).padStart(2, '0'), onClick: (ev) => { mins.querySelectorAll('.lpf-chip').forEach(x => x.classList.remove('picked')); ev.currentTarget.classList.add('picked'); m = k; paint(); } }));
+  card.append(faceBox, hours, mins);
+  paint();
+}
+
+function renderCalendar(card, ex, ctx) {
+  let day = null;
+  const grid = el('div', { class: 'lpf-cal-grid' });
+  ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach(d => grid.appendChild(el('span', { class: 'lpf-cal-wd', text: d })));
+  const offset = weekdayIndex(ex.year, ex.month, 1);
+  for (let k = 0; k < offset; k += 1) grid.appendChild(el('span'));
+  for (let d = 1; d <= daysInMonth(ex.year, ex.month); d += 1) {
+    grid.appendChild(el('button', { class: 'lpf-cal-day', type: 'button', 'data-day': String(d), text: String(d), onClick: (ev) => {
+      grid.querySelectorAll('.lpf-cal-day').forEach(x => x.classList.remove('picked')); ev.currentTarget.classList.add('picked'); day = d;
+      ctx.ready(() => ({ correct: day === ex.answerDay, given: String(day) }));
+    } }));
+  }
+  card.append(el('div', { class: 'lpf-cal' }, el('div', { class: 'lpf-cal-head', lang: 'fr', text: MONTHS[ex.month] + ' ' + ex.year }), grid));
+}
+
+/** Match Madness: 5 pairs on the board; each match refills its slots; a mismatch costs 2 seconds. */
+function renderMadness(card, ex, ctx) {
+  ctx.hideCheck();
+  const s = session;
+  const pool = ex.pairs.slice();
+  const rng = makeRng(Date.now());
+  const board = el('div', { class: 'lpf-match lpf-madness' });
+  const colL = el('div', { class: 'lpf-col' }); const colR = el('div', { class: 'lpf-col' });
+  board.append(colL, colR);
+  let selL = null; let selR = null; let streak = 0;
+  const live = [];
+  const mult = () => (streak >= 10 ? 3 : streak >= 5 ? 2 : 1);
+  const fill = (slotL, slotR) => {
+    const p = pool.shift();
+    if (!p) { slotL.hidden = true; slotR.hidden = true; if (!live.some(x => x)) { s.timeUp = true; finishSession(); } return null; }
+    slotL.dataset.pair = p.id; slotL.textContent = p.left; slotL.hidden = false; slotL.classList.remove('matched', 'picked', 'wrong');
+    slotR.dataset.pair = p.id; slotR.textContent = p.right; slotR.hidden = false; slotR.classList.remove('matched', 'picked', 'wrong');
+    slotL._p = p; slotR._p = p;
+    return p;
+  };
+  const slotsL = []; const slotsR = [];
+  for (let k = 0; k < 5; k += 1) {
+    const bl = el('button', { class: 'lpf-option', type: 'button', lang: 'fr' });
+    const br = el('button', { class: 'lpf-option', type: 'button' });
+    slotsL.push(bl); slotsR.push(br);
+  }
+  rng.shuffle(slotsL.map((_, k) => k)).forEach(k => colL.appendChild(slotsL[k]));
+  rng.shuffle(slotsR.map((_, k) => k)).forEach(k => colR.appendChild(slotsR[k]));
+  const order = rng.shuffle([0, 1, 2, 3, 4]);
+  for (let k = 0; k < 5; k += 1) live[k] = fill(slotsL[k], slotsR[order[k]]) ? true : false;
+  const tryPair = () => {
+    if (!selL || !selR) return;
+    const a = selL; const b = selR; selL = null; selR = null;
+    if (a._p.id === b._p.id) {
+      streak += 1; s.correct += 1; s.answered += 1; s.score += mult(); paintStatus();
+      const item = index.items.get(a._p.id);
+      if (item) recordMemory({ itemIds: [item.id], fmt: 'match' }, true, 0);
+      a.classList.add('matched'); b.classList.add('matched');
+      setTimeout(() => {
+        const k = slotsL.indexOf(a); const freeR = b;
+        const p = fill(a, freeR);
+        live[k] = Boolean(p);
+        if (!live.some(x => x) && !s.ended) { s.timeUp = true; finishSession(); }
+      }, 180);
+    } else {
+      streak = 0; s.wrong += 1; s.answered += 1;
+      if (s.deadline) s.deadline -= MODES.madness.penalty * 1000;
+      [a, b].forEach(x => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong', 'picked'), 350); });
+    }
+  };
+  slotsL.forEach(b => b.addEventListener('click', () => { if (b.hidden || b.classList.contains('matched')) return; slotsL.forEach(x => x.classList.remove('picked')); b.classList.add('picked'); selL = b; say(b._p.audio); tryPair(); }));
+  slotsR.forEach(b => b.addEventListener('click', () => { if (b.hidden || b.classList.contains('matched')) return; slotsR.forEach(x => x.classList.remove('picked')); b.classList.add('picked'); selR = b; tryPair(); }));
+  card.append(el('p', { class: 'lpf-muted lpf-small', text: '×2 après 5 paires d’affilée, ×3 après 10. Une erreur coûte 2 s.' }), board);
+}
+
 /* test hook */
-if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, loadProgress, nodeState, frontierNode };
+if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, startChallenge, startMini, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load() };
+
 

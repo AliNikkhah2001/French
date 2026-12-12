@@ -89,3 +89,124 @@ test('drills and checkpoints', () => {
     assert.ok(list.length >= 12 && list.length <= 20, node.id);
   });
 });
+
+// ---- Phase 2 ----
+import { timeInformal, timeOfficial, dateToFrench, daysInMonth, weekdayIndex } from '../assets/course/fr-time.js';
+import { migrateStore, mistakeQueue, emptyRecord, storage } from '../assets/course/srs.js';
+import { evaluate, recordAttempt } from '../assets/course/errors.js';
+import { composeLesson, mixOf, braid, mixFor, STAGES } from '../assets/course/composer.js';
+import { tagsOf, FIXES, fixSentence, wrongSentence, SEED_21_2 } from '../assets/course/concepts.js';
+import { exClock, exCalendar, exTimeKeypad, CAL_YEAR } from '../assets/course/generator.js';
+import { buildBoss, fixSet, madnessPairs, MODES } from '../assets/course/challenges.js';
+
+test('fr-time: informal and official clock French, dates', () => {
+  assert.equal(timeInformal(7, 45), 'huit heures moins le quart');
+  assert.equal(timeInformal(12, 30), 'midi et demi');
+  assert.equal(timeInformal(0, 45), 'une heure moins le quart');
+  assert.equal(timeInformal(23, 45), 'minuit moins le quart');
+  assert.equal(timeInformal(9, 15), 'neuf heures et quart');
+  assert.equal(timeInformal(1, 0), 'une heure');
+  assert.equal(timeOfficial(21, 0), 'vingt et une heures');
+  assert.equal(timeOfficial(20, 45), 'vingt heures quarante-cinq');
+  assert.ok(dateToFrench(1, 4).includes('premier'));
+  assert.equal(daysInMonth(2027, 1), 28);
+  assert.equal(weekdayIndex(2027, 0, 4), 0, '4 January 2027 is a Monday');
+});
+
+test('SRS v2: migration from v1 keeps boxes and derives states', () => {
+  const now = Date.UTC(2027, 0, 10);
+  const v2 = migrateStore({ 'item:a': { box: 3, due: now, seen: 4, correct: 4, rts: [900], days: ['x'] }, 'item:b': { box: 1, due: now, seen: 3, correct: 1 }, 'item:c': { box: 2, due: now, seen: 2, correct: 2 } }, now);
+  assert.equal(v2['item:a'].box, 3);
+  assert.equal(v2['item:a'].state, 'review');
+  assert.equal(v2['item:b'].state, 'relearning');
+  assert.equal(v2['item:b'].lapses, 2);
+  assert.equal(v2['item:c'].state, 'learning');
+  assert.deepEqual(mistakeQueue(v2), ['item:b']);
+  assert.equal(typeof storage('lpf-srs-v2').load, 'function');
+});
+
+test('SRS v2: leaving the mistake queue needs 2 different days and one production answer', () => {
+  const d0 = Date.UTC(2027, 0, 4, 10);
+  let r = review(emptyRecord(d0), { correct: true, fmt: 'see', now: d0 });
+  r = review(r, { correct: false, fmt: 'listen', now: d0 + 1000, code: 'wrong-choice' });
+  assert.equal(r.state, 'relearning');
+  assert.deepEqual(r.lastErr, ['wrong-choice']);
+  r = review(r, { correct: true, fmt: 'see', now: d0 + 2000 });
+  r = review(r, { correct: true, fmt: 'see', now: d0 + 3000 });
+  assert.equal(r.state, 'relearning', 'same day does not count twice');
+  r = review(r, { correct: true, fmt: 'see', now: d0 + 86400000 });
+  assert.equal(r.state, 'relearning', 'two days but no production yet');
+  r = review(r, { correct: true, fmt: 'produce', now: d0 + 2 * 86400000 });
+  assert.notEqual(r.state, 'relearning');
+});
+
+test('patterns: watch → remediate → fixed', () => {
+  const day = k => Date.UTC(2027, 0, 4 + k, 12);
+  const pats = {};
+  [false, true, false].forEach(ok => recordAttempt(pats, { tags: ['etre-avoir'], ok, sid: 's1', now: day(0), code: 'wrong-choice' }));
+  assert.equal(pats['etre-avoir'].state, 'watch');
+  [false, true, false].forEach(ok => recordAttempt(pats, { tags: ['etre-avoir'], ok, sid: 's2', now: day(1) }));
+  assert.equal(pats['etre-avoir'].state, 'remediate');
+  for (let k = 0; k < 8; k += 1) recordAttempt(pats, { tags: ['etre-avoir'], ok: true, sid: 's' + (3 + k), now: day(2 + (k % 2)) });
+  assert.equal(pats['etre-avoir'].state, 'fixed');
+  assert.equal(evaluate({ att: [] }), 'ok');
+});
+
+test('composer: mix stages, adaptive nudge, caps and spacing', () => {
+  assert.deepEqual(mixFor(STAGES[1], [60, 65]), { new: 0.4, mistakes: 0.2, review: 0.4 });
+  const up = mixFor(STAGES[1], [95, 96]);
+  assert.ok(Math.abs(up.new - 0.6) < 1e-9 && Math.abs(up.review - 0.2) < 1e-9);
+  const index = buildIndex(COURSE);
+  const node = 'u3.l2';
+  const store = {};
+  const t0 = Date.UTC(2027, 0, 4);
+  [...index.introduced.get(node)].forEach((id, i) => {
+    let r = review(emptyRecord(t0), { correct: true, fmt: 'see', now: t0 });
+    if (i % 3 === 0) r = review(r, { correct: false, fmt: 'produce', now: t0 + 1000 });
+    store['item:' + id] = r;
+  });
+  const list = composeLesson(index, node, 4, { store, now: t0 + 5 * 86400000 });
+  const mix = mixOf(list);
+  assert.ok(list.length >= 12 && list.length <= 20, 'length ' + list.length);
+  assert.ok(mix.mistake >= 2, 'mistakes present: ' + JSON.stringify(mix));
+  assert.ok(mix.mistake <= Math.round((mix.new + mix.mistake + mix.review) * 0.25) + 1, 'cap: ' + JSON.stringify(mix));
+  assert.ok(mix.review >= 2, 'review present');
+  assert.equal(list[0].pool, 'review', 'warm-up first');
+  const fresh = composeLesson(index, 'u1.l1', 1, { store: null });
+  assert.ok(fresh.length >= 12 && fresh.length <= 20);
+  const b = braid({ n: [{ type: 'a', itemIds: ['x'] }, { type: 'a', itemIds: ['y'] }], w: [{ type: 'b', itemIds: ['z'] }], c: [{ type: 'c', itemIds: ['q'] }] }, makeRng(1));
+  assert.equal(b.length, 4);
+  for (let i = 1; i < b.length; i += 1) assert.notEqual(b[i].type, b[i - 1].type);
+});
+
+test('concept tags, Corrige l’erreur sentences and the §21.2 seeds', () => {
+  const index = buildIndex(COURSE);
+  const look = id => index.items.get(id);
+  assert.ok(tagsOf({ type: 'keypad', itemIds: ['num:75'] }, look).includes('num-70-99'));
+  assert.ok(FIXES.length >= 20);
+  FIXES.forEach(f => assert.notEqual(fixSentence(f), wrongSentence(f), f.id));
+  SEED_21_2.forEach(id => assert.ok(index.items.has(id), id));
+  const fixes = fixSet(index, 'u4.l7', 2);
+  assert.ok(fixes.length >= 4 && fixes.every(e => e.choices.includes(e.fix)));
+});
+
+test('clock, keypad time and calendar makers', () => {
+  const c = exClock(19, 45, makeRng(1));
+  assert.equal(c.answerH, 7); assert.equal(c.answerM, 45);
+  assert.ok(c.prompt.audio.includes('huit heures moins le quart'));
+  assert.equal(exTimeKeypad(20, 5).answerDigits, '2005');
+  const cal = exCalendar(14, 6, makeRng(1));
+  assert.equal(cal.year, CAL_YEAR); assert.equal(cal.month, 6); assert.equal(cal.answerDay, 14);
+  assert.ok(/quatorze juillet/.test(cal.prompt.audio));
+});
+
+test('challenges: Boss length and hearts, Match Madness pairs', () => {
+  const index = buildIndex(COURSE);
+  index.nodes.filter(n => n.kind === 'checkpoint').forEach(node => {
+    const list = buildBoss(index, node.id, 5, { store: null });
+    assert.ok(list.length >= 18 && list.length <= MODES.boss.size, node.id + ' ' + list.length);
+  });
+  assert.equal(MODES.boss.hearts, 3); assert.equal(MODES.combo.hearts, 3);
+  assert.ok(madnessPairs(index, 'u1.l3', 1).length >= 10);
+  assert.equal(COURSE.units.length, 8);
+});

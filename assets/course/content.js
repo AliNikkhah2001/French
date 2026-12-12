@@ -5,6 +5,8 @@
  * Édito appears only as chapter references in the unit guide.
  */
 
+import { items58, units58, drills58 } from './content-5-8.js';
+
 const items = [];
 function I(unit, id, fr, en, extra = {}) {
   items.push({ unit, id, fr, en, kind: extra.kind || 'phrase', ...extra });
@@ -975,5 +977,5 @@ const drills = [
   ] }
 ];
 
-export const COURSE = { version: 4, items, units: [unit1, unit2, unit3, unit4], drills, speakers: SPEAKERS };
+export const COURSE = { version: 5, items: [...items, ...items58], units: [unit1, unit2, unit3, unit4, ...units58], drills: [...drills, ...drills58], speakers: SPEAKERS };
 
