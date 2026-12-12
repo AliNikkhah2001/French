@@ -2,6 +2,7 @@ import { escapeHtml, inlineMarkdown, parseLesson } from './content-parser.js';
 import { dateFromKey, localDateKey, normalizeFrench } from './analytics-utils.js';
 import { FRENCH_VOICE_HINT, frenchVoices, speakFrench } from './speech.js';
 import { dueMistakes, lessonCompleted, lessonUnlocked, recordMistake, recordMistakeSuccess } from './progress-rules.js';
+import { mountCourseHome } from './course/engine.js';
 import * as pdfjsLib from './vendor/pdfjs/pdf.mjs';
 
 const ACTIVITY_KEY = 'atelier-activity-v1';
@@ -568,6 +569,17 @@ function renderPathLibrary() {
 }
 
 function renderHome() {
+  renderHomeBase();
+  try {
+    mountCourseHome($('home-view'), {
+      onActivity: recordActivity,
+      onMistake: (m) => saveMistakes(recordMistake(loadMistakes(), { slug: 'parcours', prompt: m.prompt, answer: m.answer, at: Date.now() })),
+      streak: () => streakStats(getActivity()).current
+    });
+  } catch (error) { console.error('Parcours indisponible', error); }
+}
+
+function renderHomeBase() {
   const activity = getActivity();
   const streak = streakStats(activity);
   const today = activityCount(activity[localDateKey()]);
@@ -1477,10 +1489,10 @@ const ANSWERED_KEY = 'atelier-practice-ledger-v1';
 const HISTORY_KEY = 'atelier-practice-history-v1';
 
 const PRACTICE_DIFFICULTY = {
-  easy: ['mc', 'matching', 'typing'],
-  medium: ['mc', 'matching', 'typing', 'synonym', 'fill'],
-  hard: ['mc', 'matching', 'typing', 'synonym', 'fill', 'order', 'grammar', 'spoken'],
-  all: ['mc', 'matching', 'typing', 'synonym', 'fill', 'order', 'grammar', 'spoken']
+  easy: ['mc', 'matching'],
+  medium: ['mc', 'matching', 'order'],
+  hard: ['mc', 'matching', 'order'],
+  all: ['mc', 'matching', 'order']
 };
 let practiceRound = 0;
 let practiceAnswers = [];
@@ -1497,13 +1509,8 @@ function savePracticeStats(stats) {
 const PRACTICE_MODES = [
   { id: 'mixed', label: 'Mixed', emoji: '🎲', blurb: 'A bit of everything, auto‑picked.' },
   { id: 'matching', label: 'Matching', emoji: '🔗', blurb: 'Match French ↔ English pairs.' },
-  { id: 'synonym', label: 'Synonyms', emoji: '🔁', blurb: 'Pick the closest meaning.' },
-  { id: 'fill', label: 'Fill the blank', emoji: '✍️', blurb: 'Complete the sentence in French.' },
   { id: 'order', label: 'Word order', emoji: '🔀', blurb: 'Rebuild the sentence.' },
-  { id: 'grammar', label: 'Grammar', emoji: '🧩', blurb: 'Choose the correct form.' },
-  { id: 'spoken', label: 'Listen & write', emoji: '🎧', blurb: 'Hear it, then write it.' },
-  { id: 'mc', label: 'Choice', emoji: '☑️', blurb: 'Classic multiple choice.' },
-  { id: 'typing', label: 'Type it', emoji: '⌨️', blurb: 'Type the translation.' }
+  { id: 'mc', label: 'Choice', emoji: '☑️', blurb: 'Classic multiple choice.' }
 ];
 
 function practicePool() {
@@ -1528,6 +1535,16 @@ function practicePool() {
   return unmasteredPool(words);
 }
 
+const SPEAKER_PREFIX = /^\s*[A-ZÀ-Ý][\p{L}'’-]{0,20}(?:\s[A-ZÀ-Ý][\p{L}'’-]{0,20})?\s?:\s+/u;
+function cleanPracticeLine(text) {
+  return String(text || '').replace(/<[^>]+>/g, '').replace(SPEAKER_PREFIX, '').replace(/[«»“”]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/** Word tiles for a sentence: no speaker labels, no punctuation-only tiles, edge punctuation removed. */
+function sentenceTokens(text) {
+  return cleanPracticeLine(text).split(/\s+/).map(t => t.replace(/^[(\[]+|[)\].,!?;:…]+$/g, '')).filter(t => /[\p{L}\p{N}]/u.test(t));
+}
+
 function practiceLines() {
   if (practiceSource === 'bank' && state.vocab?.levels?.[practiceLevel]) {
     return state.vocab.levels[practiceLevel]
@@ -1537,27 +1554,10 @@ function practiceLines() {
   }
   if (state.lesson?.transcript?.length) {
     return state.lesson.transcript
-      .map(line => (line.french || '').replace(/<[^>]+>/g, '').trim().replace(/[«»“”]/g, ''))
+      .map(line => cleanPracticeLine(line.french))
       .filter(Boolean);
   }
   return [];
-}
-
-function grammarQuestions() {
-  if (state.lesson?.grammar?.length) {
-    return state.lesson.grammar.map((item, index) => ({
-      title: item.title,
-      answer: item.title,
-      lesson: state.selected?.title || 'This lesson'
-    }));
-  }
-  const entities = state.analytics?.entities?.grammar || [];
-  return entities.map(item => ({
-    title: item.title,
-    lesson: item.lesson,
-    answer: item.title,
-    example: item.lesson
-  }));
 }
 
 function synonymsFor(word, pool) {
@@ -1582,40 +1582,11 @@ function buildPracticeQuestions(mode) {
     questions.push({ type: 'mc', mode: 'mc', question: `What does “${word.french}” mean?`, options: shuffle([{ text: word.english, correct: true }, ...options.map(d => ({ text: d.english, correct: false }))]), answer: word.english, points: 10 });
   };
 
-  const addTypingF = (word) => {
-    questions.push({ type: 'typing', mode: 'typing', question: `Type the French for “${word.english}”:`, answer: word.french, hint: word.type, points: 12 });
-  };
-
-  const addSynonym = (word) => {
-    const alternatives = [...distractorEnglish(word, pool).map(d => d.english)];
-    const choices = shuffle([...alternatives, word.english]);
-    questions.push({ type: 'mc', mode: 'synonym', question: `Which word is a close match for “${word.french}”?`, options: choices.map(text => ({ text, correct: normalize(text) === normalize(word.english) })), answer: word.english, points: 12 });
-  };
-
-  const addFill = (word) => {
-    const sentence = lines.find(l => l.includes(word.french)) || lines[0];
-    if (!sentence) return;
-    const blanked = sentence.replace(word.french, '______');
-    questions.push({ type: 'fill', mode: 'fill', question: `Complete: “${blanked}”`, answer: word.french, hint: word.english, points: 15 });
-  };
-
   const addOrder = () => {
-    const line = shuffle(lines).find(l => l.split(/\s+/).length >= 4 && l.split(/\s+/).length <= 8);
-    if (!line) return;
-    questions.push({ type: 'order', mode: 'order', question: 'Arrange these words into a French sentence:', answer: line.split(/\s+/).slice(0, 8).join(' '), points: 15 });
+    const tokens = shuffle(lines).map(sentenceTokens).find(t => t.length >= 3 && t.length <= 8);
+    if (!tokens) return;
+    questions.push({ type: 'order', mode: 'order', question: 'Arrange these words into a French sentence:', answer: tokens.join(' '), tokens, points: 15 });
   };
-
-  const addGrammar = () => {
-    const grammar = grammarQuestions();
-    if (!grammar.length) return;
-    const item = shuffle(grammar)[0];
-    questions.push({ type: 'grammar', mode: 'grammar', question: `Grammar: what is the concept from “${item.lesson}”?`, answer: item.title, hint: item.lesson, points: 15 });
-  };
-
-  const addSpoken = (word) => {
-    questions.push({ type: 'spoken', mode: 'spoken', question: 'Listen, then write what you hear:', audio: word.french, answer: word.french, hint: word.english, points: 20 });
-  };
-
   const addMatchingBatch = (words, pairs = 4) => {
     const batch = shuffle(words.slice()).slice(0, pairs);
     if (batch.length < 2) return;
@@ -1625,17 +1596,9 @@ function buildPracticeQuestions(mode) {
   const modes = mode === 'mixed' ? PRACTICE_DIFFICULTY[practiceDifficulty] || PRACTICE_DIFFICULTY.all : [mode];
 
   const sample = shuffle(pool).slice(0, practiceLength + 2);
-  sample.forEach(word => {
-    const m = shuffle(modes)[0];
-    if (m === 'mc') addMc(word);
-    else if (m === 'typing') addTypingF(word);
-    else if (m === 'synonym') addSynonym(word);
-    else if (m === 'fill') addFill(word);
-    else if (m === 'spoken') addSpoken(word);
-    else if (m === 'grammar') addGrammar();
-  });
+  sample.forEach(word => { if (modes.includes('mc')) addMc(word); });
 
-  if (modes.includes('order')) addOrder();
+  if (modes.includes('order')) { addOrder(); addOrder(); }
   if (modes.includes('matching')) addMatchingBatch(sample);
   const finalQuestions = shuffle(questions.filter(q => q.answer || q.pairs)).slice(0, practiceLength);
   if (practiceSource === 'bank') finalQuestions.forEach(q => { q.level = practiceLevel; });
@@ -1697,7 +1660,7 @@ function renderPracticeHero(stats, todayRounds) {
       ${[['all','Tous'],['easy','Débutant'],['medium','Intermédiaire'],['hard','Avancé']].map(([id, label]) => `<button class="word-filter ${practiceDifficulty === id ? 'active' : ''}" type="button" data-difficulty="${id}">${label}</button>`).join('')}
       <span class="kicker" style="margin-right:10px;margin-left:14px">Length</span>
       ${[5, 10, 15].map(n => `<button class="word-filter ${practiceLength === n ? 'active' : ''}" type="button" data-length="${n}">${n} Q</button>`).join('')}
-      <span class="practice-source-hint">Difficulty selects which question types appear — Débutant keeps it simple, Avancé adds word order, grammar and listen-and-write.</span>
+      <span class="practice-source-hint">Difficulty selects which question types appear — Débutant: choices and matching; Intermédiaire and Avancé add word order. Every answer is a tap, never typing.</span>
     </div>
     <div class="practice-modes" role="tablist" aria-label="Practice formats">${PRACTICE_MODES.map(mode => `<button class="practice-mode ${mode.id === practiceMode ? 'active' : ''}" type="button" data-mode="${mode.id}" role="tab" aria-selected="${mode.id === practiceMode}"><span class="practice-mode-emoji">${mode.emoji}</span><div><b>${mode.label}</b><small>${mode.blurb}</small></div></button>`).join('')}</div>
     <div class="practice-stage" id="practice-stage"></div>`;
@@ -1840,12 +1803,6 @@ function renderPracticeQuestion() {
   let body = '';
   if (question.type === 'mc') {
     body = `<div class="quiz-form">${question.options.map((option, index) => `<label class="answer-label"><input type="radio" name="practicemc" value="${index}"><span>${inlineMarkdown(option.text)}</span></label>`).join('')}</div>`;
-  } else if (question.type === 'typing' || question.type === 'fill') {
-    body = `<label class="answer-label fill"><span>✍ ${question.type === 'fill' ? 'Complete the sentence:' : 'Type your answer:'}</span><input class="fill-input" type="text" autocomplete="off" spellcheck="false" aria-label="Your answer"></label>`;
-  } else if (question.type === 'spoken') {
-    body = `<div class="spoken-wrap"><button class="button paper" id="practice-speak" type="button">🔊 Hear it again</button><label class="answer-label fill"><span>✍ Write what you heard:</span><input class="fill-input" type="text" autocomplete="off" spellcheck="false" aria-label="Your answer"></label></div>`;
-  } else if (question.type === 'grammar') {
-    body = `<label class="answer-label fill"><span>🧩 Type the grammar concept:</span><input class="fill-input" type="text" autocomplete="off" spellcheck="false" aria-label="Your answer"></label>`;
   } else if (question.type === 'order') {
     body = `<div class="order-area"><div class="order-src" id="practice-src"></div><ol class="order-target" id="practice-target"></ol></div>`;
   } else if (question.type === 'matching') {
@@ -1865,7 +1822,7 @@ function renderPracticeQuestion() {
       <span class="quiz-score">${practiceIndex + 1} / ${count}</span>
     </div>`;
   if (question.type === 'order') {
-    const expected = question.answer.split(/\s+/).slice(0, 8);
+    const expected = (question.tokens || sentenceTokens(question.answer)).slice(0, 8);
     const source = shuffle(expected);
     const src = $('practice-src');
     const target = $('practice-target');
@@ -1883,26 +1840,6 @@ function renderPracticeQuestion() {
     });
   } else if (question.type === 'matching') {
     renderMatching($('practice-matching'), question);
-  } else if (question.type === 'spoken') {
-    const speakBtn = $('practice-speak');
-    if (speakBtn) speakBtn.addEventListener('click', () => speak(question.audio, speakBtn));
-    const repeat = document.createElement('button');
-    repeat.type = 'button';
-    repeat.className = 'button paper';
-    repeat.textContent = '🎤 Répéter';
-    repeat.addEventListener('click', () => {
-      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!Rec) { showToast('Pas de reconnaissance vocale. Écrivez ce que vous entendez.', 'error'); return; }
-      const rec = new Rec();
-      rec.lang = 'fr-FR';
-      rec.onresult = event => {
-        const input = document.querySelector('#practice-stage input');
-        if (input) input.value = event.results[0][0].transcript;
-      };
-      rec.onerror = () => showToast('Micro indisponible. Écrivez la phrase.', 'error');
-      rec.start();
-    });
-    speakBtn?.parentElement?.appendChild(repeat);
   }
   $('practice-check').addEventListener('click', checkPractice);
   $('practice-skip').addEventListener('click', () => { practiceAnswers.push({ q: practiceIndex, correct: null }); advancePractice(); });
@@ -1982,13 +1919,9 @@ function gradeAnswerValue(question, element) {
     return element.dataset.done === '1';
   }
   if (question.type === 'order') {
-    const words = [...element.querySelectorAll('.order-target .order-chip')].map(node => node.textContent.trim()).join(' ');
-    return normalize(words) === normalize(question.answer);
-  }
-  if (question.type === 'spoken' || question.type === 'fill' || question.type === 'grammar' || question.type === 'typing') {
-    const value = element.querySelector('.fill-input')?.value || '';
-    if (question.type === 'grammar') return answerKey(value) === answerKey(question.answer);
-    return answerKey(value) === answerKey(question.answer);
+    const words = [...element.querySelectorAll('.order-target .order-chip')].map(node => answerKey(node.textContent.trim()));
+    const expected = (question.tokens || sentenceTokens(question.answer)).slice(0, 8).map(answerKey);
+    return words.join(' ') === expected.join(' ');
   }
   return false;
 }
@@ -2108,7 +2041,7 @@ function capturePracticeAnswer(question) {
   if (question.type === 'matching') {
     return field.querySelector('.matching-status')?.classList.contains('ok') ? '✓ matched' : '(no match)';
   }
-  const value = field.querySelector('.fill-input, .write-input')?.value;
+  const value = field.querySelector('input:checked')?.dataset?.text;
   return value && value.trim() ? value.trim() : '(no answer)';
 }
 
@@ -2588,17 +2521,36 @@ function renderExam() {
   }
 }
 
+function stripExercisePrefix(text) {
+  return String(text || '').replace(/^\s*(?:\*\*)?\s*Exercice\s+[^:]{1,24}:\s*(?:\*\*)?\s*/i, '');
+}
+
+function isFreeAnswer(question) {
+  return question.type === 'write' && /exemple|libre|personnelle/i.test(question.explanation || '');
+}
+
+/** Tap-to-answer choices for former typing questions: the answer plus up to three answers from the same exam. */
+function examChoices(question, index) {
+  const own = String(question.answer || '').split('|')[0].trim();
+  const others = (state.lesson?.exam || []).filter((q, i) => i !== index && q.type !== 'mc' && q.type !== 'order')
+    .map(q => String(q.answer || '').split('|')[0].trim()).filter(a => a && answerKey(a) !== answerKey(own));
+  const unique = [];
+  others.forEach(a => { if (!unique.some(u => answerKey(u) === answerKey(a))) unique.push(a); });
+  return shuffle([own, ...shuffle(unique).slice(0, 3)].filter(Boolean));
+}
+
 function quizField(question, index) {
-  const legend = `${index + 1}. ${inlineMarkdown(question.question || '')}`;
+  const legend = (index + 1) + '. ' + inlineMarkdown(stripExercisePrefix(question.question || ''));
   let body = '';
   if (question.type === 'mc') {
     body = question.options.map(option => `<label class="answer-label"><input type="radio" name="question-${index}" value="${option.key}"><span><b>${option.key}.</b> ${inlineMarkdown(option.text || '')}</span></label>`).join('');
-  } else if (question.type === 'fill') {
-    body = `<label class="answer-label fill"><span>✍ Type your answer:</span><input class="fill-input" type="text" autocomplete="off" spellcheck="false" aria-label="Your answer"></label>`;
   } else if (question.type === 'order') {
     body = `<div class="order-area"><div class="order-src" aria-label="Word bank"></div><ol class="order-target" aria-label="Your word order"></ol></div>`;
+  } else if (isFreeAnswer(question)) {
+    const model = String(question.answer || '').split('|')[0].trim();
+    body = '<div class="answer-label write"><span>Répondez à voix haute ou sur papier, puis comparez avec ce modèle :</span> <b>' + inlineMarkdown(model) + '</b></div><label class="answer-label"><input type="radio" name="question-' + index + '" value="self" data-text="' + escapeHtml(model) + '"><span>✓ J’ai répondu</span></label>';
   } else {
-    body = `<label class="answer-label write"><span>✍ Écrivez votre réponse:</span><textarea class="write-input" rows="2" aria-label="Your answer"></textarea></label>`;
+    body = examChoices(question, index).map(text => '<label class="answer-label"><input type="radio" name="question-' + index + '" value="choice" data-text="' + escapeHtml(text) + '"><span>' + inlineMarkdown(text) + '</span></label>').join('');
   }
   return `<fieldset class="quiz-question" data-question="${index}" data-qtype="${question.type}" data-answer="${escapeHtml(question.answer || '')}"><legend>${legend}</legend>${body}<p class="question-feedback" hidden></p></fieldset>`;
 }
@@ -2608,7 +2560,7 @@ function mountOrder(index) {
   if (!field) return;
   const source = field.querySelector('.order-src');
   const target = field.querySelector('.order-target');
-  const expected = (field.dataset.answer || '').trim().split(/\s+/).filter(Boolean);
+  const expected = sentenceTokens((field.dataset.answer || '').split('|')[0]).slice(0, 12);
   const sourceWords = shuffle(expected.slice());
   sourceWords.forEach(word => {
     const chip = document.createElement('button');
@@ -2660,17 +2612,13 @@ function gradeAnswer(question, element) {
     return selected === String(question.answer || '').split('|')[0].trim().toUpperCase();
   }
   if (question.type === 'order') {
-    const words = [...element.querySelectorAll('.order-target .order-chip')].map(node => node.textContent.trim()).join(' ');
-    return answerAlternatives(question.answer).includes(answerKey(words));
+    const words = [...element.querySelectorAll('.order-target .order-chip')].map(node => answerKey(node.textContent.trim())).join(' ');
+    return String(question.answer || '').split('|').some(alt => sentenceTokens(alt).map(answerKey).join(' ') === words);
   }
-  const value = element.querySelector('.fill-input, .write-input')?.value || '';
-  const alts = answerAlternatives(question.answer);
-  if (!alts.length) return false;
-  if (alts.includes(answerKey(value))) return true;
-  if (question.type === 'write' && /exemple|libre|personnelle/i.test(question.explanation || '')) {
-    return value.trim().split(/\s+/).filter(Boolean).length >= 4;
-  }
-  return false;
+  const picked = element.querySelector('input:checked');
+  if (!picked) return false;
+  if (picked.value === 'self') return true;
+  return answerAlternatives(question.answer).includes(answerKey(picked.dataset.text || ''));
 }
 
 function checkQuiz() {
@@ -2684,13 +2632,13 @@ function checkQuiz() {
     const feedback = element.querySelector('.question-feedback'); feedback.hidden = false;
     const primary = String(correct || '').split('|')[0].trim();
     const shownAnswer = question.type === 'mc' ? escapeHtml(primary.toUpperCase()) : `<b>${inlineMarkdown(primary)}</b>`;
-    const typed = element.querySelector('.fill-input, .write-input')?.value?.trim() || '';
+    const typed = element.querySelector('input:checked')?.dataset?.text?.trim() || '';
     const picked = element.querySelector('input:checked');
     let attempt = '';
     if (!isCorrect) {
       if (question.type === 'mc') attempt = picked ? '' : ' You left this blank.';
       else if (!typed) attempt = ' You left this blank.';
-      else attempt = ` You wrote <b>${inlineMarkdown(typed)}</b>.`;
+      else attempt = ` You chose <b>${inlineMarkdown(typed)}</b>.`;
       saveMistakes(recordMistake(loadMistakes(), {
         slug: state.selected?.slug || '',
         prompt: question.question || '',
@@ -3918,8 +3866,9 @@ function showMistakes() {
       <p>${inlineMarkdown(item.prompt || '')}</p>
       <button class="speak-button" type="button" data-speak="${escapeHtml(item.answer || '')}">🔊</button>
       <button class="speak-button" type="button" data-speak-slow="${escapeHtml(item.answer || '')}">🐢</button>
-      <input class="fill-input" type="text" aria-label="Votre réponse" autocomplete="off">
-      <button class="button blue small" type="button" data-retry-mistake>Vérifier</button>
+      <button class="button paper small" type="button" data-reveal-mistake>Voir la réponse</button>
+      <p class="mistake-answer" hidden><b>${escapeHtml(item.answer || '')}</b></p>
+      <div class="mistake-grade" hidden><button class="button blue small" type="button" data-mistake-ok>Je savais ✓</button> <button class="button paper small" type="button" data-mistake-no>Pas encore</button></div>
       <p class="question-feedback" hidden></p>
     </article>`).join('') || '<p>Aucune erreur en attente. Une réponse fausse revient ici jusqu’à deux réussites.</p>';
   $('home-view').innerHTML = `<article class="credits-page"><span class="kicker">Révision</span><h2>Mes erreurs</h2>${cards}<p><a href="#view=home">← Retour</a></p></article>`;
@@ -3928,18 +3877,25 @@ function showMistakes() {
     localStorage.setItem('atelier-speech-slow', '1');
     speak(button.dataset.speakSlow, button);
   }));
-  $('home-view').querySelectorAll('[data-retry-mistake]').forEach(button => button.addEventListener('click', () => {
+  $('home-view').querySelectorAll('[data-reveal-mistake]').forEach(button => button.addEventListener('click', () => {
+    const card = button.closest('.mistake-card');
+    card.querySelector('.mistake-answer').hidden = false;
+    card.querySelector('.mistake-grade').hidden = false;
+    button.hidden = true;
+    const answer = card.querySelector('[data-speak]')?.dataset.speak;
+    if (answer) speak(answer, button);
+  }));
+  $('home-view').querySelectorAll('[data-mistake-ok], [data-mistake-no]').forEach(button => button.addEventListener('click', () => {
     const card = button.closest('.mistake-card');
     const key = card.dataset.key;
     const store = loadMistakes();
     const item = store[key];
-    const value = card.querySelector('input').value;
+    const ok = button.hasAttribute('data-mistake-ok');
+    if (item) saveMistakes(ok ? recordMistakeSuccess(store, key) : recordMistake(store, { ...item }));
     const feedback = card.querySelector('.question-feedback');
     feedback.hidden = false;
-    const ok = answerKey(value) === answerKey(item?.answer || '');
-    feedback.textContent = ok ? '✓ Correct.' : `Pas encore. Réponse : ${item?.answer || ''}`;
-    saveMistakes(ok ? recordMistakeSuccess(store, key) : recordMistake(store, { ...item, prompt: item.prompt, slug: item.slug, answer: item.answer }));
-    if (ok && dueMistakes(loadMistakes()).every(row => `${row.slug}:${row.prompt}` !== key || row.mastered)) showMistakes();
+    feedback.textContent = ok ? '✓ Bien joué.' : 'D’accord, elle reviendra bientôt.';
+    card.querySelector('.mistake-grade').hidden = true;
   }));
 }
 
