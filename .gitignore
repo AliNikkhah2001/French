@@ -3,3 +3,6 @@ serve.log
 serve-*.log
 .DS_Store
 Thumbs.db
+node_modules/
+.v4-logs/
+shots/

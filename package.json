@@ -10,9 +10,15 @@
     "build": "node scripts/generate-cahier-lessons.mjs && python3 scripts/build-v3-lessons.py && node scripts/build-content.mjs",
     "build:full": "node scripts/generate-cahier-lessons.mjs && python3 scripts/build-v3-lessons.py && node scripts/build-content.mjs",
     "dev": "node scripts/serve.mjs",
+    "validate:course": "node scripts/validate-course.mjs",
+    "test:course": "node --test scripts/test-course.mjs",
+    "e2e": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-course.mjs",
     "test": "node scripts/generate-cahier-lessons.mjs && python3 scripts/build-v3-lessons.py && node scripts/build-content.mjs --check"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
   }
 }

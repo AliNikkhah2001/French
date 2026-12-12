@@ -26,6 +26,12 @@ jobs:
       - name: Test unlock, mistakes, and French voice selection
         run: node scripts/test-progress.mjs
 
+      - name: Test the v4 course engine (numbers, verbs, SRS, generator)
+        run: node --test scripts/test-course.mjs
+
+      - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
+        run: node scripts/validate-course.mjs
+
       - name: Build lesson manifest and static site
         run: node scripts/build-content.mjs
         env:
