@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Assembles assets/data/listen.json from the build caches (Tatoeba sets + LibriVox sets) and adds the LibriVox questions
+(tap-only: which line did you hear, gap with a word bank, put the lines in order). Run after build_listen.py / build_librivox.py."""
+import json, os, re, random
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+rnd = random.Random(11)
+tat = json.load(open(os.path.join(ROOT, '.v4-logs/cache/tatoeba/listen_tatoeba.json')))
+lvp = os.path.join(ROOT, '.v4-logs/cache/listen_librivox.json')
+lv = json.load(open(lvp)) if os.path.exists(lvp) else []
+for s in lv:
+    other = [l for o in lv if o is not s for g in o['segments'] for l in g['lines']]
+    owords = sorted({w for l in other for w in re.findall(r"[A-Za-zÀ-ÿœ]{5,}", l)})
+    for k, g in enumerate(s['segments']):
+        lines = g.pop('lines'); qs = []; sid = g['id']
+        tgt = rnd.choice(lines); ds = rnd.sample(other, 2)
+        opts = [tgt] + ds; rnd.shuffle(opts)
+        qs.append(dict(id=sid + '-q1', type='heard', tier=1, stem='Quel vers avez-vous entendu ?', hint='Which line is in the recording?', options=opts, answer=opts.index(tgt), evidence=tgt, why='On entend : « ' + tgt + ' »'))
+        line = max(lines, key=len); words = re.findall(r"[A-Za-zÀ-ÿœ]{4,}", line); w = max(words, key=len)
+        chips = [x for x in rnd.sample(owords, 6) if x.lower() != w.lower()][:3] + [w]; rnd.shuffle(chips)
+        qs.append(dict(id=sid + '-q2', type='gap', tier=2, stem='Complétez le vers entendu.', hint='Tap the word you heard.', text=re.sub(r'\b' + re.escape(w) + r'\b', '___', line, count=1), chips=chips, answer=w, why='On entend : « ' + line + ' »'))
+        if len(lines) >= 3:
+            qs.append(dict(id=sid + '-q3', type='order', tier=3, stem='Dans quel ordre avez-vous entendu ces vers ?', hint='Tap the lines in the order you heard them.', pieces=lines[:4], why=' / '.join(lines[:4])))
+        else:
+            l2 = min(lines, key=len); ws = re.findall(r"[A-Za-zÀ-ÿœ]{4,}", l2); w2 = ws[0] if ws else w
+            ch2 = [x for x in rnd.sample(owords, 6) if x.lower() != w2.lower()][:3] + [w2]; rnd.shuffle(ch2)
+            qs.append(dict(id=sid + '-q3', type='gap', tier=3, stem='Complétez l’autre vers.', hint='Tap the word you heard.', text=re.sub(r'\b' + re.escape(w2) + r'\b', '___', l2, count=1), chips=ch2, answer=w2, why='On entend : « ' + l2 + ' »'))
+        g['qs'] = qs
+sources = [
+  dict(name='Tatoeba', licence='phrases CC BY 2.0 FR · audio : licence propre à chaque enregistrement (seuls CC BY, CC BY-SA et CC0 sont utilisés ; ici CC BY-SA 4.0)', url='https://tatoeba.org/fr/terms_of_use', urlLabel='tatoeba.org — conditions', note='Traductions anglaises : phrases liées de Tatoeba (CC BY 2.0 FR).'),
+  dict(name='LibriVox', licence='Domaine public (enregistrements et textes)', url='https://librivox.org/pages/public-domain/', urlLabel='librivox.org — domaine public', note='Fables de La Fontaine, livre 01, lues par Ezwa ; texte : Wikisource.')]
+data = dict(version=1, note='Écouter: human recordings only. Built by scripts/v7/build_listen.py, build_librivox.py and assemble_listen.py.', sources=sources, sets=tat + lv)
+json.dump(data, open(os.path.join(ROOT, 'assets/data/listen.json'), 'w'), ensure_ascii=False, indent=1)
+print('listen.json:', len(data['sets']), 'sets', sum(len(s['segments']) for s in data['sets']), 'segments')
