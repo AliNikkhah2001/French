@@ -84,6 +84,10 @@ for f in FABLES:
         if en - st >= 6.5 or i == len(lines) - 1:
             groups.append(cur); cur = []
     if cur: groups[-1] += cur
+    if len(groups) > 1:
+        g = groups[-1]; st = min(span[j][0] for j in g if j in span); en = max(span[j][1] for j in g if j in span)
+        if en - st < 6:
+            last = groups.pop(); groups[-1] = groups[-1] + last
     segs = []
     for gi, g in enumerate(groups):
         st = min(span[j][0] for j in g if j in span) - 0.25; en = max(span[j][1] for j in g if j in span) + 0.35

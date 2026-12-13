@@ -11,7 +11,7 @@ for s in lv:
     other = [l for o in lv if o is not s for g in o['segments'] for l in g['lines']]
     owords = sorted({w for l in other for w in re.findall(r"[A-Za-zÀ-ÿœ]{5,}", l)})
     for k, g in enumerate(s['segments']):
-        lines = g.pop('lines'); qs = []; sid = g['id']
+        lines = g['lines']; qs = []; sid = g['id']
         tgt = rnd.choice(lines); ds = rnd.sample(other, 2)
         opts = [tgt] + ds; rnd.shuffle(opts)
         qs.append(dict(id=sid + '-q1', type='heard', tier=1, stem='Quel vers avez-vous entendu ?', hint='Which line is in the recording?', options=opts, answer=opts.index(tgt), evidence=tgt, why='On entend : « ' + tgt + ' »'))
@@ -25,6 +25,18 @@ for s in lv:
             ch2 = [x for x in rnd.sample(owords, 6) if x.lower() != w2.lower()][:3] + [w2]; rnd.shuffle(ch2)
             qs.append(dict(id=sid + '-q3', type='gap', tier=3, stem='Complétez l’autre vers.', hint='Tap the word you heard.', text=re.sub(r'\b' + re.escape(w2) + r'\b', '___', l2, count=1), chips=ch2, answer=w2, why='On entend : « ' + l2 + ' »'))
         g['qs'] = qs
+for s in lv:
+    for g in s['segments']: g.pop('lines', None)
+# meaning questions: Tatoeba often has the same English for different sentences; keep options distinct
+pool_en = sorted({x['en'] for st in tat for g in st['segments'] for x in g['sentences'] if x.get('en')})
+for st in tat:
+    for g in st['segments']:
+        for q in g['qs']:
+            if q['type'] != 'meaning': continue
+            right = q['options'][q['answer']]; seen = {right.lower()}; opts = [right]
+            for o in q['options'] + rnd.sample(pool_en, 12):
+                if o.lower() not in seen and len(opts) < 3: seen.add(o.lower()); opts.append(o)
+            rnd.shuffle(opts); q['options'] = opts; q['answer'] = opts.index(right)
 sources = [
   dict(name='Tatoeba', licence='phrases CC BY 2.0 FR · audio : licence propre à chaque enregistrement (seuls CC BY, CC BY-SA et CC0 sont utilisés ; ici CC BY-SA 4.0)', url='https://tatoeba.org/fr/terms_of_use', urlLabel='tatoeba.org — conditions', note='Traductions anglaises : phrases liées de Tatoeba (CC BY 2.0 FR).'),
   dict(name='LibriVox', licence='Domaine public (enregistrements et textes)', url='https://librivox.org/pages/public-domain/', urlLabel='librivox.org — domaine public', note='Fables de La Fontaine, livre 01, lues par Ezwa ; texte : Wikisource.')]

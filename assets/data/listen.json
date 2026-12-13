@@ -84,11 +84,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "I'm reading a book about animals.",
         "You speak French, right?",
-        "Can't you speak French?",
-        "You speak French, right?"
+        "Can't you speak French?"
        ],
-       "answer": 0,
+       "answer": 1,
        "evidence": "Tu parles le français, n'est-ce pas ?",
        "why": "« Tu parles le français, n'est-ce pas ? » = You speak French, right?"
       },
@@ -287,10 +287,10 @@
        "optLang": "en",
        "options": [
         "We learned French.",
-        "We're learning French.",
-        "She teaches us French."
+        "She teaches us French.",
+        "We're learning French."
        ],
-       "answer": 2,
+       "answer": 1,
        "evidence": "Elle nous apprend le français.",
        "why": "« Elle nous apprend le français. » = She teaches us French."
       },
@@ -384,11 +384,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "We're hoping to open in October.",
+        "We're getting married in October.",
         "I'm getting married in October.",
-        "We're getting married in October."
+        "We're hoping to open in October."
        ],
-       "answer": 2,
+       "answer": 0,
        "evidence": "Nous nous marions en octobre.",
        "why": "« Nous nous marions en octobre. » = We're getting married in October."
       },
@@ -489,7 +489,7 @@
        "optLang": "en",
        "options": [
         "Do you like French wines?",
-        "Do you like French wines?",
+        "I should learn French.",
         "Do you like French wine?"
        ],
        "answer": 0,
@@ -586,11 +586,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I like studying French.",
+        "I studied French.",
         "I'd like to study French.",
-        "I studied French."
+        "I like studying French."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "J'aime étudier le français.",
        "why": "« J'aime étudier le français. » = I like studying French."
       },
@@ -690,11 +690,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "We're early.",
         "We're angry.",
-        "We're smart."
+        "We're smart.",
+        "We're early."
        ],
-       "answer": 2,
+       "answer": 1,
        "evidence": "Nous sommes intelligents.",
        "why": "« Nous sommes intelligents. » = We're smart."
       },
@@ -901,11 +901,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Are you home?",
         "I know you were born in Boston.",
-        "Are you home?"
+        "Are you home?",
+        "You're late."
        ],
-       "answer": 0,
+       "answer": 1,
        "evidence": "Êtes-vous à la maison ?",
        "why": "« Êtes-vous à la maison ? » = Are you home?"
       },
@@ -999,11 +999,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I hate fish.",
         "I hate work.",
-        "I hate milk."
+        "I hate milk.",
+        "I hate fish."
        ],
-       "answer": 1,
+       "answer": 0,
        "evidence": "Je déteste le travail.",
        "why": "« Je déteste le travail. » = I hate work."
       },
@@ -1103,11 +1103,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "Let me go!",
         "I saw them.",
-        "I like both.",
-        "Let me go!"
+        "I like both."
        ],
-       "answer": 1,
+       "answer": 2,
        "evidence": "Les deux me plaisent.",
        "why": "« Les deux me plaisent. » = I like both."
       },
@@ -1201,11 +1201,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "I know you were born in Boston.",
         "Your French is good.",
-        "Your French is perfect.",
-        "Your French is good."
+        "Your French is perfect."
        ],
-       "answer": 0,
+       "answer": 1,
        "evidence": "Ton français est bon.",
        "why": "« Ton français est bon. » = Your French is good."
       },
@@ -1306,7 +1306,7 @@
        "optLang": "en",
        "options": [
         "Let me go!",
-        "Let me go!",
+        "Help me out.",
         "Let me talk."
        ],
        "answer": 0,
@@ -1403,11 +1403,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Are you home?",
-        "Are you home?",
+        "Beer's good.",
+        "Don't you speak French?",
         "Are you home?"
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Êtes-vous chez moi ?",
        "why": "« Êtes-vous chez moi ? » = Are you home?"
       },
@@ -1507,11 +1507,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I did it.",
         "Let me know.",
+        "I did it.",
         "We all know."
        ],
-       "answer": 1,
+       "answer": 0,
        "evidence": "Fais-le moi savoir !",
        "why": "« Fais-le moi savoir ! » = Let me know."
       },
@@ -1605,11 +1605,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I have time.",
         "I have wine.",
-        "I made tea."
+        "I made tea.",
+        "I have time."
        ],
-       "answer": 2,
+       "answer": 1,
        "evidence": "J'ai préparé du thé.",
        "why": "« J'ai préparé du thé. » = I made tea."
       },
@@ -1825,7 +1825,7 @@
        "options": [
         "Make a list.",
         "Take a card.",
-        "Make a list."
+        "Mary is going to have a baby in October."
        ],
        "answer": 0,
        "evidence": "Faites une liste !",
@@ -1927,11 +1927,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Help me out.",
-        "Help me out.",
-        "Help me!"
+        "Help me!",
+        "I want you to fly to Boston tomorrow.",
+        "Help me out."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Aide-moi à sortir.",
        "why": "« Aide-moi à sortir. » = Help me out."
       },
@@ -2033,7 +2033,7 @@
        "options": [
         "You're safe.",
         "You're mad!",
-        "You're mad!"
+        "Do you like French wines?"
        ],
        "answer": 1,
        "evidence": "Vous êtes dingue !",
@@ -2238,11 +2238,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "I wrote it.",
         "Don't leave!",
-        "Don't worry.",
         "Don't worry."
        ],
-       "answer": 1,
+       "answer": 2,
        "evidence": "Ne t'en fais pas.",
        "why": "« Ne t'en fais pas. » = Don't worry."
       },
@@ -2343,8 +2343,8 @@
        "optLang": "en",
        "options": [
         "I buried it.",
-        "I buried it.",
-        "I tried it."
+        "I tried it.",
+        "Be prepared."
        ],
        "answer": 0,
        "evidence": "Je l'ai enterrée.",
@@ -2440,8 +2440,8 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Keep quiet.",
         "Keep quiet!",
+        "Keep quiet.",
         "Stay calm."
        ],
        "answer": 2,
@@ -2560,8 +2560,8 @@
        "optLang": "en",
        "options": [
         "Be prepared.",
-        "Be prepared.",
-        "Be prepared."
+        "Will you go?",
+        "I want to learn French."
        ],
        "answer": 0,
        "evidence": "Tenez-vous prêt !",
@@ -2664,11 +2664,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Let him in.",
-        "Let him in.",
+        "Will you go?",
+        "I should get to Boston by lunchtime.",
         "Let him in."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Laisse-le entrer.",
        "why": "« Laisse-le entrer. » = Let him in."
       },
@@ -2773,11 +2773,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Be nice.",
         "You're kind.",
-        "You're kind."
+        "Be nice.",
+        "You're fair."
        ],
-       "answer": 0,
+       "answer": 1,
        "evidence": "Soyez gentille !",
        "why": "« Soyez gentille ! » = Be nice."
       },
@@ -2871,11 +2871,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "I'm calm.",
         "Stay calm.",
-        "Stay calm.",
-        "I'm calm."
+        "I no longer want to live in Boston."
        ],
-       "answer": 0,
+       "answer": 1,
        "evidence": "Garde ton calme.",
        "why": "« Garde ton calme. » = Stay calm."
       },
@@ -2981,11 +2981,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Are you home?",
         "You're back.",
-        "You're back."
+        "Are you home?",
+        "I want to learn French."
        ],
-       "answer": 1,
+       "answer": 0,
        "evidence": "Tu es de retour.",
        "why": "« Tu es de retour. » = You're back."
       },
@@ -3086,11 +3086,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I'm paying.",
         "Am I hired?",
+        "I'm paying.",
         "I didn't go."
        ],
-       "answer": 1,
+       "answer": 0,
        "evidence": "Suis-je engagé ?",
        "why": "« Suis-je engagé ? » = Am I hired?"
       },
@@ -3307,10 +3307,10 @@
        "optLang": "en",
        "options": [
         "I'm getting married in October.",
-        "I'll talk.",
+        "Don't you speak French?",
         "I'll talk."
        ],
-       "answer": 1,
+       "answer": 2,
        "evidence": "Je vais parler.",
        "why": "« Je vais parler. » = I'll talk."
       },
@@ -3424,11 +3424,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Tom is supposed to call around 2:30.",
+        "I know you were born in Boston.",
         "She was supposed to call him at 2:30.",
         "Tom is supposed to call around 2:30."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Tom est censé appeler vers quatorze heures trente.",
        "why": "« Tom est censé appeler vers quatorze heures trente. » = Tom is supposed to call around 2:30."
       },
@@ -3524,7 +3524,7 @@
        "options": [
         "How long were you in Boston?",
         "How long did you stay in Boston?",
-        "How long did you stay in Boston?"
+        "Flip a coin."
        ],
        "answer": 1,
        "evidence": "Combien de temps êtes-vous restées à Boston ?",
@@ -3626,9 +3626,9 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Please answer in French.",
+        "It was hard.",
         "Please teach me French.",
-        "Please teach me French."
+        "Please answer in French."
        ],
        "answer": 1,
        "evidence": "Apprenez-moi le français, s'il vous plaît.",
@@ -3730,11 +3730,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I'm going to Boston for three months.",
         "I want you to go to Boston.",
-        "I'm going to Boston for the holidays."
+        "I'm going to Boston for the holidays.",
+        "I'm going to Boston for three months."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Je vais à Boston pour trois mois.",
        "why": "« Je vais à Boston pour trois mois. » = I'm going to Boston for three months."
       },
@@ -3852,10 +3852,10 @@
        "optLang": "en",
        "options": [
         "We'll stand.",
-        "Are you home?",
-        "We'll start."
+        "We'll start.",
+        "Are you home?"
        ],
-       "answer": 2,
+       "answer": 1,
        "evidence": "Nous commencerons.",
        "why": "« Nous commencerons. » = We'll start."
       },
@@ -3962,11 +3962,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "Correct!",
+        "It was fair.",
         "It's sweet.",
-        "It was fair."
+        "Correct!"
        ],
-       "answer": 2,
+       "answer": 0,
        "evidence": "C'était juste.",
        "why": "« C'était juste. » = It was fair."
       },
@@ -4083,11 +4083,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "Was I wrong?",
         "I was wrong.",
-        "I was wrong.",
-        "Was I wrong?"
+        "We can't go."
        ],
-       "answer": 0,
+       "answer": 1,
        "evidence": "J'avais tort.",
        "why": "« J'avais tort. » = I was wrong."
       },
@@ -4188,11 +4188,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "She was supposed to call him at 2:30.",
         "Tom said he'd call at 2:30.",
+        "She was supposed to call him at 2:30.",
         "Tom is supposed to call around 2:30."
        ],
-       "answer": 1,
+       "answer": 0,
        "evidence": "Tom a dit qu'il appellerait à deux heures et demie.",
        "why": "« Tom a dit qu'il appellerait à deux heures et demie. » = Tom said he'd call at 2:30."
       },
@@ -4306,11 +4306,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I want you to fly to Boston tomorrow.",
-        "I want you to fly to Boston tomorrow.",
-        "I want you to go to Boston."
+        "I want you to go to Boston.",
+        "We're getting married in October.",
+        "I want you to fly to Boston tomorrow."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Je veux que vous voliez vers Boston, demain.",
        "why": "« Je veux que vous voliez vers Boston, demain. » = I want you to fly to Boston tomorrow."
       },
@@ -4405,8 +4405,8 @@
        "optLang": "en",
        "options": [
         "I wasn't living in Boston last year.",
-        "I don't want to go back to Boston.",
-        "I can't read French."
+        "I can't read French.",
+        "I don't want to go back to Boston."
        ],
        "answer": 0,
        "evidence": "Je n'habitais pas à Boston l'année dernière.",
@@ -4508,9 +4508,9 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I know I should've stayed in Boston.",
+        "I knew I should've stayed in Boston.",
         "I knew we should've stayed in Boston.",
-        "I knew I should've stayed in Boston."
+        "I know I should've stayed in Boston."
        ],
        "answer": 1,
        "evidence": "Je savais qu'on aurait dû rester à Boston.",
@@ -4607,8 +4607,8 @@
        "optLang": "en",
        "options": [
         "I want you to fly to Boston tomorrow.",
-        "I want you to go to Boston.",
-        "I want you to fly to Boston tomorrow."
+        "I like both.",
+        "I want you to go to Boston."
        ],
        "answer": 0,
        "evidence": "Je veux que tu voles vers Boston, demain.",
@@ -4710,11 +4710,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I'm trying to learn French.",
         "I'm Tom's French teacher.",
-        "I'm learning French."
+        "I'm learning French.",
+        "I'm trying to learn French."
        ],
-       "answer": 1,
+       "answer": 0,
        "evidence": "Je suis le professeur de français de Tom.",
        "why": "« Je suis le professeur de français de Tom. » = I'm Tom's French teacher."
       },
@@ -4912,11 +4912,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I know you have to go back to Boston.",
-        "I know you have to go back to Boston.",
-        "I knew I should've stayed in Boston."
+        "I knew I should've stayed in Boston.",
+        "Are they speaking French?",
+        "I know you have to go back to Boston."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Je sais que tu dois retourner à Boston.",
        "why": "« Je sais que tu dois retourner à Boston. » = I know you have to go back to Boston."
       },
@@ -5016,11 +5016,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "We were in Boston last winter.",
         "I wasn't living in Boston last year.",
-        "We didn't stay in Boston."
+        "We didn't stay in Boston.",
+        "We were in Boston last winter."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Nous étions à Boston l'hiver dernier.",
        "why": "« Nous étions à Boston l'hiver dernier. » = We were in Boston last winter."
       },
@@ -5140,11 +5140,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "I want you to go to Boston.",
         "I'd love to go to Boston with you.",
-        "I'd like to go to Boston someday.",
-        "I want you to go to Boston."
+        "I'd like to go to Boston someday."
        ],
-       "answer": 0,
+       "answer": 1,
        "evidence": "J'aimerais aller à Boston avec toi.",
        "why": "« J'aimerais aller à Boston avec toi. » = I'd love to go to Boston with you."
       },
@@ -5245,11 +5245,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "When are you coming back to Boston?",
         "That's what you've always wanted.",
-        "Is it you?"
+        "Is it you?",
+        "When are you coming back to Boston?"
        ],
-       "answer": 1,
+       "answer": 0,
        "evidence": "C'est ce que tu as toujours voulu.",
        "why": "« C'est ce que tu as toujours voulu. » = That's what you've always wanted."
       },
@@ -5360,11 +5360,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I should learn French.",
+        "I must learn French.",
         "I'm learning French.",
-        "I must learn French."
+        "I should learn French."
        ],
-       "answer": 0,
+       "answer": 2,
        "evidence": "Je devrais apprendre le français.",
        "why": "« Je devrais apprendre le français. » = I should learn French."
       },
@@ -5465,11 +5465,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "I speak some French.",
         "I like cake.",
-        "I'm reading a book about animals.",
-        "I speak some French."
+        "I'm reading a book about animals."
        ],
-       "answer": 1,
+       "answer": 2,
        "evidence": "Je lis un livre sur les animaux.",
        "why": "« Je lis un livre sur les animaux. » = I'm reading a book about animals."
       },
@@ -5580,11 +5580,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "I should learn French.",
         "I know you were born in Boston.",
-        "I know you were born in Boston.",
-        "I know you were born in Boston."
+        "That's what you've always wanted."
        ],
-       "answer": 0,
+       "answer": 1,
        "evidence": "Je sais que tu es née à Boston.",
        "why": "« Je sais que tu es née à Boston. » = I know you were born in Boston."
       },
@@ -5685,11 +5685,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
+        "It's not far to Boston.",
         "You speak French, right?",
-        "That isn't French.",
-        "It's not far to Boston."
+        "That isn't French."
        ],
-       "answer": 2,
+       "answer": 0,
        "evidence": "Ce n'est pas loin de Boston.",
        "why": "« Ce n'est pas loin de Boston. » = It's not far to Boston."
       },
@@ -5800,11 +5800,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "You speak French, right?",
         "It's time.",
-        "I did it."
+        "I did it.",
+        "You speak French, right?"
        ],
-       "answer": 2,
+       "answer": 1,
        "evidence": "C'est moi qui l'ai fait.",
        "why": "« C'est moi qui l'ai fait. » = I did it."
       },
@@ -5911,11 +5911,11 @@
        "hint": "What does the last sentence mean?",
        "optLang": "en",
        "options": [
-        "I can wait.",
         "I could try.",
-        "I can't win."
+        "I can't win.",
+        "I can wait."
        ],
-       "answer": 1,
+       "answer": 0,
        "evidence": "Je pourrais essayer.",
        "why": "« Je pourrais essayer. » = I could try."
       },
@@ -5958,6 +5958,644 @@
         "Je pourrais essayer."
        ],
        "why": "Ordre : Il pourrait pleuvoir. / J'arriverai à entrer. / Je ne pleurerai pas. / Je pourrais essayer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lv-cigale",
+   "title": "La Cigale et la Fourmi (La Fontaine)",
+   "level": "B1",
+   "source": "LibriVox · voix humaine",
+   "desc": "La fable originale, lue par une bénévole de LibriVox. Plus difficile : vers du XVIIe siècle.",
+   "text": "https://fr.wikisource.org/wiki/La_Cigale_et_la_Fourmi",
+   "segments": [
+    {
+     "id": "lv-cigale-01",
+     "audio": "assets/audio/librivox/lv-cigale-01.mp3",
+     "dur": 8.78,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "La Cigale, ayant chanté Tout l'été, Se trouva fort dépourvue Quand la bise fut venue : Pas un seul petit morceau",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-cigale-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "Vit aux dépens de celui qui l'écoute :",
+        "Quand la bise fut venue :",
+        "Jura, mais un peu tard, qu'on ne l'y prendrait plus."
+       ],
+       "answer": 1,
+       "evidence": "Quand la bise fut venue :",
+       "why": "On entend : « Quand la bise fut venue : »"
+      },
+      {
+       "id": "lv-cigale-01-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "___ la bise fut venue :",
+       "chips": [
+        "ramage",
+        "Quand",
+        "bonjour",
+        "prendrait"
+       ],
+       "answer": "Quand",
+       "why": "On entend : « Quand la bise fut venue : »"
+      },
+      {
+       "id": "lv-cigale-01-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "La Cigale, ayant chanté",
+        "Tout l'été,",
+        "Se trouva fort dépourvue",
+        "Quand la bise fut venue :"
+       ],
+       "why": "La Cigale, ayant chanté / Tout l'été, / Se trouva fort dépourvue / Quand la bise fut venue :"
+      }
+     ]
+    },
+    {
+     "id": "lv-cigale-02",
+     "audio": "assets/audio/librivox/lv-cigale-02.mp3",
+     "dur": 7.76,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "De mouche ou de vermisseau. Elle alla crier famine Chez la Fourmi sa voisine, La priant de lui prêter Quelque grain pour subsister",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-cigale-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "Le Renard s'en saisit, et dit : « Mon bon Monsieur,",
+        "Quelque grain pour subsister",
+        "Tenait en son bec un fromage."
+       ],
+       "answer": 1,
+       "evidence": "Quelque grain pour subsister",
+       "why": "On entend : « Quelque grain pour subsister »"
+      },
+      {
+       "id": "lv-cigale-02-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "Quelque grain pour ___",
+       "chips": [
+        "subsister",
+        "Apprenez",
+        "Monsieur",
+        "rapporte"
+       ],
+       "answer": "subsister",
+       "why": "On entend : « Quelque grain pour subsister »"
+      },
+      {
+       "id": "lv-cigale-02-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "De mouche ou de vermisseau.",
+        "Elle alla crier famine",
+        "Chez la Fourmi sa voisine,",
+        "La priant de lui prêter"
+       ],
+       "why": "De mouche ou de vermisseau. / Elle alla crier famine / Chez la Fourmi sa voisine, / La priant de lui prêter"
+      }
+     ]
+    },
+    {
+     "id": "lv-cigale-03",
+     "audio": "assets/audio/librivox/lv-cigale-03.mp3",
+     "dur": 9.0,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Jusqu'à la saison nouvelle. « Je vous paierai, lui dit-elle, Avant l'Oût, foi d'animal, Intérêt et principal. » La Fourmi n'est pas prêteuse :",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-cigale-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "Et pour montrer sa belle voix,",
+        "Intérêt et principal. »",
+        "Vit aux dépens de celui qui l'écoute :"
+       ],
+       "answer": 1,
+       "evidence": "Intérêt et principal. »",
+       "why": "On entend : « Intérêt et principal. » »"
+      },
+      {
+       "id": "lv-cigale-03-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "« Je vous ___, lui dit-elle,",
+       "chips": [
+        "rapporte",
+        "doute",
+        "honteux",
+        "paierai"
+       ],
+       "answer": "paierai",
+       "why": "On entend : « « Je vous paierai, lui dit-elle, »"
+      },
+      {
+       "id": "lv-cigale-03-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "Jusqu'à la saison nouvelle.",
+        "« Je vous paierai, lui dit-elle,",
+        "Avant l'Oût, foi d'animal,",
+        "Intérêt et principal. »"
+       ],
+       "why": "Jusqu'à la saison nouvelle. / « Je vous paierai, lui dit-elle, / Avant l'Oût, foi d'animal, / Intérêt et principal. »"
+      }
+     ]
+    },
+    {
+     "id": "lv-cigale-04",
+     "audio": "assets/audio/librivox/lv-cigale-04.mp3",
+     "dur": 13.36,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "C'est là son moindre défaut. « Que faisiez-vous au temps chaud ? Dit-elle à cette emprunteuse. — Nuit et jour à tout venant Je chantais, ne vous déplaise. — Vous chantiez ? j'en suis fort aise. Eh bien ! dansez maintenant. »",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-cigale-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "— Nuit et jour à tout venant",
+        "Jura, mais un peu tard, qu'on ne l'y prendrait plus.",
+        "Maître Renard, par l'odeur alléché,"
+       ],
+       "answer": 0,
+       "evidence": "— Nuit et jour à tout venant",
+       "why": "On entend : « — Nuit et jour à tout venant »"
+      },
+      {
+       "id": "lv-cigale-04-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "— Vous ___ ? j'en suis fort aise.",
+       "chips": [
+        "ramage",
+        "chantiez",
+        "doute",
+        "laisse"
+       ],
+       "answer": "chantiez",
+       "why": "On entend : « — Vous chantiez ? j'en suis fort aise. »"
+      },
+      {
+       "id": "lv-cigale-04-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "C'est là son moindre défaut.",
+        "« Que faisiez-vous au temps chaud ?",
+        "Dit-elle à cette emprunteuse.",
+        "— Nuit et jour à tout venant"
+       ],
+       "why": "C'est là son moindre défaut. / « Que faisiez-vous au temps chaud ? / Dit-elle à cette emprunteuse. / — Nuit et jour à tout venant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lv-corbeau",
+   "title": "Le Corbeau et le Renard (La Fontaine)",
+   "level": "B1",
+   "source": "LibriVox · voix humaine",
+   "desc": "La fable originale, lue par une bénévole de LibriVox. Plus difficile : vers du XVIIe siècle.",
+   "text": "https://fr.wikisource.org/wiki/Le_Corbeau_et_le_Renard",
+   "segments": [
+    {
+     "id": "lv-corbeau-01",
+     "audio": "assets/audio/librivox/lv-corbeau-01.mp3",
+     "dur": 8.8,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Maître Corbeau, sur un arbre perché, Tenait en son bec un fromage. Maître Renard, par l'odeur alléché, Lui tint à peu près ce langage :",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-corbeau-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "Avant l'Oût, foi d'animal,",
+        "Se trouva fort dépourvue",
+        "Maître Renard, par l'odeur alléché,"
+       ],
+       "answer": 2,
+       "evidence": "Maître Renard, par l'odeur alléché,",
+       "why": "On entend : « Maître Renard, par l'odeur alléché, »"
+      },
+      {
+       "id": "lv-corbeau-01-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "Maître ___, sur un arbre perché,",
+       "chips": [
+        "voisine",
+        "Intérêt",
+        "chaud",
+        "Corbeau"
+       ],
+       "answer": "Corbeau",
+       "why": "On entend : « Maître Corbeau, sur un arbre perché, »"
+      },
+      {
+       "id": "lv-corbeau-01-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "Maître Corbeau, sur un arbre perché,",
+        "Tenait en son bec un fromage.",
+        "Maître Renard, par l'odeur alléché,",
+        "Lui tint à peu près ce langage :"
+       ],
+       "why": "Maître Corbeau, sur un arbre perché, / Tenait en son bec un fromage. / Maître Renard, par l'odeur alléché, / Lui tint à peu près ce langage :"
+      }
+     ]
+    },
+    {
+     "id": "lv-corbeau-02",
+     "audio": "assets/audio/librivox/lv-corbeau-02.mp3",
+     "dur": 9.78,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "« Hé ! bonjour, Monsieur du Corbeau. Que vous êtes joli ! que vous me semblez beau ! Sans mentir, si votre ramage",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-corbeau-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "Jusqu'à la saison nouvelle.",
+        "La priant de lui prêter",
+        "Sans mentir, si votre ramage"
+       ],
+       "answer": 2,
+       "evidence": "Sans mentir, si votre ramage",
+       "why": "On entend : « Sans mentir, si votre ramage »"
+      },
+      {
+       "id": "lv-corbeau-02-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "Que vous êtes joli ! que vous me ___ beau !",
+       "chips": [
+        "Avant",
+        "mouche",
+        "semblez",
+        "famine"
+       ],
+       "answer": "semblez",
+       "why": "On entend : « Que vous êtes joli ! que vous me semblez beau ! »"
+      },
+      {
+       "id": "lv-corbeau-02-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "« Hé ! bonjour, Monsieur du Corbeau.",
+        "Que vous êtes joli ! que vous me semblez beau !",
+        "Sans mentir, si votre ramage"
+       ],
+       "why": "« Hé ! bonjour, Monsieur du Corbeau. / Que vous êtes joli ! que vous me semblez beau ! / Sans mentir, si votre ramage"
+      }
+     ]
+    },
+    {
+     "id": "lv-corbeau-03",
+     "audio": "assets/audio/librivox/lv-corbeau-03.mp3",
+     "dur": 8.36,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Se rapporte à votre plumage, Vous êtes le Phénix des hôtes de ces bois. » À ces mots le Corbeau ne se sent pas de joie ;",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-corbeau-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "C'est là son moindre défaut.",
+        "Vous êtes le Phénix des hôtes de ces bois. »",
+        "De mouche ou de vermisseau."
+       ],
+       "answer": 1,
+       "evidence": "Vous êtes le Phénix des hôtes de ces bois. »",
+       "why": "On entend : « Vous êtes le Phénix des hôtes de ces bois. » »"
+      },
+      {
+       "id": "lv-corbeau-03-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "À ces mots le ___ ne se sent pas de joie ;",
+       "chips": [
+        "Corbeau",
+        "chanté",
+        "prêter",
+        "paierai"
+       ],
+       "answer": "Corbeau",
+       "why": "On entend : « À ces mots le Corbeau ne se sent pas de joie ; »"
+      },
+      {
+       "id": "lv-corbeau-03-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "Se rapporte à votre plumage,",
+        "Vous êtes le Phénix des hôtes de ces bois. »",
+        "À ces mots le Corbeau ne se sent pas de joie ;"
+       ],
+       "why": "Se rapporte à votre plumage, / Vous êtes le Phénix des hôtes de ces bois. » / À ces mots le Corbeau ne se sent pas de joie ;"
+      }
+     ]
+    },
+    {
+     "id": "lv-corbeau-04",
+     "audio": "assets/audio/librivox/lv-corbeau-04.mp3",
+     "dur": 9.3,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Et pour montrer sa belle voix, Il ouvre un large bec, laisse tomber sa proie. Le Renard s'en saisit, et dit : « Mon bon Monsieur,",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-corbeau-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "Et pour montrer sa belle voix,",
+        "La Cigale, ayant chanté",
+        "La priant de lui prêter"
+       ],
+       "answer": 0,
+       "evidence": "Et pour montrer sa belle voix,",
+       "why": "On entend : « Et pour montrer sa belle voix, »"
+      },
+      {
+       "id": "lv-corbeau-04-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "Le Renard s'en saisit, et dit : « Mon bon ___,",
+       "chips": [
+        "chaud",
+        "chantiez",
+        "Monsieur",
+        "Cigale"
+       ],
+       "answer": "Monsieur",
+       "why": "On entend : « Le Renard s'en saisit, et dit : « Mon bon Monsieur, »"
+      },
+      {
+       "id": "lv-corbeau-04-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "Et pour montrer sa belle voix,",
+        "Il ouvre un large bec, laisse tomber sa proie.",
+        "Le Renard s'en saisit, et dit : « Mon bon Monsieur,"
+       ],
+       "why": "Et pour montrer sa belle voix, / Il ouvre un large bec, laisse tomber sa proie. / Le Renard s'en saisit, et dit : « Mon bon Monsieur,"
+      }
+     ]
+    },
+    {
+     "id": "lv-corbeau-05",
+     "audio": "assets/audio/librivox/lv-corbeau-05.mp3",
+     "dur": 12.3,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Apprenez que tout flatteur Vit aux dépens de celui qui l'écoute : Cette leçon vaut bien un fromage, sans doute. » Le Corbeau, honteux et confus, Jura, mais un peu tard, qu'on ne l'y prendrait plus.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/fables_la_fontaine_01"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource",
+     "qs": [
+      {
+       "id": "lv-corbeau-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quel vers avez-vous entendu ?",
+       "hint": "Which line is in the recording?",
+       "options": [
+        "Le Corbeau, honteux et confus,",
+        "La priant de lui prêter",
+        "La Cigale, ayant chanté"
+       ],
+       "answer": 0,
+       "evidence": "Le Corbeau, honteux et confus,",
+       "why": "On entend : « Le Corbeau, honteux et confus, »"
+      },
+      {
+       "id": "lv-corbeau-05-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez le vers entendu.",
+       "hint": "Tap the word you heard.",
+       "text": "Jura, mais un peu tard, qu'on ne l'y ___ plus.",
+       "chips": [
+        "Jusqu",
+        "prendrait",
+        "dépourvue",
+        "moindre"
+       ],
+       "answer": "prendrait",
+       "why": "On entend : « Jura, mais un peu tard, qu'on ne l'y prendrait plus. »"
+      },
+      {
+       "id": "lv-corbeau-05-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces vers ?",
+       "hint": "Tap the lines in the order you heard them.",
+       "pieces": [
+        "Apprenez que tout flatteur",
+        "Vit aux dépens de celui qui l'écoute :",
+        "Cette leçon vaut bien un fromage, sans doute. »",
+        "Le Corbeau, honteux et confus,"
+       ],
+       "why": "Apprenez que tout flatteur / Vit aux dépens de celui qui l'écoute : / Cette leçon vaut bien un fromage, sans doute. » / Le Corbeau, honteux et confus,"
       }
      ]
     }
