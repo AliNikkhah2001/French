@@ -24,7 +24,9 @@ export function words(text) {
   String(text || '').split(WORD_RE).forEach((part, i) => {
     if (i % 2 === 0 || !part) return;
     const m = part.match(/^((?:jusqu|lorsqu|puisqu|[ljmtsdnc]|qu)['’])(.+)$/i);
-    if (m) out.push(m[1], m[2]); else out.push(part);
+    const CLITIC = /-(?=(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles|moi|toi|le|la|les|lui|leur|y|en|ce)$)/i;
+    const push = (w) => w.split(CLITIC).forEach(x => { if (x) out.push(x.replace(/^t-/, '')); });
+    if (m) { out.push(m[1]); push(m[2]); } else push(part);
   });
   return out.map(w => w.toLowerCase().replace(/’/g, "'"));
 }
@@ -60,9 +62,12 @@ async function gloss(lemma) {
   let data;
   if (fs.existsSync(f)) data = JSON.parse(fs.readFileSync(f, 'utf8'));
   else {
-    try { const r = await fetch('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(lemma), { headers: { 'User-Agent': UA } }); data = r.ok ? await r.json() : {}; } catch { data = null; }
+    for (let i = 0; i < 4 && data === undefined; i++) {
+      try { const r = await fetch('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(lemma), { headers: { 'User-Agent': UA } }); if (r.ok) data = await r.json(); else if (r.status === 404) data = {}; else await new Promise(s => setTimeout(s, 4000 * (i + 1))); } catch { await new Promise(s => setTimeout(s, 2000)); }
+    }
+    if (data === undefined) data = null;
     if (data) fs.writeFileSync(f, JSON.stringify(data));
-    await new Promise(s => setTimeout(s, 120));
+    await new Promise(s => setTimeout(s, 400));
   }
   const fr = (data && data.fr) || [];
   for (const sense of fr) for (const d of sense.definitions || []) { const t = strip(d.definition).replace(/\.$/, ''); if (t && !/^(plural|feminine|masculine|inflection|first|second|third|present|past|singular)\b/i.test(t)) return t.slice(0, 90); }

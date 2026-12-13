@@ -101,15 +101,15 @@ test('Learn: every chapter has teaching then questions and an end step', () => {
   assert.ok(stepsFor(L.chapters[5]).some(s => s.kind === 'clock'));
   assert.ok(stepsFor(L.chapters[6]).some(s => s.kind === 'calendar'));
 });
-test('shell: five tabs, settings gear, no stale Atelier parts', () => {
+test('shell: seven tabs, settings gear, no stale Atelier parts', () => {
   const html = fs.readFileSync('index.html', 'utf8');
-  assert.deepEqual([...html.matchAll(/data-tab="(\w+)"/g)].map(m => m[1]), ['parcours', 'apprendre', 'mots', 'defis', 'progres']);
+  assert.deepEqual([...html.matchAll(/data-tab="(\w+)"/g)].map(m => m[1]), ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'progres']);
   assert.ok(html.includes('id="settings-button"'));
   ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Accueil', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
 });
-test('service worker v21 precaches only files that exist', () => {
+test('service worker v22 precaches only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v21'"));
+  assert.ok(sw.includes("'atelier-francais-v22'"));
   const list = [...sw.match(/PRECACHE_URLS = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]).filter(u => u !== './');
   list.forEach(u => assert.ok(fs.existsSync(u), u + ' exists'));
 });

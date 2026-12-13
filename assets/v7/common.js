@@ -23,6 +23,7 @@ export async function dicts() {
 /* ---------- words ---------- */
 const ELIDE = { "l'": 'le', "j'": 'je', "m'": 'me', "t'": 'te', "s'": 'se', "d'": 'de', "n'": 'ne', "c'": 'ce', "qu'": 'que', "jusqu'": 'jusque', "lorsqu'": 'lorsque', "puisqu'": 'puisque' };
 const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:-[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)*['’]?)/;
+const CLITIC = /-(?=(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles|moi|toi|le|la|les|lui|leur|y|en|ce)$)/i;
 /** Splits text into [{w}|{t}] keeping punctuation; elided articles become their own words (l’ + école). */
 export function splitWords(text) {
   const out = [];
@@ -30,7 +31,8 @@ export function splitWords(text) {
     if (!part) return;
     if (i % 2 === 0) { out.push({ t: part }); return; }
     const m = part.match(/^((?:jusqu|lorsqu|puisqu|[ljmtsdnc]|qu)['’])(.+)$/i);
-    if (m) { out.push({ w: m[1] }); out.push({ w: m[2] }); } else out.push({ w: part });
+    const push = (w) => w.split(CLITIC).forEach((x, k) => { if (x) { if (k) out.push({ t: '-' }); out.push({ w: x.replace(/^t-/, '') }); } });
+    if (m) { out.push({ w: m[1] }); push(m[2]); } else push(part);
   });
   return out;
 }
@@ -94,7 +96,8 @@ export async function openWordSheet(word, ctx = {}) {
       el('p', { class: 'v6-sub' }, norm(word) !== hit.lemma ? 'Forme « ' + word + ' » → ' : '', [e.p, e.g === 'f' ? 'féminin' : e.g === 'm' ? 'masculin' : ''].filter(Boolean).join(' · ')),
       el('h3', { lang: 'fr', class: 'v7-word-head' }, shown, ' ', speakBtn(shown, { small: true })),
       e.ipa ? el('p', { class: 'v6-ipa' }, el('span', { lang: 'fr-Latn-fonipa' }, '/' + e.ipa + '/')) : null,
-      el('p', { class: 'v6-gloss', lang: 'en' }, e.en || 'Traduction manquante'),
+      el('p', { class: 'v6-gloss', lang: 'en' }, e.en || 'Traduction anglaise manquante'),
+      e.en ? null : wiktBox(hit.lemma),
       el('p', { class: 'v6-sub' }, hit.src === 'mots' ? 'Dictionnaire Mots' : 'Dictionnaire des textes (Lexique 3.83 + Wiktionary, CC BY-SA 4.0)'),
       el('div', { class: 'v6-row' }, addBtn, D.words[hit.lemma] && hooks.openMots ? el('button', { type: 'button', class: 'v6-btn small', onClick: () => { closeWordSheet(); hooks.openMots(hit.lemma); } }, 'Ouvrir dans Mots') : null, yg));
   } else {
@@ -107,6 +110,13 @@ export async function openWordSheet(word, ctx = {}) {
       el('header', { class: 'v6-sheet-head' }, el('span', { class: 'v6-kicker' }, 'Dictionnaire'), el('button', { type: 'button', class: 'v6-icon-btn', 'aria-label': 'Fermer', id: 'v7-word-close', onClick: closeWordSheet }, '✕')), body));
   document.body.append(sheet);
   document.getElementById('v7-word-close')?.focus();
+}
+
+function wiktBox(word) {
+  const out = el('div', { class: 'v7-wikt', 'aria-live': 'polite' });
+  const b = el('button', { type: 'button', class: 'v6-btn small', id: 'v7-wikt', onClick: async () => { b.remove(); out.replaceChildren(el('p', { class: 'v6-sub' }, 'Recherche dans le Wiktionnaire…')); try { const r = await wiktionary(word); out.replaceChildren(el('ul', { class: 'lv-list', lang: 'fr' }, r.defs.map(d => el('li', null, d))), el('p', { class: 'v6-sub' }, 'Source : fr.wiktionary.org, CC BY-SA 4.0')); } catch { out.replaceChildren(el('p', { class: 'v6-sub' }, 'Pas de résultat (ou pas de connexion).')); } } }, 'Définition (Wiktionnaire)');
+  out.append(b);
+  return out;
 }
 
 /* Wiktionnaire fallback (ported from the v3 lookup: action=parse wikitext, French section, first definitions). */
