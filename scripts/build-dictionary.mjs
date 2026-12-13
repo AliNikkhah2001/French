@@ -148,6 +148,7 @@ function ipaOf(sec) {
   return null;
 }
 function synonymsOf(sec, word) {
+  const pos = lemmaInfo.get(word)?.cgram;
   const out = [];
   const re = /=+\s*\{\{S\|synonymes\}\}\s*=+\n([\s\S]*?)(?=\n=|$)/g; let m;
   while ((m = re.exec(sec))) {
@@ -155,7 +156,7 @@ function synonymsOf(sec, word) {
       if (!/^\*/.test(line)) continue;
       const lm = line.match(/\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]/);
       const w = lm?.[1]?.trim();
-      if (w && w !== word && !out.includes(w) && !/[:]/.test(w) && (lemmaInfo.get(w)?.f || 0) >= 2) out.push(w);
+      if (w && w !== word && !out.includes(w) && !/[:]/.test(w) && (lemmaInfo.get(w)?.f || 0) >= 2 && (!pos || lemmaInfo.get(w)?.cgram === pos)) out.push(w);
       if (out.length >= 6) return out;
     }
   }

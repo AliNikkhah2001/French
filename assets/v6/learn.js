@@ -106,6 +106,11 @@ function renderBlocks(blocks) {
 function cellText(c) { return typeof c === 'string' ? c : c.x; }
 function renderBlock(b) {
   if (b.t === 'p') return el('p', { class: 'lv-p' }, md(b.x));
+  if (b.t === 'table' && !b.head && b.rows.length && b.rows.every(r => r.length === 4 && typeof r[1] !== 'string' && typeof r[3] !== 'string')) {
+    // pairRows: 4-column vocab tables become 2 columns on a phone
+    const rows = []; b.rows.forEach(r => { rows.push([r[0], r[1]]); if (cellText(r[2])) rows.push([r[2], r[3]]); });
+    b = { ...b, rows };
+  }
   if (b.t === 'table') {
     const glossy = b.rows.some(r => r.some(c => typeof c !== 'string')) || b.bold;
     const conj = b.head && b.rows.length <= 3 && b.head.length >= 4;
