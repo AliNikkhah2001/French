@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * End-to-end check of the v4 parcours on an iPhone-sized screen (390×844) with Playwright.
+ * End-to-end check of the v6 app (parcours + Apprendre, Mots, Défis, Progrès, Réglages) on an iPhone-sized screen (390×844) with Playwright.
  * Covers: full lesson, progress bar, feedback sheet, re-queue, completion, auto-next, path update,
  * speaking item with "Pas maintenant", a speed drill, a checkpoint, every lesson rendering without errors, PWA.
  * Phase 2: review mix, Match Madness, Mistake Blitz, Combo Run (hearts), Corrige l'erreur, Boss with hearts, Mini-leçon, clock and calendar.
@@ -37,6 +37,8 @@ try {
   page.on('console', m => { if (m.type() === 'error' && !/favicon|speech|net::ERR|Failed to load resource/i.test(m.text())) errors.push('console: ' + m.text()); });
   const shot = async (name) => { await page.screenshot({ path: join(shots, name + '.png') }); };
   const current = () => page.evaluate(() => window.__lpfCurrent ? JSON.parse(JSON.stringify(window.__lpfCurrent)) : null);
+  const home = () => page.waitForFunction(() => !document.querySelector('#lpf-session') && !document.querySelector('#lv-stepper'), null, { timeout: 15000 });
+  const tab = async (t) => { await page.click('[data-tab="' + t + '"]'); await page.waitForFunction(t => !document.getElementById('view-' + t).hidden, t); await sleep(300); };
   const barWidth = () => page.evaluate(() => parseFloat(document.querySelector('.lpf-fill')?.style.width || '0'));
 
   async function answer(ex, wrong) {
@@ -141,8 +143,8 @@ try {
   }
 
   // 1. Path home
-  await page.goto(BASE + '#view=home', { waitUntil: 'networkidle' });
-  await page.waitForSelector('#lpf-home');
+  await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
+  await home();
   check('path home renders with units', await page.locator('.lpf-unit').count() === 8, (await page.locator('.lpf-unit').count()) + ' units');
   check('one-time rebuilt note shown', await page.locator('.lpf-note').isVisible());
   await shot('01-path-home');
@@ -150,7 +152,7 @@ try {
   check('note dismissed and stays dismissed', await page.locator('.lpf-note').count() === 0);
   const states = await page.evaluate(() => [...document.querySelectorAll('.lpf-step')].map(li => li.dataset.state));
   check('first lesson current, later lessons locked, checkpoint open for test-out', states[0] === 'current' && states.includes('locked'), states.slice(0, 6).join(','));
-  check('old home (packs, cahier) still below the path', await page.evaluate(() => document.querySelector('#home-view').children.length > 1));
+  check('Parcours tab holds only the path (old Accueil removed)', await page.evaluate(() => !document.querySelector('#home-view') && !/Bonsoir|Continue learning|Classe Français A1-1|Suite A1/.test(document.body.innerText)));
 
   // 2. Full lesson with one wrong answer
   await page.click('#lpf-continue');
@@ -175,7 +177,7 @@ try {
   check('next lesson auto-starts', next && next.nodeId === 'u1.l2', next && next.nodeId);
   await shot('07-auto-next-lesson');
   await page.click('.lpf-close');
-  await page.waitForSelector('#lpf-home');
+  await home();
   const st2 = await page.evaluate(() => ({ l1: document.querySelector('[data-node="u1.l1"]').closest('li').dataset.state, l2: document.querySelector('[data-node="u1.l2"]').closest('li').dataset.state }));
   check('path updated: lesson 1 done, lesson 2 current', st2.l1 === 'done' && st2.l2 === 'current', JSON.stringify(st2));
   await shot('08-path-updated');
@@ -188,7 +190,7 @@ try {
     console.log('debug', id, ps.answered, [...ps.types].join(','));
     await page.waitForSelector('#lpf-done');
     if (await page.locator('#lpf-stay').count()) await page.click('#lpf-stay');
-    await page.waitForSelector('#lpf-home');
+    await home();
   }
   console.log('debug progress', await page.evaluate(() => JSON.stringify(Object.keys(window.__lpf.loadProgress().done))), await page.evaluate(() => [...document.querySelectorAll('.lpf-step')].slice(0, 9).map(li => li.querySelector('button').dataset.node + ':' + li.dataset.state).join(' ')));
   const drillState = await page.evaluate(() => document.querySelector('[data-node="u1.d1"]').closest('li').dataset.state);
@@ -220,7 +222,7 @@ try {
   check('checkpoint passed', /réussi/.test(cpTitle || ''), cpTitle);
   await shot('12-checkpoint-passed');
   if (await page.locator('#lpf-stay').count()) await page.click('#lpf-stay'); else await page.click('#lpf-back');
-  await page.waitForSelector('#lpf-home');
+  await home();
   const st3 = await page.evaluate(() => ({ cp: document.querySelector('[data-node="u1.cp"]').closest('li').dataset.state, l6: document.querySelector('[data-node="u1.l6"]').closest('li').dataset.state, u2: document.querySelector('[data-node="u2.l1"]').closest('li').dataset.state }));
   check('checkpoint skips the rest of unit 1 and opens unit 2', st3.cp === 'done' && st3.l6 === 'done' && st3.u2 === 'current', JSON.stringify(st3));
   await page.locator('#lpf-unit-u2').scrollIntoViewIfNeeded();
@@ -229,7 +231,8 @@ try {
   // 4b. Phase 2: seeded §21.2 slips, review mix, challenges, hearts, mini-lessons
   const seeded = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('lpf-srs-v2') || '{}')).filter(r => r.seeded === '§21.2').length);
   check('§21.2 group-chat slips preloaded into the mistake queue', seeded >= 4, seeded + ' seeded records');
-  check('Défis grid on the home screen', await page.locator('#lpf-ch-madness').count() === 1 && await page.locator('#lpf-ch-blitz').count() === 1, '');
+  await tab('defis');
+  check('Défis tab has the challenge grid and the daily sprint', await page.locator('#lpf-daily').count() === 1 && await page.locator('#lpf-ch-madness').count() === 1 && await page.locator('#lpf-ch-blitz').count() === 1, '');
   await page.locator('#lpf-ch-madness').scrollIntoViewIfNeeded();
   await shot('15-defis-grid');
 
@@ -253,8 +256,9 @@ try {
   check('Match Madness runs to the end with a score and a best', /Temps écoulé/.test(madTitle || '') && Number(madScore) > 0, madTitle + ' score ' + madScore);
   await shot('17-match-madness-done');
   await page.click('#lpf-back');
-  await page.waitForSelector('#lpf-home');
+  await home();
 
+  await tab('parcours');
   // Mistake Blitz with a seeded queue of 6 known items
   await page.evaluate(() => {
     const st = JSON.parse(localStorage.getItem('lpf-srs-v2') || '{}');
@@ -270,7 +274,7 @@ try {
   await page.waitForSelector('#lpf-done', { timeout: 30000 });
   check('Mistake Blitz plays through the queue', /Blitz terminé/.test(await page.textContent('#lpf-done h2') || '') && sb.answered >= 6, sb.answered + ' answers');
   await page.click('#lpf-back');
-  await page.waitForSelector('#lpf-home');
+  await home();
 
   // Combo Run: 3 hearts, ends after 3 misses
   await page.evaluate(() => window.__lpf.startChallenge('combo', { upto: 'u2.cp' }));
@@ -285,7 +289,7 @@ try {
   check('Combo Run ends when the 3 hearts are gone', /Combo Run/.test(comboDone.t || '') && sc.answered <= 40, JSON.stringify(comboDone) + ' after ' + sc.answered);
   await shot('20-combo-run-done');
   await page.click('#lpf-back');
-  await page.waitForSelector('#lpf-home');
+  await home();
 
   // Corrige l'erreur
   await page.evaluate(() => window.__lpf.startChallenge('fix', { upto: 'u4.l7', seed: 3 }));
@@ -297,7 +301,7 @@ try {
   await page.waitForSelector('#lpf-done');
   check('Corrige l’erreur: tap the wrong word, pick the fix', sf.answered >= 8 && sf.sawFeedbackKo, sf.answered + ' answers');
   await page.click('#lpf-back');
-  await page.waitForSelector('#lpf-home');
+  await home();
 
   // Boss with hearts: three misses end it, slipped concepts offered
   await page.evaluate(() => window.__lpf.startNode('u3.cp', { force: true }));
@@ -308,7 +312,7 @@ try {
   check('Boss ends when hearts run out, with cards for the slipped points', /Plus de vies/.test(bossFail || '') && await page.locator('#lpf-slipped button').count() >= 1, bossFail + ' after ' + sbf.answered);
   await shot('23-boss-out-of-hearts');
   await page.click('#lpf-back');
-  await page.waitForSelector('#lpf-home');
+  await home();
 
   // Mini-leçon: teaching card, then targeted practice
   await page.evaluate(() => window.__lpf.startMini('etre-avoir', { upto: 'u4.cp' }));
@@ -319,7 +323,7 @@ try {
   await page.waitForSelector('#lpf-done');
   check('Mini-leçon: card + targeted practice', sm.types.has('teach') && sm.answered >= 4, [...sm.types].join(','));
   await page.click('#lpf-back');
-  await page.waitForSelector('#lpf-home');
+  await home();
 
   // Review mix inside a normal lesson
   await page.evaluate(() => window.__lpf.startNode('u2.l2', { force: true }));
@@ -328,7 +332,7 @@ try {
   const sr = await playSession({});
   check('lessons mix review items in (composer)', Boolean(pools) && sr.answered >= 12, 'first pool ' + pools + ', ' + sr.answered + ' answers');
   if (await page.locator('#lpf-stay').count()) await page.click('#lpf-stay'); else if (await page.locator('#lpf-back').count()) await page.click('#lpf-back');
-  await page.waitForSelector('#lpf-home');
+  await home();
 
   // 5. Every lesson and story renders and can be finished without errors
   const ids = await page.evaluate(() => window.__lpf.index.nodes.filter(n => n.kind === 'lesson' || n.kind === 'story').map(n => n.id));
@@ -344,14 +348,92 @@ try {
     if (id === 'u3.l7') await shot('14-keypad-prices-lesson-done');
     if (id === 'u8.l6' || id === 'u8.l5') await shot('28-unit8-lesson-done');
     if (await page.locator('#lpf-stay').count()) await page.click('#lpf-stay'); else if (await page.locator('#lpf-back').count()) await page.click('#lpf-back');
-    await page.waitForSelector('#lpf-home');
+    await home();
   }
   check('clock and calendar questions appear in Units 6–7', typesAll.has('clock') && typesAll.has('calendar'), '');
   check('all lessons and stories play to the end', finished === ids.length, finished + '/' + ids.length + '; types: ' + [...typesAll].sort().join(','));
 
-  // 6. Old practice and PWA still work
-  await page.goto(BASE + '#view=practice', { waitUntil: 'networkidle' });
-  check('old practice screen still loads', await page.locator('#practice-view').isVisible());
+  // 6. v6 shell: tabs, Réglages, Apprendre, Mots, Progrès
+  await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#lpf-home');
+  const tabs = await page.$$eval('[data-tab]', bs => bs.map(b => b.textContent.trim()));
+  check('five tabs: Parcours, Apprendre, Mots, Défis, Progrès', tabs.join('|') === '🧭Parcours|📖Apprendre|🔤Mots|⚡Défis|📈Progrès', tabs.join('|'));
+  const stale = await page.evaluate(() => { const t = document.body.innerText; return ['Bibliothèque', 'Accueil', 'Bonsoir', 'Continue learning', 'Your French, in motion', 'Classe Français A1-1', 'Suite A1', 'Library', 'Lent'].filter(x => t.includes(x)); });
+  check('no stale Atelier parts on screen (header, tabs, Accueil)', stale.length === 0, stale.join(','));
+  await shot('v6-01-parcours');
+  await page.click('#settings-button');
+  await page.waitForSelector('#settings-sheet');
+  check('Réglages sheet: theme, slow voice, speaking, export/import, credits', await page.locator('[data-theme-choice]').count() === 3 && await page.locator('#set-slow').count() === 1 && await page.locator('#set-speaking').count() === 1 && await page.locator('#settings-export').count() === 1 && await page.locator('#settings-import').count() === 1 && await page.locator('#settings-credits').count() === 1);
+  const slow0 = await page.evaluate(() => Boolean(JSON.parse(localStorage.getItem('lpf-course-settings') || '{}').slow));
+  await page.click('#set-slow');
+  check('slow voice saved to the course settings', await page.evaluate(() => Boolean(JSON.parse(localStorage.getItem('lpf-course-settings') || '{}').slow)) === !slow0);
+  await page.click('#set-slow');
+  await page.click('#settings-credits summary');
+  await shot('v6-02-reglages');
+  await page.click('[data-theme-choice="dark"]');
+  check('theme switch from Réglages', await page.evaluate(() => document.documentElement.dataset.theme) === 'dark');
+  await shot('v6-03-reglages-dark');
+  await page.click('[data-theme-choice="light"]');
+  await page.click('#settings-close');
+  await tab('apprendre');
+  await page.waitForSelector('#learn-chapters [data-chapter]');
+  check('Apprendre lists 17 chapters in path order', await page.locator('#learn-chapters [data-chapter]').count() === 17);
+  await shot('v6-04-apprendre');
+  await page.click('[data-open-chapter="1"]');
+  await page.waitForSelector('#lv-stepper');
+  check('stepper with top progress bar, Retour and Continuer', await page.locator('.lv-bar').count() === 1 && await page.locator('#lv-back').isDisabled() && await page.locator('#lv-next').isVisible());
+  await shot('v6-05-learn-teach');
+  let qFound = false;
+  for (let k = 0; k < 40; k++) { if (await page.locator('[data-step="q"][data-qtype="choice"]').count()) { qFound = true; break; } await page.click('#lv-next'); }
+  check('questions come right after the teaching cards', qFound);
+  const before = await page.textContent('.lv-counter');
+  const wrongBtn = page.locator('.lv-option:not([data-correct])').first();
+  if (await wrongBtn.count()) await wrongBtn.click(); else await page.locator('.lv-option').first().click();
+  check('instant feedback with the answer and a why', await page.locator('.lv-feedback .lv-why').count() === 1);
+  check('no score, hearts or XP in Apprendre', await page.evaluate(() => !/\bXP\b|❤|score|\bpoints?\b/i.test(document.querySelector('#lv-stepper').innerText)));
+  await shot('v6-06-learn-feedback');
+  await page.click('#lv-next');
+  await page.click('#lv-back');
+  check('Retour goes back one step', (await page.textContent('.lv-counter')) === before, before);
+  await page.click('.lv-close');
+  await page.click('[data-open-chapter="1"]');
+  check('chapter resumes where it was left', (await page.textContent('.lv-counter')) === before, before);
+  await page.click('.lv-close');
+  await page.click('[data-open-chapter="6"]');
+  let clock = false;
+  for (let k = 0; k < 40; k++) { if (await page.locator('[data-step="clock"]').count()) { clock = true; break; } await page.click('#lv-next'); }
+  check('chapter 6 teaches with a clock visual', clock);
+  if (clock) await shot('v6-07-learn-clock');
+  await page.click('.lv-close');
+  await tab('mots');
+  await page.waitForSelector('#mots-search');
+  await page.fill('#mots-search', 'vais');
+  const found = await page.waitForSelector('#mots-results [data-word="aller"]', { timeout: 5000 }).then(() => true).catch(() => false);
+  check('dictionary finds the lemma from a conjugated form', found);
+  if (found) await page.click('#mots-results [data-word="aller"]');
+  await page.waitForSelector('.v6-entry');
+  const entry = await page.textContent('.v6-entry');
+  check('entry: IPA, English gloss, A1 examples, speak-it practice', /\/a\.le\//.test(entry) && /to go/.test(entry) && await page.locator('.v6-entry .lv-list li').count() >= 1 && await page.locator('#mots-speak').count() === 1, entry.slice(0, 100));
+  await shot('v6-08-mots-entry');
+  const deckBefore = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('lpf-deck-v1') || '{}')).length);
+  if (await page.locator('#mots-add:not([disabled])').count()) await page.click('#mots-add');
+  const deckAfter = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('lpf-deck-v1') || '{}')).length);
+  check('lesson words fill the deck automatically; Ajouter au paquet adds', deckBefore >= 4 && deckAfter >= deckBefore, deckBefore + ' → ' + deckAfter);
+  await tab('mots');
+  await page.click('#mots-review');
+  await page.waitForSelector('#lpf-session');
+  const sdeck = await playSession({ shotFirst: 'v6-09-deck-review' });
+  check('deck review runs tap-only through the course engine', sdeck.answered >= 4 && [...sdeck.types].every(t => ['pick-meaning', 'listen-pick', 'pick-french'].includes(t)), sdeck.answered + ' ' + [...sdeck.types].join(','));
+  check('deck answers saved as word:* memory in lpf-srs-v2', await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('lpf-srs-v2') || '{}')).filter(k => k.startsWith('word:')).length) >= 4);
+  if (await page.locator('#lpf-stay').count()) await page.click('#lpf-stay'); else if (await page.locator('#lpf-back').count()) await page.click('#lpf-back'); else if (await page.locator('.lpf-close').count()) await page.click('.lpf-close');
+  await home();
+  await tab('progres');
+  await page.waitForSelector('#progres-words', { timeout: 8000 });
+  const prog = await page.textContent('#view-progres');
+  check('Progrès: real path, memory, Apprendre and frequency coverage; no old plots', /Leçons terminées/.test(prog) && /Top 100/.test(prog) && /Chapitres du guide/.test(prog) && !/Corpus|EDA|heatmap|Inventaire|5 000 mots|Your French/i.test(prog));
+  await shot('v6-10-progres');
+  await tab('defis');
+  await shot('v6-11-defis');
   const sw = await page.evaluate(async () => { if (!('serviceWorker' in navigator)) return 'none'; const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 8000))]); return reg ? 'ready' : 'timeout'; });
   check('service worker registers (PWA)', sw === 'ready', sw);
   const manifest = await page.evaluate(() => document.querySelector('link[rel="manifest"]')?.getAttribute('href'));

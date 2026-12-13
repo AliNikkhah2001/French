@@ -114,7 +114,7 @@ try {
     };
 
     // Theme actually applied?
-    await page.goto(BASE + '#view=home', { waitUntil: 'networkidle' });
+    await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
     await page.waitForSelector('#lpf-home');
     const theme = await page.evaluate(() => document.documentElement.dataset.theme);
     if ((theme === 'dark') !== expectDark) errors.push(tag + ': expected theme ' + (expectDark ? 'dark' : 'light') + ' but data-theme=' + theme);
@@ -137,33 +137,35 @@ try {
     await scan('home'); await shot('home');
     await page.locator('#lpf-ch-madness').scrollIntoViewIfNeeded().catch(() => {});
     await shot('home-defis');
-    const views = sc.full ? ['view=library', 'view=practice', 'view=review', 'view=wordlist', 'view=dashboard', 'view=mistakes', 'view=credits', 'phonetics'] : ['view=library', 'view=practice'];
-    for (const v of views) {
-      await page.goto(BASE + '#' + v, { waitUntil: 'networkidle' }); await sleep(350);
-      await scan(v); if (['view=library', 'view=practice', 'view=dashboard', 'view=mistakes'].includes(v)) await shot(v.replace('view=', 'view-'));
-      if (sc.full && ['view=library', 'view=practice', 'view=dashboard'].includes(v)) {
-        const n = Math.min(await page.locator('#' + v.replace('view=', '') + '-view button:visible, #' + v.replace('view=', '') + '-view a.home-shortcut:visible').count(), 10);
-        for (let i = 0; i < n; i += 1) {
-          await page.goto(BASE + '#' + v, { waitUntil: 'networkidle' }); await sleep(250);
-          const target = page.locator('#' + v.replace('view=', '') + '-view button:visible').nth(i);
-          if (!(await target.count())) continue;
-          const label = ((await target.textContent()) || '').trim().slice(0, 18) || String(i);
-          await target.click({ timeout: 2000 }).catch(() => {}); await sleep(350);
-          await scan(v + '>' + label);
+    // 1b. v6 tabs, dictionary entry, Réglages, Apprendre stepper
+    const tabTo = async (t) => { await page.click('[data-tab="' + t + '"]'); await sleep(500); };
+    for (const t of ['defis', 'apprendre', 'mots', 'progres']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
+    await tabTo('mots'); await page.fill('#mots-search', 'heure'); await sleep(300); await scan('mots-results');
+    if (await page.locator('#mots-results [data-word="heure"]').count()) { await page.click('#mots-results [data-word="heure"]'); await sleep(300); await scan('mots-entry'); await shot('mots-entry'); }
+    await page.click('#settings-button'); await sleep(250); await page.click('#settings-credits summary'); await scan('reglages', '#settings-sheet'); await shot('reglages'); await page.click('#settings-close');
+    const learnSeen = new Set();
+    const walkChapter = async (n, maxSteps, stopAt) => {
+      await tabTo('apprendre'); await page.waitForSelector('[data-open-chapter="' + n + '"]'); await page.click('[data-open-chapter="' + n + '"]'); await page.waitForSelector('#lv-stepper');
+      for (let k = 0; k < maxSteps; k++) {
+        const card = page.locator('.lv-card').first();
+        const kind = await card.getAttribute('data-step'); const qt = await card.getAttribute('data-qtype');
+        const key = kind + (qt ? ':' + qt : '');
+        if (!learnSeen.has(key)) { learnSeen.add(key); await scan('learn-' + key, '#lv-stepper'); if (['teach', 'concept', 'clock', 'calendar'].includes(kind)) await shot('learn-' + kind); }
+        if (kind === 'q' && qt === 'choice') {
+          const wrong = !learnSeen.has('fb-ko');
+          const b = wrong ? page.locator('.lv-option:not([data-correct])').first() : page.locator('.lv-option[data-correct]').first();
+          if (await b.count()) { await b.click(); const fk = wrong ? 'fb-ko' : 'fb-ok'; if (!learnSeen.has(fk)) { learnSeen.add(fk); await scan('learn-' + fk, '#lv-stepper'); await shot('learn-' + fk); } }
         }
+        if (stopAt && kind === stopAt) break;
+        await page.click('#lv-next'); await sleep(60);
+        if (!(await page.locator('#lv-stepper').count())) break;
       }
-    }
-    await page.goto(BASE + '#view=home', { waitUntil: 'networkidle' }); await page.waitForSelector('#lpf-home', { state: 'visible' });
-    if (sc.full) {
-      // Theme toggle in the header
-      await page.goto(BASE + '#view=home', { waitUntil: 'networkidle' }); await page.waitForSelector('#lpf-home');
-      await page.click('#theme-button'); await sleep(200); await scan('home-after-toggle'); await page.click('#theme-button'); await sleep(200);
-      // Reader (the guide / lessons) from the library
-      await page.goto(BASE + '#view=library', { waitUntil: 'networkidle' }); await sleep(300);
-      const item = page.locator('#library-view .library-item:not(.locked) button, #library-view .library-item:not(.locked) a').first();
-      if (await item.count()) { await item.click({ timeout: 3000 }).catch(() => {}); await sleep(900); await scan('reader'); await shot('reader'); }
-      await page.goto(BASE + '#view=home', { waitUntil: 'networkidle' }); await page.waitForSelector('#lpf-home');
-    }
+      if (await page.locator('#lv-stepper').count()) await page.click('.lv-close');
+    };
+    await walkChapter(4, sc.full ? 60 : 25);
+    await walkChapter(6, 40, 'clock');
+    await walkChapter(7, 40, 'calendar');
+    await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' }); await page.waitForSelector('#lpf-home', { state: 'visible' });
 
     // 2. Course: lessons until every question type was seen
     const ids = await page.evaluate(() => window.__lpf.index.nodes.filter(n => n.kind === 'lesson' || n.kind === 'story').map(n => n.id));

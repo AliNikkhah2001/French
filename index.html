@@ -1,206 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="A playful, Markdown-powered French learning platform for podcasts, books, articles, audio, flashcards, and exams.">
-  <meta name="theme-color" content="#1a4a80" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14202b" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Le Petit Français — parcours A1, guide pas à pas, dictionnaire et révisions.">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131b24" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Atelier">
+  <meta name="apple-mobile-web-app-title" content="Petit Français">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="application-name" content="Atelier Français">
+  <meta name="application-name" content="Le Petit Français">
   <meta name="format-detection" content="telephone=no">
-  <meta name="apple-mobile-web-app-title" content="Atelier Français">
-
   <link rel="manifest" href="assets/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
-  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="assets/icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="512x512" href="assets/icons/icon-512.png">
-
-  <title>Le Petit Atelier Français</title>
-  <link rel="stylesheet" href="assets/styles.css">
+  <title>Le Petit Français</title>
+  <script>try{var t=localStorage.getItem('atelier-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="assets/course/course.css">
-
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="ic-french" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M5 13 A7 7 0 0 0 19 13 A11 11 0 0 1 5 13 Z"/>
-    </symbol>
-    <symbol id="ic-words" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 7h8M8 11h6"/>
-    </symbol>
-    <symbol id="ic-review" viewBox="0 0 24 24">
-      <circle fill="none" stroke="currentColor" stroke-width="1.8" cx="12" cy="12" r="9"/>
-      <circle fill="none" stroke="currentColor" stroke-width="1.8" cx="12" cy="12" r="5"/>
-      <circle fill="currentColor" cx="12" cy="12" r="1.2"/>
-    </symbol>
-    <symbol id="ic-progress" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 20V10"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 20V4"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 20v-6"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M22 20V8"/>
-    </symbol>
-    <symbol id="ic-library" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 13l8 5 8-5"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 8l8-5 8 5-8 5z"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 13v5M20 13v5"/>
-    </symbol>
-    <symbol id="ic-practice" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.3 4.7 5.2.7-3.8 3.6.9 5.2-4.6-2.4-4.6 2.4.9-5.2L4.5 8.4l5.2-.7z"/>
-    </symbol>
-    <symbol id="ic-menu" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 6h16"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 12h10"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 18h16"/>
-    </symbol>
-  </svg>
+  <link rel="stylesheet" href="assets/v6/v6.css">
 </head>
 <body>
-  <header class="topbar" role="banner">
-    <a class="brand" href="#" aria-label="Le Petit Atelier Français home">
-      <span class="brand-mark" aria-hidden="true">🥐</span>
-      <span><strong>Le Petit Atelier</strong><small>français, mais amusant</small></span>
-    </a>
-    <button class="mobile-library-button" id="mobile-library-button" type="button" aria-expanded="false" aria-controls="library-panel">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-menu"/></svg><span>Library</span>
-    </button>
-    <nav class="top-actions" aria-label="Page links">
-      <button class="nav-button" id="wordlist-button" type="button" aria-label="My word list" title="My word list">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-words"/></svg><span>Word list</span>
-      </button>
-      <button class="nav-button" id="review-button" type="button" aria-label="Review due words" title="Review">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-review"/></svg><span>Review</span>
-      </button>
-      <button class="nav-button" id="library-button" type="button" aria-label="Library" title="Library">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-library"/></svg><span>Library</span>
-      </button>
-      <button class="nav-button" id="practice-button" type="button" aria-label="Practice" title="Practice">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-practice"/></svg><span>Practice</span>
-      </button>
-      <button class="nav-button" id="phonetics-button" type="button" aria-label="Phonetics" title="Phonetics">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-practice"/></svg><span>Phonétique</span>
-      </button>
-      <button class="dashboard-button" id="dashboard-button" type="button" aria-label="My progress" title="My progress">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-progress"/></svg><span>My progress</span>
-      </button>
-      <button class="icon-button" id="slow-speech" type="button" aria-pressed="false" title="Lecture lente">Lent</button>
-      <button class="icon-button" id="theme-button" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
-    </nav>
+  <header class="v6-top" role="banner">
+    <a class="v6-brand" href="#parcours" aria-label="Le Petit Français — parcours"><span aria-hidden="true">🥐</span><b>Le Petit Français</b></a>
+    <button type="button" class="v6-icon-btn" id="settings-button" aria-label="Réglages" title="Réglages">⚙️</button>
   </header>
-
-  <p class="voice-hint" id="voice-hint" hidden>Aucune voix française installée. iPhone ou Mac : Réglages → Accessibilité → Contenu énoncé → Voix → Français (Thomas, Amélie ou Audrey). Android ou Chrome : ajoutez « Google français ».</p>
-  <div class="app-shell">
-    <aside class="library-panel" id="library-panel">
-      <div class="library-heading">
-        <div><span class="kicker">La bibliothèque</span><h1>Pick today’s adventure.</h1></div>
-        <span class="doodle" aria-hidden="true">🥖</span>
-      </div>
-      <label class="search-box">
-        <span aria-hidden="true">⌕</span>
-        <input id="library-search" type="search" placeholder="Search lessons…" autocomplete="off">
-      </label>
-      <div class="filter-scroller" id="type-filters" aria-label="Filter by content type"></div>
-      <div class="lesson-count" id="lesson-count">Loading the menu…</div>
-      <div class="lesson-list" id="lesson-list" aria-live="polite"></div>
-      <div class="add-note">
-        <span aria-hidden="true">✎</span>
-        <p><b>Add one Markdown file.</b><br>The next deployment discovers it automatically.</p>
-      </div>
-    </aside>
-
-    <main class="lesson-main" id="lesson-main">
-      <div class="loading-state" id="loading-state">
-        <div class="loading-croissant" aria-hidden="true">🥐</div>
-        <h2>On prépare votre leçon…</h2>
-        <p>Warming the croissants and loading the Markdown.</p>
-      </div>
-
-      <div class="error-state" id="error-state" hidden>
-        <span aria-hidden="true">🫗</span>
-        <h2>Oups, the café spilled.</h2>
-        <p id="error-message">The lesson could not be loaded.</p>
-        <button class="button blue" id="retry-button" type="button">Try again</button>
-      </div>
-
-      <section id="home-view" hidden aria-label="Home"></section>
-      <section id="library-view" hidden aria-label="Library"></section>
-      <section id="reader-view" hidden aria-label="PDF reader"></section>
-      <section id="practice-view" hidden aria-label="Practice"></section>
-      <section id="phonetics-view" hidden aria-label="Phonetics"></section>
-      <section id="wordlist-view" hidden aria-label="My word list"></section>
-      <section id="review-view" hidden aria-label="Review"></section>
-      <section id="dashboard-view" hidden aria-label="Learning dashboard"></section>
-
-      <article id="lesson-view" hidden>
-        <header class="lesson-hero">
-          <div class="hero-copy">
-            <div class="meta-line"><span class="content-emoji" id="lesson-emoji">🎙️</span><span class="pill" id="lesson-type">Podcast</span><span class="pill coral" id="lesson-level">A1–A2</span><span class="duration" id="lesson-duration"></span></div>
-            <h2 id="lesson-title"></h2>
-            <p id="lesson-description"></p>
-            <div class="source-actions" id="source-actions"></div>
-          </div>
-          <div class="hero-poster" aria-hidden="true">
-            <span class="poster-top">LEÇON DU JOUR</span>
-            <strong id="poster-word">ÉCOUTEZ!</strong>
-            <div class="poster-art">🎧</div>
-            <span class="poster-bottom">petit à petit</span>
-          </div>
-        </header>
-
-        <section class="audio-section" id="audio-section" hidden>
-          <div class="audio-label"><span aria-hidden="true">♪</span><div><b>Listen at the source</b><small>Use headphones, then replay one short part.</small></div></div>
-          <div id="audio-player"></div>
-        </section>
-
-        <div class="study-toolbar">
-          <div class="progress-copy"><span id="progress-label">Lesson progress</span><strong id="progress-value">0%</strong></div>
-          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
-          <button class="reset-button" id="reset-lesson" type="button">Reset</button>
-        </div>
-
-        <nav class="lesson-tabs" id="lesson-tabs" aria-label="Lesson sections"></nav>
-        <section class="tab-panel" id="tab-panel" tabindex="-1"></section>
-      </article>
-    </main>
-  </div>
-
-  <button class="install-button" id="install-button" type="button" hidden>📲 Install app</button>
-
-  <nav class="ios-tabbar" id="ios-tabbar" aria-label="Primary navigation" hidden>
-    <button type="button" data-ios-tab="home" class="ios-tab active" aria-label="Home">
-      <span class="ios-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-french"/></svg></span><span class="ios-tab-label">Accueil</span>
-    </button>
-    <button type="button" data-ios-tab="wordlist" class="ios-tab" aria-label="Word list">
-      <span class="ios-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-words"/></svg></span><span class="ios-tab-label">Mots</span>
-    </button>
-    <button type="button" data-ios-tab="review" class="ios-tab" aria-label="Review">
-      <span class="ios-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-review"/></svg></span><span class="ios-tab-label">Révision</span>
-    </button>
-    <button type="button" data-ios-tab="library" class="ios-tab" aria-label="Library">
-      <span class="ios-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-library"/></svg></span><span class="ios-tab-label">Bibliothèque</span>
-    </button>
-    <button type="button" data-ios-tab="dashboard" class="ios-tab" aria-label="Progress">
-      <span class="ios-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-progress"/></svg></span><span class="ios-tab-label">Progrès</span>
-    </button>
+  <p class="v6-voice-hint" id="voice-hint" role="note" hidden></p>
+  <main class="v6-main" id="app">
+    <section id="view-parcours" class="v6-view" aria-label="Parcours"></section>
+    <section id="view-apprendre" class="v6-view" aria-label="Apprendre" hidden></section>
+    <section id="view-mots" class="v6-view" aria-label="Mots" hidden></section>
+    <section id="view-defis" class="v6-view" aria-label="Défis" hidden></section>
+    <section id="view-progres" class="v6-view" aria-label="Progrès" hidden></section>
+  </main>
+  <button class="v6-install" id="install-button" type="button" hidden>📲 Installer l’app</button>
+  <nav class="v6-tabbar" id="tabbar" aria-label="Navigation principale">
+    <button type="button" data-tab="parcours" class="v6-tab active"><span aria-hidden="true">🧭</span><span>Parcours</span></button>
+    <button type="button" data-tab="apprendre" class="v6-tab"><span aria-hidden="true">📖</span><span>Apprendre</span></button>
+    <button type="button" data-tab="mots" class="v6-tab"><span aria-hidden="true">🔤</span><span>Mots</span></button>
+    <button type="button" data-tab="defis" class="v6-tab"><span aria-hidden="true">⚡</span><span>Défis</span></button>
+    <button type="button" data-tab="progres" class="v6-tab"><span aria-hidden="true">📈</span><span>Progrès</span></button>
   </nav>
-
-  <template id="empty-library-template">
-    <div class="empty-library"><span>🕵️‍♀️</span><b>No lesson found.</b><p>Try a shorter search or another content type.</p></div>
-  </template>
-
-  <template id="toast-template">
-    <div class="toast" role="status" aria-live="polite"></div>
-  </template>
-
-  <script src="assets/vendor/jszip.min.js"></script>
   <script type="module" src="assets/app.js"></script>
 </body>
 </html>
