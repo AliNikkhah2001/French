@@ -5,6 +5,9 @@ import json, os, re, random
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 rnd = random.Random(11)
 tat = json.load(open(os.path.join(ROOT, '.v4-logs/cache/tatoeba/listen_tatoeba.json')))
+ncp = os.path.join(ROOT, '.v4-logs/cache/tatoeba/listen_tatoeba_nc.json')
+nc = json.load(open(ncp)) if os.path.exists(ncp) else []
+tat = tat + nc  # extra A1/A2 sets from CC BY-NC clips (approved by Ali for this personal app)
 lvp = os.path.join(ROOT, '.v4-logs/cache/listen_librivox.json')
 lv = json.load(open(lvp)) if os.path.exists(lvp) else []
 for s in lv:
@@ -38,7 +41,7 @@ for st in tat:
                 if o.lower() not in seen and len(opts) < 3: seen.add(o.lower()); opts.append(o)
             rnd.shuffle(opts); q['options'] = opts; q['answer'] = opts.index(right)
 sources = [
-  dict(name='Tatoeba', licence='phrases CC BY 2.0 FR · audio : licence propre à chaque enregistrement (seuls CC BY, CC BY-SA et CC0 sont utilisés ; ici CC BY-SA 4.0)', url='https://tatoeba.org/fr/terms_of_use', urlLabel='tatoeba.org — conditions', note='Traductions anglaises : phrases liées de Tatoeba (CC BY 2.0 FR).'),
+  dict(name='Tatoeba', licence='phrases CC BY 2.0 FR · audio : licence propre à chaque enregistrement (CC BY-SA 4.0, et, pour cette app personnelle, des enregistrements CC BY-NC signalés comme tels)', url='https://tatoeba.org/fr/terms_of_use', urlLabel='tatoeba.org — conditions', note='Traductions anglaises : phrases liées de Tatoeba (CC BY 2.0 FR).'),
   dict(name='LibriVox', licence='Domaine public (enregistrements et textes)', url='https://librivox.org/pages/public-domain/', urlLabel='librivox.org — domaine public', note='Fables de La Fontaine, livre 01, lues par Ezwa ; texte : Wikisource.')]
 stp = os.path.join(ROOT, '.v4-logs/cache/listen_story.json')
 story = json.load(open(stp)) if os.path.exists(stp) else []

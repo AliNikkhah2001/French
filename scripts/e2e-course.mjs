@@ -493,8 +493,8 @@ try {
   }
   await page.click('#ecouter-tier [data-tier="1"]');
   await tab('lire');
-  await page.waitForSelector('#story-card [data-story-open="lire-1"]');
-  check('Lire and Écouter share one story, chapter by chapter', await page.locator('#story-card .v7-chapter').count() >= 2 && /Petit Chaperon rouge/.test(await page.textContent('#story-card')));
+  await page.waitForSelector('[data-story-card="lire"] [data-story-open="lire-1"]');
+  check('Lire and Écouter share one story, chapter by chapter', await page.locator('[data-story-card="lire"] .v7-chapter').count() >= 2 && /Petit Chaperon rouge/.test(await page.textContent('[data-story-card="lire"]')));
   await shot('v7-06-lire');
   await page.click('[data-story-open="lire-1"]');
   await page.waitForSelector('.v7-para');
@@ -506,8 +506,8 @@ try {
   await page.click('#lv-next');
   check('next paragraph', /^2 \//.test(await page.textContent('.lv-counter')));
   await page.click('.lv-close');
-  await page.waitForSelector('#story-card');
-  check('story progress counts the paragraph read', /📖 Lire \(version simple\)1 \/ 5/.test((await page.textContent('#story-card')).replace(/\s+/g, '')) || /1 \/ 5/.test(await page.textContent('#story-card [data-chapter="1"]')));
+  await page.waitForSelector('[data-story-card="lire"]');
+  check('story progress counts the paragraph read', /📖 Lire \(version simple\)1 \/ 5/.test((await page.textContent('[data-story-card="lire"]')).replace(/\s+/g, '')) || /1 \/ 5/.test(await page.textContent('[data-story-card="lire"] [data-chapter="1"]')));
   await page.click('[data-story-other="ecouter-1"]');
   await page.waitForSelector('.v7-seg', { timeout: 8000 });
   check('« Puis l’écouter » opens chapter 1 of the real recording in Écouter', (await page.getAttribute('#lv-stepper', 'data-set')) === 'story-chaperon-1' && await page.locator('#v7-play').count() === 1);

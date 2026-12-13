@@ -9,7 +9,8 @@ import json, os, re, random, subprocess, collections, urllib.request, time, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 C = os.path.join(ROOT, '.v4-logs/cache/tatoeba/')
 OUT = os.path.join(ROOT, 'assets/audio/tatoeba')
-OPEN = {'CC BY 4.0', 'CC BY-SA 4.0', 'CC0 1.0', 'CC BY 3.0', 'CC BY-SA 3.0'}
+NC = '--nc' in sys.argv  # Ali approved Tatoeba CC BY-NC clips for this personal app (13 Dec 2026); ND clips are not used
+OPEN = {'CC BY-NC 4.0', 'CC BY-NC 3.0'} if NC else {'CC BY 4.0', 'CC BY-SA 4.0', 'CC0 1.0', 'CC BY 3.0', 'CC BY-SA 3.0'}
 WIN = {'A1': (4.0, 8.0), 'A2': (6.0, 12.0)}
 GAP = 0.6
 rnd = random.Random(7)
@@ -89,7 +90,11 @@ def clip(c):
     d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', trimmed], capture_output=True, text=True).stdout.strip())
     return trimmed, d
 
-PLAN = [('A1', 'a1', 4, 8), ('A2', 'a2', 3, 8)]
+PLAN = [('A1', 'a1', 5, 8), ('A2', 'a2', 4, 8)] if NC else [('A1', 'a1', 4, 8), ('A2', 'a2', 3, 8)]  # NC: up to 72 extra segments (~300 source clips)
+if NC:
+    import json as _j
+    _used = {str(x.get('tatoeba')) for st in _j.load(open(os.path.join(ROOT, 'assets/data/listen.json')))['sets'] if not st['id'].startswith('tat-nc-') for sg in st['segments'] for x in sg['sentences']}
+    cands = [c for c in cands if c['sid'] not in _used]
 MINS = {'A1': 3, 'A2': 3}
 MAXS = {'A1': 6, 'A2': 8}
 TITLES = {'A1': ['Phrases du quotidien', 'À la maison', 'Les gens et les choses', 'Petites conversations'], 'A2': ['Ce qu’on dit', 'Souvenirs et projets', 'Avis et sentiments']}
@@ -121,7 +126,7 @@ for lvl, pfx, nsets, nsegs in PLAN:
     for si in range(nsets):
         chunk = segs[si * nsegs:(si + 1) * nsegs]
         if len(chunk) < 4: break
-        sets.append(dict(lvl=lvl, id='tat-' + pfx + '-' + str(si + 1), title=TITLES[lvl][si % len(TITLES[lvl])] + ' (' + lvl + ' · ' + str(si + 1) + ')', segs=chunk))
+        sets.append(dict(lvl=lvl, id=('tat-nc-' if NC else 'tat-') + pfx + '-' + str(si + 1), title=TITLES[lvl][si % len(TITLES[lvl])] + ' (' + lvl + ' · ' + str(si + 1) + ')', segs=chunk))
 
 def encode(seg, name):
     inputs = []; filt = []
@@ -214,6 +219,6 @@ for s in sets:
         segs.append(dict(id=sid, audio='assets/audio/tatoeba/' + sid + '.mp3', dur=dur, lang='fr', level=s['lvl'], voice=sents[0]['user'] + ' (Tatoeba)',
                          sentences=[dict(fr=c['fr'], en=c['en'], lang='fr', tatoeba=int(c['sid'])) for c in sents],
                          credits=credits, via='Tatoeba ' + ', '.join('#' + c['sid'] for c in sents), qs=qs))
-    data_sets.append(dict(id=s['id'], title=s['title'], level=s['lvl'], source='Tatoeba · voix humaine', desc='Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.', segments=segs))
-json.dump(data_sets, open(C + 'listen_tatoeba.json', 'w'), ensure_ascii=False, indent=1)
+    data_sets.append(dict(id=s['id'], title=s['title'], level=s['lvl'], source=('Tatoeba · voix humaine · CC BY-NC (usage personnel)' if NC else 'Tatoeba · voix humaine'), desc='Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.', segments=segs))
+json.dump(data_sets, open(C + ('listen_tatoeba_nc.json' if NC else 'listen_tatoeba.json'), 'w'), ensure_ascii=False, indent=1)
 print('sets', [(s['id'], len(s['segments'])) for s in data_sets])

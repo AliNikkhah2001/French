@@ -1,6 +1,6 @@
 /* Le Petit Français v7: seven-tab bar, Écouter player, Lire reader, word sheet. Colours only through existing tokens (AA light + dark). */
 .v6-tabbar.tabs-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.tabs-7 .v6-tab { padding: 0 1px; font-size: clamp(.62rem, 2.75vw, .76rem); letter-spacing: -.01em; gap: 3px; min-width: 0; }
+.tabs-7 .v6-tab { padding: 0 1px; font-size: clamp(.58rem, 2.55vw, .76rem); letter-spacing: -.02em; gap: 3px; min-width: 0; }
 .tabs-7 .v6-tab span:last-child { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: clip; }
 .tabs-7 .v6-tab span:first-child { font-size: 1.18rem; }
 @media (max-width: 340px) { .tabs-7 .v6-tab span:first-child { font-size: 1.05rem; } }

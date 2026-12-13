@@ -17,7 +17,7 @@ const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/listen.json'),
 const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/read.json'), 'utf8'));
 export const WINDOWS = { A1: [4, 8], A2: [6, 12], B1: [6, 15] };
 const CAP = 15; const SLACK = 0.35;
-const OPEN = /^(Public domain|Domaine public|CC0 1\.0|CC BY(-SA)? [34]\.0)$/;
+const OPEN = /^(Public domain|Domaine public|CC0 1\.0|CC BY(-SA)? [34]\.0|CC BY-NC [34]\.0)$/; // CC BY-NC approved by Ali for this personal app
 const TYPES = new Set(['choose', 'heard', 'meaning', 'reply', 'gist', 'tfng', 'gap', 'match', 'order']);
 const errors = []; const warn = [];
 const err = (where, msg) => errors.push(where + ': ' + msg);

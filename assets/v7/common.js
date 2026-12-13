@@ -271,7 +271,7 @@ export function storyCard(story, L, R, here, openHere) {
   const other = here === 'lire' ? 'ecouter' : 'lire';
   const goOther = (ch) => { try { sessionStorage.setItem('lpf-open', JSON.stringify({ tab: other, id: other === 'lire' ? ch.read : ch.listen })); } catch { /* ignore */ } location.hash = '#' + other; };
   const line = (icon, label, d, t) => el('div', { class: 'v6-stat-bar' }, el('div', { class: 'v6-stat-label' }, el('span', null, icon + ' ' + label), el('span', null, d + ' / ' + t)), el('div', { class: 'v6-meter', role: 'img', 'aria-label': label + ' : ' + d + ' sur ' + t }, el('span', { style: 'width:' + (t ? Math.round(100 * d / t) : 0) + '%' })));
-  return el('section', { class: 'v6-card v7-story', id: 'story-card', 'data-story': story.id },
+  return el('section', { class: 'v6-card v7-story', id: 'story-card-' + here, 'data-story-card': here, 'data-story': story.id },
     el('span', { class: 'v6-kicker' }, 'Notre histoire'),
     el('h3', { lang: 'fr' }, story.title), el('p', { class: 'v6-sub' }, story.author + ' · ' + done + ' / ' + total + ' étapes faites (Lire + Écouter)'),
     el('p', { class: 'v6-sub' }, story.blurb),
