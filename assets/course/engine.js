@@ -56,7 +56,7 @@ export function loadProgress() {
 }
 function saveProgress(p) { writeJson(PROGRESS_KEY, p); }
 export function settings() { return { speaking: true, slow: false, ...readJson(SETTINGS_KEY, {}) }; }
-function saveSettings(s) { writeJson(SETTINGS_KEY, s); }
+export function saveSettings(s) { writeJson(SETTINGS_KEY, s); }
 
 function say(text, slowOverride) {
   const clean = String(text || '').replace(/^.*? — /, '').trim();
@@ -171,6 +171,9 @@ export function mountCourseHome(container, options = {}) {
 function refreshHome() {
   const root = homeContainer?.querySelector('#lpf-home');
   if (root) renderHome(root);
+  const defis = defisContainer?.querySelector('#lpf-defis');
+  if (defis) renderChallenges(defis, loadProgress());
+  hooks.onRefresh?.();
 }
 
 function renderHome(root) {
@@ -198,13 +201,9 @@ function renderHome(root) {
         el('div', null, el('b', { text: String(p.xp) }), el('small', { text: 'XP' })),
         el('div', null, el('b', { text: String(due) }), el('small', { text: 'à revoir' })))),
     el('div', { class: 'lpf-hero-actions' },
-      front ? el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-continue', onClick: () => startNode(front.id) }, 'Continuer ▸') : null,
-      unlockedDomains(p).length ? el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-daily', onClick: () => startDaily() }, '⚡ Sprint du jour') : null),
-    el('div', { class: 'lpf-settings' },
-      toggle('Exercices oraux', s.speaking, (v) => { const n = settings(); n.speaking = v; saveSettings(n); }),
-      toggle('Voix lente', s.slow, (v) => { const n = settings(); n.slow = v; saveSettings(n); }))));
+      front ? el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-continue', onClick: () => startNode(front.id) }, 'Continuer ▸') : null)));
 
-  renderExtras(root, p);
+  renderMini(root, p);
 
   COURSE.units.forEach((u, ui) => {
     const prog = unitProgress(p, u);
@@ -215,7 +214,7 @@ function renderHome(root) {
           el('h3', { text: u.emoji + ' ' + u.title }),
           el('p', { class: 'lpf-muted', text: u.can }),
           el('small', { class: 'lpf-muted', text: u.classRef })),
-        el('button', { class: 'lpf-btn small', type: 'button', onClick: () => openGuide(u) }, 'Guide')));
+        el('button', { class: 'lpf-btn small', type: 'button', 'data-learn': String(ui + 1), onClick: () => (hooks.openLearn ? hooks.openLearn(ui + 1) : openGuide(u)) }, '📖 Apprendre')));
     const list = el('ol', { class: 'lpf-path' });
     u.nodes.forEach((node, ni) => {
       const state = nodeState(p, node);
@@ -235,7 +234,7 @@ function renderHome(root) {
   root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Les unités suivantes (9–17, puis A2) arrivent dans les prochaines phases.' }));
 }
 
-function renderExtras(root, p) {
+function renderMini(root, p) {
   const mini = miniOffer(p);
   if (mini) {
     const c = CONCEPTS[mini];
@@ -245,6 +244,25 @@ function renderExtras(root, p) {
         el('button', { class: 'lpf-btn primary small', type: 'button', id: 'lpf-mini', onClick: () => startMini(mini) }, 'Commencer'),
         el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { const s = readJson(MINI_SKIP_KEY, {}); s[mini] = Date.now(); writeJson(MINI_SKIP_KEY, s); refreshHome(); } }, 'Plus tard'))));
   }
+}
+
+/* ---------------- Défis tab ---------------- */
+let defisContainer = null;
+export function mountChallenges(container, options = {}) {
+  if (options && Object.keys(options).length) hooks = { ...hooks, ...options };
+  defisContainer = container;
+  const root = el('section', { id: 'lpf-defis', class: 'lpf-home', 'aria-label': 'Défis' });
+  container.replaceChildren(root);
+  renderChallenges(root, loadProgress());
+  return root;
+}
+
+function renderChallenges(root, p) {
+  root.replaceChildren();
+  const domains = unlockedDomains(p);
+  root.appendChild(el('div', { class: 'lpf-ch-daily' },
+    el('div', null, el('span', { class: 'lpf-kicker', text: 'Sprint du jour' }), el('b', { text: '⚡ 90 secondes, tout ce que vous savez' }), el('small', { class: 'lpf-muted', text: domains.length ? 'Les points à revoir passent en premier.' : 'Se débloque avec la première leçon de l’unité 1.' })),
+    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-daily', disabled: !domains.length, onClick: () => startDaily() }, 'Lancer')));
   const q = queueSize(p);
   const b = bests();
   const cards = [];
@@ -263,7 +281,7 @@ function renderExtras(root, p) {
       el('ul', null, weak.map(w => el('li', null,
         el('span', null, el('b', { text: CONCEPTS[w.tag].title }), el('small', { class: 'lpf-muted', text: ' · ' + Math.round(100 * w.rate) + ' % d’erreurs · ' + CONCEPTS[w.tag].guide + (w.confusions.length ? ' · « ' + w.confusions[0].code + ' » ×' + w.confusions[0].n : '') })),
         el('button', { class: 'lpf-btn small', type: 'button', onClick: () => startMini(w.tag) }, 'Fiche'))))));
-  }
+  } else root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Mes points faibles : rien pour l’instant. Ils apparaissent ici quand une notion glisse plusieurs fois.' }));
 }
 
 function toggle(label, value, onChange) {
@@ -313,6 +331,12 @@ export function startChallenge(kind, opts = {}) {
   if (kind === 'blitz') { const list = blitzSet(index, upto, srs.load(), seed); if (!list.length) return toast('Pas d’erreurs à revoir. Bravo !'); return openSession({ node, mode: 'blitz', title: node.title, exercises: list, perItem: MODES.blitz.perItem }); }
   if (kind === 'combo') return openSession({ node, mode: 'combo', title: node.title, exercises: comboSet(index, upto, seed), hearts: MODES.combo.hearts });
   if (kind === 'fix') { const list = fixSet(index, upto, seed); if (!list.length) return; return openSession({ node, mode: 'fix', title: node.title, exercises: list }); }
+}
+
+/** Mots deck review: tap-only exercises keyed word:<lemma> in lpf-srs-v2. */
+export function startDeck(exercises) {
+  if (!exercises?.length) return;
+  return openSession({ node: { id: 'deck', kind: 'deck', title: 'Mon paquet' }, mode: 'deck', title: 'Mon paquet', exercises });
 }
 
 export function startMini(tag, opts = {}) {
@@ -577,7 +601,7 @@ function finishSession() {
   const minutes = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   const countdown = el('p', { class: 'lpf-countdown', id: 'lpf-countdown' });
   const titleText = s.mode === 'checkpoint' ? (passed ? 'Checkpoint réussi ! 🏁' : (s.hearts0 && s.hearts <= 0 ? 'Plus de vies — on reprend ?' : 'Pas encore — on reprend ?'))
-    : s.mode === 'drill' ? 'Sprint terminé ⚡' : s.mode === 'madness' ? 'Temps écoulé ! 🧩' : s.mode === 'combo' ? 'Combo Run terminé 🔥' : s.mode === 'blitz' ? 'Blitz terminé ⚡' : s.mode === 'fix' ? 'Bien corrigé ! 🔎' : s.mode === 'mini' ? 'Mini-leçon terminée ✨' : 'Leçon terminée ! 🎉';
+    : s.mode === 'drill' ? 'Sprint terminé ⚡' : s.mode === 'madness' ? 'Temps écoulé ! 🧩' : s.mode === 'combo' ? 'Combo Run terminé 🔥' : s.mode === 'blitz' ? 'Blitz terminé ⚡' : s.mode === 'fix' ? 'Bien corrigé ! 🔎' : s.mode === 'deck' ? 'Paquet révisé 🃏' : s.mode === 'mini' ? 'Mini-leçon terminée ✨' : 'Leçon terminée ! 🎉';
   const stats = el('div', { class: 'lpf-stats' },
     el('div', null, el('b', { text: accuracy + '%' }), el('small', { text: 'précision' })),
     el('div', null, el('b', { id: scored ? 'lpf-score' : null, text: scored ? String(s.score) : s.mode === 'blitz' ? String(cleared) : s.mode === 'drill' ? String(s.correct) : minutes }), el('small', { text: scored ? 'score · record ' + best : s.mode === 'blitz' ? 'sorties de la file' : s.mode === 'drill' ? 'bonnes réponses' : 'temps' })),
@@ -1013,6 +1037,6 @@ function renderMadness(card, ex, ctx) {
 }
 
 /* test hook */
-if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, startChallenge, startMini, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load() };
+if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, startChallenge, startMini, startDeck, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load() };
 
 
