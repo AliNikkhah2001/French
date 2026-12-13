@@ -8,7 +8,8 @@
   --cream: #f6f1e7;
   --paper: #fffdf8;
   --ink: #1d2733;
-  --muted: #68727c;
+  --muted: #56606a;
+  --on-blue: #f6f1e7;
   --line: #e4dccb;
   --green: #3d8f66;
   --green-light: #d8efe3;
@@ -65,6 +66,7 @@ button, .button, .tab-button, .ios-tab, .nav-button, .icon-button { min-height: 
 html.is-standalone { font-size: 17px; }
 html.is-standalone body { background: var(--cream); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; }
 button, input { font: inherit; }
+button { color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: var(--blue-2); }
 html[data-theme="dark"] a { color: #9cc4ec; }
@@ -194,7 +196,7 @@ html.is-standalone .lesson-main { padding-top: calc(56px + env(safe-area-inset-t
 .lesson-hero h2 { max-width: 740px; margin: 14px 0 10px; font: 500 clamp(2.1rem, 5vw, 3.8rem)/1.04 Georgia, serif; letter-spacing: -.045em; }
 .lesson-hero p { max-width: 680px; color: var(--muted); font-size: .98rem; }
 .source-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
-.hero-poster { position: relative; border: 1px solid var(--hairline); border-radius: 16px; background: linear-gradient(180deg, var(--blue), #152f53); color: var(--cream); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; text-align: center; box-shadow: var(--soft-shadow); }
+.hero-poster { position: relative; border: 1px solid var(--hairline); border-radius: 16px; background: linear-gradient(180deg, var(--blue), #152f53); color: var(--on-blue); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; text-align: center; box-shadow: var(--soft-shadow); }
 .poster-top, .poster-bottom { letter-spacing: .16em; font-size: .58rem; font-weight: 800; opacity: .82; }
 .hero-poster strong { font: 700 clamp(1.2rem, 3vw, 1.9rem)/1 Georgia, serif; letter-spacing: -.02em; }
 .poster-art { font-size: 3.2rem; line-height: 1; }
@@ -350,7 +352,7 @@ html.is-standalone .button { min-height: 46px; font-size: .92rem; }
 
 /* ---------- Home (history summary) ---------- */
 #home-view { display: grid; gap: 18px; }
-.home-hero { position: relative; overflow: hidden; border: 1px solid var(--hairline); border-radius: 22px; padding: clamp(24px, 5vw, 44px); background: linear-gradient(150deg, var(--blue), #16395c); color: var(--cream); box-shadow: var(--shadow); }
+.home-hero { position: relative; overflow: hidden; border: 1px solid var(--hairline); border-radius: 22px; padding: clamp(24px, 5vw, 44px); background: linear-gradient(150deg, var(--blue), #16395c); color: var(--on-blue); box-shadow: var(--shadow); }
 .home-hero::after { content: ""; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .16), transparent); }
 .home-hero-inner { position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; }
 .home-emblem { width: 74px; height: 74px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 20px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .24); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 2.6rem; line-height: 1; }
@@ -797,3 +799,17 @@ html.is-standalone .home-library .search-box { top: calc(48px + env(safe-area-in
   min-height: 40px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line);
   background: var(--cream, #f6f1e7); font: inherit; cursor: pointer;
 }
+
+/* ---- Contrast (WCAG AA) — one place for the legacy screens; course.css has its own token set ---- */
+:root { --text-blue: var(--blue); --text-red: var(--red-dark); --text-gold: #7a5518; }
+html[data-theme="dark"] { --text-blue: #8fbbe8; --text-red: #f0a79a; --text-gold: var(--gold); }
+.mini-stat, .home-stat b, .practice-stat b, .practice-stats-inline b { color: var(--text-blue); }
+.pill.coral, .entity-kind, .line-number, .vocabulary-table td:nth-child(3), .add-note span, .match-chip.wrong { color: var(--text-red); }
+.roadmap-xp { color: var(--text-gold); }
+.lesson-card.locked, .library-item.locked { opacity: 1; background: var(--cream); }
+.lesson-card.locked strong, .lesson-card.locked small, .lesson-card.locked span { color: var(--muted); }
+.practice-source .word-filter:disabled { opacity: 1; color: var(--muted); border-style: dashed; }
+.phoneme-word { background: var(--paper); color: var(--ink); border: 1px solid var(--hairline); }
+.home-fact small, .home-hero .kicker { color: #e6edf3; }
+html[data-theme="dark"] .button.blue:hover { background: #2f6aa8; border-color: #2f6aa8; }
+.roadmap-head b { color: var(--text-blue); }

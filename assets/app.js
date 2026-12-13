@@ -600,7 +600,7 @@ function renderHomeBase() {
       <div class="home-hero-inner">
         <div class="home-emblem">${HOME_EMBLEM}</div>
         <div>
-          <span class="kicker" style="color:rgba(246,241,231,.72)">${escapeHtml(dateLabel)}</span>
+          <span class="kicker">${escapeHtml(dateLabel)}</span>
           <h2>${greeting}.</h2>
           <p>Votre petit atelier français — continuez lentement, un mot à la fois.</p>
         </div>
