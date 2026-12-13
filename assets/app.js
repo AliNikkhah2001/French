@@ -4,7 +4,7 @@ import { frenchVoices, FRENCH_VOICE_HINT } from './speech.js';
 import { el, store, toast } from './v6/util.js';
 import { mountLearn, openChapter } from './v6/learn.js';
 import { mountMots, openWord } from './v6/mots.js';
-import { mountProgres } from './v6/progres.js';
+import { mountProgres, streak } from './v6/progres.js';
 
 const TABS = ['parcours', 'apprendre', 'mots', 'defis', 'progres'];
 const THEME_KEY = 'atelier-theme';
@@ -49,7 +49,7 @@ function render(tab, opts = {}) {
   const v = views()[tab];
   try {
     if (tab === 'parcours') {
-      mountCourseHome(v, { onActivity: recordActivity, streak: () => null, openLearn: (n) => { show('apprendre'); openChapter(n); }, onRefresh: () => { if (current === 'progres') render('progres'); } });
+      mountCourseHome(v, { onActivity: recordActivity, streak: () => streak(), openLearn: (n) => { show('apprendre'); openChapter(n); }, onRefresh: () => { if (current === 'progres') render('progres'); } });
       if (opts.unit) v.querySelector('#lpf-unit-u' + opts.unit)?.scrollIntoView({ block: 'start' });
     } else if (tab === 'apprendre') mountLearn(v, { openPath: (n) => show('parcours', { unit: n }), onClose: () => { if (current === 'apprendre') mountLearn(v, {}); } });
     else if (tab === 'mots') mountMots(v).then(() => { if (opts.word) openWord(opts.word); });

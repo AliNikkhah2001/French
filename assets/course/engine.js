@@ -201,8 +201,7 @@ function renderHome(root) {
         el('div', null, el('b', { text: String(p.xp) }), el('small', { text: 'XP' })),
         el('div', null, el('b', { text: String(due) }), el('small', { text: 'à revoir' })))),
     el('div', { class: 'lpf-hero-actions' },
-      front ? el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-continue', onClick: () => startNode(front.id) }, 'Continuer ▸') : null,
-      unlockedDomains(p).length ? el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-daily', onClick: () => startDaily() }, '⚡ Sprint du jour') : null)));
+      front ? el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-continue', onClick: () => startNode(front.id) }, 'Continuer ▸') : null)));
 
   renderMini(root, p);
 

@@ -91,7 +91,7 @@ const courseLemmas = new Set();
 const itemLemmas = {};
 const glossFromCourse = {};
 const ARTS = /^(le|la|les|l'|un|une|des|du|de la|de l'|se|s')\s*/i;
-for (const [id, it] of Object.entries(items)) {
+for (const [id, it] of (Array.isArray(items) ? items.map(x => [x.id, x]) : Object.entries(items))) {
   const ls = [];
   for (const t of tokens(it.fr)) { const l = lemmaOf(t); if (!l) continue; forms[t.replace(/'$/, "'")] = l; courseLemmas.add(l); if (isContent(l) && !ls.includes(l)) ls.push(l); }
   if (ls.length) itemLemmas[id] = ls;
