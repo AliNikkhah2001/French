@@ -44,6 +44,7 @@ const C = { ortho: col('ortho'), lemme: col('lemme'), cgram: col('cgram'), genre
 if (Object.values(C).some(v => v < 0)) throw new Error('Unexpected Lexique header: ' + head.join(','));
 const byOrtho = new Map();   // ortho -> best row
 const lemmaInfo = new Map(); // lemma -> {cgram, genre, f}
+const lemFreq = new Map();
 for (const line of lines.slice(1)) {
   const c = line.split('\t'); if (c.length < head.length) continue;
   const row = { ortho: c[C.ortho], lemme: c[C.lemme], cgram: c[C.cgram], genre: c[C.genre], flf: +c[C.flf] || 0, ff: +c[C.ff] || 0 };
@@ -53,8 +54,10 @@ for (const line of lines.slice(1)) {
   if (!li || row.flf > li.f) lemmaInfo.set(row.lemme, { cgram: row.cgram, genre: row.genre || (li && li.cgram === row.cgram ? li.genre : ''), f: row.flf });
   else if (li.cgram === row.cgram && !li.genre && row.genre) li.genre = row.genre;
 }
+for (const row of byOrtho.values()) lemFreq.set(row.lemme, (lemFreq.get(row.lemme) || 0) + row.ff);
+for (const [l, li] of lemmaInfo) li.f = lemFreq.get(l) || 0;
 const CONTENT = new Set(['NOM', 'VER', 'ADJ', 'ADV']);
-const NOT_CONTENT = new Set(['ne', 'pas', 'plus', 'y', 'en', 'si', 'non', 'oui', 'là', 'ici', 'alors', 'très', 'bien', 'aussi', 'comme', 'comment', 'où', 'quand', 'déjà', 'encore', 'jamais', 'toujours', 'trop', 'peu', 'beaucoup', 'tout', 'tant', 'ainsi', 'puis', 'donc', 'même', 'moins', 'mieux', 'ça', 'ok', 'okay', 'euh', 'hein', 'ah', 'oh', 'hé', 'monsieur', 'madame']);
+const NOT_CONTENT = new Set(['ne', 'pas', 'plus', 'y', 'en', 'si', 'non', 'oui', 'là', 'ici', 'alors', 'très', 'bien', 'aussi', 'comme', 'comment', 'où', 'quand', 'déjà', 'encore', 'jamais', 'toujours', 'trop', 'peu', 'beaucoup', 'tout', 'tant', 'ainsi', 'puis', 'donc', 'même', 'moins', 'mieux', 'ça', 'ok', 'okay', 'euh', 'hein', 'ah', 'oh', 'hé', 'monsieur', 'madame', 'quoi', 'pourquoi', 'est-ce que', 'est-ce', 'voilà', 'voici']);
 // Function-like adverbs/nouns that dominate film subtitles; kept searchable but out of frequency coverage.
 const isContent = (lemma) => { const li = lemmaInfo.get(lemma); return !!li && CONTENT.has(li.cgram) && !NOT_CONTENT.has(lemma) && lemma.length > 1; };
 
@@ -94,7 +97,7 @@ for (const [id, it] of Object.entries(items)) {
   if (ls.length) itemLemmas[id] = ls;
   const bare = String(it.fr).toLowerCase().replace(/[’]/g, "'").replace(/[!?.…,;:«»()]/g, '').trim().replace(ARTS, '').trim();
   const l = !/\s/.test(bare) ? lemmaOf(bare) : null;
-  if (l && it.en && (bare === l || !glossFromCourse[l])) glossFromCourse[l] = String(it.en).replace(/^(the|a|an|to) (?=\w)/i, m => /^to /i.test(m) ? m : '').trim();
+  if (l && it.en && bare === l) glossFromCourse[l] = String(it.en).replace(/^(the|a|an|to) (?=\w)/i, m => /^to /i.test(m) ? m : '').trim();
 }
 const sentLemmas = sents.map(s => new Set(tokens(s.fr).map(t => { const l = lemmaOf(t); if (l) { forms[t] = l; courseLemmas.add(l); } return l; }).filter(Boolean)));
 
@@ -131,9 +134,17 @@ function frSection(txt) {
   const e = rest.search(/\n== \{\{langue\|/);
   return e < 0 ? rest : rest.slice(0, e);
 }
+function pronArg(inner) {
+  const ps = inner.split('|').map(x => x.trim());
+  if (!ps.some(p => p === 'fr' || p === 'lang=fr')) return null;
+  return ps.find(p => p && p !== 'fr' && !p.includes('=')) || null;
+}
 function ipaOf(sec) {
-  const re = /\{\{pron\|([^|}]*)\|fr\}\}/g; let m;
-  while ((m = re.exec(sec))) { const v = m[1].trim(); if (v) return v; }
+  const hw = sec.match(/'''[^'\n]+'''\s*\{\{pron\|([^}]*)\}\}/);
+  const h = hw && pronArg(hw[1]);
+  if (h) return h;
+  const re = /\{\{pron\|([^}]*)\}\}/g; let m;
+  while ((m = re.exec(sec))) { const v = pronArg(m[1]); if (v) return v; }
   return null;
 }
 function synonymsOf(sec, word) {
@@ -144,7 +155,7 @@ function synonymsOf(sec, word) {
       if (!/^\*/.test(line)) continue;
       const lm = line.match(/\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]/);
       const w = lm?.[1]?.trim();
-      if (w && w !== word && !out.includes(w) && !/[:]/.test(w)) out.push(w);
+      if (w && w !== word && !out.includes(w) && !/[:]/.test(w) && (lemmaInfo.get(w)?.f || 0) >= 2) out.push(w);
       if (out.length >= 6) return out;
     }
   }
@@ -203,6 +214,7 @@ for (const w of words) {
   if (courseLemmas.has(w)) e.c = 1;
   out[w] = e;
 }
+for (const w of Object.keys(out)) if (!out[w].en && !out[w].r) delete out[w];
 for (const f of Object.keys(forms)) if (!out[forms[f]] || f === forms[f]) delete forms[f];
 const dict = {
   meta: {
@@ -213,7 +225,7 @@ const dict = {
       { name: 'Wiktionnaire (fr.wiktionary.org)', url: 'https://fr.wiktionary.org', licence: 'CC BY-SA 4.0', use: 'IPA, synonyms' },
       { name: 'Wiktionary (en.wiktionary.org)', url: 'https://en.wiktionary.org', licence: 'CC BY-SA 4.0', use: 'English gloss when the course has none' }
     ],
-    counts: { words: words.length, ipa: ipaN, synonyms: synN, gloss: glossN }
+    counts: { words: Object.keys(out).length, ipa: ipaN, synonyms: synN, gloss: glossN }
   },
   words: out, forms, freq, items: itemLemmas
 };
