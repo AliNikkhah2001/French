@@ -1,1 +1,5967 @@
-{"version":1,"sources":[],"sets":[]}
+{
+ "version": 1,
+ "note": "Écouter: human recordings only. Built by scripts/v7/build_listen.py, build_librivox.py and assemble_listen.py.",
+ "sources": [
+  {
+   "name": "Tatoeba",
+   "licence": "phrases CC BY 2.0 FR · audio : licence propre à chaque enregistrement (seuls CC BY, CC BY-SA et CC0 sont utilisés ; ici CC BY-SA 4.0)",
+   "url": "https://tatoeba.org/fr/terms_of_use",
+   "urlLabel": "tatoeba.org — conditions",
+   "note": "Traductions anglaises : phrases liées de Tatoeba (CC BY 2.0 FR)."
+  },
+  {
+   "name": "LibriVox",
+   "licence": "Domaine public (enregistrements et textes)",
+   "url": "https://librivox.org/pages/public-domain/",
+   "urlLabel": "librivox.org — domaine public",
+   "note": "Fables de La Fontaine, livre 01, lues par Ezwa ; texte : Wikisource."
+  }
+ ],
+ "sets": [
+  {
+   "id": "tat-a1-1",
+   "title": "Phrases du quotidien (A1 · 1)",
+   "level": "A1",
+   "source": "Tatoeba · voix humaine",
+   "desc": "Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.",
+   "segments": [
+    {
+     "id": "tat-a1-1-01",
+     "audio": "assets/audio/tatoeba/tat-a1-1-01.mp3",
+     "dur": 5.84,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Est-il difficile d'apprendre le français ?",
+       "en": "Is it hard to learn French?",
+       "lang": "fr",
+       "tatoeba": 6463150
+      },
+      {
+       "fr": "Est-ce que vous parlez tous français ?",
+       "en": "Do all of you speak French?",
+       "lang": "fr",
+       "tatoeba": 2046021
+      },
+      {
+       "fr": "Tu parles le français, n'est-ce pas ?",
+       "en": "You speak French, right?",
+       "lang": "fr",
+       "tatoeba": 2403197
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #6463150, #2046021, #2403197",
+     "qs": [
+      {
+       "id": "tat-a1-1-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Parlez-vous tous français ?",
+        "Est-ce que vous parlez tous français ?",
+        "Vous parlez le français, n'est-ce pas ?"
+       ],
+       "answer": 1,
+       "evidence": "Est-ce que vous parlez tous français ?",
+       "why": "On entend : « Est-ce que vous parlez tous français ? »"
+      },
+      {
+       "id": "tat-a1-1-01-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "You speak French, right?",
+        "Can't you speak French?",
+        "You speak French, right?"
+       ],
+       "answer": 0,
+       "evidence": "Tu parles le français, n'est-ce pas ?",
+       "why": "« Tu parles le français, n'est-ce pas ? » = You speak French, right?"
+      },
+      {
+       "id": "tat-a1-1-01-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Tu parles le ___, n'est-ce pas ?",
+       "chips": [
+        "dommage",
+        "carte",
+        "marché",
+        "français"
+       ],
+       "answer": "français",
+       "why": "On entend : « Tu parles le français, n'est-ce pas ? »"
+      },
+      {
+       "id": "tat-a1-1-01-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Est-il difficile d'apprendre le français ?",
+        "Est-ce que vous parlez tous français ?",
+        "Tu parles le français, n'est-ce pas ?"
+       ],
+       "why": "Ordre : Est-il difficile d'apprendre le français ? / Est-ce que vous parlez tous français ? / Tu parles le français, n'est-ce pas ?"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-1-02",
+     "audio": "assets/audio/tatoeba/tat-a1-1-02.mp3",
+     "dur": 5.21,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je suis enseignant en français.",
+       "en": "I'm a French teacher.",
+       "lang": "fr",
+       "tatoeba": 4592082
+      },
+      {
+       "fr": "Je suis en train de travailler.",
+       "en": "I'm working.",
+       "lang": "fr",
+       "tatoeba": 3669707
+      },
+      {
+       "fr": "Je ne suis pas bon en français.",
+       "en": "I'm not good at French.",
+       "lang": "fr",
+       "tatoeba": 6734465
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4592082, #3669707, #6734465",
+     "qs": [
+      {
+       "id": "tat-a1-1-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je suis en train de conduire.",
+        "Suis-je en train de mourir ?",
+        "Je suis en train de travailler."
+       ],
+       "answer": 2,
+       "evidence": "Je suis en train de travailler.",
+       "why": "On entend : « Je suis en train de travailler. »"
+      },
+      {
+       "id": "tat-a1-1-02-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I didn't go.",
+        "I'm healthy.",
+        "I'm not good at French."
+       ],
+       "answer": 2,
+       "evidence": "Je ne suis pas bon en français.",
+       "why": "« Je ne suis pas bon en français. » = I'm not good at French."
+      },
+      {
+       "id": "tat-a1-1-02-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je suis enseignant en français.",
+         "I'm a French teacher."
+        ],
+        [
+         "Je suis en train de travailler.",
+         "I'm working."
+        ],
+        [
+         "Je ne suis pas bon en français.",
+         "I'm not good at French."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-1-02-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je suis enseignant en français.",
+        "Je suis en train de travailler.",
+        "Je ne suis pas bon en français."
+       ],
+       "why": "Ordre : Je suis enseignant en français. / Je suis en train de travailler. / Je ne suis pas bon en français."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-1-03",
+     "audio": "assets/audio/tatoeba/tat-a1-1-03.mp3",
+     "dur": 5.37,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Aimez-vous les vins français ?",
+       "en": "Do you like French wines?",
+       "lang": "fr",
+       "tatoeba": 487334
+      },
+      {
+       "fr": "Nous avons étudié le français.",
+       "en": "We studied French.",
+       "lang": "fr",
+       "tatoeba": 5829928
+      },
+      {
+       "fr": "Elle nous apprend le français.",
+       "en": "She teaches us French.",
+       "lang": "fr",
+       "tatoeba": 133648
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #487334, #5829928, #133648",
+     "qs": [
+      {
+       "id": "tat-a1-1-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Nous étudions le français.",
+        "Nous avons étudié le français.",
+        "J'ai étudié le français."
+       ],
+       "answer": 1,
+       "evidence": "Nous avons étudié le français.",
+       "why": "On entend : « Nous avons étudié le français. »"
+      },
+      {
+       "id": "tat-a1-1-03-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "We learned French.",
+        "We're learning French.",
+        "She teaches us French."
+       ],
+       "answer": 2,
+       "evidence": "Elle nous apprend le français.",
+       "why": "« Elle nous apprend le français. » = She teaches us French."
+      },
+      {
+       "id": "tat-a1-1-03-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Aimez-vous les vins ___ ?",
+       "chips": [
+        "art",
+        "retour",
+        "français",
+        "poisson"
+       ],
+       "answer": "français",
+       "why": "On entend : « Aimez-vous les vins français ? »"
+      },
+      {
+       "id": "tat-a1-1-03-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Aimez-vous les vins français ?",
+        "Nous avons étudié le français.",
+        "Elle nous apprend le français."
+       ],
+       "why": "Ordre : Aimez-vous les vins français ? / Nous avons étudié le français. / Elle nous apprend le français."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-1-04",
+     "audio": "assets/audio/tatoeba/tat-a1-1-04.mp3",
+     "dur": 5.03,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je veux apprendre le français.",
+       "en": "I want to learn French.",
+       "lang": "fr",
+       "tatoeba": 487342
+      },
+      {
+       "fr": "Sais-tu compter en français ?",
+       "en": "Can you count in French?",
+       "lang": "fr",
+       "tatoeba": 6468882
+      },
+      {
+       "fr": "Nous nous marions en octobre.",
+       "en": "We're getting married in October.",
+       "lang": "fr",
+       "tatoeba": 5803737
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #487342, #6468882, #5803737",
+     "qs": [
+      {
+       "id": "tat-a1-1-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "J'apprends le français à l'école.",
+        "J'ai appris le français à l'école.",
+        "Je veux apprendre le français."
+       ],
+       "answer": 2,
+       "evidence": "Je veux apprendre le français.",
+       "why": "On entend : « Je veux apprendre le français. »"
+      },
+      {
+       "id": "tat-a1-1-04-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "We're hoping to open in October.",
+        "I'm getting married in October.",
+        "We're getting married in October."
+       ],
+       "answer": 2,
+       "evidence": "Nous nous marions en octobre.",
+       "why": "« Nous nous marions en octobre. » = We're getting married in October."
+      },
+      {
+       "id": "tat-a1-1-04-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je veux apprendre le français.",
+         "I want to learn French."
+        ],
+        [
+         "Sais-tu compter en français ?",
+         "Can you count in French?"
+        ],
+        [
+         "Nous nous marions en octobre.",
+         "We're getting married in October."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-1-04-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je veux apprendre le français.",
+        "Sais-tu compter en français ?",
+        "Nous nous marions en octobre."
+       ],
+       "why": "Ordre : Je veux apprendre le français. / Sais-tu compter en français ? / Nous nous marions en octobre."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-1-05",
+     "audio": "assets/audio/tatoeba/tat-a1-1-05.mp3",
+     "dur": 4.8,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Vous ne parlez pas français ?",
+       "en": "Don't you speak French?",
+       "lang": "fr",
+       "tatoeba": 5268607
+      },
+      {
+       "fr": "Suis-je en train de mourir ?",
+       "en": "Am I dying?",
+       "lang": "fr",
+       "tatoeba": 5063543
+      },
+      {
+       "fr": "Aimes-tu les vins français ?",
+       "en": "Do you like French wines?",
+       "lang": "fr",
+       "tatoeba": 13254
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5268607, #5063543, #13254",
+     "qs": [
+      {
+       "id": "tat-a1-1-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Vous parlez le français, n'est-ce pas ?",
+        "Ne parlez-vous pas français ?",
+        "Vous ne parlez pas français ?"
+       ],
+       "answer": 2,
+       "evidence": "Vous ne parlez pas français ?",
+       "why": "On entend : « Vous ne parlez pas français ? »"
+      },
+      {
+       "id": "tat-a1-1-05-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Do you like French wines?",
+        "Do you like French wines?",
+        "Do you like French wine?"
+       ],
+       "answer": 0,
+       "evidence": "Aimes-tu les vins français ?",
+       "why": "« Aimes-tu les vins français ? » = Do you like French wines?"
+      },
+      {
+       "id": "tat-a1-1-05-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Vous ne parlez pas ___ ?",
+       "chips": [
+        "problème",
+        "confiance",
+        "bordel",
+        "français"
+       ],
+       "answer": "français",
+       "why": "On entend : « Vous ne parlez pas français ? »"
+      },
+      {
+       "id": "tat-a1-1-05-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Vous ne parlez pas français ?",
+        "Suis-je en train de mourir ?",
+        "Aimes-tu les vins français ?"
+       ],
+       "why": "Ordre : Vous ne parlez pas français ? / Suis-je en train de mourir ? / Aimes-tu les vins français ?"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-1-06",
+     "audio": "assets/audio/tatoeba/tat-a1-1-06.mp3",
+     "dur": 5.16,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Aimez-vous le vin français ?",
+       "en": "Do you like French wine?",
+       "lang": "fr",
+       "tatoeba": 3659844
+      },
+      {
+       "fr": "Nous ne pouvons pas partir.",
+       "en": "We can't go.",
+       "lang": "fr",
+       "tatoeba": 4805507
+      },
+      {
+       "fr": "J'aime étudier le français.",
+       "en": "I like studying French.",
+       "lang": "fr",
+       "tatoeba": 5829958
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #3659844, #4805507, #5829958",
+     "qs": [
+      {
+       "id": "tat-a1-1-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Aimez-vous le vin français ?",
+        "Aimes-tu le vin français ?",
+        "Aimez-vous les vins français ?"
+       ],
+       "answer": 0,
+       "evidence": "Aimez-vous le vin français ?",
+       "why": "On entend : « Aimez-vous le vin français ? »"
+      },
+      {
+       "id": "tat-a1-1-06-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I like studying French.",
+        "I'd like to study French.",
+        "I studied French."
+       ],
+       "answer": 0,
+       "evidence": "J'aime étudier le français.",
+       "why": "« J'aime étudier le français. » = I like studying French."
+      },
+      {
+       "id": "tat-a1-1-06-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Aimez-vous le vin français ?",
+         "Do you like French wine?"
+        ],
+        [
+         "Nous ne pouvons pas partir.",
+         "We can't go."
+        ],
+        [
+         "J'aime étudier le français.",
+         "I like studying French."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-1-06-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Aimez-vous le vin français ?",
+        "Nous ne pouvons pas partir.",
+        "J'aime étudier le français."
+       ],
+       "why": "Ordre : Aimez-vous le vin français ? / Nous ne pouvons pas partir. / J'aime étudier le français."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-1-07",
+     "audio": "assets/audio/tatoeba/tat-a1-1-07.mp3",
+     "dur": 4.81,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Maintenant nous attendons.",
+       "en": "Now we wait.",
+       "lang": "fr",
+       "tatoeba": 4779581
+      },
+      {
+       "fr": "Ils parlent tous français.",
+       "en": "They all speak French.",
+       "lang": "fr",
+       "tatoeba": 5830015
+      },
+      {
+       "fr": "Nous sommes intelligents.",
+       "en": "We're smart.",
+       "lang": "fr",
+       "tatoeba": 4777301
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4779581, #5830015, #4777301",
+     "qs": [
+      {
+       "id": "tat-a1-1-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Attends-nous !",
+        "Maintenant nous attendons.",
+        "Attendez-nous !"
+       ],
+       "answer": 1,
+       "evidence": "Maintenant nous attendons.",
+       "why": "On entend : « Maintenant nous attendons. »"
+      },
+      {
+       "id": "tat-a1-1-07-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "We're early.",
+        "We're angry.",
+        "We're smart."
+       ],
+       "answer": 2,
+       "evidence": "Nous sommes intelligents.",
+       "why": "« Nous sommes intelligents. » = We're smart."
+      },
+      {
+       "id": "tat-a1-1-07-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Nous sommes ___.",
+       "chips": [
+        "intelligents",
+        "premier",
+        "dernière",
+        "dingues"
+       ],
+       "answer": "intelligents",
+       "why": "On entend : « Nous sommes intelligents. »"
+      },
+      {
+       "id": "tat-a1-1-07-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Maintenant nous attendons.",
+        "Ils parlent tous français.",
+        "Nous sommes intelligents."
+       ],
+       "why": "Ordre : Maintenant nous attendons. / Ils parlent tous français. / Nous sommes intelligents."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-1-08",
+     "audio": "assets/audio/tatoeba/tat-a1-1-08.mp3",
+     "dur": 4.59,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je ne parle pas français.",
+       "en": "I don't speak French.",
+       "lang": "fr",
+       "tatoeba": 2691259
+      },
+      {
+       "fr": "Nous ne pouvons y aller.",
+       "en": "We can't go.",
+       "lang": "fr",
+       "tatoeba": 4805503
+      },
+      {
+       "fr": "Essayez de vous reposer.",
+       "en": "Try to rest.",
+       "lang": "fr",
+       "tatoeba": 5891592
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2691259, #4805503, #5891592",
+     "qs": [
+      {
+       "id": "tat-a1-1-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je ne parle pas français.",
+        "Je ne parle pas français du tout.",
+        "Je ne sais pas parler français."
+       ],
+       "answer": 0,
+       "evidence": "Je ne parle pas français.",
+       "why": "On entend : « Je ne parle pas français. »"
+      },
+      {
+       "id": "tat-a1-1-08-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Look around.",
+        "Rest.",
+        "Try to rest."
+       ],
+       "answer": 2,
+       "evidence": "Essayez de vous reposer.",
+       "why": "« Essayez de vous reposer. » = Try to rest."
+      },
+      {
+       "id": "tat-a1-1-08-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je ne parle pas français.",
+         "I don't speak French."
+        ],
+        [
+         "Nous ne pouvons y aller.",
+         "We can't go."
+        ],
+        [
+         "Essayez de vous reposer.",
+         "Try to rest."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-1-08-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je ne parle pas français.",
+        "Nous ne pouvons y aller.",
+        "Essayez de vous reposer."
+       ],
+       "why": "Ordre : Je ne parle pas français. / Nous ne pouvons y aller. / Essayez de vous reposer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tat-a1-2",
+   "title": "À la maison (A1 · 2)",
+   "level": "A1",
+   "source": "Tatoeba · voix humaine",
+   "desc": "Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.",
+   "segments": [
+    {
+     "id": "tat-a1-2-01",
+     "audio": "assets/audio/tatoeba/tat-a1-2-01.mp3",
+     "dur": 4.48,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Permettez-moi d'essayer.",
+       "en": "Let me try.",
+       "lang": "fr",
+       "tatoeba": 5999284
+      },
+      {
+       "fr": "Regardez autour de vous.",
+       "en": "Look around.",
+       "lang": "fr",
+       "tatoeba": 1293486
+      },
+      {
+       "fr": "Êtes-vous à la maison ?",
+       "en": "Are you home?",
+       "lang": "fr",
+       "tatoeba": 1250768
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5999284, #1293486, #1250768",
+     "qs": [
+      {
+       "id": "tat-a1-2-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Êtes-vous à la maison ?",
+        "Je sais que vous êtes né à Boston.",
+        "Es-tu à la maison ?"
+       ],
+       "answer": 0,
+       "evidence": "Êtes-vous à la maison ?",
+       "why": "On entend : « Êtes-vous à la maison ? »"
+      },
+      {
+       "id": "tat-a1-2-01-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Are you home?",
+        "I know you were born in Boston.",
+        "Are you home?"
+       ],
+       "answer": 0,
+       "evidence": "Êtes-vous à la maison ?",
+       "why": "« Êtes-vous à la maison ? » = Are you home?"
+      },
+      {
+       "id": "tat-a1-2-01-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "___-moi d'essayer.",
+       "chips": [
+        "aimez",
+        "Permettez",
+        "embrasse",
+        "rester"
+       ],
+       "answer": "Permettez",
+       "why": "On entend : « Permettez-moi d'essayer. »"
+      },
+      {
+       "id": "tat-a1-2-01-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Permettez-moi d'essayer.",
+        "Regardez autour de vous.",
+        "Êtes-vous à la maison ?"
+       ],
+       "why": "Ordre : Permettez-moi d'essayer. / Regardez autour de vous. / Êtes-vous à la maison ?"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-2-02",
+     "audio": "assets/audio/tatoeba/tat-a1-2-02.mp3",
+     "dur": 4.44,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Est-ce que c'est vous ?",
+       "en": "Is it you?",
+       "lang": "fr",
+       "tatoeba": 2586246
+      },
+      {
+       "fr": "Vous êtes-vous blessé ?",
+       "en": "Are you hurt?",
+       "lang": "fr",
+       "tatoeba": 1112180
+      },
+      {
+       "fr": "Je déteste le travail.",
+       "en": "I hate work.",
+       "lang": "fr",
+       "tatoeba": 5578712
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2586246, #1112180, #5578712",
+     "qs": [
+      {
+       "id": "tat-a1-2-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Est-ce que c'est vous ?",
+        "Est-ce que vous parlez tous français ?",
+        "Je sais que vous êtes né à Boston."
+       ],
+       "answer": 0,
+       "evidence": "Est-ce que c'est vous ?",
+       "why": "On entend : « Est-ce que c'est vous ? »"
+      },
+      {
+       "id": "tat-a1-2-02-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I hate fish.",
+        "I hate work.",
+        "I hate milk."
+       ],
+       "answer": 1,
+       "evidence": "Je déteste le travail.",
+       "why": "« Je déteste le travail. » = I hate work."
+      },
+      {
+       "id": "tat-a1-2-02-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Est-ce que c'est vous ?",
+         "Is it you?"
+        ],
+        [
+         "Vous êtes-vous blessé ?",
+         "Are you hurt?"
+        ],
+        [
+         "Je déteste le travail.",
+         "I hate work."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-2-02-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Est-ce que c'est vous ?",
+        "Vous êtes-vous blessé ?",
+        "Je déteste le travail."
+       ],
+       "why": "Ordre : Est-ce que c'est vous ? / Vous êtes-vous blessé ? / Je déteste le travail."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-2-03",
+     "audio": "assets/audio/tatoeba/tat-a1-2-03.mp3",
+     "dur": 4.28,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Regarde autour de toi.",
+       "en": "Look around.",
+       "lang": "fr",
+       "tatoeba": 1293485
+      },
+      {
+       "fr": "Parlent-ils français ?",
+       "en": "Are they speaking French?",
+       "lang": "fr",
+       "tatoeba": 6465272
+      },
+      {
+       "fr": "Les deux me plaisent.",
+       "en": "I like both.",
+       "lang": "fr",
+       "tatoeba": 4434999
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1293485, #6465272, #4434999",
+     "qs": [
+      {
+       "id": "tat-a1-2-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Regarde autour de toi.",
+        "Regardez autour de vous.",
+        "Dépêche-toi d'aller chez toi !"
+       ],
+       "answer": 0,
+       "evidence": "Regarde autour de toi.",
+       "why": "On entend : « Regarde autour de toi. »"
+      },
+      {
+       "id": "tat-a1-2-03-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I saw them.",
+        "I like both.",
+        "Let me go!"
+       ],
+       "answer": 1,
+       "evidence": "Les deux me plaisent.",
+       "why": "« Les deux me plaisent. » = I like both."
+      },
+      {
+       "id": "tat-a1-2-03-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Parlent-ils ___ ?",
+       "chips": [
+        "français",
+        "honte",
+        "vacances",
+        "bière"
+       ],
+       "answer": "français",
+       "why": "On entend : « Parlent-ils français ? »"
+      },
+      {
+       "id": "tat-a1-2-03-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Regarde autour de toi.",
+        "Parlent-ils français ?",
+        "Les deux me plaisent."
+       ],
+       "why": "Ordre : Regarde autour de toi. / Parlent-ils français ? / Les deux me plaisent."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-2-04",
+     "audio": "assets/audio/tatoeba/tat-a1-2-04.mp3",
+     "dur": 4.18,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Le temps est couvert.",
+       "en": "It's cloudy.",
+       "lang": "fr",
+       "tatoeba": 129651
+      },
+      {
+       "fr": "J'ai besoin de temps.",
+       "en": "I need time.",
+       "lang": "fr",
+       "tatoeba": 2482627
+      },
+      {
+       "fr": "Ton français est bon.",
+       "en": "Your French is good.",
+       "lang": "fr",
+       "tatoeba": 4992916
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #129651, #2482627, #4992916",
+     "qs": [
+      {
+       "id": "tat-a1-2-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "J'ai besoin de temps.",
+        "J'ai besoin de vous.",
+        "J'ai besoin de colle."
+       ],
+       "answer": 0,
+       "evidence": "J'ai besoin de temps.",
+       "why": "On entend : « J'ai besoin de temps. »"
+      },
+      {
+       "id": "tat-a1-2-04-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Your French is good.",
+        "Your French is perfect.",
+        "Your French is good."
+       ],
+       "answer": 0,
+       "evidence": "Ton français est bon.",
+       "why": "« Ton français est bon. » = Your French is good."
+      },
+      {
+       "id": "tat-a1-2-04-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Le temps est couvert.",
+         "It's cloudy."
+        ],
+        [
+         "J'ai besoin de temps.",
+         "I need time."
+        ],
+        [
+         "Ton français est bon.",
+         "Your French is good."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-2-04-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Le temps est couvert.",
+        "J'ai besoin de temps.",
+        "Ton français est bon."
+       ],
+       "why": "Ordre : Le temps est couvert. / J'ai besoin de temps. / Ton français est bon."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-2-05",
+     "audio": "assets/audio/tatoeba/tat-a1-2-05.mp3",
+     "dur": 4.33,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Arrivez-vous à voir ?",
+       "en": "Can you see?",
+       "lang": "fr",
+       "tatoeba": 1554064
+      },
+      {
+       "fr": "J'ai eu de la chance.",
+       "en": "I was lucky.",
+       "lang": "fr",
+       "tatoeba": 6810
+      },
+      {
+       "fr": "Laissez-moi partir !",
+       "en": "Let me go!",
+       "lang": "fr",
+       "tatoeba": 463490
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1554064, #6810, #463490",
+     "qs": [
+      {
+       "id": "tat-a1-2-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Arrivez-vous à voir ?",
+        "Arrives-tu à voir ?",
+        "Arrivez-vous à lire le français ?"
+       ],
+       "answer": 0,
+       "evidence": "Arrivez-vous à voir ?",
+       "why": "On entend : « Arrivez-vous à voir ? »"
+      },
+      {
+       "id": "tat-a1-2-05-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Let me go!",
+        "Let me go!",
+        "Let me talk."
+       ],
+       "answer": 0,
+       "evidence": "Laissez-moi partir !",
+       "why": "« Laissez-moi partir ! » = Let me go!"
+      },
+      {
+       "id": "tat-a1-2-05-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "___-vous à voir ?",
+       "chips": [
+        "Arrivez",
+        "habite",
+        "perdu",
+        "oubliez"
+       ],
+       "answer": "Arrivez",
+       "why": "On entend : « Arrivez-vous à voir ? »"
+      },
+      {
+       "id": "tat-a1-2-05-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Arrivez-vous à voir ?",
+        "J'ai eu de la chance.",
+        "Laissez-moi partir !"
+       ],
+       "why": "Ordre : Arrivez-vous à voir ? / J'ai eu de la chance. / Laissez-moi partir !"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-2-06",
+     "audio": "assets/audio/tatoeba/tat-a1-2-06.mp3",
+     "dur": 4.46,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je suis en sécurité.",
+       "en": "I'm safe.",
+       "lang": "fr",
+       "tatoeba": 4678946
+      },
+      {
+       "fr": "Il nous faut courir.",
+       "en": "We must run.",
+       "lang": "fr",
+       "tatoeba": 4777532
+      },
+      {
+       "fr": "Êtes-vous chez moi ?",
+       "en": "Are you home?",
+       "lang": "fr",
+       "tatoeba": 1250760
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4678946, #4777532, #1250760",
+     "qs": [
+      {
+       "id": "tat-a1-2-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je me suis senti en sécurité.",
+        "Je suis en sécurité.",
+        "Je me sens en sécurité."
+       ],
+       "answer": 1,
+       "evidence": "Je suis en sécurité.",
+       "why": "On entend : « Je suis en sécurité. »"
+      },
+      {
+       "id": "tat-a1-2-06-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Are you home?",
+        "Are you home?",
+        "Are you home?"
+       ],
+       "answer": 0,
+       "evidence": "Êtes-vous chez moi ?",
+       "why": "« Êtes-vous chez moi ? » = Are you home?"
+      },
+      {
+       "id": "tat-a1-2-06-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je suis en sécurité.",
+         "I'm safe."
+        ],
+        [
+         "Il nous faut courir.",
+         "We must run."
+        ],
+        [
+         "Êtes-vous chez moi ?",
+         "Are you home?"
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-2-06-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je suis en sécurité.",
+        "Il nous faut courir.",
+        "Êtes-vous chez moi ?"
+       ],
+       "why": "Ordre : Je suis en sécurité. / Il nous faut courir. / Êtes-vous chez moi ?"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-2-07",
+     "audio": "assets/audio/tatoeba/tat-a1-2-07.mp3",
+     "dur": 4.36,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Arrêtez de pleurer !",
+       "en": "Stop crying.",
+       "lang": "fr",
+       "tatoeba": 3669945
+      },
+      {
+       "fr": "Continuez à essayer.",
+       "en": "Keep trying.",
+       "lang": "fr",
+       "tatoeba": 1630026
+      },
+      {
+       "fr": "Fais-le moi savoir !",
+       "en": "Let me know.",
+       "lang": "fr",
+       "tatoeba": 4901121
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #3669945, #1630026, #4901121",
+     "qs": [
+      {
+       "id": "tat-a1-2-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Arrêtez de pleurer !",
+        "Arrête d'essayer.",
+        "Arrête de pleurer !"
+       ],
+       "answer": 0,
+       "evidence": "Arrêtez de pleurer !",
+       "why": "On entend : « Arrêtez de pleurer ! »"
+      },
+      {
+       "id": "tat-a1-2-07-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I did it.",
+        "Let me know.",
+        "We all know."
+       ],
+       "answer": 1,
+       "evidence": "Fais-le moi savoir !",
+       "why": "« Fais-le moi savoir ! » = Let me know."
+      },
+      {
+       "id": "tat-a1-2-07-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Fais-le moi ___ !",
+       "chips": [
+        "occupées",
+        "savoir",
+        "partirais",
+        "marié"
+       ],
+       "answer": "savoir",
+       "why": "On entend : « Fais-le moi savoir ! »"
+      },
+      {
+       "id": "tat-a1-2-07-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Arrêtez de pleurer !",
+        "Continuez à essayer.",
+        "Fais-le moi savoir !"
+       ],
+       "why": "Ordre : Arrêtez de pleurer ! / Continuez à essayer. / Fais-le moi savoir !"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-2-08",
+     "audio": "assets/audio/tatoeba/tat-a1-2-08.mp3",
+     "dur": 4.41,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "J'ai reçu de l'aide.",
+       "en": "I had help.",
+       "lang": "fr",
+       "tatoeba": 2429982
+      },
+      {
+       "fr": "J'arrive à le faire.",
+       "en": "I can do it.",
+       "lang": "fr",
+       "tatoeba": 1684549
+      },
+      {
+       "fr": "J'ai préparé du thé.",
+       "en": "I made tea.",
+       "lang": "fr",
+       "tatoeba": 5063646
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2429982, #1684549, #5063646",
+     "qs": [
+      {
+       "id": "tat-a1-2-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "J'ai appris le français à Paris.",
+        "J'ai reçu de l'aide.",
+        "J'ai eu de la chance."
+       ],
+       "answer": 1,
+       "evidence": "J'ai reçu de l'aide.",
+       "why": "On entend : « J'ai reçu de l'aide. »"
+      },
+      {
+       "id": "tat-a1-2-08-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I have time.",
+        "I have wine.",
+        "I made tea."
+       ],
+       "answer": 2,
+       "evidence": "J'ai préparé du thé.",
+       "why": "« J'ai préparé du thé. » = I made tea."
+      },
+      {
+       "id": "tat-a1-2-08-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "J'ai reçu de l'aide.",
+         "I had help."
+        ],
+        [
+         "J'arrive à le faire.",
+         "I can do it."
+        ],
+        [
+         "J'ai préparé du thé.",
+         "I made tea."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-2-08-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "J'ai reçu de l'aide.",
+        "J'arrive à le faire.",
+        "J'ai préparé du thé."
+       ],
+       "why": "Ordre : J'ai reçu de l'aide. / J'arrive à le faire. / J'ai préparé du thé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tat-a1-3",
+   "title": "Les gens et les choses (A1 · 3)",
+   "level": "A1",
+   "source": "Tatoeba · voix humaine",
+   "desc": "Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.",
+   "segments": [
+    {
+     "id": "tat-a1-3-01",
+     "audio": "assets/audio/tatoeba/tat-a1-3-01.mp3",
+     "dur": 5.56,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Nous avons survécu.",
+       "en": "We survived.",
+       "lang": "fr",
+       "tatoeba": 2109545
+      },
+      {
+       "fr": "Allez le chercher !",
+       "en": "Go get it.",
+       "lang": "fr",
+       "tatoeba": 1973304
+      },
+      {
+       "fr": "Je m'en suis remis.",
+       "en": "I recovered.",
+       "lang": "fr",
+       "tatoeba": 4678633
+      },
+      {
+       "fr": "La bière est bonne.",
+       "en": "Beer's good.",
+       "lang": "fr",
+       "tatoeba": 6463069
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2109545, #1973304, #4678633, #6463069",
+     "qs": [
+      {
+       "id": "tat-a1-3-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Nous avons discuté.",
+        "Nous avons appris le français.",
+        "Nous avons survécu."
+       ],
+       "answer": 2,
+       "evidence": "Nous avons survécu.",
+       "why": "On entend : « Nous avons survécu. »"
+      },
+      {
+       "id": "tat-a1-3-01-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Beer's good.",
+        "I like beer.",
+        "You're good."
+       ],
+       "answer": 0,
+       "evidence": "La bière est bonne.",
+       "why": "« La bière est bonne. » = Beer's good."
+      },
+      {
+       "id": "tat-a1-3-01-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Je m'en suis ___.",
+       "chips": [
+        "sert",
+        "préfère",
+        "remis",
+        "gardez"
+       ],
+       "answer": "remis",
+       "why": "On entend : « Je m'en suis remis. »"
+      },
+      {
+       "id": "tat-a1-3-01-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Nous avons survécu.",
+        "Allez le chercher !",
+        "Je m'en suis remis.",
+        "La bière est bonne."
+       ],
+       "why": "Ordre : Nous avons survécu. / Allez le chercher ! / Je m'en suis remis. / La bière est bonne."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-3-02",
+     "audio": "assets/audio/tatoeba/tat-a1-3-02.mp3",
+     "dur": 4.42,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je suis en service.",
+       "en": "I'm on duty.",
+       "lang": "fr",
+       "tatoeba": 5334636
+      },
+      {
+       "fr": "Restez tranquilles.",
+       "en": "Keep quiet.",
+       "lang": "fr",
+       "tatoeba": 1076643
+      },
+      {
+       "fr": "Faites une liste !",
+       "en": "Make a list.",
+       "lang": "fr",
+       "tatoeba": 4625962
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5334636, #1076643, #4625962",
+     "qs": [
+      {
+       "id": "tat-a1-3-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je suis en train de conduire.",
+        "Je me suis senti en sécurité.",
+        "Je suis en service."
+       ],
+       "answer": 2,
+       "evidence": "Je suis en service.",
+       "why": "On entend : « Je suis en service. »"
+      },
+      {
+       "id": "tat-a1-3-02-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Make a list.",
+        "Take a card.",
+        "Make a list."
+       ],
+       "answer": 0,
+       "evidence": "Faites une liste !",
+       "why": "« Faites une liste ! » = Make a list."
+      },
+      {
+       "id": "tat-a1-3-02-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je suis en service.",
+         "I'm on duty."
+        ],
+        [
+         "Restez tranquilles.",
+         "Keep quiet."
+        ],
+        [
+         "Faites une liste !",
+         "Make a list."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-3-02-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je suis en service.",
+        "Restez tranquilles.",
+        "Faites une liste !"
+       ],
+       "why": "Ordre : Je suis en service. / Restez tranquilles. / Faites une liste !"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-3-03",
+     "audio": "assets/audio/tatoeba/tat-a1-3-03.mp3",
+     "dur": 4.25,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je dois me cacher.",
+       "en": "I must hide.",
+       "lang": "fr",
+       "tatoeba": 4595759
+      },
+      {
+       "fr": "Essaie de nouveau.",
+       "en": "Try again.",
+       "lang": "fr",
+       "tatoeba": 1313593
+      },
+      {
+       "fr": "Aide-moi à sortir.",
+       "en": "Help me out.",
+       "lang": "fr",
+       "tatoeba": 1803603
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4595759, #1313593, #1803603",
+     "qs": [
+      {
+       "id": "tat-a1-3-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je vais me marier en octobre.",
+        "Je dois me cacher.",
+        "Je me cache."
+       ],
+       "answer": 1,
+       "evidence": "Je dois me cacher.",
+       "why": "On entend : « Je dois me cacher. »"
+      },
+      {
+       "id": "tat-a1-3-03-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Help me out.",
+        "Help me out.",
+        "Help me!"
+       ],
+       "answer": 0,
+       "evidence": "Aide-moi à sortir.",
+       "why": "« Aide-moi à sortir. » = Help me out."
+      },
+      {
+       "id": "tat-a1-3-03-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Essaie de ___.",
+       "chips": [
+        "normal",
+        "nouveau",
+        "prête",
+        "formidable"
+       ],
+       "answer": "nouveau",
+       "why": "On entend : « Essaie de nouveau. »"
+      },
+      {
+       "id": "tat-a1-3-03-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je dois me cacher.",
+        "Essaie de nouveau.",
+        "Aide-moi à sortir."
+       ],
+       "why": "Ordre : Je dois me cacher. / Essaie de nouveau. / Aide-moi à sortir."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-3-04",
+     "audio": "assets/audio/tatoeba/tat-a1-3-04.mp3",
+     "dur": 5.6,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je vous ai sauvés.",
+       "en": "I saved you.",
+       "lang": "fr",
+       "tatoeba": 1784687
+      },
+      {
+       "fr": "Je suis en colère.",
+       "en": "I'm mad.",
+       "lang": "fr",
+       "tatoeba": 6463365
+      },
+      {
+       "fr": "Êtes-vous perdus ?",
+       "en": "Are you lost?",
+       "lang": "fr",
+       "tatoeba": 464797
+      },
+      {
+       "fr": "Vous êtes dingue !",
+       "en": "You're mad!",
+       "lang": "fr",
+       "tatoeba": 1980382
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1784687, #6463365, #464797, #1980382",
+     "qs": [
+      {
+       "id": "tat-a1-3-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Vous êtes de retour.",
+        "Vous êtes dingues !",
+        "Vous êtes dingue !"
+       ],
+       "answer": 2,
+       "evidence": "Vous êtes dingue !",
+       "why": "On entend : « Vous êtes dingue ! »"
+      },
+      {
+       "id": "tat-a1-3-04-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "You're safe.",
+        "You're mad!",
+        "You're mad!"
+       ],
+       "answer": 1,
+       "evidence": "Vous êtes dingue !",
+       "why": "« Vous êtes dingue ! » = You're mad!"
+      },
+      {
+       "id": "tat-a1-3-04-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je vous ai sauvés.",
+         "I saved you."
+        ],
+        [
+         "Je suis en colère.",
+         "I'm mad."
+        ],
+        [
+         "Êtes-vous perdus ?",
+         "Are you lost?"
+        ],
+        [
+         "Vous êtes dingue !",
+         "You're mad!"
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-3-04-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je vous ai sauvés.",
+        "Je suis en colère.",
+        "Êtes-vous perdus ?",
+        "Vous êtes dingue !"
+       ],
+       "why": "Ordre : Je vous ai sauvés. / Je suis en colère. / Êtes-vous perdus ? / Vous êtes dingue !"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-3-05",
+     "audio": "assets/audio/tatoeba/tat-a1-3-05.mp3",
+     "dur": 4.31,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je suis difficile.",
+       "en": "I'm fussy.",
+       "lang": "fr",
+       "tatoeba": 5060189
+      },
+      {
+       "fr": "Je peux y arriver.",
+       "en": "I can do it.",
+       "lang": "fr",
+       "tatoeba": 1684547
+      },
+      {
+       "fr": "Laissez-moi payer.",
+       "en": "Let me pay.",
+       "lang": "fr",
+       "tatoeba": 1302572
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5060189, #1684547, #1302572",
+     "qs": [
+      {
+       "id": "tat-a1-3-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je peux attendre.",
+        "Je peux y arriver.",
+        "Je m'y trouvais."
+       ],
+       "answer": 1,
+       "evidence": "Je peux y arriver.",
+       "why": "On entend : « Je peux y arriver. »"
+      },
+      {
+       "id": "tat-a1-3-05-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Let me out!",
+        "Let me pay.",
+        "Let me die."
+       ],
+       "answer": 1,
+       "evidence": "Laissez-moi payer.",
+       "why": "« Laissez-moi payer. » = Let me pay."
+      },
+      {
+       "id": "tat-a1-3-05-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Je suis ___.",
+       "chips": [
+        "tranquilles",
+        "fou",
+        "drôle",
+        "difficile"
+       ],
+       "answer": "difficile",
+       "why": "On entend : « Je suis difficile. »"
+      },
+      {
+       "id": "tat-a1-3-05-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je suis difficile.",
+        "Je peux y arriver.",
+        "Laissez-moi payer."
+       ],
+       "why": "Ordre : Je suis difficile. / Je peux y arriver. / Laissez-moi payer."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-3-06",
+     "audio": "assets/audio/tatoeba/tat-a1-3-06.mp3",
+     "dur": 4.2,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je peux le faire.",
+       "en": "I can do it.",
+       "lang": "fr",
+       "tatoeba": 998651
+      },
+      {
+       "fr": "Lance une pièce !",
+       "en": "Flip a coin.",
+       "lang": "fr",
+       "tatoeba": 4625943
+      },
+      {
+       "fr": "Ne t'en fais pas.",
+       "en": "Don't worry.",
+       "lang": "fr",
+       "tatoeba": 495009
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #998651, #4625943, #495009",
+     "qs": [
+      {
+       "id": "tat-a1-3-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Lance une pièce !",
+        "Prenez une carte.",
+        "Attendez une seconde !"
+       ],
+       "answer": 0,
+       "evidence": "Lance une pièce !",
+       "why": "On entend : « Lance une pièce ! »"
+      },
+      {
+       "id": "tat-a1-3-06-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Don't leave!",
+        "Don't worry.",
+        "Don't worry."
+       ],
+       "answer": 1,
+       "evidence": "Ne t'en fais pas.",
+       "why": "« Ne t'en fais pas. » = Don't worry."
+      },
+      {
+       "id": "tat-a1-3-06-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je peux le faire.",
+         "I can do it."
+        ],
+        [
+         "Lance une pièce !",
+         "Flip a coin."
+        ],
+        [
+         "Ne t'en fais pas.",
+         "Don't worry."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-3-06-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je peux le faire.",
+        "Lance une pièce !",
+        "Ne t'en fais pas."
+       ],
+       "why": "Ordre : Je peux le faire. / Lance une pièce ! / Ne t'en fais pas."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-3-07",
+     "audio": "assets/audio/tatoeba/tat-a1-3-07.mp3",
+     "dur": 4.27,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "C'est mon métier.",
+       "en": "It's my job.",
+       "lang": "fr",
+       "tatoeba": 1313560
+      },
+      {
+       "fr": "Vous êtes riches.",
+       "en": "You're rich.",
+       "lang": "fr",
+       "tatoeba": 4655475
+      },
+      {
+       "fr": "Je l'ai enterrée.",
+       "en": "I buried it.",
+       "lang": "fr",
+       "tatoeba": 4679059
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1313560, #4655475, #4679059",
+     "qs": [
+      {
+       "id": "tat-a1-3-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "C'est mon métier.",
+        "Ce n'est pas bon.",
+        "Est-ce du bon français ?"
+       ],
+       "answer": 0,
+       "evidence": "C'est mon métier.",
+       "why": "On entend : « C'est mon métier. »"
+      },
+      {
+       "id": "tat-a1-3-07-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I buried it.",
+        "I buried it.",
+        "I tried it."
+       ],
+       "answer": 0,
+       "evidence": "Je l'ai enterrée.",
+       "why": "« Je l'ai enterrée. » = I buried it."
+      },
+      {
+       "id": "tat-a1-3-07-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "C'est mon ___.",
+       "chips": [
+        "vins",
+        "métier",
+        "présent",
+        "nouvelles"
+       ],
+       "answer": "métier",
+       "why": "On entend : « C'est mon métier. »"
+      },
+      {
+       "id": "tat-a1-3-07-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "C'est mon métier.",
+        "Vous êtes riches.",
+        "Je l'ai enterrée."
+       ],
+       "why": "Ordre : C'est mon métier. / Vous êtes riches. / Je l'ai enterrée."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-3-08",
+     "audio": "assets/audio/tatoeba/tat-a1-3-08.mp3",
+     "dur": 4.19,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Apporte à manger.",
+       "en": "Bring food.",
+       "lang": "fr",
+       "tatoeba": 6465509
+      },
+      {
+       "fr": "Ce n'est pas bon.",
+       "en": "This is bad.",
+       "lang": "fr",
+       "tatoeba": 1112217
+      },
+      {
+       "fr": "Reste tranquille.",
+       "en": "Stay calm.",
+       "lang": "fr",
+       "tatoeba": 1076641
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #6465509, #1112217, #1076641",
+     "qs": [
+      {
+       "id": "tat-a1-3-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Apporte à manger.",
+        "Regardez à nouveau.",
+        "J'arriverai à entrer."
+       ],
+       "answer": 0,
+       "evidence": "Apporte à manger.",
+       "why": "On entend : « Apporte à manger. »"
+      },
+      {
+       "id": "tat-a1-3-08-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Keep quiet.",
+        "Keep quiet!",
+        "Stay calm."
+       ],
+       "answer": 2,
+       "evidence": "Reste tranquille.",
+       "why": "« Reste tranquille. » = Stay calm."
+      },
+      {
+       "id": "tat-a1-3-08-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Apporte à manger.",
+         "Bring food."
+        ],
+        [
+         "Ce n'est pas bon.",
+         "This is bad."
+        ],
+        [
+         "Reste tranquille.",
+         "Stay calm."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-3-08-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Apporte à manger.",
+        "Ce n'est pas bon.",
+        "Reste tranquille."
+       ],
+       "why": "Ordre : Apporte à manger. / Ce n'est pas bon. / Reste tranquille."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tat-a1-4",
+   "title": "Petites conversations (A1 · 4)",
+   "level": "A1",
+   "source": "Tatoeba · voix humaine",
+   "desc": "Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.",
+   "segments": [
+    {
+     "id": "tat-a1-4-01",
+     "audio": "assets/audio/tatoeba/tat-a1-4-01.mp3",
+     "dur": 5.36,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Arrête d'essayer.",
+       "en": "Stop trying.",
+       "lang": "fr",
+       "tatoeba": 5489575
+      },
+      {
+       "fr": "J'aime les chats.",
+       "en": "I like cats.",
+       "lang": "fr",
+       "tatoeba": 440770
+      },
+      {
+       "fr": "Je vous ai sauvé.",
+       "en": "I saved you.",
+       "lang": "fr",
+       "tatoeba": 1784682
+      },
+      {
+       "fr": "Tenez-vous prêt !",
+       "en": "Be prepared.",
+       "lang": "fr",
+       "tatoeba": 2113332
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5489575, #440770, #1784682, #2113332",
+     "qs": [
+      {
+       "id": "tat-a1-4-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je vous ai sauvé.",
+        "Je vous ai sauvés.",
+        "Je vous ai sauvées."
+       ],
+       "answer": 0,
+       "evidence": "Je vous ai sauvé.",
+       "why": "On entend : « Je vous ai sauvé. »"
+      },
+      {
+       "id": "tat-a1-4-01-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Be prepared.",
+        "Be prepared.",
+        "Be prepared."
+       ],
+       "answer": 0,
+       "evidence": "Tenez-vous prêt !",
+       "why": "« Tenez-vous prêt ! » = Be prepared."
+      },
+      {
+       "id": "tat-a1-4-01-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "J'aime les ___.",
+       "chips": [
+        "chats",
+        "école",
+        "rêve",
+        "monde"
+       ],
+       "answer": "chats",
+       "why": "On entend : « J'aime les chats. »"
+      },
+      {
+       "id": "tat-a1-4-01-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Arrête d'essayer.",
+        "J'aime les chats.",
+        "Je vous ai sauvé.",
+        "Tenez-vous prêt !"
+       ],
+       "why": "Ordre : Arrête d'essayer. / J'aime les chats. / Je vous ai sauvé. / Tenez-vous prêt !"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-4-02",
+     "audio": "assets/audio/tatoeba/tat-a1-4-02.mp3",
+     "dur": 5.57,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Vas-y maintenant.",
+       "en": "Go now.",
+       "lang": "fr",
+       "tatoeba": 6468589
+      },
+      {
+       "fr": "Es-tu chez nous ?",
+       "en": "Are you home?",
+       "lang": "fr",
+       "tatoeba": 1250751
+      },
+      {
+       "fr": "C'est plus chaud.",
+       "en": "It's warmer.",
+       "lang": "fr",
+       "tatoeba": 2284691
+      },
+      {
+       "fr": "Laisse-le entrer.",
+       "en": "Let him in.",
+       "lang": "fr",
+       "tatoeba": 467951
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #6468589, #1250751, #2284691, #467951",
+     "qs": [
+      {
+       "id": "tat-a1-4-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Es-tu chez nous ?",
+        "Êtes-vous chez nous ?",
+        "Es-tu chez moi ?"
+       ],
+       "answer": 0,
+       "evidence": "Es-tu chez nous ?",
+       "why": "On entend : « Es-tu chez nous ? »"
+      },
+      {
+       "id": "tat-a1-4-02-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Let him in.",
+        "Let him in.",
+        "Let him in."
+       ],
+       "answer": 0,
+       "evidence": "Laisse-le entrer.",
+       "why": "« Laisse-le entrer. » = Let him in."
+      },
+      {
+       "id": "tat-a1-4-02-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Vas-y maintenant.",
+         "Go now."
+        ],
+        [
+         "Es-tu chez nous ?",
+         "Are you home?"
+        ],
+        [
+         "C'est plus chaud.",
+         "It's warmer."
+        ],
+        [
+         "Laisse-le entrer.",
+         "Let him in."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-4-02-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Vas-y maintenant.",
+        "Es-tu chez nous ?",
+        "C'est plus chaud.",
+        "Laisse-le entrer."
+       ],
+       "why": "Ordre : Vas-y maintenant. / Es-tu chez nous ? / C'est plus chaud. / Laisse-le entrer."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-4-03",
+     "audio": "assets/audio/tatoeba/tat-a1-4-03.mp3",
+     "dur": 4.29,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "L'argent est roi.",
+       "en": "Money talks.",
+       "lang": "fr",
+       "tatoeba": 9149
+      },
+      {
+       "fr": "Je l'ai apprécié.",
+       "en": "I liked it.",
+       "lang": "fr",
+       "tatoeba": 3634362
+      },
+      {
+       "fr": "Soyez gentille !",
+       "en": "Be nice.",
+       "lang": "fr",
+       "tatoeba": 2077415
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #9149, #3634362, #2077415",
+     "qs": [
+      {
+       "id": "tat-a1-4-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Tu es gentil.",
+        "Soyez gentille !",
+        "Tu es gentille."
+       ],
+       "answer": 1,
+       "evidence": "Soyez gentille !",
+       "why": "On entend : « Soyez gentille ! »"
+      },
+      {
+       "id": "tat-a1-4-03-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Be nice.",
+        "You're kind.",
+        "You're kind."
+       ],
+       "answer": 0,
+       "evidence": "Soyez gentille !",
+       "why": "« Soyez gentille ! » = Be nice."
+      },
+      {
+       "id": "tat-a1-4-03-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Soyez ___ !",
+       "chips": [
+        "seuls",
+        "possible",
+        "nouveau",
+        "gentille"
+       ],
+       "answer": "gentille",
+       "why": "On entend : « Soyez gentille ! »"
+      },
+      {
+       "id": "tat-a1-4-03-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "L'argent est roi.",
+        "Je l'ai apprécié.",
+        "Soyez gentille !"
+       ],
+       "why": "Ordre : L'argent est roi. / Je l'ai apprécié. / Soyez gentille !"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-4-04",
+     "audio": "assets/audio/tatoeba/tat-a1-4-04.mp3",
+     "dur": 4.16,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "C'est important.",
+       "en": "It matters.",
+       "lang": "fr",
+       "tatoeba": 2397216
+      },
+      {
+       "fr": "Vous êtes juste.",
+       "en": "You're fair.",
+       "lang": "fr",
+       "tatoeba": 4654015
+      },
+      {
+       "fr": "Garde ton calme.",
+       "en": "Stay calm.",
+       "lang": "fr",
+       "tatoeba": 795730
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2397216, #4654015, #795730",
+     "qs": [
+      {
+       "id": "tat-a1-4-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "C'est exact.",
+        "C'est important.",
+        "C'était bon ?"
+       ],
+       "answer": 1,
+       "evidence": "C'est important.",
+       "why": "On entend : « C'est important. »"
+      },
+      {
+       "id": "tat-a1-4-04-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Stay calm.",
+        "Stay calm.",
+        "I'm calm."
+       ],
+       "answer": 0,
+       "evidence": "Garde ton calme.",
+       "why": "« Garde ton calme. » = Stay calm."
+      },
+      {
+       "id": "tat-a1-4-04-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "C'est important.",
+         "It matters."
+        ],
+        [
+         "Vous êtes juste.",
+         "You're fair."
+        ],
+        [
+         "Garde ton calme.",
+         "Stay calm."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-4-04-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "C'est important.",
+        "Vous êtes juste.",
+        "Garde ton calme."
+       ],
+       "why": "Ordre : C'est important. / Vous êtes juste. / Garde ton calme."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-4-05",
+     "audio": "assets/audio/tatoeba/tat-a1-4-05.mp3",
+     "dur": 5.36,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Tu nous manques.",
+       "en": "We miss you.",
+       "lang": "fr",
+       "tatoeba": 4777511
+      },
+      {
+       "fr": "J'ai été malade.",
+       "en": "I was sick.",
+       "lang": "fr",
+       "tatoeba": 781003
+      },
+      {
+       "fr": "Prenez la boîte.",
+       "en": "Get the box.",
+       "lang": "fr",
+       "tatoeba": 4992879
+      },
+      {
+       "fr": "Tu es de retour.",
+       "en": "You're back.",
+       "lang": "fr",
+       "tatoeba": 4653871
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4777511, #781003, #4992879, #4653871",
+     "qs": [
+      {
+       "id": "tat-a1-4-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je sais que tu es né à Boston.",
+        "Vous êtes de retour.",
+        "Tu es de retour."
+       ],
+       "answer": 2,
+       "evidence": "Tu es de retour.",
+       "why": "On entend : « Tu es de retour. »"
+      },
+      {
+       "id": "tat-a1-4-05-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Are you home?",
+        "You're back.",
+        "You're back."
+       ],
+       "answer": 1,
+       "evidence": "Tu es de retour.",
+       "why": "« Tu es de retour. » = You're back."
+      },
+      {
+       "id": "tat-a1-4-05-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "___ la boîte.",
+       "chips": [
+        "pourrais",
+        "mis",
+        "Prenez",
+        "serai"
+       ],
+       "answer": "Prenez",
+       "why": "On entend : « Prenez la boîte. »"
+      },
+      {
+       "id": "tat-a1-4-05-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Tu nous manques.",
+        "J'ai été malade.",
+        "Prenez la boîte.",
+        "Tu es de retour."
+       ],
+       "why": "Ordre : Tu nous manques. / J'ai été malade. / Prenez la boîte. / Tu es de retour."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-4-06",
+     "audio": "assets/audio/tatoeba/tat-a1-4-06.mp3",
+     "dur": 5.38,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Tu es en retard.",
+       "en": "You're late.",
+       "lang": "fr",
+       "tatoeba": 1407088
+      },
+      {
+       "fr": "Laissez tomber !",
+       "en": "Drop it!",
+       "lang": "fr",
+       "tatoeba": 1973431
+      },
+      {
+       "fr": "J'ai été engagé.",
+       "en": "I was hired.",
+       "lang": "fr",
+       "tatoeba": 3273231
+      },
+      {
+       "fr": "Suis-je engagé ?",
+       "en": "Am I hired?",
+       "lang": "fr",
+       "tatoeba": 5063548
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1407088, #1973431, #3273231, #5063548",
+     "qs": [
+      {
+       "id": "tat-a1-4-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Laissez-le tomber !",
+        "Laisse tomber.",
+        "Laissez tomber !"
+       ],
+       "answer": 2,
+       "evidence": "Laissez tomber !",
+       "why": "On entend : « Laissez tomber ! »"
+      },
+      {
+       "id": "tat-a1-4-06-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I'm paying.",
+        "Am I hired?",
+        "I didn't go."
+       ],
+       "answer": 1,
+       "evidence": "Suis-je engagé ?",
+       "why": "« Suis-je engagé ? » = Am I hired?"
+      },
+      {
+       "id": "tat-a1-4-06-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Tu es en retard.",
+         "You're late."
+        ],
+        [
+         "Laissez tomber !",
+         "Drop it!"
+        ],
+        [
+         "J'ai été engagé.",
+         "I was hired."
+        ],
+        [
+         "Suis-je engagé ?",
+         "Am I hired?"
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-4-06-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Tu es en retard.",
+        "Laissez tomber !",
+        "J'ai été engagé.",
+        "Suis-je engagé ?"
+       ],
+       "why": "Ordre : Tu es en retard. / Laissez tomber ! / J'ai été engagé. / Suis-je engagé ?"
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-4-07",
+     "audio": "assets/audio/tatoeba/tat-a1-4-07.mp3",
+     "dur": 5.05,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Prends la boîte.",
+       "en": "Get the box.",
+       "lang": "fr",
+       "tatoeba": 4992878
+      },
+      {
+       "fr": "Venez chez moi !",
+       "en": "Come over.",
+       "lang": "fr",
+       "tatoeba": 1973460
+      },
+      {
+       "fr": "Ne le fais pas !",
+       "en": "Don't do it!",
+       "lang": "fr",
+       "tatoeba": 1111977
+      },
+      {
+       "fr": "Elles ont perdu.",
+       "en": "They lost.",
+       "lang": "fr",
+       "tatoeba": 4729359
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4992878, #1973460, #1111977, #4729359",
+     "qs": [
+      {
+       "id": "tat-a1-4-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Prends la boîte.",
+        "À la bonne heure !",
+        "Prenez la boîte."
+       ],
+       "answer": 0,
+       "evidence": "Prends la boîte.",
+       "why": "On entend : « Prends la boîte. »"
+      },
+      {
+       "id": "tat-a1-4-07-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "They lost.",
+        "We lost.",
+        "They won."
+       ],
+       "answer": 0,
+       "evidence": "Elles ont perdu.",
+       "why": "« Elles ont perdu. » = They lost."
+      },
+      {
+       "id": "tat-a1-4-07-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "___ la boîte.",
+       "chips": [
+        "reviens",
+        "Prends",
+        "rêvé",
+        "essaie"
+       ],
+       "answer": "Prends",
+       "why": "On entend : « Prends la boîte. »"
+      },
+      {
+       "id": "tat-a1-4-07-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Prends la boîte.",
+        "Venez chez moi !",
+        "Ne le fais pas !",
+        "Elles ont perdu."
+       ],
+       "why": "Ordre : Prends la boîte. / Venez chez moi ! / Ne le fais pas ! / Elles ont perdu."
+      }
+     ]
+    },
+    {
+     "id": "tat-a1-4-08",
+     "audio": "assets/audio/tatoeba/tat-a1-4-08.mp3",
+     "dur": 5.24,
+     "lang": "fr",
+     "level": "A1",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Pile à l'heure !",
+       "en": "Nice timing.",
+       "lang": "fr",
+       "tatoeba": 1331452
+      },
+      {
+       "fr": "Je me sens bien.",
+       "en": "I feel fine.",
+       "lang": "fr",
+       "tatoeba": 465921
+      },
+      {
+       "fr": "Je l'ai attrapé.",
+       "en": "I caught it.",
+       "lang": "fr",
+       "tatoeba": 4679109
+      },
+      {
+       "fr": "Je vais parler.",
+       "en": "I'll talk.",
+       "lang": "fr",
+       "tatoeba": 6463099
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1331452, #465921, #4679109, #6463099",
+     "qs": [
+      {
+       "id": "tat-a1-4-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je l'ai attrapé.",
+        "Je l'ai attrapée.",
+        "Je l'ai essayé."
+       ],
+       "answer": 0,
+       "evidence": "Je l'ai attrapé.",
+       "why": "On entend : « Je l'ai attrapé. »"
+      },
+      {
+       "id": "tat-a1-4-08-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I'm getting married in October.",
+        "I'll talk.",
+        "I'll talk."
+       ],
+       "answer": 1,
+       "evidence": "Je vais parler.",
+       "why": "« Je vais parler. » = I'll talk."
+      },
+      {
+       "id": "tat-a1-4-08-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Pile à l'heure !",
+         "Nice timing."
+        ],
+        [
+         "Je me sens bien.",
+         "I feel fine."
+        ],
+        [
+         "Je l'ai attrapé.",
+         "I caught it."
+        ],
+        [
+         "Je vais parler.",
+         "I'll talk."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a1-4-08-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Pile à l'heure !",
+        "Je me sens bien.",
+        "Je l'ai attrapé.",
+        "Je vais parler."
+       ],
+       "why": "Ordre : Pile à l'heure ! / Je me sens bien. / Je l'ai attrapé. / Je vais parler."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tat-a2-1",
+   "title": "Ce qu’on dit (A2 · 1)",
+   "level": "A2",
+   "source": "Tatoeba · voix humaine",
+   "desc": "Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.",
+   "segments": [
+    {
+     "id": "tat-a2-1-01",
+     "audio": "assets/audio/tatoeba/tat-a2-1-01.mp3",
+     "dur": 7.14,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Elle était censée l'appeler à quatorze heures trente.",
+       "en": "She was supposed to call him at 2:30.",
+       "lang": "fr",
+       "tatoeba": 1368043
+      },
+      {
+       "fr": "Elle l'a rencontré pour la première fois à Boston.",
+       "en": "She first met him in Boston.",
+       "lang": "fr",
+       "tatoeba": 6545459
+      },
+      {
+       "fr": "Tom est censé appeler vers quatorze heures trente.",
+       "en": "Tom is supposed to call around 2:30.",
+       "lang": "fr",
+       "tatoeba": 6836392
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1368043, #6545459, #6836392",
+     "qs": [
+      {
+       "id": "tat-a2-1-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Tom est censé appeler vers deux heures et demie.",
+        "Elle était censée l'appeler à deux heures et demie.",
+        "Tom est censé appeler vers quatorze heures trente."
+       ],
+       "answer": 2,
+       "evidence": "Tom est censé appeler vers quatorze heures trente.",
+       "why": "On entend : « Tom est censé appeler vers quatorze heures trente. »"
+      },
+      {
+       "id": "tat-a2-1-01-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Tom is supposed to call around 2:30.",
+        "She was supposed to call him at 2:30.",
+        "Tom is supposed to call around 2:30."
+       ],
+       "answer": 0,
+       "evidence": "Tom est censé appeler vers quatorze heures trente.",
+       "why": "« Tom est censé appeler vers quatorze heures trente. » = Tom is supposed to call around 2:30."
+      },
+      {
+       "id": "tat-a2-1-01-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Tom est censé ___ vers quatorze heures trente.",
+       "chips": [
+        "devons",
+        "sentais",
+        "appeler",
+        "attendre"
+       ],
+       "answer": "appeler",
+       "why": "On entend : « Tom est censé appeler vers quatorze heures trente. »"
+      },
+      {
+       "id": "tat-a2-1-01-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Elle était censée l'appeler à quatorze heures trente.",
+        "Elle l'a rencontré pour la première fois à Boston.",
+        "Tom est censé appeler vers quatorze heures trente."
+       ],
+       "why": "Ordre : Elle était censée l'appeler à quatorze heures trente. / Elle l'a rencontré pour la première fois à Boston. / Tom est censé appeler vers quatorze heures trente."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-1-02",
+     "audio": "assets/audio/tatoeba/tat-a2-1-02.mp3",
+     "dur": 6.91,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Tom est censé appeler vers deux heures et demie.",
+       "en": "Tom is supposed to call around 2:30.",
+       "lang": "fr",
+       "tatoeba": 6836387
+      },
+      {
+       "fr": "Combien de temps allez-vous rester à Boston ?",
+       "en": "How long will you be in Boston?",
+       "lang": "fr",
+       "tatoeba": 6455925
+      },
+      {
+       "fr": "Combien de temps êtes-vous restées à Boston ?",
+       "en": "How long did you stay in Boston?",
+       "lang": "fr",
+       "tatoeba": 6829040
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #6836387, #6455925, #6829040",
+     "qs": [
+      {
+       "id": "tat-a2-1-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Combien de temps êtes-vous restées à Boston ?",
+        "Combien de temps êtes-vous restée à Boston ?",
+        "Combien de temps êtes-vous restés à Boston ?"
+       ],
+       "answer": 0,
+       "evidence": "Combien de temps êtes-vous restées à Boston ?",
+       "why": "On entend : « Combien de temps êtes-vous restées à Boston ? »"
+      },
+      {
+       "id": "tat-a2-1-02-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "How long were you in Boston?",
+        "How long did you stay in Boston?",
+        "How long did you stay in Boston?"
+       ],
+       "answer": 1,
+       "evidence": "Combien de temps êtes-vous restées à Boston ?",
+       "why": "« Combien de temps êtes-vous restées à Boston ? » = How long did you stay in Boston?"
+      },
+      {
+       "id": "tat-a2-1-02-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Tom est censé appeler vers deux heures et demie.",
+         "Tom is supposed to call around 2:30."
+        ],
+        [
+         "Combien de temps allez-vous rester à Boston ?",
+         "How long will you be in Boston?"
+        ],
+        [
+         "Combien de temps êtes-vous restées à Boston ?",
+         "How long did you stay in Boston?"
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-1-02-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Tom est censé appeler vers deux heures et demie.",
+        "Combien de temps allez-vous rester à Boston ?",
+        "Combien de temps êtes-vous restées à Boston ?"
+       ],
+       "why": "Ordre : Tom est censé appeler vers deux heures et demie. / Combien de temps allez-vous rester à Boston ? / Combien de temps êtes-vous restées à Boston ?"
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-1-03",
+     "audio": "assets/audio/tatoeba/tat-a2-1-03.mp3",
+     "dur": 6.3,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Combien de temps êtes-vous resté à Boston ?",
+       "en": "How long did you stay in Boston?",
+       "lang": "fr",
+       "tatoeba": 6829037
+      },
+      {
+       "fr": "Je savais que j'aurais dû rester à Boston.",
+       "en": "I knew I should've stayed in Boston.",
+       "lang": "fr",
+       "tatoeba": 6363591
+      },
+      {
+       "fr": "Apprenez-moi le français, s'il vous plaît.",
+       "en": "Please teach me French.",
+       "lang": "fr",
+       "tatoeba": 5829957
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #6829037, #6363591, #5829957",
+     "qs": [
+      {
+       "id": "tat-a2-1-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Apprends-moi le français, s'il te plaît.",
+        "Apprenez-moi le français, s'il vous plaît.",
+        "Répondez en français, s'il vous plaît."
+       ],
+       "answer": 1,
+       "evidence": "Apprenez-moi le français, s'il vous plaît.",
+       "why": "On entend : « Apprenez-moi le français, s'il vous plaît. »"
+      },
+      {
+       "id": "tat-a2-1-03-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Please answer in French.",
+        "Please teach me French.",
+        "Please teach me French."
+       ],
+       "answer": 1,
+       "evidence": "Apprenez-moi le français, s'il vous plaît.",
+       "why": "« Apprenez-moi le français, s'il vous plaît. » = Please teach me French."
+      },
+      {
+       "id": "tat-a2-1-03-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "___-moi le français, s'il vous plaît.",
+       "chips": [
+        "tirés",
+        "garde",
+        "Apprenez",
+        "sommes"
+       ],
+       "answer": "Apprenez",
+       "why": "On entend : « Apprenez-moi le français, s'il vous plaît. »"
+      },
+      {
+       "id": "tat-a2-1-03-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Combien de temps êtes-vous resté à Boston ?",
+        "Je savais que j'aurais dû rester à Boston.",
+        "Apprenez-moi le français, s'il vous plaît."
+       ],
+       "why": "Ordre : Combien de temps êtes-vous resté à Boston ? / Je savais que j'aurais dû rester à Boston. / Apprenez-moi le français, s'il vous plaît."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-1-04",
+     "audio": "assets/audio/tatoeba/tat-a2-1-04.mp3",
+     "dur": 7.81,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je suis content d'être parti de Boston.",
+       "en": "I'm glad I left Boston.",
+       "lang": "fr",
+       "tatoeba": 5653688
+      },
+      {
+       "fr": "Nous ne sommes pas restés à Boston.",
+       "en": "We didn't stay in Boston.",
+       "lang": "fr",
+       "tatoeba": 6586688
+      },
+      {
+       "fr": "Tu peux me compter dans le nombre.",
+       "en": "Count me in.",
+       "lang": "fr",
+       "tatoeba": 1291381
+      },
+      {
+       "fr": "Je vais à Boston pour trois mois.",
+       "en": "I'm going to Boston for three months.",
+       "lang": "fr",
+       "tatoeba": 5302711
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5653688, #6586688, #1291381, #5302711",
+     "qs": [
+      {
+       "id": "tat-a2-1-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Nous ne sommes pas restés à Boston.",
+        "Ce n'est pas loin de Boston.",
+        "Je ne veux pas retourner à Boston."
+       ],
+       "answer": 0,
+       "evidence": "Nous ne sommes pas restés à Boston.",
+       "why": "On entend : « Nous ne sommes pas restés à Boston. »"
+      },
+      {
+       "id": "tat-a2-1-04-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I'm going to Boston for three months.",
+        "I want you to go to Boston.",
+        "I'm going to Boston for the holidays."
+       ],
+       "answer": 0,
+       "evidence": "Je vais à Boston pour trois mois.",
+       "why": "« Je vais à Boston pour trois mois. » = I'm going to Boston for three months."
+      },
+      {
+       "id": "tat-a2-1-04-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je suis content d'être parti de Boston.",
+         "I'm glad I left Boston."
+        ],
+        [
+         "Nous ne sommes pas restés à Boston.",
+         "We didn't stay in Boston."
+        ],
+        [
+         "Tu peux me compter dans le nombre.",
+         "Count me in."
+        ],
+        [
+         "Je vais à Boston pour trois mois.",
+         "I'm going to Boston for three months."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-1-04-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je suis content d'être parti de Boston.",
+        "Nous ne sommes pas restés à Boston.",
+        "Tu peux me compter dans le nombre.",
+        "Je vais à Boston pour trois mois."
+       ],
+       "why": "Ordre : Je suis content d'être parti de Boston. / Nous ne sommes pas restés à Boston. / Tu peux me compter dans le nombre. / Je vais à Boston pour trois mois."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-1-05",
+     "audio": "assets/audio/tatoeba/tat-a2-1-05.mp3",
+     "dur": 7.6,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Il savait parler français.",
+       "en": "He could speak French.",
+       "lang": "fr",
+       "tatoeba": 15385
+      },
+      {
+       "fr": "Vous y rendrez-vous ?",
+       "en": "Will you go?",
+       "lang": "fr",
+       "tatoeba": 1159124
+      },
+      {
+       "fr": "Je devais y aller.",
+       "en": "I had to go.",
+       "lang": "fr",
+       "tatoeba": 1116859
+      },
+      {
+       "fr": "C'était difficile.",
+       "en": "It was hard.",
+       "lang": "fr",
+       "tatoeba": 6473193
+      },
+      {
+       "fr": "Nous commencerons.",
+       "en": "We'll start.",
+       "lang": "fr",
+       "tatoeba": 4777460
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #15385, #1159124, #1116859, #6473193, #4777460",
+     "qs": [
+      {
+       "id": "tat-a2-1-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Il savait parler français.",
+        "Sait-il parler le français ?",
+        "Sais-tu parler français ?"
+       ],
+       "answer": 0,
+       "evidence": "Il savait parler français.",
+       "why": "On entend : « Il savait parler français. »"
+      },
+      {
+       "id": "tat-a2-1-05-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "We'll stand.",
+        "Are you home?",
+        "We'll start."
+       ],
+       "answer": 2,
+       "evidence": "Nous commencerons.",
+       "why": "« Nous commencerons. » = We'll start."
+      },
+      {
+       "id": "tat-a2-1-05-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Vous y ___-vous ?",
+       "chips": [
+        "meurs",
+        "rendrez",
+        "essayé",
+        "brûlé"
+       ],
+       "answer": "rendrez",
+       "why": "On entend : « Vous y rendrez-vous ? »"
+      },
+      {
+       "id": "tat-a2-1-05-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Il savait parler français.",
+        "Vous y rendrez-vous ?",
+        "C'était difficile.",
+        "Nous commencerons."
+       ],
+       "why": "Ordre : Il savait parler français. / Vous y rendrez-vous ? / C'était difficile. / Nous commencerons."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-1-06",
+     "audio": "assets/audio/tatoeba/tat-a2-1-06.mp3",
+     "dur": 7.16,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Où en étais-je ?",
+       "en": "Where was I?",
+       "lang": "fr",
+       "tatoeba": 4234726
+      },
+      {
+       "fr": "J'en déciderai.",
+       "en": "I'll decide.",
+       "lang": "fr",
+       "tatoeba": 4678765
+      },
+      {
+       "fr": "Je l'achèterai.",
+       "en": "I'll buy it.",
+       "lang": "fr",
+       "tatoeba": 2161360
+      },
+      {
+       "fr": "Qu'y avait-il ?",
+       "en": "What was it?",
+       "lang": "fr",
+       "tatoeba": 1844484
+      },
+      {
+       "fr": "C'était juste.",
+       "en": "It was fair.",
+       "lang": "fr",
+       "tatoeba": 6186124
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4234726, #4678765, #2161360, #1844484, #6186124",
+     "qs": [
+      {
+       "id": "tat-a2-1-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je suis enseignant en français.",
+        "J'en déciderai.",
+        "J'ai confiance en toi."
+       ],
+       "answer": 1,
+       "evidence": "J'en déciderai.",
+       "why": "On entend : « J'en déciderai. »"
+      },
+      {
+       "id": "tat-a2-1-06-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "Correct!",
+        "It's sweet.",
+        "It was fair."
+       ],
+       "answer": 2,
+       "evidence": "C'était juste.",
+       "why": "« C'était juste. » = It was fair."
+      },
+      {
+       "id": "tat-a2-1-06-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Où en étais-je ?",
+         "Where was I?"
+        ],
+        [
+         "J'en déciderai.",
+         "I'll decide."
+        ],
+        [
+         "Je l'achèterai.",
+         "I'll buy it."
+        ],
+        [
+         "Qu'y avait-il ?",
+         "What was it?"
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-1-06-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Où en étais-je ?",
+        "J'en déciderai.",
+        "Qu'y avait-il ?",
+        "C'était juste."
+       ],
+       "why": "Ordre : Où en étais-je ? / J'en déciderai. / Qu'y avait-il ? / C'était juste."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-1-07",
+     "audio": "assets/audio/tatoeba/tat-a2-1-07.mp3",
+     "dur": 6.48,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "J'étais perdu.",
+       "en": "I was lost.",
+       "lang": "fr",
+       "tatoeba": 4681747
+      },
+      {
+       "fr": "Elle pleurait.",
+       "en": "She cried.",
+       "lang": "fr",
+       "tatoeba": 134239
+      },
+      {
+       "fr": "Nous tirerons.",
+       "en": "We'll shoot.",
+       "lang": "fr",
+       "tatoeba": 4777456
+      },
+      {
+       "fr": "Qu'était-ce ?",
+       "en": "What was it?",
+       "lang": "fr",
+       "tatoeba": 1844481
+      },
+      {
+       "fr": "J'avais tort.",
+       "en": "I was wrong.",
+       "lang": "fr",
+       "tatoeba": 1882247
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4681747, #134239, #4777456, #1844481, #1882247",
+     "qs": [
+      {
+       "id": "tat-a2-1-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "J'ai eu tort.",
+        "Avais-je tort ?",
+        "J'avais tort."
+       ],
+       "answer": 2,
+       "evidence": "J'avais tort.",
+       "why": "On entend : « J'avais tort. »"
+      },
+      {
+       "id": "tat-a2-1-07-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I was wrong.",
+        "I was wrong.",
+        "Was I wrong?"
+       ],
+       "answer": 0,
+       "evidence": "J'avais tort.",
+       "why": "« J'avais tort. » = I was wrong."
+      },
+      {
+       "id": "tat-a2-1-07-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Elle ___.",
+       "chips": [
+        "cache",
+        "remonté",
+        "fatigué",
+        "pleurait"
+       ],
+       "answer": "pleurait",
+       "why": "On entend : « Elle pleurait. »"
+      },
+      {
+       "id": "tat-a2-1-07-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Elle pleurait.",
+        "Nous tirerons.",
+        "Qu'était-ce ?",
+        "J'avais tort."
+       ],
+       "why": "Ordre : Elle pleurait. / Nous tirerons. / Qu'était-ce ? / J'avais tort."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-1-08",
+     "audio": "assets/audio/tatoeba/tat-a2-1-08.mp3",
+     "dur": 8.21,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Ça marchera.",
+       "en": "It'll work.",
+       "lang": "fr",
+       "tatoeba": 2285411
+      },
+      {
+       "fr": "Je devrais arriver à Boston d'ici l'heure du déjeuner.",
+       "en": "I should get to Boston by lunchtime.",
+       "lang": "fr",
+       "tatoeba": 5329181
+      },
+      {
+       "fr": "Je pensais que j'avais jusqu'à deux heures et demie.",
+       "en": "I thought I had until 2:30.",
+       "lang": "fr",
+       "tatoeba": 2046065
+      },
+      {
+       "fr": "Tom a dit qu'il appellerait à deux heures et demie.",
+       "en": "Tom said he'd call at 2:30.",
+       "lang": "fr",
+       "tatoeba": 2046174
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2285411, #5329181, #2046065, #2046174",
+     "qs": [
+      {
+       "id": "tat-a2-1-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je devrais arriver à Boston d'ici l'heure du déjeuner.",
+        "Je pense que nous devons retourner à Boston.",
+        "Je n'habitais pas à Boston l'année dernière."
+       ],
+       "answer": 0,
+       "evidence": "Je devrais arriver à Boston d'ici l'heure du déjeuner.",
+       "why": "On entend : « Je devrais arriver à Boston d'ici l'heure du déjeuner. »"
+      },
+      {
+       "id": "tat-a2-1-08-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "She was supposed to call him at 2:30.",
+        "Tom said he'd call at 2:30.",
+        "Tom is supposed to call around 2:30."
+       ],
+       "answer": 1,
+       "evidence": "Tom a dit qu'il appellerait à deux heures et demie.",
+       "why": "« Tom a dit qu'il appellerait à deux heures et demie. » = Tom said he'd call at 2:30."
+      },
+      {
+       "id": "tat-a2-1-08-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Ça marchera.",
+         "It'll work."
+        ],
+        [
+         "Je devrais arriver à Boston d'ici l'heure du déjeuner.",
+         "I should get to Boston by lunchtime."
+        ],
+        [
+         "Je pensais que j'avais jusqu'à deux heures et demie.",
+         "I thought I had until 2:30."
+        ],
+        [
+         "Tom a dit qu'il appellerait à deux heures et demie.",
+         "Tom said he'd call at 2:30."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-1-08-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Ça marchera.",
+        "Je devrais arriver à Boston d'ici l'heure du déjeuner.",
+        "Je pensais que j'avais jusqu'à deux heures et demie.",
+        "Tom a dit qu'il appellerait à deux heures et demie."
+       ],
+       "why": "Ordre : Ça marchera. / Je devrais arriver à Boston d'ici l'heure du déjeuner. / Je pensais que j'avais jusqu'à deux heures et demie. / Tom a dit qu'il appellerait à deux heures et demie."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tat-a2-2",
+   "title": "Souvenirs et projets (A2 · 2)",
+   "level": "A2",
+   "source": "Tatoeba · voix humaine",
+   "desc": "Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.",
+   "segments": [
+    {
+     "id": "tat-a2-2-01",
+     "audio": "assets/audio/tatoeba/tat-a2-2-01.mp3",
+     "dur": 6.71,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Elle était censée l'appeler à deux heures et demie.",
+       "en": "She was supposed to call him at 2:30.",
+       "lang": "fr",
+       "tatoeba": 1368042
+      },
+      {
+       "fr": "Nous allons à Boston le plus souvent possible.",
+       "en": "We go to Boston as often as we can.",
+       "lang": "fr",
+       "tatoeba": 3951762
+      },
+      {
+       "fr": "Je veux que vous voliez vers Boston, demain.",
+       "en": "I want you to fly to Boston tomorrow.",
+       "lang": "fr",
+       "tatoeba": 1848569
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1368042, #3951762, #1848569",
+     "qs": [
+      {
+       "id": "tat-a2-2-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Tom est censé appeler vers deux heures et demie.",
+        "Elle était censée l'appeler à quatorze heures trente.",
+        "Elle était censée l'appeler à deux heures et demie."
+       ],
+       "answer": 2,
+       "evidence": "Elle était censée l'appeler à deux heures et demie.",
+       "why": "On entend : « Elle était censée l'appeler à deux heures et demie. »"
+      },
+      {
+       "id": "tat-a2-2-01-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I want you to fly to Boston tomorrow.",
+        "I want you to fly to Boston tomorrow.",
+        "I want you to go to Boston."
+       ],
+       "answer": 0,
+       "evidence": "Je veux que vous voliez vers Boston, demain.",
+       "why": "« Je veux que vous voliez vers Boston, demain. » = I want you to fly to Boston tomorrow."
+      },
+      {
+       "id": "tat-a2-2-01-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Nous allons à Boston le plus souvent ___.",
+       "chips": [
+        "difficile",
+        "possible",
+        "prêts",
+        "toutes"
+       ],
+       "answer": "possible",
+       "why": "On entend : « Nous allons à Boston le plus souvent possible. »"
+      },
+      {
+       "id": "tat-a2-2-01-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Elle était censée l'appeler à deux heures et demie.",
+        "Nous allons à Boston le plus souvent possible.",
+        "Je veux que vous voliez vers Boston, demain."
+       ],
+       "why": "Ordre : Elle était censée l'appeler à deux heures et demie. / Nous allons à Boston le plus souvent possible. / Je veux que vous voliez vers Boston, demain."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-2-02",
+     "audio": "assets/audio/tatoeba/tat-a2-2-02.mp3",
+     "dur": 6.96,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Combien de temps êtes-vous restés à Boston ?",
+       "en": "How long were you in Boston?",
+       "lang": "fr",
+       "tatoeba": 3693014
+      },
+      {
+       "fr": "Combien de temps êtes-vous restée à Boston ?",
+       "en": "How long did you stay in Boston?",
+       "lang": "fr",
+       "tatoeba": 6829041
+      },
+      {
+       "fr": "Je n'habitais pas à Boston l'année dernière.",
+       "en": "I wasn't living in Boston last year.",
+       "lang": "fr",
+       "tatoeba": 5752697
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #3693014, #6829041, #5752697",
+     "qs": [
+      {
+       "id": "tat-a2-2-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je ne comprends pas le français.",
+        "Je n'habitais pas à Boston l'année dernière.",
+        "Je ne veux pas retourner à Boston."
+       ],
+       "answer": 1,
+       "evidence": "Je n'habitais pas à Boston l'année dernière.",
+       "why": "On entend : « Je n'habitais pas à Boston l'année dernière. »"
+      },
+      {
+       "id": "tat-a2-2-02-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I wasn't living in Boston last year.",
+        "I don't want to go back to Boston.",
+        "I can't read French."
+       ],
+       "answer": 0,
+       "evidence": "Je n'habitais pas à Boston l'année dernière.",
+       "why": "« Je n'habitais pas à Boston l'année dernière. » = I wasn't living in Boston last year."
+      },
+      {
+       "id": "tat-a2-2-02-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Combien de temps êtes-vous restés à Boston ?",
+         "How long were you in Boston?"
+        ],
+        [
+         "Combien de temps êtes-vous restée à Boston ?",
+         "How long did you stay in Boston?"
+        ],
+        [
+         "Je n'habitais pas à Boston l'année dernière.",
+         "I wasn't living in Boston last year."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-2-02-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Combien de temps êtes-vous restés à Boston ?",
+        "Combien de temps êtes-vous restée à Boston ?",
+        "Je n'habitais pas à Boston l'année dernière."
+       ],
+       "why": "Ordre : Combien de temps êtes-vous restés à Boston ? / Combien de temps êtes-vous restée à Boston ? / Je n'habitais pas à Boston l'année dernière."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-2-03",
+     "audio": "assets/audio/tatoeba/tat-a2-2-03.mp3",
+     "dur": 6.86,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je pense que nous devons retourner à Boston.",
+       "en": "I think we need to go back to Boston.",
+       "lang": "fr",
+       "tatoeba": 2465009
+      },
+      {
+       "fr": "Je sais que vous devez retourner à Boston.",
+       "en": "I know you have to go back to Boston.",
+       "lang": "fr",
+       "tatoeba": 5706269
+      },
+      {
+       "fr": "Je savais qu'on aurait dû rester à Boston.",
+       "en": "I knew we should've stayed in Boston.",
+       "lang": "fr",
+       "tatoeba": 4080884
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2465009, #5706269, #4080884",
+     "qs": [
+      {
+       "id": "tat-a2-2-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je sais que tu dois retourner à Boston.",
+        "Je savais que j'aurais dû rester à Boston.",
+        "Je pense que nous devons retourner à Boston."
+       ],
+       "answer": 2,
+       "evidence": "Je pense que nous devons retourner à Boston.",
+       "why": "On entend : « Je pense que nous devons retourner à Boston. »"
+      },
+      {
+       "id": "tat-a2-2-03-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I know I should've stayed in Boston.",
+        "I knew we should've stayed in Boston.",
+        "I knew I should've stayed in Boston."
+       ],
+       "answer": 1,
+       "evidence": "Je savais qu'on aurait dû rester à Boston.",
+       "why": "« Je savais qu'on aurait dû rester à Boston. » = I knew we should've stayed in Boston."
+      },
+      {
+       "id": "tat-a2-2-03-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Je ___ qu'on aurait dû rester à Boston.",
+       "chips": [
+        "sortir",
+        "préfère",
+        "savais",
+        "essayer"
+       ],
+       "answer": "savais",
+       "why": "On entend : « Je savais qu'on aurait dû rester à Boston. »"
+      },
+      {
+       "id": "tat-a2-2-03-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je pense que nous devons retourner à Boston.",
+        "Je sais que vous devez retourner à Boston.",
+        "Je savais qu'on aurait dû rester à Boston."
+       ],
+       "why": "Ordre : Je pense que nous devons retourner à Boston. / Je sais que vous devez retourner à Boston. / Je savais qu'on aurait dû rester à Boston."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-2-04",
+     "audio": "assets/audio/tatoeba/tat-a2-2-04.mp3",
+     "dur": 6.44,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "J'ai rêvé que j'étais de nouveau à Boston.",
+       "en": "I dreamed I was in Boston again.",
+       "lang": "fr",
+       "tatoeba": 5665639
+      },
+      {
+       "fr": "Comment s'est passé le cours de français ?",
+       "en": "How was the French class?",
+       "lang": "fr",
+       "tatoeba": 393406
+      },
+      {
+       "fr": "Je veux que tu voles vers Boston, demain.",
+       "en": "I want you to fly to Boston tomorrow.",
+       "lang": "fr",
+       "tatoeba": 1848567
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5665639, #393406, #1848567",
+     "qs": [
+      {
+       "id": "tat-a2-2-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je veux que tu voles vers Boston, demain.",
+        "Je veux que vous voliez vers Boston, demain.",
+        "Je veux que vous alliez à Boston."
+       ],
+       "answer": 0,
+       "evidence": "Je veux que tu voles vers Boston, demain.",
+       "why": "On entend : « Je veux que tu voles vers Boston, demain. »"
+      },
+      {
+       "id": "tat-a2-2-04-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I want you to fly to Boston tomorrow.",
+        "I want you to go to Boston.",
+        "I want you to fly to Boston tomorrow."
+       ],
+       "answer": 0,
+       "evidence": "Je veux que tu voles vers Boston, demain.",
+       "why": "« Je veux que tu voles vers Boston, demain. » = I want you to fly to Boston tomorrow."
+      },
+      {
+       "id": "tat-a2-2-04-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "J'ai rêvé que j'étais de nouveau à Boston.",
+         "I dreamed I was in Boston again."
+        ],
+        [
+         "Comment s'est passé le cours de français ?",
+         "How was the French class?"
+        ],
+        [
+         "Je veux que tu voles vers Boston, demain.",
+         "I want you to fly to Boston tomorrow."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-2-04-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "J'ai rêvé que j'étais de nouveau à Boston.",
+        "Comment s'est passé le cours de français ?",
+        "Je veux que tu voles vers Boston, demain."
+       ],
+       "why": "Ordre : J'ai rêvé que j'étais de nouveau à Boston. / Comment s'est passé le cours de français ? / Je veux que tu voles vers Boston, demain."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-2-05",
+     "audio": "assets/audio/tatoeba/tat-a2-2-05.mp3",
+     "dur": 6.68,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Combien de temps vas-tu rester à Boston ?",
+       "en": "How long will you be in Boston?",
+       "lang": "fr",
+       "tatoeba": 6455924
+      },
+      {
+       "fr": "Nous voulons acheter une maison à Boston.",
+       "en": "We want to buy a house in Boston.",
+       "lang": "fr",
+       "tatoeba": 5707603
+      },
+      {
+       "fr": "Je suis le professeur de français de Tom.",
+       "en": "I'm Tom's French teacher.",
+       "lang": "fr",
+       "tatoeba": 6572573
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #6455924, #5707603, #6572573",
+     "qs": [
+      {
+       "id": "tat-a2-2-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Nous voulons acheter une maison à Boston.",
+        "Nous sommes allés à Boston en bus.",
+        "Je pense que nous devons retourner à Boston."
+       ],
+       "answer": 0,
+       "evidence": "Nous voulons acheter une maison à Boston.",
+       "why": "On entend : « Nous voulons acheter une maison à Boston. »"
+      },
+      {
+       "id": "tat-a2-2-05-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I'm trying to learn French.",
+        "I'm Tom's French teacher.",
+        "I'm learning French."
+       ],
+       "answer": 1,
+       "evidence": "Je suis le professeur de français de Tom.",
+       "why": "« Je suis le professeur de français de Tom. » = I'm Tom's French teacher."
+      },
+      {
+       "id": "tat-a2-2-05-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Nous ___ acheter une maison à Boston.",
+       "chips": [
+        "pardonnez",
+        "étudié",
+        "arrive",
+        "voulons"
+       ],
+       "answer": "voulons",
+       "why": "On entend : « Nous voulons acheter une maison à Boston. »"
+      },
+      {
+       "id": "tat-a2-2-05-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Combien de temps vas-tu rester à Boston ?",
+        "Nous voulons acheter une maison à Boston.",
+        "Je suis le professeur de français de Tom."
+       ],
+       "why": "Ordre : Combien de temps vas-tu rester à Boston ? / Nous voulons acheter une maison à Boston. / Je suis le professeur de français de Tom."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-2-06",
+     "audio": "assets/audio/tatoeba/tat-a2-2-06.mp3",
+     "dur": 6.68,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "J'ai de merveilleux souvenirs de Boston.",
+       "en": "I have wonderful memories of Boston.",
+       "lang": "fr",
+       "tatoeba": 6556235
+      },
+      {
+       "fr": "Combien de temps es-tu restée à Boston ?",
+       "en": "How long did you stay in Boston?",
+       "lang": "fr",
+       "tatoeba": 6829036
+      },
+      {
+       "fr": "Je sais que j'aurais dû rester à Boston.",
+       "en": "I know I should've stayed in Boston.",
+       "lang": "fr",
+       "tatoeba": 5819648
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #6556235, #6829036, #5819648",
+     "qs": [
+      {
+       "id": "tat-a2-2-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Combien de temps es-tu resté à Boston ?",
+        "Combien de temps êtes-vous restée à Boston ?",
+        "Combien de temps es-tu restée à Boston ?"
+       ],
+       "answer": 2,
+       "evidence": "Combien de temps es-tu restée à Boston ?",
+       "why": "On entend : « Combien de temps es-tu restée à Boston ? »"
+      },
+      {
+       "id": "tat-a2-2-06-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I knew we should've stayed in Boston.",
+        "I know I should've stayed in Boston.",
+        "I knew I should've stayed in Boston."
+       ],
+       "answer": 1,
+       "evidence": "Je sais que j'aurais dû rester à Boston.",
+       "why": "« Je sais que j'aurais dû rester à Boston. » = I know I should've stayed in Boston."
+      },
+      {
+       "id": "tat-a2-2-06-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "J'ai de merveilleux souvenirs de Boston.",
+         "I have wonderful memories of Boston."
+        ],
+        [
+         "Combien de temps es-tu restée à Boston ?",
+         "How long did you stay in Boston?"
+        ],
+        [
+         "Je sais que j'aurais dû rester à Boston.",
+         "I know I should've stayed in Boston."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-2-06-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "J'ai de merveilleux souvenirs de Boston.",
+        "Combien de temps es-tu restée à Boston ?",
+        "Je sais que j'aurais dû rester à Boston."
+       ],
+       "why": "Ordre : J'ai de merveilleux souvenirs de Boston. / Combien de temps es-tu restée à Boston ? / Je sais que j'aurais dû rester à Boston."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-2-07",
+     "audio": "assets/audio/tatoeba/tat-a2-2-07.mp3",
+     "dur": 6.29,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Apprends-moi le français, s'il te plaît.",
+       "en": "Please teach me French.",
+       "lang": "fr",
+       "tatoeba": 5829956
+      },
+      {
+       "fr": "Combien de temps es-tu resté à Boston ?",
+       "en": "How long did you stay in Boston?",
+       "lang": "fr",
+       "tatoeba": 6829035
+      },
+      {
+       "fr": "Je sais que tu dois retourner à Boston.",
+       "en": "I know you have to go back to Boston.",
+       "lang": "fr",
+       "tatoeba": 5706268
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5829956, #6829035, #5706268",
+     "qs": [
+      {
+       "id": "tat-a2-2-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je sais que vous devez retourner à Boston.",
+        "Je sais que tu dois retourner à Boston.",
+        "Je savais qu'on aurait dû rester à Boston."
+       ],
+       "answer": 1,
+       "evidence": "Je sais que tu dois retourner à Boston.",
+       "why": "On entend : « Je sais que tu dois retourner à Boston. »"
+      },
+      {
+       "id": "tat-a2-2-07-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I know you have to go back to Boston.",
+        "I know you have to go back to Boston.",
+        "I knew I should've stayed in Boston."
+       ],
+       "answer": 0,
+       "evidence": "Je sais que tu dois retourner à Boston.",
+       "why": "« Je sais que tu dois retourner à Boston. » = I know you have to go back to Boston."
+      },
+      {
+       "id": "tat-a2-2-07-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Je sais que tu dois ___ à Boston.",
+       "chips": [
+        "retourner",
+        "aidez",
+        "choisis",
+        "peut"
+       ],
+       "answer": "retourner",
+       "why": "On entend : « Je sais que tu dois retourner à Boston. »"
+      },
+      {
+       "id": "tat-a2-2-07-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Apprends-moi le français, s'il te plaît.",
+        "Combien de temps es-tu resté à Boston ?",
+        "Je sais que tu dois retourner à Boston."
+       ],
+       "why": "Ordre : Apprends-moi le français, s'il te plaît. / Combien de temps es-tu resté à Boston ? / Je sais que tu dois retourner à Boston."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-2-08",
+     "audio": "assets/audio/tatoeba/tat-a2-2-08.mp3",
+     "dur": 8.3,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je préfère être ici plutôt qu'à Boston.",
+       "en": "I'd rather be here than in Boston.",
+       "lang": "fr",
+       "tatoeba": 5803088
+      },
+      {
+       "fr": "Quand est-ce que tu reviens à Boston ?",
+       "en": "When are you coming back to Boston?",
+       "lang": "fr",
+       "tatoeba": 4080886
+      },
+      {
+       "fr": "Répondez en français, s'il vous plaît.",
+       "en": "Please answer in French.",
+       "lang": "fr",
+       "tatoeba": 5829953
+      },
+      {
+       "fr": "Nous étions à Boston l'hiver dernier.",
+       "en": "We were in Boston last winter.",
+       "lang": "fr",
+       "tatoeba": 6637452
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5803088, #4080886, #5829953, #6637452",
+     "qs": [
+      {
+       "id": "tat-a2-2-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Nous allons à Boston le plus souvent possible.",
+        "Nous étions à Boston l'hiver dernier.",
+        "Je n'habitais pas à Boston l'année dernière."
+       ],
+       "answer": 1,
+       "evidence": "Nous étions à Boston l'hiver dernier.",
+       "why": "On entend : « Nous étions à Boston l'hiver dernier. »"
+      },
+      {
+       "id": "tat-a2-2-08-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "We were in Boston last winter.",
+        "I wasn't living in Boston last year.",
+        "We didn't stay in Boston."
+       ],
+       "answer": 0,
+       "evidence": "Nous étions à Boston l'hiver dernier.",
+       "why": "« Nous étions à Boston l'hiver dernier. » = We were in Boston last winter."
+      },
+      {
+       "id": "tat-a2-2-08-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je préfère être ici plutôt qu'à Boston.",
+         "I'd rather be here than in Boston."
+        ],
+        [
+         "Quand est-ce que tu reviens à Boston ?",
+         "When are you coming back to Boston?"
+        ],
+        [
+         "Répondez en français, s'il vous plaît.",
+         "Please answer in French."
+        ],
+        [
+         "Nous étions à Boston l'hiver dernier.",
+         "We were in Boston last winter."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-2-08-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je préfère être ici plutôt qu'à Boston.",
+        "Quand est-ce que tu reviens à Boston ?",
+        "Répondez en français, s'il vous plaît.",
+        "Nous étions à Boston l'hiver dernier."
+       ],
+       "why": "Ordre : Je préfère être ici plutôt qu'à Boston. / Quand est-ce que tu reviens à Boston ? / Répondez en français, s'il vous plaît. / Nous étions à Boston l'hiver dernier."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tat-a2-3",
+   "title": "Avis et sentiments (A2 · 3)",
+   "level": "A2",
+   "source": "Tatoeba · voix humaine",
+   "desc": "Courtes phrases lues par une voix humaine (Tatoeba), enchaînées par 3 à 8.",
+   "segments": [
+    {
+     "id": "tat-a2-3-01",
+     "audio": "assets/audio/tatoeba/tat-a2-3-01.mp3",
+     "dur": 7.93,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "J'étais en train de penser à Boston.",
+       "en": "I was thinking about Boston.",
+       "lang": "fr",
+       "tatoeba": 6166982
+      },
+      {
+       "fr": "Je vais à Boston pour les vacances.",
+       "en": "I'm going to Boston for the holidays.",
+       "lang": "fr",
+       "tatoeba": 6367970
+      },
+      {
+       "fr": "Je sais que vous êtes née à Boston.",
+       "en": "I know you were born in Boston.",
+       "lang": "fr",
+       "tatoeba": 2382860
+      },
+      {
+       "fr": "J'aimerais aller à Boston avec toi.",
+       "en": "I'd love to go to Boston with you.",
+       "lang": "fr",
+       "tatoeba": 4604682
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #6166982, #6367970, #2382860, #4604682",
+     "qs": [
+      {
+       "id": "tat-a2-3-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je vais à Boston pour trois mois.",
+        "J'aimerais aller à Boston avec toi.",
+        "J'aimerais aller à Boston un jour."
+       ],
+       "answer": 1,
+       "evidence": "J'aimerais aller à Boston avec toi.",
+       "why": "On entend : « J'aimerais aller à Boston avec toi. »"
+      },
+      {
+       "id": "tat-a2-3-01-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I'd love to go to Boston with you.",
+        "I'd like to go to Boston someday.",
+        "I want you to go to Boston."
+       ],
+       "answer": 0,
+       "evidence": "J'aimerais aller à Boston avec toi.",
+       "why": "« J'aimerais aller à Boston avec toi. » = I'd love to go to Boston with you."
+      },
+      {
+       "id": "tat-a2-3-01-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Je vais à Boston pour les ___.",
+       "chips": [
+        "tort",
+        "paris",
+        "professeur",
+        "vacances"
+       ],
+       "answer": "vacances",
+       "why": "On entend : « Je vais à Boston pour les vacances. »"
+      },
+      {
+       "id": "tat-a2-3-01-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "J'étais en train de penser à Boston.",
+        "Je vais à Boston pour les vacances.",
+        "Je sais que vous êtes née à Boston.",
+        "J'aimerais aller à Boston avec toi."
+       ],
+       "why": "Ordre : J'étais en train de penser à Boston. / Je vais à Boston pour les vacances. / Je sais que vous êtes née à Boston. / J'aimerais aller à Boston avec toi."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-3-02",
+     "audio": "assets/audio/tatoeba/tat-a2-3-02.mp3",
+     "dur": 7.7,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Réponds en français, s'il te plaît.",
+       "en": "Please answer in French.",
+       "lang": "fr",
+       "tatoeba": 5829951
+      },
+      {
+       "fr": "Je ne veux pas retourner à Boston.",
+       "en": "I don't want to go back to Boston.",
+       "lang": "fr",
+       "tatoeba": 5301080
+      },
+      {
+       "fr": "Nous sommes allés à Boston en bus.",
+       "en": "We went to Boston by bus.",
+       "lang": "fr",
+       "tatoeba": 5441262
+      },
+      {
+       "fr": "C'est ce que tu as toujours voulu.",
+       "en": "That's what you've always wanted.",
+       "lang": "fr",
+       "tatoeba": 3591543
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5829951, #5301080, #5441262, #3591543",
+     "qs": [
+      {
+       "id": "tat-a2-3-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Répondez en français, s'il vous plaît.",
+        "Réponds en français, s'il te plaît.",
+        "Apprends-moi le français, s'il te plaît."
+       ],
+       "answer": 1,
+       "evidence": "Réponds en français, s'il te plaît.",
+       "why": "On entend : « Réponds en français, s'il te plaît. »"
+      },
+      {
+       "id": "tat-a2-3-02-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "When are you coming back to Boston?",
+        "That's what you've always wanted.",
+        "Is it you?"
+       ],
+       "answer": 1,
+       "evidence": "C'est ce que tu as toujours voulu.",
+       "why": "« C'est ce que tu as toujours voulu. » = That's what you've always wanted."
+      },
+      {
+       "id": "tat-a2-3-02-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Réponds en français, s'il te plaît.",
+         "Please answer in French."
+        ],
+        [
+         "Je ne veux pas retourner à Boston.",
+         "I don't want to go back to Boston."
+        ],
+        [
+         "Nous sommes allés à Boston en bus.",
+         "We went to Boston by bus."
+        ],
+        [
+         "C'est ce que tu as toujours voulu.",
+         "That's what you've always wanted."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-3-02-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Réponds en français, s'il te plaît.",
+        "Je ne veux pas retourner à Boston.",
+        "Nous sommes allés à Boston en bus.",
+        "C'est ce que tu as toujours voulu."
+       ],
+       "why": "Ordre : Réponds en français, s'il te plaît. / Je ne veux pas retourner à Boston. / Nous sommes allés à Boston en bus. / C'est ce que tu as toujours voulu."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-3-03",
+     "audio": "assets/audio/tatoeba/tat-a2-3-03.mp3",
+     "dur": 7.76,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je sais que vous êtes né à Boston.",
+       "en": "I know you were born in Boston.",
+       "lang": "fr",
+       "tatoeba": 2382859
+      },
+      {
+       "fr": "J'aimerais aller à Boston un jour.",
+       "en": "I'd like to go to Boston someday.",
+       "lang": "fr",
+       "tatoeba": 5366542
+      },
+      {
+       "fr": "Je veux que vous alliez à Boston.",
+       "en": "I want you to go to Boston.",
+       "lang": "fr",
+       "tatoeba": 5399538
+      },
+      {
+       "fr": "Je devrais apprendre le français.",
+       "en": "I should learn French.",
+       "lang": "fr",
+       "tatoeba": 5830061
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2382859, #5366542, #5399538, #5830061",
+     "qs": [
+      {
+       "id": "tat-a2-3-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je dois apprendre le français.",
+        "J'ai appris le français à l'école.",
+        "Je devrais apprendre le français."
+       ],
+       "answer": 2,
+       "evidence": "Je devrais apprendre le français.",
+       "why": "On entend : « Je devrais apprendre le français. »"
+      },
+      {
+       "id": "tat-a2-3-03-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I should learn French.",
+        "I'm learning French.",
+        "I must learn French."
+       ],
+       "answer": 0,
+       "evidence": "Je devrais apprendre le français.",
+       "why": "« Je devrais apprendre le français. » = I should learn French."
+      },
+      {
+       "id": "tat-a2-3-03-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Je devrais ___ le français.",
+       "chips": [
+        "entraîné",
+        "apprendre",
+        "déciderai",
+        "écrire"
+       ],
+       "answer": "apprendre",
+       "why": "On entend : « Je devrais apprendre le français. »"
+      },
+      {
+       "id": "tat-a2-3-03-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je sais que vous êtes né à Boston.",
+        "J'aimerais aller à Boston un jour.",
+        "Je veux que vous alliez à Boston.",
+        "Je devrais apprendre le français."
+       ],
+       "why": "Ordre : Je sais que vous êtes né à Boston. / J'aimerais aller à Boston un jour. / Je veux que vous alliez à Boston. / Je devrais apprendre le français."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-3-04",
+     "audio": "assets/audio/tatoeba/tat-a2-3-04.mp3",
+     "dur": 8.67,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Vous auriez dû appeler les flics.",
+       "en": "You should've called the cops.",
+       "lang": "fr",
+       "tatoeba": 3642184
+      },
+      {
+       "fr": "Mary va avoir un bébé en octobre.",
+       "en": "Mary is going to have a baby in October.",
+       "lang": "fr",
+       "tatoeba": 6525794
+      },
+      {
+       "fr": "Les prix sont plus bas à Boston.",
+       "en": "Prices are lower in Boston.",
+       "lang": "fr",
+       "tatoeba": 6307873
+      },
+      {
+       "fr": "Je lis un livre sur les animaux.",
+       "en": "I'm reading a book about animals.",
+       "lang": "fr",
+       "tatoeba": 432721
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #3642184, #6525794, #6307873, #432721",
+     "qs": [
+      {
+       "id": "tat-a2-3-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je vais avoir trente ans en octobre.",
+        "Je vais me marier en octobre.",
+        "Mary va avoir un bébé en octobre."
+       ],
+       "answer": 2,
+       "evidence": "Mary va avoir un bébé en octobre.",
+       "why": "On entend : « Mary va avoir un bébé en octobre. »"
+      },
+      {
+       "id": "tat-a2-3-04-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I like cake.",
+        "I'm reading a book about animals.",
+        "I speak some French."
+       ],
+       "answer": 1,
+       "evidence": "Je lis un livre sur les animaux.",
+       "why": "« Je lis un livre sur les animaux. » = I'm reading a book about animals."
+      },
+      {
+       "id": "tat-a2-3-04-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Vous auriez dû appeler les flics.",
+         "You should've called the cops."
+        ],
+        [
+         "Mary va avoir un bébé en octobre.",
+         "Mary is going to have a baby in October."
+        ],
+        [
+         "Les prix sont plus bas à Boston.",
+         "Prices are lower in Boston."
+        ],
+        [
+         "Je lis un livre sur les animaux.",
+         "I'm reading a book about animals."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-3-04-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Vous auriez dû appeler les flics.",
+        "Mary va avoir un bébé en octobre.",
+        "Les prix sont plus bas à Boston.",
+        "Je lis un livre sur les animaux."
+       ],
+       "why": "Ordre : Vous auriez dû appeler les flics. / Mary va avoir un bébé en octobre. / Les prix sont plus bas à Boston. / Je lis un livre sur les animaux."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-3-05",
+     "audio": "assets/audio/tatoeba/tat-a2-3-05.mp3",
+     "dur": 7.67,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je voudrais étudier le français.",
+       "en": "I'd like to study French.",
+       "lang": "fr",
+       "tatoeba": 5391239
+      },
+      {
+       "fr": "Je ne veux plus vivre à Boston.",
+       "en": "I no longer want to live in Boston.",
+       "lang": "fr",
+       "tatoeba": 2389429
+      },
+      {
+       "fr": "J'aimerais étudier le français.",
+       "en": "I'd like to study French.",
+       "lang": "fr",
+       "tatoeba": 5391237
+      },
+      {
+       "fr": "Je sais que tu es née à Boston.",
+       "en": "I know you were born in Boston.",
+       "lang": "fr",
+       "tatoeba": 2382856
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #5391239, #2389429, #5391237, #2382856",
+     "qs": [
+      {
+       "id": "tat-a2-3-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Je ne veux pas retourner à Boston.",
+        "Je n'habitais pas à Boston l'année dernière.",
+        "Je ne veux plus vivre à Boston."
+       ],
+       "answer": 2,
+       "evidence": "Je ne veux plus vivre à Boston.",
+       "why": "On entend : « Je ne veux plus vivre à Boston. »"
+      },
+      {
+       "id": "tat-a2-3-05-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I know you were born in Boston.",
+        "I know you were born in Boston.",
+        "I know you were born in Boston."
+       ],
+       "answer": 0,
+       "evidence": "Je sais que tu es née à Boston.",
+       "why": "« Je sais que tu es née à Boston. » = I know you were born in Boston."
+      },
+      {
+       "id": "tat-a2-3-05-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Je ne veux plus vivre à ___.",
+       "chips": [
+        "avance",
+        "peu",
+        "Boston",
+        "porte"
+       ],
+       "answer": "Boston",
+       "why": "On entend : « Je ne veux plus vivre à Boston. »"
+      },
+      {
+       "id": "tat-a2-3-05-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je voudrais étudier le français.",
+        "Je ne veux plus vivre à Boston.",
+        "J'aimerais étudier le français.",
+        "Je sais que tu es née à Boston."
+       ],
+       "why": "Ordre : Je voudrais étudier le français. / Je ne veux plus vivre à Boston. / J'aimerais étudier le français. / Je sais que tu es née à Boston."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-3-06",
+     "audio": "assets/audio/tatoeba/tat-a2-3-06.mp3",
+     "dur": 7.07,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Je sais que tu es né à Boston.",
+       "en": "I know you were born in Boston.",
+       "lang": "fr",
+       "tatoeba": 2382855
+      },
+      {
+       "fr": "J'ai beaucoup d'amis à Boston.",
+       "en": "I have a lot of friends in Boston.",
+       "lang": "fr",
+       "tatoeba": 6402447
+      },
+      {
+       "fr": "Va voir ailleurs si j'y suis !",
+       "en": "Get lost!",
+       "lang": "fr",
+       "tatoeba": 532360
+      },
+      {
+       "fr": "Ce n'est pas loin de Boston.",
+       "en": "It's not far to Boston.",
+       "lang": "fr",
+       "tatoeba": 5382924
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #2382855, #6402447, #532360, #5382924",
+     "qs": [
+      {
+       "id": "tat-a2-3-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "J'ai beaucoup d'amis à Boston.",
+        "J'étais en train de penser à Boston.",
+        "J'ai rêvé que j'étais de nouveau à Boston."
+       ],
+       "answer": 0,
+       "evidence": "J'ai beaucoup d'amis à Boston.",
+       "why": "On entend : « J'ai beaucoup d'amis à Boston. »"
+      },
+      {
+       "id": "tat-a2-3-06-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "You speak French, right?",
+        "That isn't French.",
+        "It's not far to Boston."
+       ],
+       "answer": 2,
+       "evidence": "Ce n'est pas loin de Boston.",
+       "why": "« Ce n'est pas loin de Boston. » = It's not far to Boston."
+      },
+      {
+       "id": "tat-a2-3-06-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Je sais que tu es né à Boston.",
+         "I know you were born in Boston."
+        ],
+        [
+         "J'ai beaucoup d'amis à Boston.",
+         "I have a lot of friends in Boston."
+        ],
+        [
+         "Va voir ailleurs si j'y suis !",
+         "Get lost!"
+        ],
+        [
+         "Ce n'est pas loin de Boston.",
+         "It's not far to Boston."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-3-06-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Je sais que tu es né à Boston.",
+        "J'ai beaucoup d'amis à Boston.",
+        "Va voir ailleurs si j'y suis !",
+        "Ce n'est pas loin de Boston."
+       ],
+       "why": "Ordre : Je sais que tu es né à Boston. / J'ai beaucoup d'amis à Boston. / Va voir ailleurs si j'y suis ! / Ce n'est pas loin de Boston."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-3-07",
+     "audio": "assets/audio/tatoeba/tat-a2-3-07.mp3",
+     "dur": 6.18,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Nous nous tiendrons debout.",
+       "en": "We'll stand.",
+       "lang": "fr",
+       "tatoeba": 4777457
+      },
+      {
+       "fr": "Il apprendra le français.",
+       "en": "He will study French.",
+       "lang": "fr",
+       "tatoeba": 131349
+      },
+      {
+       "fr": "C'est moi qui l'ai écrit.",
+       "en": "I wrote it.",
+       "lang": "fr",
+       "tatoeba": 4682002
+      },
+      {
+       "fr": "C'est moi qui l'ai fait.",
+       "en": "I did it.",
+       "lang": "fr",
+       "tatoeba": 4221828
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #4777457, #131349, #4682002, #4221828",
+     "qs": [
+      {
+       "id": "tat-a2-3-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Apprenez-moi le français, s'il vous plaît.",
+        "Apprends-moi le français, s'il te plaît.",
+        "Il apprendra le français."
+       ],
+       "answer": 2,
+       "evidence": "Il apprendra le français.",
+       "why": "On entend : « Il apprendra le français. »"
+      },
+      {
+       "id": "tat-a2-3-07-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "You speak French, right?",
+        "It's time.",
+        "I did it."
+       ],
+       "answer": 2,
+       "evidence": "C'est moi qui l'ai fait.",
+       "why": "« C'est moi qui l'ai fait. » = I did it."
+      },
+      {
+       "id": "tat-a2-3-07-q3",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Fill the gap with the word you heard.",
+       "text": "Nous nous ___ debout.",
+       "chips": [
+        "restés",
+        "tiendrons",
+        "meurs",
+        "repose"
+       ],
+       "answer": "tiendrons",
+       "why": "On entend : « Nous nous tiendrons debout. »"
+      },
+      {
+       "id": "tat-a2-3-07-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Nous nous tiendrons debout.",
+        "Il apprendra le français.",
+        "C'est moi qui l'ai écrit.",
+        "C'est moi qui l'ai fait."
+       ],
+       "why": "Ordre : Nous nous tiendrons debout. / Il apprendra le français. / C'est moi qui l'ai écrit. / C'est moi qui l'ai fait."
+      }
+     ]
+    },
+    {
+     "id": "tat-a2-3-08",
+     "audio": "assets/audio/tatoeba/tat-a2-3-08.mp3",
+     "dur": 7.31,
+     "lang": "fr",
+     "level": "A2",
+     "voice": "vlecomte (Tatoeba)",
+     "sentences": [
+      {
+       "fr": "Qu'est-ce que c'était ?",
+       "en": "What was it?",
+       "lang": "fr",
+       "tatoeba": 1844482
+      },
+      {
+       "fr": "Il pourrait pleuvoir.",
+       "en": "It may rain.",
+       "lang": "fr",
+       "tatoeba": 6463234
+      },
+      {
+       "fr": "J'arriverai à entrer.",
+       "en": "I'll get in.",
+       "lang": "fr",
+       "tatoeba": 1119164
+      },
+      {
+       "fr": "Je ne pleurerai pas.",
+       "en": "I won't cry.",
+       "lang": "fr",
+       "tatoeba": 5724160
+      },
+      {
+       "fr": "Je pourrais essayer.",
+       "en": "I could try.",
+       "lang": "fr",
+       "tatoeba": 2709266
+      }
+     ],
+     "credits": [
+      {
+       "by": "vlecomte",
+       "licence": "CC BY-SA 4.0",
+       "url": "https://tatoeba.org/user/profile/vlecomte"
+      }
+     ],
+     "via": "Tatoeba #1844482, #6463234, #1119164, #5724160, #2709266",
+     "qs": [
+      {
+       "id": "tat-a2-3-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Il peut venir.",
+        "Il peut lire.",
+        "Il pourrait pleuvoir."
+       ],
+       "answer": 2,
+       "evidence": "Il pourrait pleuvoir.",
+       "why": "On entend : « Il pourrait pleuvoir. »"
+      },
+      {
+       "id": "tat-a2-3-08-q2",
+       "type": "meaning",
+       "tier": 1,
+       "stem": "Que veut dire la dernière phrase ?",
+       "hint": "What does the last sentence mean?",
+       "optLang": "en",
+       "options": [
+        "I can wait.",
+        "I could try.",
+        "I can't win."
+       ],
+       "answer": 1,
+       "evidence": "Je pourrais essayer.",
+       "why": "« Je pourrais essayer. » = I could try."
+      },
+      {
+       "id": "tat-a2-3-08-q3",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque phrase à sa traduction.",
+       "hint": "Match each sentence with its meaning.",
+       "pairs": [
+        [
+         "Qu'est-ce que c'était ?",
+         "What was it?"
+        ],
+        [
+         "Il pourrait pleuvoir.",
+         "It may rain."
+        ],
+        [
+         "J'arriverai à entrer.",
+         "I'll get in."
+        ],
+        [
+         "Je ne pleurerai pas.",
+         "I won't cry."
+        ]
+       ],
+       "rightLang": "en"
+      },
+      {
+       "id": "tat-a2-3-08-q4",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre les avez-vous entendues ?",
+       "hint": "Tap these sentences in the order you heard them.",
+       "pieces": [
+        "Il pourrait pleuvoir.",
+        "J'arriverai à entrer.",
+        "Je ne pleurerai pas.",
+        "Je pourrais essayer."
+       ],
+       "why": "Ordre : Il pourrait pleuvoir. / J'arriverai à entrer. / Je ne pleurerai pas. / Je pourrais essayer."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

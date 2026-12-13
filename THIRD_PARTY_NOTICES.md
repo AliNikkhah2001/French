@@ -39,3 +39,12 @@ The in-app practice vocabulary bank merges three open sources (see `scripts/buil
 - **popmots 10k** — `10000-most-common-words-en-fr-dict.json` (includes IPA and part-of-speech) from [claudiabdm/popmots](https://github.com/claudiabdm/popmots), MIT licensed.
 
 Check each upstream repository for its exact license before redistribution. The Anki shared deck [893324022](https://ankiweb.net/shared/info/893324022) was reviewed but its export could not be downloaded programmatically; add its `.apkg` (or a two-column `french|english` TSV) under `data/vocab/` to include it in the merged bank.
+
+
+## Écouter and Lire (v7)
+
+- **Tatoeba** (https://tatoeba.org): French sentences and their English translations, CC BY 2.0 FR. Audio recordings keep the licence their contributor chose; the app only uses recordings whose licence field is CC BY, CC BY-SA or CC0 (all current clips: CC BY-SA 4.0, by the Tatoeba member vlecomte). Clips are trimmed and chained (3 to 8 sentences of one voice per segment). Per-clip credits are in `assets/data/listen.json` and on the in-app « Crédits et licences » screen.
+- **LibriVox** (https://librivox.org): public-domain recordings of La Fontaine's *Fables*, livre 01, read by Ezwa; cut into short segments. Text from Wikisource (public domain).
+- **Vikidia** (https://fr.vikidia.org): « Tour Eiffel » (revision 2566903), CC BY-SA 3.0, adapted and simplified for the app; the adaptation is shared under CC BY-SA 3.0.
+- Adapted tales (Perrault, La Fontaine): written for the app from public-domain originals.
+- `legacy-content/` is an archive of old files from the repository history. It is not part of the app or the build, and its licences have not been reviewed.
