@@ -3,6 +3,13 @@
  "note": "Écouter: human recordings only. Built by scripts/v7/build_listen.py, build_librivox.py and assemble_listen.py.",
  "sources": [
   {
+   "name": "Le Petit Chaperon rouge (Perrault)",
+   "licence": "Domaine public (audio LibriVox et texte Wikisource)",
+   "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/",
+   "urlLabel": "librivox.org — Contes du temps passé",
+   "note": "Lu par Ezwa ; texte : Contes de Perrault (éd. 1902), Wikisource."
+  },
+  {
    "name": "Tatoeba",
    "licence": "phrases CC BY 2.0 FR · audio : licence propre à chaque enregistrement (seuls CC BY, CC BY-SA et CC0 sont utilisés ; ici CC BY-SA 4.0)",
    "url": "https://tatoeba.org/fr/terms_of_use",
@@ -18,6 +25,1495 @@
   }
  ],
  "sets": [
+  {
+   "id": "story-chaperon-1",
+   "story": "chaperon",
+   "chapter": 1,
+   "title": "Chapitre 1 · Le loup dans le bois",
+   "level": "B1",
+   "source": "LibriVox · voix humaine (Ezwa)",
+   "desc": "Le texte original de Perrault, lu par une bénévole de LibriVox.",
+   "text": "https://fr.wikisource.org/w/index.php?title=Contes_de_Perrault_(%C3%A9d._1902)/Le_petit_Chaperon_rouge&oldid=16249393",
+   "segments": [
+    {
+     "id": "story-chaperon-1-01",
+     "audio": "assets/audio/story/story-chaperon-1-01.mp3",
+     "dur": 9.39,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+        "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+        "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi."
+       ],
+       "answer": 0,
+       "evidence": "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+       "why": "On entend : « Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore. »"
+      },
+      {
+       "id": "story-chaperon-1-01-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Il était une fois une petite fille de village, la plus ___ qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+       "chips": [
+        "entrer",
+        "éveillée",
+        "Demeure",
+        "déshabille"
+       ],
+       "answer": "éveillée",
+       "why": "On entend : « Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore. »"
+      },
+      {
+       "id": "story-chaperon-1-01-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle ___.",
+       "chips": [
+        "encore",
+        "demanda",
+        "couverture",
+        "aller"
+       ],
+       "answer": "encore",
+       "why": "On entend : « Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-1-02",
+     "audio": "assets/audio/story/story-chaperon-1-02.mp3",
+     "dur": 7.35,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+        "Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+        "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra."
+       ],
+       "answer": 1,
+       "evidence": "Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+       "why": "On entend : « Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge. »"
+      },
+      {
+       "id": "story-chaperon-1-02-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Cette bonne femme lui fit faire un petit ___ rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+       "chips": [
+        "papillons",
+        "chaperon",
+        "demeurait",
+        "dents"
+       ],
+       "answer": "chaperon",
+       "why": "On entend : « Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge. »"
+      },
+      {
+       "id": "story-chaperon-1-02-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "Cette bonne femme lui fit faire un petit chaperon ___ qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+       "chips": [
+        "rouge",
+        "mieux",
+        "bobinette",
+        "petite"
+       ],
+       "answer": "rouge",
+       "why": "On entend : « Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-1-03",
+     "audio": "assets/audio/story/story-chaperon-1-03.mp3",
+     "dur": 11.49,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade. Porte-lui une galette et ce petit pot de beurre. »",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+        "Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé.",
+        "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore."
+       ],
+       "answer": 0,
+       "evidence": "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+       "why": "On entend : « Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade. »"
+      },
+      {
+       "id": "story-chaperon-1-03-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Un jour, sa mère ayant cuit et fait des ___, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+       "chips": [
+        "galettes",
+        "bûcherons",
+        "disant",
+        "viens"
+       ],
+       "answer": "galettes",
+       "why": "On entend : « Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade. »"
+      },
+      {
+       "id": "story-chaperon-1-03-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "Porte-lui une galette et ce petit pot de ___. »",
+       "chips": [
+        "beurre",
+        "rencontrait",
+        "grandes",
+        "huche"
+       ],
+       "answer": "beurre",
+       "why": "On entend : « Porte-lui une galette et ce petit pot de beurre. » »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-1-04",
+     "audio": "assets/audio/story/story-chaperon-1-04.mp3",
+     "dur": 10.93,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village. En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la manger ;",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea.",
+        "Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village.",
+        "— Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra."
+       ],
+       "answer": 1,
+       "evidence": "Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village.",
+       "why": "On entend : « Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village. »"
+      },
+      {
+       "id": "story-chaperon-1-04-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui ___ dans un autre village.",
+       "chips": [
+        "porter",
+        "ouvrit",
+        "porte",
+        "demeurait"
+       ],
+       "answer": "demeurait",
+       "why": "On entend : « Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village. »"
+      },
+      {
+       "id": "story-chaperon-1-04-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la ___ ;",
+       "chips": [
+        "moins",
+        "dangereux",
+        "manger",
+        "jambes"
+       ],
+       "answer": "manger",
+       "why": "On entend : « En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la manger ; »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-1-05",
+     "audio": "assets/audio/story/story-chaperon-1-05.mp3",
+     "dur": 6.15,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt. Il lui demanda où elle allait.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt.",
+        "c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village.",
+        "— Le petit Chaperon rouge tira la chevillette, et la porte s’ouvrit."
+       ],
+       "answer": 0,
+       "evidence": "mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt.",
+       "why": "On entend : « mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt. »"
+      },
+      {
+       "id": "story-chaperon-1-05-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "mais il n’osa, à cause de quelques ___ qui étaient dans la forêt.",
+       "chips": [
+        "fleurs",
+        "avait",
+        "beurre",
+        "bûcherons"
+       ],
+       "answer": "bûcherons",
+       "why": "On entend : « mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt. »"
+      },
+      {
+       "id": "story-chaperon-1-05-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "Il lui demanda où elle ___.",
+       "chips": [
+        "manger",
+        "allait",
+        "autre",
+        "cause"
+       ],
+       "answer": "allait",
+       "why": "On entend : « Il lui demanda où elle allait. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-1-06",
+     "audio": "assets/audio/story/story-chaperon-1-06.mp3",
+     "dur": 10.79,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie.",
+        "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+        "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi."
+       ],
+       "answer": 0,
+       "evidence": "La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie.",
+       "why": "On entend : « La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie. »"
+      },
+      {
+       "id": "story-chaperon-1-06-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "La pauvre enfant, qui ne savait pas qu’il était ___ de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie.",
+       "chips": [
+        "fleurs",
+        "grand",
+        "dangereux",
+        "malade"
+       ],
+       "answer": "dangereux",
+       "why": "On entend : « La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie. »"
+      },
+      {
+       "id": "story-chaperon-1-06-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui ___.",
+       "chips": [
+        "croyant",
+        "court",
+        "envoie",
+        "grosse"
+       ],
+       "answer": "envoie",
+       "why": "On entend : « La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-1-07",
+     "audio": "assets/audio/story/story-chaperon-1-07.mp3",
+     "dur": 10.27,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— Demeure-t-elle bien loin ? lui dit le loup. — Oh ! oui, dit le petit Chaperon rouge ; c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt.",
+        "c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village.",
+        "— Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra."
+       ],
+       "answer": 1,
+       "evidence": "c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village.",
+       "why": "On entend : « c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village. »"
+      },
+      {
+       "id": "story-chaperon-1-07-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "— Oh ! oui, dit le petit ___ rouge ;",
+       "chips": [
+        "longtemps",
+        "heurte",
+        "Chaperon",
+        "faire"
+       ],
+       "answer": "Chaperon",
+       "why": "On entend : « — Oh ! oui, dit le petit Chaperon rouge ; »"
+      },
+      {
+       "id": "story-chaperon-1-07-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces phrases ?",
+       "hint": "Tap them in the order you heard them.",
+       "pieces": [
+        "— Demeure-t-elle bien loin ? lui dit le loup.",
+        "— Oh ! oui, dit le petit Chaperon rouge ;",
+        "c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village."
+       ],
+       "why": "— Demeure-t-elle bien loin ? lui dit le loup. / — Oh ! oui, dit le petit Chaperon rouge ; / c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village."
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-1-08",
+     "audio": "assets/audio/story/story-chaperon-1-08.mp3",
+     "dur": 10.11,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— Eh bien ! dit le Loup, je veux l’aller voir aussi : je m’y en vais par ce chemin-ci, et toi par ce chemin-là ; et nous verrons à qui plus tôt y sera.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la manger ;",
+        "Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+        "— Eh bien ! dit le Loup, je veux l’aller voir aussi : je m’y en vais par ce chemin-ci, et toi par ce chemin-là ;"
+       ],
+       "answer": 2,
+       "evidence": "— Eh bien ! dit le Loup, je veux l’aller voir aussi : je m’y en vais par ce chemin-ci, et toi par ce chemin-là ;",
+       "why": "On entend : « — Eh bien ! dit le Loup, je veux l’aller voir aussi : je m’y en vais par ce chemin-ci, et toi par ce chemin-là ; »"
+      },
+      {
+       "id": "story-chaperon-1-08-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "et nous ___ à qui plus tôt y sera.",
+       "chips": [
+        "couverture",
+        "ouvrit",
+        "verrons",
+        "ayant"
+       ],
+       "answer": "verrons",
+       "why": "On entend : « et nous verrons à qui plus tôt y sera. »"
+      },
+      {
+       "id": "story-chaperon-1-08-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "et nous verrons à qui plus tôt y ___.",
+       "chips": [
+        "contrefaisant",
+        "grosse",
+        "sera",
+        "aller"
+       ],
+       "answer": "sera",
+       "why": "On entend : « et nous verrons à qui plus tôt y sera. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-1-09",
+     "audio": "assets/audio/story/story-chaperon-1-09.mp3",
+     "dur": 14.19,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Le Loup se mit à courir de toute sa force par le chemin qui était le plus court, et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle rencontrait.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-1-09-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Le Loup se mit à courir de toute sa force par le chemin qui était le plus court, et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle rencontrait.",
+        "La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie.",
+        "Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc."
+       ],
+       "answer": 0,
+       "evidence": "Le Loup se mit à courir de toute sa force par le chemin qui était le plus court, et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle rencontrait.",
+       "why": "On entend : « Le Loup se mit à courir de toute sa force par le chemin qui était le plus court, et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle rencontrait. »"
+      },
+      {
+       "id": "story-chaperon-1-09-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Le Loup se mit à courir de toute sa force par le chemin qui était le plus court, et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle ___.",
+       "chips": [
+        "moulin",
+        "trouvait",
+        "rencontrait",
+        "femme"
+       ],
+       "answer": "rencontrait",
+       "why": "On entend : « Le Loup se mit à courir de toute sa force par le chemin qui était le plus court, et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle rencontrait. »"
+      },
+      {
+       "id": "story-chaperon-1-09-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "Le Loup se mit à courir de toute sa force par le chemin qui était le plus court, et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’___ rencontrait.",
+       "chips": [
+        "chemin",
+        "manger",
+        "elle",
+        "malade"
+       ],
+       "answer": "elle",
+       "why": "On entend : « Le Loup se mit à courir de toute sa force par le chemin qui était le plus court, et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle rencontrait. »"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story-chaperon-2",
+   "story": "chaperon",
+   "chapter": 2,
+   "title": "Chapitre 2 · Chez la mère-grand",
+   "level": "B1",
+   "source": "LibriVox · voix humaine (Ezwa)",
+   "desc": "Le texte original de Perrault, lu par une bénévole de LibriVox.",
+   "text": "https://fr.wikisource.org/w/index.php?title=Contes_de_Perrault_(%C3%A9d._1902)/Le_petit_Chaperon_rouge&oldid=16249393",
+   "segments": [
+    {
+     "id": "story-chaperon-2-01",
+     "audio": "assets/audio/story/story-chaperon-2-01.mp3",
+     "dur": 7.61,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ; il heurte : toc, toc. — Qui est là ?",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-01-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "— Elle lui dit : Ma mère-grand, que vous avez de grands bras !",
+        "Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ;",
+        "c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village."
+       ],
+       "answer": 1,
+       "evidence": "Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ;",
+       "why": "On entend : « Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ; »"
+      },
+      {
+       "id": "story-chaperon-2-01-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Le Loup ne fut pas ___ à arriver à la maison de la mère-grand ;",
+       "chips": [
+        "longtemps",
+        "petit",
+        "Porte",
+        "beurre"
+       ],
+       "answer": "longtemps",
+       "why": "On entend : « Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ; »"
+      },
+      {
+       "id": "story-chaperon-2-01-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces phrases ?",
+       "hint": "Tap them in the order you heard them.",
+       "pieces": [
+        "Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ;",
+        "il heurte : toc, toc.",
+        "— Qui est là ?"
+       ],
+       "why": "Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ; / il heurte : toc, toc. / — Qui est là ?"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-02",
+     "audio": "assets/audio/story/story-chaperon-2-02.mp3",
+     "dur": 10.99,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-02-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+        "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+        "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore."
+       ],
+       "answer": 1,
+       "evidence": "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+       "why": "On entend : « — C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie. »"
+      },
+      {
+       "id": "story-chaperon-2-02-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "— C’est votre fille, le petit Chaperon rouge, dit le Loup en ___ sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+       "chips": [
+        "était",
+        "contrefaisant",
+        "trouvait",
+        "Porte"
+       ],
+       "answer": "contrefaisant",
+       "why": "On entend : « — C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie. »"
+      },
+      {
+       "id": "story-chaperon-2-02-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous ___.",
+       "chips": [
+        "chemin",
+        "envoie",
+        "grands",
+        "bouquets"
+       ],
+       "answer": "envoie",
+       "why": "On entend : « — C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-03",
+     "audio": "assets/audio/story/story-chaperon-2-03.mp3",
+     "dur": 13.19,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra. — Le Loup tira la chevillette, et la porte s’ouvrit.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-03-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra.",
+        "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+        "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade."
+       ],
+       "answer": 0,
+       "evidence": "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra.",
+       "why": "On entend : « — La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra. »"
+      },
+      {
+       "id": "story-chaperon-2-03-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la ___, la bobinette cherra.",
+       "chips": [
+        "porte",
+        "chevillette",
+        "petite",
+        "embrasser"
+       ],
+       "answer": "chevillette",
+       "why": "On entend : « — La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra. »"
+      },
+      {
+       "id": "story-chaperon-2-03-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "— Le Loup tira la chevillette, et la porte s’___.",
+       "chips": [
+        "ouvrit",
+        "huche",
+        "faire",
+        "Ensuite"
+       ],
+       "answer": "ouvrit",
+       "why": "On entend : « — Le Loup tira la chevillette, et la porte s’ouvrit. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-04",
+     "audio": "assets/audio/story/story-chaperon-2-04.mp3",
+     "dur": 7.13,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-04-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+        "Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+        "Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé."
+       ],
+       "answer": 2,
+       "evidence": "Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé.",
+       "why": "On entend : « Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé. »"
+      },
+      {
+       "id": "story-chaperon-2-04-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Il se jeta sur la bonne femme, et la ___ en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé.",
+       "chips": [
+        "faire",
+        "bobinette",
+        "malade",
+        "dévora"
+       ],
+       "answer": "dévora",
+       "why": "On entend : « Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé. »"
+      },
+      {
+       "id": "story-chaperon-2-04-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait ___.",
+       "chips": [
+        "fleurs",
+        "force",
+        "mangé",
+        "grands"
+       ],
+       "answer": "mangé",
+       "why": "On entend : « Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-05",
+     "audio": "assets/audio/story/story-chaperon-2-05.mp3",
+     "dur": 11.75,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc. — Qui est là ?",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-05-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+        "Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc.",
+        "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore."
+       ],
+       "answer": 1,
+       "evidence": "Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc.",
+       "why": "On entend : « Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc. »"
+      },
+      {
+       "id": "story-chaperon-2-05-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en ___ le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc.",
+       "chips": [
+        "manger",
+        "arrêter",
+        "attendant",
+        "grand"
+       ],
+       "answer": "attendant",
+       "why": "On entend : « Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-06",
+     "audio": "assets/audio/story/story-chaperon-2-06.mp3",
+     "dur": 14.11,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-06-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé.",
+        "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+        "— Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie."
+       ],
+       "answer": 2,
+       "evidence": "— Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+       "why": "On entend : « — Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie. »"
+      },
+      {
+       "id": "story-chaperon-2-06-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "— Le petit ___ rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+       "chips": [
+        "était",
+        "arriver",
+        "Chaperon",
+        "heurter"
+       ],
+       "answer": "Chaperon",
+       "why": "On entend : « — Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie. »"
+      },
+      {
+       "id": "story-chaperon-2-06-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "— Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous ___.",
+       "chips": [
+        "fille",
+        "longtemps",
+        "seyait",
+        "envoie"
+       ],
+       "answer": "envoie",
+       "why": "On entend : « — Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-07",
+     "audio": "assets/audio/story/story-chaperon-2-07.mp3",
+     "dur": 8.21,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra. — Le petit Chaperon rouge tira la chevillette, et la porte s’ouvrit.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-07-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la manger ;",
+        "— Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra.",
+        "Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea."
+       ],
+       "answer": 1,
+       "evidence": "— Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra.",
+       "why": "On entend : « — Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra. »"
+      },
+      {
+       "id": "story-chaperon-2-07-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "— Le Loup lui cria en ___ un peu sa voix : Tire la chevillette, la bobinette cherra.",
+       "chips": [
+        "adoucissant",
+        "bûcherons",
+        "demanda",
+        "envoie"
+       ],
+       "answer": "adoucissant",
+       "why": "On entend : « — Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra. »"
+      },
+      {
+       "id": "story-chaperon-2-07-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "— Le petit Chaperon rouge tira la chevillette, et la porte s’___.",
+       "chips": [
+        "appelait",
+        "aller",
+        "pauvre",
+        "ouvrit"
+       ],
+       "answer": "ouvrit",
+       "why": "On entend : « — Le petit Chaperon rouge tira la chevillette, et la porte s’ouvrit. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-08",
+     "audio": "assets/audio/story/story-chaperon-2-08.mp3",
+     "dur": 10.19,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-08-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra.",
+        "Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé.",
+        "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi."
+       ],
+       "answer": 2,
+       "evidence": "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi.",
+       "why": "On entend : « Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi. »"
+      },
+      {
+       "id": "story-chaperon-2-08-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la ___ : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi.",
+       "chips": [
+        "couverture",
+        "disant",
+        "encore",
+        "galette"
+       ],
+       "answer": "couverture",
+       "why": "On entend : « Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi. »"
+      },
+      {
+       "id": "story-chaperon-2-08-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher ___ moi.",
+       "chips": [
+        "répondit",
+        "Demeure",
+        "arrêter",
+        "avec"
+       ],
+       "answer": "avec",
+       "why": "On entend : « Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi. »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-09",
+     "audio": "assets/audio/story/story-chaperon-2-09.mp3",
+     "dur": 13.35,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé. — Elle lui dit : Ma mère-grand, que vous avez de grands bras !",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-09-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+        "Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé.",
+        "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade."
+       ],
+       "answer": 1,
+       "evidence": "Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé.",
+       "why": "On entend : « Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé. »"
+      },
+      {
+       "id": "story-chaperon-2-09-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Le petit Chaperon rouge se ___, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé.",
+       "chips": [
+        "malade",
+        "coucher",
+        "toute",
+        "déshabille"
+       ],
+       "answer": "déshabille",
+       "why": "On entend : « Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé. »"
+      },
+      {
+       "id": "story-chaperon-2-09-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "— Elle lui dit : Ma mère-grand, que vous avez de grands ___ !",
+       "chips": [
+        "ayant",
+        "adoucissant",
+        "enrhumée",
+        "bras"
+       ],
+       "answer": "bras",
+       "why": "On entend : « — Elle lui dit : Ma mère-grand, que vous avez de grands bras ! »"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-10",
+     "audio": "assets/audio/story/story-chaperon-2-10.mp3",
+     "dur": 13.45,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— C’est pour mieux t’embrasser, ma fille ! — Ma mère-grand, que vous avez de grandes jambes ! — C’est pour mieux courir, mon enfant ! — Ma mère-grand, que vous avez de grandes oreilles !",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-10-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Porte-lui une galette et ce petit pot de beurre. »",
+        "— Ma mère-grand, que vous avez de grands yeux !",
+        "— Ma mère-grand, que vous avez de grandes oreilles !"
+       ],
+       "answer": 2,
+       "evidence": "— Ma mère-grand, que vous avez de grandes oreilles !",
+       "why": "On entend : « — Ma mère-grand, que vous avez de grandes oreilles ! »"
+      },
+      {
+       "id": "story-chaperon-2-10-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "— C’est pour mieux t’___, ma fille !",
+       "chips": [
+        "Ensuite",
+        "manger",
+        "embrasser",
+        "étonnée"
+       ],
+       "answer": "embrasser",
+       "why": "On entend : « — C’est pour mieux t’embrasser, ma fille ! »"
+      },
+      {
+       "id": "story-chaperon-2-10-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces phrases ?",
+       "hint": "Tap them in the order you heard them.",
+       "pieces": [
+        "— C’est pour mieux t’embrasser, ma fille !",
+        "— Ma mère-grand, que vous avez de grandes jambes !",
+        "— C’est pour mieux courir, mon enfant !",
+        "— Ma mère-grand, que vous avez de grandes oreilles !"
+       ],
+       "why": "— C’est pour mieux t’embrasser, ma fille ! / — Ma mère-grand, que vous avez de grandes jambes ! / — C’est pour mieux courir, mon enfant ! / — Ma mère-grand, que vous avez de grandes oreilles !"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-11",
+     "audio": "assets/audio/story/story-chaperon-2-11.mp3",
+     "dur": 12.35,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— C’est pour mieux écouter, mon enfant ! — Ma mère-grand, que vous avez de grands yeux ! — C’est pour mieux te voir, mon enfant ! — Ma mère-grand, que vous avez de grandes dents !",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-11-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "— Ma mère-grand, que vous avez de grandes dents !",
+        "— Le Loup tira la chevillette, et la porte s’ouvrit.",
+        "— Ma mère-grand, que vous avez de grandes jambes !"
+       ],
+       "answer": 0,
+       "evidence": "— Ma mère-grand, que vous avez de grandes dents !",
+       "why": "On entend : « — Ma mère-grand, que vous avez de grandes dents ! »"
+      },
+      {
+       "id": "story-chaperon-2-11-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "— C’est pour mieux ___, mon enfant !",
+       "chips": [
+        "écouter",
+        "arriver",
+        "faite",
+        "faire"
+       ],
+       "answer": "écouter",
+       "why": "On entend : « — C’est pour mieux écouter, mon enfant ! »"
+      },
+      {
+       "id": "story-chaperon-2-11-q3",
+       "type": "order",
+       "tier": 3,
+       "stem": "Dans quel ordre avez-vous entendu ces phrases ?",
+       "hint": "Tap them in the order you heard them.",
+       "pieces": [
+        "— C’est pour mieux écouter, mon enfant !",
+        "— Ma mère-grand, que vous avez de grands yeux !",
+        "— C’est pour mieux te voir, mon enfant !",
+        "— Ma mère-grand, que vous avez de grandes dents !"
+       ],
+       "why": "— C’est pour mieux écouter, mon enfant ! / — Ma mère-grand, que vous avez de grands yeux ! / — C’est pour mieux te voir, mon enfant ! / — Ma mère-grand, que vous avez de grandes dents !"
+      }
+     ]
+    },
+    {
+     "id": "story-chaperon-2-12",
+     "audio": "assets/audio/story/story-chaperon-2-12.mp3",
+     "dur": 6.63,
+     "lang": "fr",
+     "level": "B1",
+     "voice": "Ezwa (LibriVox)",
+     "sentences": [
+      {
+       "fr": "— C’est pour te manger ! Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea.",
+       "lang": "fr"
+      }
+     ],
+     "credits": [
+      {
+       "by": "Ezwa (LibriVox)",
+       "licence": "Public domain",
+       "url": "https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/"
+      }
+     ],
+     "via": "LibriVox · texte : Wikisource (éd. 1902)",
+     "qs": [
+      {
+       "id": "story-chaperon-2-12-q1",
+       "type": "heard",
+       "tier": 1,
+       "stem": "Quelle phrase avez-vous entendue ?",
+       "hint": "Which sentence is in the recording?",
+       "options": [
+        "Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea.",
+        "— Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra.",
+        "c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village."
+       ],
+       "answer": 0,
+       "evidence": "Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea.",
+       "why": "On entend : « Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea. »"
+      },
+      {
+       "id": "story-chaperon-2-12-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez la phrase entendue.",
+       "hint": "Tap the word you heard.",
+       "text": "Et, en disant ces mots, ce méchant Loup se jeta sur le petit ___ rouge, et la mangea.",
+       "chips": [
+        "Chaperon",
+        "était",
+        "trois",
+        "voyez"
+       ],
+       "answer": "Chaperon",
+       "why": "On entend : « Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea. »"
+      },
+      {
+       "id": "story-chaperon-2-12-q3",
+       "type": "gap",
+       "tier": 3,
+       "stem": "Complétez cette phrase aussi.",
+       "hint": "Tap the word you heard.",
+       "text": "— C’est pour te ___ !",
+       "chips": [
+        "allait",
+        "jambes",
+        "manger",
+        "étaient"
+       ],
+       "answer": "manger",
+       "why": "On entend : « — C’est pour te manger ! »"
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "tat-a1-1",
    "title": "Phrases du quotidien (A1 · 1)",

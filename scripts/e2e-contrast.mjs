@@ -167,9 +167,10 @@ try {
     }
     await page.click('#ecouter-tier [data-tier="1"]'); await sleep(200);
     if (await page.locator('#ecouter-review').count()) await scan('ecouter-review');
+    await page.click('[data-story-open="ecouter-1"]'); await page.waitForSelector('.v7-seg .v7-q'); await scan('story-listen', '#lv-stepper'); await shot('story-listen'); await answerV7('.v7-seg', false); await sleep(150); await scan('story-transcript', '#lv-stepper'); await page.click('.lv-close'); await page.waitForSelector('#story-card');
     await tabTo('lire'); await page.waitForSelector('[data-open-text]'); await scan('lire-home'); await shot('lire-home');
     for (const id of ['chaperon', 'corbeau']) {
-      await page.click('[data-open-text="' + id + '"]'); await page.waitForSelector('.v7-para');
+      await page.click(id === 'chaperon' ? '[data-story-open="lire-1"]' : '[data-open-text="' + id + '"]'); await page.waitForSelector('.v7-para');
       await scan('lire-read-' + id, '#lv-stepper'); if (id === 'chaperon') await shot('lire-read');
       await answerV7('.v7-reading', id === 'corbeau'); await sleep(150);
       await scan('lire-words-' + id, '#lv-stepper'); if (id === 'chaperon') await shot('lire-words');
