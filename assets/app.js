@@ -130,4 +130,4 @@ if ('speechSynthesis' in window) {
 let deferred = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; const b = document.getElementById('install-button'); if (b) b.hidden = false; });
 document.getElementById('install-button')?.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; document.getElementById('install-button').hidden = true; });
-if ('serviceWorker' in navigator && location.protocol !== 'file:' && !localStorage.getItem('lpf-test')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
