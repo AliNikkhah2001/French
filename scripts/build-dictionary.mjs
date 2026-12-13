@@ -225,7 +225,7 @@ const dict = {
       { name: 'Wiktionnaire (fr.wiktionary.org)', url: 'https://fr.wiktionary.org', licence: 'CC BY-SA 4.0', use: 'IPA, synonyms' },
       { name: 'Wiktionary (en.wiktionary.org)', url: 'https://en.wiktionary.org', licence: 'CC BY-SA 4.0', use: 'English gloss when the course has none' }
     ],
-    counts: { words: Object.keys(out).length, ipa: ipaN, synonyms: synN, gloss: glossN }
+    counts: { words: Object.keys(out).length, ipa: Object.values(out).filter(e => e.ipa).length, synonyms: Object.values(out).filter(e => e.syn).length, gloss: Object.values(out).filter(e => e.en).length }
   },
   words: out, forms, freq, items: itemLemmas
 };

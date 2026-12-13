@@ -153,7 +153,7 @@ function tableBlock(body, cols) {
   rows.forEach(r => {
     const isHead = /\\rowcolor\{hdr\}/.test(r);
     const cells = splitCells(r.replace(/\\rowcolor\{[^}]*\}/, '')).map(c => ({ gray: /\\textcolor\{gray\}/.test(c), x: clean(c) }));
-    if (cells.every(c => !c.x)) return;
+    if (cells.every(c => !c.x) || cells.some(c => BAD_TEXT.test(c.x))) return;
     if (isHead && !head && !out.length) head = cells.map(c => c.x.replace(/\*\*/g, ''));
     else out.push(cells.map(c => c.gray ? { x: c.x, g: 1 } : c.x));
   });
@@ -286,7 +286,7 @@ function parseUnit(sec) {
   while ((x = subRe.exec(sec.body))) subs.push({ id: x[1], title: clean(x[2]), at: x.index, bodyAt: x.index + x[0].length });
   const intro = clean((sec.body.slice(0, subs[0]?.at ?? 0).match(/\\textit\{([^}]*)\}/) || [])[1] || '');
   subs.forEach((s, k) => {
-    if (/Édito/.test(s.title)) return;
+    if (/Édito/.test(s.title) || /Comment utiliser ce guide/.test(s.title)) return; // meta about the PDF, not teaching
     const body = sec.body.slice(s.bodyAt, k + 1 < subs.length ? subs[k + 1].at : sec.body.length).replace(/^\\phantomsection\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}/, '');
     const part = { id: s.id, title: s.title, blocks: [], practice: [] };
     part.blocks = parseBlocks(body, { exercise: makeExercise(part) });

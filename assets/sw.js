@@ -1,13 +1,16 @@
-const CACHE_NAME = 'atelier-francais-v20';
+const CACHE_NAME = 'atelier-francais-v21';
 const PRECACHE_URLS = [
   './',
   'index.html',
-  'assets/styles.css',
   'assets/app.js',
-  'assets/content-parser.js',
-  'assets/analytics-utils.js',
   'assets/speech.js',
-  'assets/progress-rules.js',
+  'assets/v6/v6.css',
+  'assets/v6/util.js',
+  'assets/v6/learn.js',
+  'assets/v6/mots.js',
+  'assets/v6/progres.js',
+  'assets/data/learn.json',
+  'assets/data/dict.json',
   'assets/course/course.css',
   'assets/course/engine.js',
   'assets/course/content.js',
@@ -26,31 +29,13 @@ const PRECACHE_URLS = [
   'assets/icons/icon.svg',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
-  'assets/icons/icon-1024.png',
-  'assets/favicon.png',
-  'assets/favicon-16.png',
-  'assets/favicon-48.png',
-  'assets/vendor/pdfjs/pdf.mjs',
-  'assets/vendor/pdfjs/pdf.worker.mjs',
-  'assets/vendor/jszip.min.js',
-  'content/index.json',
-  'content/library.json',
-  'content/paths.json'
+  'assets/favicon.png'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(PRECACHE_URLS.map(url => new URL(url, self.location).href));
-    try {
-      const extra = await fetch(new URL('content/precache.json', self.location));
-      if (extra.ok) {
-        const urls = await extra.json();
-        await Promise.all(urls.map(async url => {
-          try { await cache.add(new URL(url, self.location)); } catch { /* skip a missing file */ }
-        }));
-      }
-    } catch { /* shell still works offline */ }
     await self.skipWaiting();
   })());
 });
@@ -89,9 +74,7 @@ self.addEventListener('fetch', event => {
   const networkFirst = url.pathname.includes('/content/')
     || url.pathname.includes('/data/')
     || url.pathname.endsWith('/app.js')
-    || url.pathname.endsWith('/styles.css')
-    || url.pathname.endsWith('/content-parser.js')
-    || url.pathname.endsWith('/analytics-utils.js')
+    || url.pathname.includes('/assets/v6/')
     || url.pathname.includes('/assets/course/')
     || url.pathname.endsWith('/sw.js');
   if (networkFirst) {
