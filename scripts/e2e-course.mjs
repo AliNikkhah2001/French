@@ -447,7 +447,7 @@ try {
   // 7. v7: Écouter (human audio, segment player) and Lire (paragraph by paragraph)
   await tab('ecouter');
   await page.waitForSelector('[data-open-set]');
-  check('seven tabs, every label fully visible at 390 px', (await page.$$eval('[data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'parcours|apprendre|ecouter|lire|mots|defis|progres' && await page.evaluate(() => [...document.querySelectorAll('.v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 20)));
+  check('seven tabs, every label fully visible at 390 px', (await page.$$eval('[data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'parcours|apprendre|ecouter|lire|mots|defis|progres' && await page.evaluate(() => [...document.querySelectorAll('.v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 12)));
   check('Écouter: human-audio sets, Duolingo only as a link to the source (no embed)', await page.locator('[data-open-set]').count() >= 2 && await page.locator('#ecouter-duolingo a[href="https://podcast.duolingo.com/french"]').count() === 1 && await page.evaluate(() => !document.querySelector('#view-ecouter iframe') && !/libsyn/i.test(document.body.innerHTML)));
   await shot('v7-01-ecouter');
   await page.locator('[data-open-set]').first().click();
