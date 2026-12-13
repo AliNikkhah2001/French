@@ -1,0 +1,736 @@
+{
+ "version": 1,
+ "note": "Texts for Lire. Adapted tales are written for the app from public-domain originals; articles are adapted from Vikidia/Wikimini under CC BY-SA 3.0.",
+ "texts": [
+  {
+   "id": "chaperon-1",
+   "title": "Chapitre 1 · Le loup dans le bois",
+   "level": "A1–A2",
+   "kind": "Histoire",
+   "credit": "Adaptation pour l’app d’après Charles Perrault (1697)",
+   "licence": "Original : domaine public · adaptation : texte de l’app",
+   "url": "https://fr.wikisource.org/w/index.php?title=Contes_de_Perrault_(%C3%A9d._1902)/Le_petit_Chaperon_rouge&oldid=16249393",
+   "desc": "Le conte de Perrault en français simple, au présent.",
+   "story": "chaperon",
+   "chapter": 1,
+   "paragraphs": [
+    {
+     "id": "chaperon-p1",
+     "fr": "Il était une fois une petite fille. Elle habite dans un village, près d’une grande forêt. Sa grand-mère lui donne un joli chaperon rouge. Alors tout le monde l’appelle le Petit Chaperon rouge.",
+     "en": "Once upon a time there was a little girl. She lives in a village near a big forest. Her grandmother gives her a pretty red hood. So everybody calls her Little Red Riding Hood.",
+     "qs": [
+      {
+       "id": "chaperon-p1-q1",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Où habite la petite fille ?",
+       "hint": "Where does the little girl live?",
+       "options": [
+        "Dans un village, près d’une forêt",
+        "Dans une grande ville",
+        "Dans la forêt, chez sa grand-mère"
+       ],
+       "answer": 0,
+       "why": "« Elle habite dans un village, près d’une grande forêt. »"
+      },
+      {
+       "id": "chaperon-p1-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Sa mère lui donne le chaperon rouge.",
+       "answer": "F",
+       "why": "C’est sa grand-mère qui lui donne le chaperon."
+      }
+     ]
+    },
+    {
+     "id": "chaperon-p2",
+     "fr": "Un jour, sa mère dit : « Ta grand-mère est malade. Va chez elle avec cette galette et un petit pot de beurre. Ne parle pas aux inconnus ! » La petite fille part tout de suite. Elle est contente.",
+     "en": "One day her mother says: “Your grandmother is ill. Go to her house with this galette (a flat cake) and a little pot of butter. Don’t talk to strangers!” The little girl leaves at once. She is happy.",
+     "qs": [
+      {
+       "id": "chaperon-p2-q1",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez avec un mot du texte.",
+       "hint": "Tap the word that completes the sentence.",
+       "text": "Ta grand-mère est ___.",
+       "chips": [
+        "jolie",
+        "contente",
+        "petite",
+        "malade"
+       ],
+       "answer": "malade",
+       "why": "« Ta grand-mère est malade. »"
+      },
+      {
+       "id": "chaperon-p2-q2",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Qu’est-ce que la petite fille apporte ?",
+       "hint": "What does the girl bring?",
+       "options": [
+        "Une galette et du beurre",
+        "Du lait et des pommes",
+        "Des fleurs et du pain"
+       ],
+       "answer": 0,
+       "why": "« Va chez elle avec cette galette et un petit pot de beurre. »"
+      }
+     ]
+    },
+    {
+     "id": "chaperon-p3",
+     "fr": "Pour aller chez sa grand-mère, elle traverse la forêt. Dans la forêt, elle rencontre le loup. Le loup a très faim, mais des hommes travaillent près de là. Alors il ne mange pas la petite fille tout de suite.",
+     "en": "To get to her grandmother’s, she goes through the forest. In the forest she meets the wolf. The wolf is very hungry, but some men are working nearby. So he doesn’t eat the little girl right away.",
+     "qs": [
+      {
+       "id": "chaperon-p3-q1",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Le loup mange la petite fille dans la forêt.",
+       "answer": "F",
+       "why": "« Il ne mange pas la petite fille tout de suite. »"
+      },
+      {
+       "id": "chaperon-p3-q2",
+       "type": "choose",
+       "tier": 3,
+       "stem": "Pourquoi le loup ne mange pas la fille tout de suite ?",
+       "hint": "Why doesn’t the wolf eat her right away?",
+       "options": [
+        "La fille court très vite",
+        "Des hommes travaillent près de là",
+        "Il n’a pas faim"
+       ],
+       "answer": 1,
+       "why": "« Le loup a très faim, mais des hommes travaillent près de là. »"
+      }
+     ]
+    },
+    {
+     "id": "chaperon-p4",
+     "fr": "« Où vas-tu ? » demande le loup. La petite fille ne sait pas que c’est dangereux de parler à un loup. Elle répond : « Je vais chez ma grand-mère. Elle habite dans la première maison après le moulin. »",
+     "en": "“Where are you going?” asks the wolf. The little girl doesn’t know it is dangerous to talk to a wolf. She answers: “I’m going to my grandmother’s. She lives in the first house after the mill.”",
+     "qs": [
+      {
+       "id": "chaperon-p4-q1",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Qu’est-ce que la fille dit au loup ?",
+       "hint": "What does the girl tell the wolf?",
+       "options": [
+        "Où habite sa grand-mère",
+        "Qu’elle a peur de lui",
+        "Son nom et son âge"
+       ],
+       "answer": 0,
+       "why": "« Elle habite dans la première maison après le moulin. »"
+      },
+      {
+       "id": "chaperon-p4-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "La petite fille sait que le loup est dangereux.",
+       "answer": "F",
+       "why": "« La petite fille ne sait pas que c’est dangereux. »"
+      }
+     ]
+    },
+    {
+     "id": "chaperon-p5",
+     "fr": "Le loup dit : « Moi aussi, je vais voir ta grand-mère. Je prends ce chemin-ci, et toi, tu prends ce chemin-là. On va voir qui arrive le premier ! » Le loup court très vite par le chemin le plus court. La petite fille prend le chemin le plus long. Elle cueille des fleurs et elle joue.",
+     "en": "The wolf says: “I’m going to see your grandmother too. I’ll take this path and you take that one. Let’s see who gets there first!” The wolf runs very fast along the shortest path. The little girl takes the longest path. She picks flowers and plays.",
+     "qs": [
+      {
+       "id": "chaperon-p5-q1",
+       "type": "order",
+       "tier": 3,
+       "stem": "Remettez dans l’ordre du texte.",
+       "hint": "Tap the events in the order of the text.",
+       "pieces": [
+        "Le loup propose deux chemins.",
+        "Le loup court par le chemin le plus court.",
+        "La petite fille cueille des fleurs."
+       ],
+       "why": "Le loup parle, puis il court ; la fille prend son temps."
+      },
+      {
+       "id": "chaperon-p5-q2",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Quel chemin prend la petite fille ?",
+       "hint": "Which path does the girl take?",
+       "options": [
+        "Le chemin le plus court",
+        "Le chemin le plus long",
+        "Le même chemin que le loup"
+       ],
+       "answer": 1,
+       "why": "« La petite fille prend le chemin le plus long. »"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chaperon-2",
+   "title": "Chapitre 2 · Chez la mère-grand",
+   "level": "A1–A2",
+   "kind": "Histoire",
+   "credit": "Adaptation pour l’app d’après Charles Perrault (1697)",
+   "licence": "Original : domaine public · adaptation : texte de l’app",
+   "url": "https://fr.wikisource.org/w/index.php?title=Contes_de_Perrault_(%C3%A9d._1902)/Le_petit_Chaperon_rouge&oldid=16249393",
+   "desc": "Le conte de Perrault en français simple, au présent.",
+   "story": "chaperon",
+   "chapter": 2,
+   "paragraphs": [
+    {
+     "id": "chaperon-p6",
+     "fr": "Le loup arrive le premier à la maison. Toc, toc ! « Qui est là ? » demande la grand-mère. « C’est votre petite-fille », dit le loup avec une petite voix. Il entre et il mange la grand-mère. Puis il se couche dans son lit.",
+     "en": "The wolf gets to the house first. Knock, knock! “Who’s there?” asks the grandmother. “It’s your granddaughter,” says the wolf in a small voice. He goes in and eats the grandmother. Then he lies down in her bed.",
+     "qs": [
+      {
+       "id": "chaperon-p6-q1",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Le loup parle avec une grosse voix.",
+       "answer": "F",
+       "why": "« dit le loup avec une petite voix »"
+      },
+      {
+       "id": "chaperon-p6-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez avec un mot du texte.",
+       "hint": "Tap the word that completes the sentence.",
+       "text": "Puis il se couche dans son ___.",
+       "chips": [
+        "village",
+        "jardin",
+        "lit",
+        "chemin"
+       ],
+       "answer": "lit",
+       "why": "« Puis il se couche dans son lit. »"
+      }
+     ]
+    },
+    {
+     "id": "chaperon-p7",
+     "fr": "Un peu plus tard, la petite fille arrive. Elle voit sa « grand-mère » dans le lit. « Grand-mère, comme vous avez de grands bras ! — C’est pour mieux t’embrasser, ma fille. — Grand-mère, comme vous avez de grandes dents ! — C’est pour te manger ! »",
+     "en": "A little later, the girl arrives. She sees her “grandmother” in the bed. “Grandmother, what big arms you have! — All the better to hug you, my dear. — Grandmother, what big teeth you have! — All the better to eat you!”",
+     "qs": [
+      {
+       "id": "chaperon-p7-q1",
+       "type": "match",
+       "tier": 2,
+       "stem": "Associez chaque question à la réponse du loup.",
+       "hint": "Match each remark with the wolf’s answer.",
+       "pairs": [
+        [
+         "de grands bras",
+         "pour mieux t’embrasser"
+        ],
+        [
+         "de grandes dents",
+         "pour te manger"
+        ]
+       ],
+       "rightLang": "fr"
+      }
+     ]
+    },
+    {
+     "id": "chaperon-p8",
+     "fr": "Et le loup mange le Petit Chaperon rouge. Chez Perrault, l’histoire finit comme ça, avec une morale : les jeunes filles ne doivent pas écouter les inconnus. Dans d’autres versions, plus tard, un chasseur sauve la fille et sa grand-mère.",
+     "en": "And the wolf eats Little Red Riding Hood. In Perrault’s version the story ends like this, with a moral: young girls must not listen to strangers. In other, later versions, a hunter saves the girl and her grandmother.",
+     "qs": [
+      {
+       "id": "chaperon-p8-q1",
+       "type": "gist",
+       "tier": 3,
+       "stem": "Quelle est la morale de Perrault ?",
+       "hint": "What is Perrault’s moral?",
+       "options": [
+        "Il ne faut pas écouter les inconnus",
+        "Il faut toujours manger avant de partir",
+        "Il faut aimer sa grand-mère"
+       ],
+       "answer": 0,
+       "why": "« les jeunes filles ne doivent pas écouter les inconnus »"
+      },
+      {
+       "id": "chaperon-p8-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Chez Perrault, un chasseur sauve la petite fille.",
+       "answer": "F",
+       "why": "Le chasseur vient d’autres versions, plus tard."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cigale",
+   "title": "La Cigale et la Fourmi",
+   "level": "A1–A2",
+   "kind": "Contes et fables adaptés",
+   "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668)",
+   "licence": "Original : domaine public · adaptation : texte de l’app",
+   "url": "https://fr.wikisource.org/wiki/La_Cigale_et_la_Fourmi",
+   "desc": "La fable racontée simplement.",
+   "paragraphs": [
+    {
+     "id": "cigale-p1",
+     "fr": "Tout l’été, la cigale chante. Il fait chaud et elle est heureuse. Elle ne travaille pas. Elle ne pense pas à l’hiver.",
+     "en": "All summer long the cicada sings. It is hot and she is happy. She doesn’t work. She doesn’t think about winter.",
+     "qs": [
+      {
+       "id": "cigale-p1-q1",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Que fait la cigale en été ?",
+       "hint": "What does the cicada do in summer?",
+       "options": [
+        "Elle travaille",
+        "Elle dort",
+        "Elle chante"
+       ],
+       "answer": 2,
+       "why": "« Tout l’été, la cigale chante. »"
+      },
+      {
+       "id": "cigale-p1-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "La cigale travaille beaucoup en été.",
+       "answer": "F",
+       "why": "« Elle ne travaille pas. »"
+      }
+     ]
+    },
+    {
+     "id": "cigale-p2",
+     "fr": "La fourmi, sa voisine, travaille tous les jours. Elle cherche à manger et elle garde tout dans sa maison, pour l’hiver.",
+     "en": "The ant, her neighbour, works every day. She looks for food and keeps it all in her house, for the winter.",
+     "qs": [
+      {
+       "id": "cigale-p2-q1",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Pourquoi la fourmi garde à manger ?",
+       "hint": "Why does the ant store food?",
+       "options": [
+        "Pour la cigale",
+        "Pour l’hiver",
+        "Pour une fête"
+       ],
+       "answer": 1,
+       "why": "« elle garde tout dans sa maison, pour l’hiver »"
+      },
+      {
+       "id": "cigale-p2-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "La fourmi habite loin de la cigale.",
+       "answer": "F",
+       "why": "La fourmi est « sa voisine »."
+      }
+     ]
+    },
+    {
+     "id": "cigale-p3",
+     "fr": "Puis l’hiver arrive. Il fait froid et il y a du vent. La cigale n’a rien à manger : pas une mouche, pas un petit ver.",
+     "en": "Then winter comes. It is cold and windy. The cicada has nothing to eat: not one fly, not one little worm.",
+     "qs": [
+      {
+       "id": "cigale-p3-q1",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez avec un mot du texte.",
+       "hint": "Tap the word that completes the sentence.",
+       "text": "Il fait ___ et il y a du vent.",
+       "chips": [
+        "beau",
+        "chaud",
+        "bon",
+        "froid"
+       ],
+       "answer": "froid",
+       "why": "« Il fait froid et il y a du vent. »"
+      },
+      {
+       "id": "cigale-p3-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "La cigale a des mouches à manger.",
+       "answer": "F",
+       "why": "« pas une mouche, pas un petit ver »"
+      }
+     ]
+    },
+    {
+     "id": "cigale-p4",
+     "fr": "Elle va chez la fourmi et elle demande : « Tu peux me donner un peu à manger, s’il te plaît ? Je te rends tout l’été prochain, c’est promis ! » Mais la fourmi n’aime pas prêter.",
+     "en": "She goes to the ant’s house and asks: “Can you give me a little food, please? I’ll pay you back next summer, I promise!” But the ant doesn’t like lending.",
+     "qs": [
+      {
+       "id": "cigale-p4-q1",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Que demande la cigale ?",
+       "hint": "What does the cicada ask for?",
+       "options": [
+        "Un peu à manger",
+        "Une maison",
+        "Du travail"
+       ],
+       "answer": 0,
+       "why": "« Tu peux me donner un peu à manger ? »"
+      },
+      {
+       "id": "cigale-p4-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "La fourmi aime prêter.",
+       "answer": "F",
+       "why": "« la fourmi n’aime pas prêter »"
+      }
+     ]
+    },
+    {
+     "id": "cigale-p5",
+     "fr": "« Qu’est-ce que tu fais quand il fait chaud ? » demande la fourmi. « Je chante, jour et nuit ! » répond la cigale. « Tu chantes ? Très bien ! Alors maintenant, danse ! »",
+     "en": "“What do you do when it’s hot?” asks the ant. “I sing, day and night!” answers the cicada. “You sing? Very well! Then now, dance!”",
+     "qs": [
+      {
+       "id": "cigale-p5-q1",
+       "type": "gist",
+       "tier": 3,
+       "stem": "Que veut dire la fourmi ?",
+       "hint": "What does the ant mean?",
+       "options": [
+        "Elle aime beaucoup la musique",
+        "Elle veut danser avec la cigale",
+        "Elle ne va pas aider la cigale"
+       ],
+       "answer": 2,
+       "why": "« Danse ! » : la fourmi se moque d’elle et ne l’aide pas."
+      },
+      {
+       "id": "cigale-p5-q2",
+       "type": "order",
+       "tier": 3,
+       "stem": "Remettez dans l’ordre du texte.",
+       "hint": "Tap the events in the order of the text.",
+       "pieces": [
+        "La cigale chante tout l’été.",
+        "L’hiver arrive.",
+        "La cigale demande à manger.",
+        "La fourmi dit : « Danse ! »"
+       ],
+       "why": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corbeau",
+   "title": "Le Corbeau et le Renard",
+   "level": "A2",
+   "kind": "Contes et fables adaptés",
+   "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668) ; la morale est citée telle quelle",
+   "licence": "Original : domaine public · adaptation : texte de l’app",
+   "url": "https://fr.wikisource.org/wiki/Le_Corbeau_et_le_Renard",
+   "desc": "La fable en français simple, avec la vraie morale.",
+   "paragraphs": [
+    {
+     "id": "corbeau-p1",
+     "fr": "Un corbeau est sur un arbre. Dans son bec, il a un fromage. En bas, un renard sent l’odeur du fromage. Il a faim.",
+     "en": "A crow is in a tree. In his beak he has a cheese. Down below, a fox smells the cheese. He is hungry.",
+     "qs": [
+      {
+       "id": "corbeau-p1-q1",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Où est le corbeau ?",
+       "hint": "Where is the crow?",
+       "options": [
+        "Sur un arbre",
+        "Dans une maison",
+        "Sous un arbre"
+       ],
+       "answer": 0,
+       "why": "« Un corbeau est sur un arbre. »"
+      },
+      {
+       "id": "corbeau-p1-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Le renard a faim.",
+       "answer": "V",
+       "why": "« Il a faim. »"
+      }
+     ]
+    },
+    {
+     "id": "corbeau-p2",
+     "fr": "Le renard dit au corbeau : « Bonjour, Monsieur du Corbeau ! Que vous êtes joli ! Que vous êtes beau ! Si votre voix est aussi belle que vos plumes, vous êtes le roi des oiseaux de cette forêt ! »",
+     "en": "The fox says to the crow: “Good morning, Mister Crow! How pretty you are! How handsome you are! If your voice is as beautiful as your feathers, you are the king of the birds of this forest!”",
+     "qs": [
+      {
+       "id": "corbeau-p2-q1",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Le renard dit que le corbeau est beau.",
+       "answer": "V",
+       "why": "« Que vous êtes beau ! »"
+      },
+      {
+       "id": "corbeau-p2-q2",
+       "type": "choose",
+       "tier": 3,
+       "stem": "Pourquoi le renard parle comme ça ?",
+       "hint": "Why does the fox talk like this?",
+       "options": [
+        "Il veut chanter avec lui",
+        "Il veut le fromage",
+        "Il aime les oiseaux"
+       ],
+       "answer": 1,
+       "why": "Il dit des compliments pour avoir le fromage."
+      }
+     ]
+    },
+    {
+     "id": "corbeau-p3",
+     "fr": "Le corbeau est très content. Il veut montrer sa belle voix. Il ouvre un grand bec… et le fromage tombe ! Le renard le prend tout de suite.",
+     "en": "The crow is very pleased. He wants to show off his beautiful voice. He opens his beak wide… and the cheese falls! The fox grabs it at once.",
+     "qs": [
+      {
+       "id": "corbeau-p3-q1",
+       "type": "order",
+       "tier": 3,
+       "stem": "Remettez dans l’ordre du texte.",
+       "hint": "Tap the events in the order of the text.",
+       "pieces": [
+        "Le corbeau est content.",
+        "Il ouvre le bec.",
+        "Le fromage tombe.",
+        "Le renard prend le fromage."
+       ],
+       "why": ""
+      },
+      {
+       "id": "corbeau-p3-q2",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez avec un mot du texte.",
+       "hint": "Tap the word that completes the sentence.",
+       "text": "et le ___ tombe !",
+       "chips": [
+        "renard",
+        "bec",
+        "fromage",
+        "corbeau"
+       ],
+       "answer": "fromage",
+       "why": "« et le fromage tombe ! »"
+      }
+     ]
+    },
+    {
+     "id": "corbeau-p4",
+     "fr": "Le renard dit : « Mon bon monsieur, apprenez que tout flatteur vit aux dépens de celui qui l’écoute. Cette leçon vaut bien un fromage ! » Le corbeau a honte. Il dit, un peu tard, qu’on ne va plus le tromper.",
+     "en": "The fox says: “My good sir, learn that every flatterer lives at the expense of the one who listens to him. This lesson is surely worth a cheese!” The crow is ashamed. He says, a little late, that nobody will fool him again.",
+     "qs": [
+      {
+       "id": "corbeau-p4-q1",
+       "type": "gist",
+       "tier": 3,
+       "stem": "Quelle est la leçon de la fable ?",
+       "hint": "What is the lesson of the fable?",
+       "options": [
+        "Les corbeaux chantent mal",
+        "Attention aux compliments de ceux qui veulent quelque chose",
+        "Il faut toujours partager son fromage"
+       ],
+       "answer": 1,
+       "why": "« tout flatteur vit aux dépens de celui qui l’écoute »"
+      },
+      {
+       "id": "corbeau-p4-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Le corbeau est content à la fin.",
+       "answer": "F",
+       "why": "« Le corbeau a honte. »"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eiffel",
+   "title": "La tour Eiffel",
+   "level": "A2",
+   "kind": "Articles (Vikidia, Wikimini)",
+   "credit": "Adapté de l’article « Tour Eiffel » de Vikidia (contributeurs de Vikidia, révision 2566903)",
+   "licence": "CC BY-SA 3.0 (adaptation sous la même licence)",
+   "url": "https://fr.vikidia.org/w/index.php?title=Tour_Eiffel&oldid=2566903",
+   "desc": "Un article d’encyclopédie pour jeunes, simplifié.",
+   "paragraphs": [
+    {
+     "id": "eiffel-p1",
+     "fr": "La tour Eiffel est une tour en fer. Elle est à Paris, en France, sur le Champ de Mars. Elle porte le nom de son créateur, l’ingénieur Gustave Eiffel.",
+     "en": "The Eiffel Tower is an iron tower. It is in Paris, France, on the Champ de Mars. It is named after its creator, the engineer Gustave Eiffel.",
+     "qs": [
+      {
+       "id": "eiffel-p1-q1",
+       "type": "choose",
+       "tier": 1,
+       "stem": "En quoi est la tour Eiffel ?",
+       "hint": "What is the Eiffel Tower made of?",
+       "options": [
+        "En bois",
+        "En fer",
+        "En pierre"
+       ],
+       "answer": 1,
+       "why": "« une tour en fer »"
+      },
+      {
+       "id": "eiffel-p1-q2",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Gustave Eiffel est un ingénieur.",
+       "answer": "V",
+       "why": "« l’ingénieur Gustave Eiffel »"
+      }
+     ]
+    },
+    {
+     "id": "eiffel-p2",
+     "fr": "La tour ouvre le 31 mars 1889, pendant l’Exposition universelle de Paris. Avec les antennes en haut, elle mesure 330 mètres.",
+     "en": "The tower opens on 31 March 1889, during the Paris World’s Fair. With the antennas on top, it is 330 metres tall.",
+     "qs": [
+      {
+       "id": "eiffel-p2-q1",
+       "type": "gap",
+       "tier": 2,
+       "stem": "Complétez avec un mot du texte.",
+       "hint": "Tap the word that completes the sentence.",
+       "text": "Avec les antennes en haut, elle mesure 330 ___.",
+       "chips": [
+        "ans",
+        "euros",
+        "kilos",
+        "mètres"
+       ],
+       "answer": "mètres",
+       "why": "« elle mesure 330 mètres »"
+      },
+      {
+       "id": "eiffel-p2-q2",
+       "type": "choose",
+       "tier": 1,
+       "stem": "Quand la tour ouvre-t-elle ?",
+       "hint": "When does the tower open?",
+       "options": [
+        "En 1989, pour une fête",
+        "En 1889, pendant l’Exposition universelle",
+        "En 1683, après une guerre"
+       ],
+       "answer": 1,
+       "why": "« La tour ouvre le 31 mars 1889, pendant l’Exposition universelle »"
+      }
+     ]
+    },
+    {
+     "id": "eiffel-p3",
+     "fr": "Au départ, on doit détruire la tour après l’Exposition. Gustave Eiffel sait qu’elle est en danger. Alors il l’utilise pour des expériences scientifiques, par exemple en météorologie, pour la sauver.",
+     "en": "At first, the tower is supposed to be demolished after the Fair. Gustave Eiffel knows it is in danger. So he uses it for scientific experiments, for example in meteorology, to save it.",
+     "qs": [
+      {
+       "id": "eiffel-p3-q1",
+       "type": "tfng",
+       "tier": 2,
+       "stem": "Vrai, faux ou on ne sait pas ?",
+       "hint": "True, false, or not given in the text?",
+       "statement": "Au départ, la tour doit rester pour toujours.",
+       "answer": "F",
+       "why": "« Au départ, on doit détruire la tour après l’Exposition. »"
+      },
+      {
+       "id": "eiffel-p3-q2",
+       "type": "gist",
+       "tier": 3,
+       "stem": "Pourquoi Gustave Eiffel fait-il des expériences dans la tour ?",
+       "hint": "Why does Eiffel run experiments in the tower?",
+       "options": [
+        "Pour faire venir les touristes",
+        "Pour sauver la tour",
+        "Pour gagner beaucoup d’argent"
+       ],
+       "answer": 1,
+       "why": "« il l’utilise pour des expériences scientifiques […] pour la sauver »"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "id": "chaperon",
+   "title": "Le Petit Chaperon rouge",
+   "author": "Charles Perrault (1697)",
+   "blurb": "Une seule histoire, chapitre par chapitre : lisez d’abord la version simple (Lire), puis écoutez le vrai texte de Perrault lu par une voix humaine (Écouter).",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Le loup dans le bois",
+     "read": "chaperon-1",
+     "listen": "story-chaperon-1"
+    },
+    {
+     "n": 2,
+     "title": "Chez la mère-grand",
+     "read": "chaperon-2",
+     "listen": "story-chaperon-2"
+    }
+   ],
+   "credit": "Texte original : Wikisource (éd. 1902), domaine public · Audio : LibriVox, lu par Ezwa, domaine public · Version simple : écrite pour l’app"
+  }
+ ]
+}

@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Build Classe A1-1 Markdown lessons from guide-francais-a1-1-v3.tex."""
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEX = Path(sys.argv[1] if len(sys.argv) > 1 else "/home/ubuntu/.cursor/projects/workspace/uploads/guide-francais-a1-1-v3_ee74.tex")
+# Source guide: argument, then $GUIDE_V3_TEX, then a copy in the repo (sources/), then Ali's Mac folder.
+# Without the source, the committed content/classe-*.md lessons are kept (so CI and other machines build fine).
+CANDIDATES = [ROOT / "sources" / "guide-francais-a1-1-v3.tex", Path.home() / "Documents/01 Education/Languages/French/guide-francais-a1-1-v3.tex"]
+TEX = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(os.environ["GUIDE_V3_TEX"]) if os.environ.get("GUIDE_V3_TEX") else next((c for c in CANDIDATES if c.exists()), CANDIDATES[0])
 CONTENT = ROOT / "content"
 MEDIA_MAP = ROOT / "scripts" / "classe" / "media-map.json"
 
@@ -458,6 +462,9 @@ Répondez sans rouvrir la leçon. Les accents comptent : *à* n’est pas *a*.
 
 
 def main():
+    if not TEX.exists():
+        print(f"build-v3-lessons: source guide not found ({TEX}); keeping the committed Classe lessons.")
+        return
     tex = TEX.read_text(encoding="utf-8")
     mapping = {}
     all_q = []

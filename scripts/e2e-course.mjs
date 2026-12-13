@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * End-to-end check of the v6 app (parcours + Apprendre, Mots, Défis, Progrès, Réglages) on an iPhone-sized screen (390×844) with Playwright.
+ * End-to-end check of the v7 app (parcours + Apprendre, Écouter, Lire, Mots, Défis, Progrès, Réglages) on an iPhone-sized screen (390×844) with Playwright.
  * Covers: full lesson, progress bar, feedback sheet, re-queue, completion, auto-next, path update,
  * speaking item with "Pas maintenant", a speed drill, a checkpoint, every lesson rendering without errors, PWA.
  * Phase 2: review mix, Match Madness, Mistake Blitz, Combo Run (hearts), Corrige l'erreur, Boss with hearts, Mini-leçon, clock and calendar.
@@ -39,6 +39,16 @@ try {
   const current = () => page.evaluate(() => window.__lpfCurrent ? JSON.parse(JSON.stringify(window.__lpfCurrent)) : null);
   const home = () => page.waitForFunction(() => !document.querySelector('#lpf-session') && !document.querySelector('#lv-stepper'), null, { timeout: 15000 });
   const tab = async (t) => { await page.click('[data-tab="' + t + '"]'); await page.waitForFunction(t => !document.getElementById('view-' + t).hidden, t); await sleep(300); };
+
+  async function answerV7(scope, wrong) {
+    for (const q of await page.locator(scope + ' .v7-q').all()) {
+      const t = await q.getAttribute('data-qtype');
+      if (['choose', 'heard', 'meaning', 'reply', 'gist', 'tfng'].includes(t)) await q.locator(wrong ? '.lv-option:not([data-correct])' : '.lv-option[data-correct]').first().click();
+      else if (t === 'gap') await q.locator(wrong ? '.v6-chip:not([data-correct])' : '.v6-chip[data-correct]').first().click();
+      else if (t === 'order') { const n = await q.locator('.v7-piece').count(); for (let i = 0; i < n; i++) await q.locator('.v7-piece[data-piece="' + (wrong ? n - 1 - i : i) + '"]').click(); }
+      else if (t === 'match') { const n = await q.locator('.v7-col').first().locator('.v7-m').count(); for (let i = 0; i < n; i++) { await q.locator('.v7-col').nth(0).locator('[data-pair="' + i + '"]').click(); await q.locator('.v7-col').nth(1).locator('[data-pair="' + i + '"]').click(); } }
+    }
+  }
   const barWidth = () => page.evaluate(() => parseFloat(document.querySelector('.lpf-fill')?.style.width || '0'));
 
   async function answer(ex, wrong) {
@@ -357,7 +367,7 @@ try {
   await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
   await page.waitForSelector('#lpf-home');
   const tabs = await page.$$eval('[data-tab]', bs => bs.map(b => b.textContent.trim()));
-  check('five tabs: Parcours, Apprendre, Mots, Défis, Progrès', tabs.join('|') === '🧭Parcours|📖Apprendre|🔤Mots|⚡Défis|📈Progrès', tabs.join('|'));
+  check('seven tabs: Parcours, Apprendre, Écouter, Lire, Mots, Défis, Progrès', tabs.join('|') === '🧭Parcours|🎓Apprendre|🎧Écouter|📖Lire|🔤Mots|⚡Défis|📈Progrès', tabs.join('|'));
   const stale = await page.evaluate(() => { const t = document.body.innerText; return ['Bibliothèque', 'Accueil', 'Bonsoir', 'Continue learning', 'Your French, in motion', 'Classe Français A1-1', 'Suite A1', 'Library', 'Lent'].filter(x => t.includes(x)); });
   check('no stale Atelier parts on screen (header, tabs, Accueil)', stale.length === 0, stale.join(','));
   await shot('v6-01-parcours');
@@ -434,6 +444,82 @@ try {
   await shot('v6-10-progres');
   await tab('defis');
   await shot('v6-11-defis');
+  // 7. v7: Écouter (human audio, segment player) and Lire (paragraph by paragraph)
+  await tab('ecouter');
+  await page.waitForSelector('[data-open-set]');
+  check('seven tabs, every label fully visible at 390 px', (await page.$$eval('[data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'parcours|apprendre|ecouter|lire|mots|defis|progres' && await page.evaluate(() => [...document.querySelectorAll('.v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 12)));
+  check('Écouter: human-audio sets, Duolingo only as a link to the source (no embed)', await page.locator('[data-open-set]').count() >= 2 && await page.locator('#ecouter-duolingo a[href="https://podcast.duolingo.com/french"]').count() === 1 && await page.evaluate(() => !document.querySelector('#view-ecouter iframe') && !/libsyn/i.test(document.body.innerHTML)));
+  await shot('v7-01-ecouter');
+  await page.locator('[data-open-set]').first().click();
+  await page.waitForSelector('.v7-seg');
+  check('player: play, replay, 0.5× / 1× / 2×', await page.locator('#v7-play').count() === 1 && await page.locator('#v7-replay').count() === 1 && await page.locator('.v7-speeds [data-speed]').count() === 3);
+  await page.click('[data-speed="2"]');
+  check('speed choice is applied and remembered', await page.getAttribute('[data-speed="2"]', 'aria-pressed') === 'true' && await page.evaluate(() => localStorage.getItem('lpf-listen-rate')) === '2');
+  await page.click('#v7-play');
+  const paused = await page.waitForFunction(() => /Pause automatique/.test(document.querySelector('#v7-status')?.textContent || ''), null, { timeout: 15000 }).then(() => true).catch(() => false);
+  check('segment plays and pauses by itself at its end; Rejouer enabled', paused && !(await page.locator('#v7-replay').isDisabled()), await page.textContent('#v7-status'));
+  await shot('v7-02-player');
+  await answerV7('.v7-seg', true);
+  check('a wrong answer shows feedback and puts the segment in the mistake queue (lpf-srs-v2 seg:*)', await page.locator('.v7-seg .lv-feedback.ko').count() === 1 && await page.evaluate(() => Object.entries(JSON.parse(localStorage.getItem('lpf-srs-v2') || '{}')).some(([k, r]) => k.startsWith('seg:') && r.state === 'relearning')));
+  check('transcript appears after the segment with every word tappable', await page.locator('.v7-transcript .v7-w').count() >= 3);
+  await shot('v7-03-transcript');
+  const deck0 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('lpf-deck-v1') || '{}')).length);
+  const w0 = page.locator('.v7-transcript .v7-w').first();
+  await w0.click();
+  await page.waitForSelector('#v7-word-sheet');
+  const sheetText = await page.textContent('#v7-word-sheet');
+  check('word sheet: meaning from the dictionary, YouGlish opens in a new tab', !/Pas dans le dictionnaire/.test(sheetText) && await page.getAttribute('#v7-youglish', 'target') === '_blank', sheetText.slice(0, 80));
+  await shot('v7-04-word-sheet');
+  await page.click('#v7-word-close');
+  let auto = false;
+  for (const b of await page.locator('.v7-transcript .v7-w').all()) { await b.click(); await page.waitForSelector('#v7-word-sheet'); const canAdd = await page.locator('#v7-add').count() && !(await page.locator('#v7-add').isDisabled()); await page.click('#v7-word-close'); if (canAdd) { await b.click(); await page.waitForSelector('#v7-word-sheet'); await page.click('#v7-word-close'); auto = true; break; } }
+  const deck1 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('lpf-deck-v1') || '{}')).length);
+  check('a word looked up twice joins the flashcard deck', auto && deck1 > deck0, deck0 + ' → ' + deck1);
+  await page.click('#lv-next');
+  await page.waitForFunction(() => /^2 \//.test(document.querySelector('.lv-counter')?.textContent || ''));
+  await answerV7('.v7-seg', false);
+  check('right answer: green feedback, then Continuer', await page.locator('.v7-seg .lv-feedback.ok').count() === 1);
+  await page.click('.lv-close');
+  await page.waitForSelector('#ecouter-review');
+  check('missed segments come back under « À réécouter »', /À réécouter \(1\)/.test(await page.textContent('#ecouter-review')));
+  for (const t of [2, 3]) {
+    await page.click('#ecouter-tier [data-tier="' + t + '"]');
+    await page.locator('[data-open-set]').first().click(); await page.waitForSelector('.v7-seg .v7-q');
+    const qt = await page.getAttribute('.v7-seg .v7-q', 'data-qtype');
+    check('difficulty tier ' + t + ' asks a tier-' + t + ' question type', t === 2 ? ['gap', 'match'].includes(qt) : ['order', 'heard'].includes(qt), qt);
+    await shot('v7-05-tier' + t);
+    await answerV7('.v7-seg', false);
+    await page.click('.lv-close'); await page.waitForSelector('[data-open-set]');
+  }
+  await page.click('#ecouter-tier [data-tier="1"]');
+  await tab('lire');
+  await page.waitForSelector('[data-story-card="lire"] [data-story-open="lire-1"]');
+  check('Lire and Écouter share one story, chapter by chapter', await page.locator('[data-story-card="lire"] .v7-chapter').count() >= 2 && /Petit Chaperon rouge/.test(await page.textContent('[data-story-card="lire"]')));
+  await shot('v7-06-lire');
+  await page.click('[data-story-open="lire-1"]');
+  await page.waitForSelector('.v7-para');
+  check('Lire: paragraph first with no dictionary, questions below, Continuer locked', await page.getAttribute('.v7-para', 'data-phase') === 'read' && await page.locator('.v7-para .v7-w').count() === 0 && await page.locator('.v7-reading .v7-q').count() >= 1 && await page.locator('#lv-next').isDisabled());
+  await shot('v7-07-lire-read');
+  await answerV7('.v7-reading', false);
+  check('after the questions: same paragraph with tappable words, then the next paragraph', await page.getAttribute('.v7-para', 'data-phase') === 'words' && await page.locator('.v7-para .v7-w').count() > 10 && !(await page.locator('#lv-next').isDisabled()));
+  await shot('v7-08-lire-words');
+  await page.click('#lv-next');
+  check('next paragraph', /^2 \//.test(await page.textContent('.lv-counter')));
+  await page.click('.lv-close');
+  await page.waitForSelector('[data-story-card="lire"]');
+  check('story progress counts the paragraph read', /📖 Lire \(version simple\)1 \/ 5/.test((await page.textContent('[data-story-card="lire"]')).replace(/\s+/g, '')) || /1 \/ 5/.test(await page.textContent('[data-story-card="lire"] [data-chapter="1"]')));
+  await page.click('[data-story-other="ecouter-1"]');
+  await page.waitForSelector('.v7-seg', { timeout: 8000 });
+  check('« Puis l’écouter » opens chapter 1 of the real recording in Écouter', (await page.getAttribute('#lv-stepper', 'data-set')) === 'story-chaperon-1' && await page.locator('#v7-play').count() === 1);
+  await shot('v7-08b-story-listen');
+  await page.click('.lv-close');
+  await tab('lire');
+  await page.click('#lire-credits');
+  await page.waitForSelector('#v7-credits');
+  const cred = await page.textContent('#v7-credits');
+  check('credits and licences screen lists voices, licences and texts', /CC BY-SA 4\.0/.test(cred) && /Tatoeba/.test(cred) && /Perrault/.test(cred) && /Vikidia/.test(cred));
+  await shot('v7-09-credits');
+  await page.click('#v7-credits-close');
   const sw = await page.evaluate(async () => { if (!('serviceWorker' in navigator)) return 'none'; const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 8000))]); return reg ? 'ready' : 'timeout'; });
   check('service worker registers (PWA)', sw === 'ready', sw);
   const manifest = await page.evaluate(() => document.querySelector('link[rel="manifest"]')?.getAttribute('href'));

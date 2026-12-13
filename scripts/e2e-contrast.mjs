@@ -80,6 +80,16 @@ try {
       throw new Error('unknown type ' + ex.type);
     }
 
+
+    async function answerV7(scope, wrong) {
+      for (const q of await page.locator(scope + ' .v7-q').all()) {
+        const t = await q.getAttribute('data-qtype');
+        if (['choose', 'heard', 'meaning', 'reply', 'gist', 'tfng'].includes(t)) await q.locator(wrong ? '.lv-option:not([data-correct])' : '.lv-option[data-correct]').first().click();
+        else if (t === 'gap') await q.locator(wrong ? '.v6-chip:not([data-correct])' : '.v6-chip[data-correct]').first().click();
+        else if (t === 'order') { const n = await q.locator('.v7-piece').count(); for (let i = 0; i < n; i++) await q.locator('.v7-piece[data-piece="' + (wrong ? n - 1 - i : i) + '"]').click(); }
+        else if (t === 'match') { const n = await q.locator('.v7-col').first().locator('.v7-m').count(); for (let i = 0; i < n; i++) { await q.locator('.v7-col').nth(0).locator('[data-pair="' + i + '"]').click(); await q.locator('.v7-col').nth(1).locator('[data-pair="' + i + '"]').click(); } }
+      }
+    }
     const home = async () => {
       try { await page.waitForSelector('#lpf-home', { state: 'visible', timeout: 4000 }); }
       catch { const dbg = await page.evaluate(() => ({ hash: location.hash, homeHidden: document.querySelector('#home-view')?.hidden, session: Boolean(document.querySelector('#lpf-session')) })); errors.push(tag + ' home not visible: ' + JSON.stringify(dbg)); await page.evaluate(() => { location.hash = 'view=home'; }); await page.waitForSelector('#lpf-home', { state: 'visible', timeout: 8000 }); }
@@ -139,10 +149,34 @@ try {
     await shot('home-defis');
     // 1b. v6 tabs, dictionary entry, Réglages, Apprendre stepper
     const tabTo = async (t) => { await page.click('[data-tab="' + t + '"]'); await sleep(500); };
-    for (const t of ['defis', 'apprendre', 'mots', 'progres']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
+    for (const t of ['defis', 'apprendre', 'ecouter', 'lire', 'mots', 'progres']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
     await tabTo('mots'); await page.fill('#mots-search', 'heure'); await sleep(300); await scan('mots-results');
     if (await page.locator('#mots-results [data-word="heure"]').count()) { await page.click('#mots-results [data-word="heure"]'); await sleep(300); await scan('mots-entry'); await shot('mots-entry'); }
     await page.click('#settings-button'); await sleep(250); await page.click('#settings-credits summary'); await scan('reglages', '#settings-sheet'); await shot('reglages'); await page.click('#settings-close');
+    // 1c. v7: Écouter player (tiers 1–3, feedback, transcript, word sheet), Lire reader, credits
+    await tabTo('ecouter'); await page.waitForSelector('[data-open-set]');
+    for (const t of [1, 2, 3]) {
+      await page.click('#ecouter-tier [data-tier="' + t + '"]'); await sleep(200);
+      if (t === 1) { await scan('ecouter-home'); }
+      await page.locator('[data-open-set]').first().click(); await page.waitForSelector('.v7-seg .v7-q');
+      await scan('ecouter-tier' + t, '#lv-stepper'); if (t === 1) await shot('ecouter-player');
+      await answerV7('.v7-seg', t !== 2); await sleep(150);
+      await scan('ecouter-fb-t' + t, '#lv-stepper'); if (t === 1) await shot('ecouter-transcript');
+      if (t === 1) { await page.locator('.v7-transcript .v7-w').first().click(); await page.waitForSelector('#v7-word-sheet'); await scan('word-sheet', '#v7-word-sheet'); await shot('word-sheet'); await page.click('#v7-word-close'); }
+      await page.click('.lv-close'); await page.waitForSelector('[data-open-set]');
+    }
+    await page.click('#ecouter-tier [data-tier="1"]'); await sleep(200);
+    if (await page.locator('#ecouter-review').count()) await scan('ecouter-review');
+    await page.click('[data-story-open="ecouter-1"]'); await page.waitForSelector('.v7-seg .v7-q'); await scan('story-listen', '#lv-stepper'); await shot('story-listen'); await answerV7('.v7-seg', false); await sleep(150); await scan('story-transcript', '#lv-stepper'); await page.click('.lv-close'); await page.waitForSelector('[data-story-card="ecouter"]');
+    await tabTo('lire'); await page.waitForSelector('[data-open-text]'); await scan('lire-home'); await shot('lire-home');
+    for (const id of ['chaperon', 'corbeau']) {
+      await page.click(id === 'chaperon' ? '[data-story-open="lire-1"]' : '[data-open-text="' + id + '"]'); await page.waitForSelector('.v7-para');
+      await scan('lire-read-' + id, '#lv-stepper'); if (id === 'chaperon') await shot('lire-read');
+      await answerV7('.v7-reading', id === 'corbeau'); await sleep(150);
+      await scan('lire-words-' + id, '#lv-stepper'); if (id === 'chaperon') await shot('lire-words');
+      await page.click('.lv-close'); await page.waitForSelector('[data-open-text]');
+    }
+    await page.click('#lire-credits'); await page.waitForSelector('#v7-credits'); await scan('credits', '#v7-credits'); await shot('credits'); await page.click('#v7-credits-close');
     const learnSeen = new Set();
     const walkChapter = async (n, maxSteps, stopAt) => {
       await tabTo('apprendre'); await page.waitForSelector('[data-open-chapter="' + n + '"]'); await page.click('[data-open-chapter="' + n + '"]'); await page.waitForSelector('#lv-stepper');

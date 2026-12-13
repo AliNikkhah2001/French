@@ -76,6 +76,13 @@ export async function mountProgres(container, opts = {}) {
     weak.length ? el('ul', { class: 'v6-weak' }, weak.map(w => el('li', null,
       el('span', null, el('b', null, CONCEPTS[w.tag].title), el('small', { class: 'v6-sub' }, ' · ' + Math.round(100 * w.rate) + ' % d’erreurs')),
       el('button', { type: 'button', class: 'v6-btn small', onClick: () => startMini(w.tag) }, 'Fiche')))) : el('p', { class: 'v6-sub' }, 'Pas encore de point faible repéré.'));
+  const lg = store.get('lpf-listen-v1', { sets: {}, texts: {} });
+  const segsDone = Object.values(lg.sets || {}).reduce((a, v) => a + Object.keys(v.done || {}).length, 0);
+  const parasDone = Object.values(lg.texts || {}).reduce((a, v) => a + Object.keys(v.done || {}).length, 0);
+  const segMiss = Object.keys(mem).filter(k => (k.startsWith('seg:') || k.startsWith('read:')) && mem[k].state === 'relearning').length;
+  const lrCard = el('section', { class: 'v6-card', id: 'progres-ecoute' }, el('span', { class: 'v6-kicker' }, 'Écouter et Lire'),
+    el('p', null, el('b', null, segsDone + ' extraits écoutés'), ' · ', el('b', null, parasDone + ' paragraphes lus')),
+    el('p', { class: 'v6-sub' }, (lg.answers ? Math.round(100 * (lg.right || 0) / lg.answers) + ' % de bonnes réponses sur ' + lg.answers + ' questions' : 'Pas encore de question.') + (lg.secs ? ' · ' + Math.max(1, Math.round(lg.secs / 60)) + ' min d’écoute' : '') + (segMiss ? ' · ' + segMiss + ' à revoir' : '')));
   container.querySelector('#progres-loading')?.remove();
-  container.append(...[learnCard, wordCard, conceptCard].filter(Boolean));
+  container.append(...[learnCard, lrCard, wordCard, conceptCard].filter(Boolean));
 }

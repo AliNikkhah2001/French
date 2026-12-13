@@ -1,12 +1,15 @@
-/** Le Petit Français v6 shell: five tabs (Parcours, Apprendre, Mots, Défis, Progrès) and the Réglages sheet. */
+/** Le Petit Français v7 shell: seven tabs (Parcours, Apprendre, Écouter, Lire, Mots, Défis, Progrès) and the Réglages sheet. */
 import { mountCourseHome, mountChallenges, settings, saveSettings } from './course/engine.js';
 import { frenchVoices, FRENCH_VOICE_HINT } from './speech.js';
 import { el, store, toast } from './v6/util.js';
 import { mountLearn, openChapter } from './v6/learn.js';
 import { mountMots, openWord } from './v6/mots.js';
 import { mountProgres, streak } from './v6/progres.js';
+import { mountEcouter } from './v7/ecouter.js';
+import { mountLire } from './v7/lire.js';
+import { setHooks, openCredits } from './v7/common.js';
 
-const TABS = ['parcours', 'apprendre', 'mots', 'defis', 'progres'];
+const TABS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'progres'];
 const THEME_KEY = 'atelier-theme';
 const ACTIVITY_KEY = 'atelier-activity-v1';
 let current = null;
@@ -52,6 +55,8 @@ function render(tab, opts = {}) {
       mountCourseHome(v, { onActivity: recordActivity, streak: () => streak(), openLearn: (n) => { show('apprendre'); openChapter(n); }, onRefresh: () => { if (current === 'progres') render('progres'); } });
       if (opts.unit) v.querySelector('#lpf-unit-u' + opts.unit)?.scrollIntoView({ block: 'start' });
     } else if (tab === 'apprendre') mountLearn(v, { openPath: (n) => show('parcours', { unit: n }), onClose: () => { if (current === 'apprendre') mountLearn(v, {}); } });
+    else if (tab === 'ecouter') mountEcouter(v, { onActivity: recordActivity });
+    else if (tab === 'lire') mountLire(v, { onActivity: recordActivity });
     else if (tab === 'mots') mountMots(v).then(() => { if (opts.word) openWord(opts.word); });
     else if (tab === 'defis') mountChallenges(v, { onActivity: recordActivity });
     else if (tab === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
@@ -103,7 +108,8 @@ function openSettings() {
           el('li', null, el('b', null, 'Wiktionnaire'), ' (fr.wiktionary.org) : prononciation API et synonymes ; ', el('b', null, 'Wiktionary'), ' (en.wiktionary.org) : traductions anglaises manquantes. CC BY-SA 4.0. Les données du dictionnaire de l’app sont partagées sous la même licence.'),
           el('li', null, 'Emojis : ', el('b', null, 'Twemoji'), ' (Twitter / X), CC BY 4.0.'),
           el('li', null, 'Leçons, schémas et dialogues : guide A1-1 personnel et cours. Aucun texte d’Édito n’est reproduit.'),
-          el('li', null, 'Voix : synthèse vocale française de votre appareil.')))));
+          el('li', null, 'Voix des leçons et du dictionnaire : synthèse vocale française de votre appareil. Écouter n’utilise que des voix humaines enregistrées.'),
+          el('li', null, el('button', { type: 'button', class: 'v6-btn small', id: 'settings-credits-v7', onClick: () => { closeSettings(); openCredits(); } }, 'Crédits des audios et des textes (Écouter, Lire)'))))));
   document.body.append(sheet);
   document.getElementById('settings-close')?.focus();
 }
@@ -117,6 +123,7 @@ function exportProgress() {
 }
 
 /* ---------- boot ---------- */
+setHooks({ openMots: (w) => show('mots', { word: w }) });
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
 document.getElementById('settings-button')?.addEventListener('click', openSettings);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
