@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Le Petit Français — parcours A1, guide pas à pas, dictionnaire et révisions.">
+  <meta name="description" content="Le Petit Français — parcours A1, guide pas à pas, écoute, lecture, dictionnaire et révisions.">
   <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#131b24" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,6 +20,7 @@
   <script>try{var t=localStorage.getItem('atelier-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="assets/course/course.css">
   <link rel="stylesheet" href="assets/v6/v6.css">
+  <link rel="stylesheet" href="assets/v7/v7.css">
 </head>
 <body>
   <header class="v6-top" role="banner">
@@ -30,14 +31,18 @@
   <main class="v6-main" id="app">
     <section id="view-parcours" class="v6-view" aria-label="Parcours"></section>
     <section id="view-apprendre" class="v6-view" aria-label="Apprendre" hidden></section>
+    <section id="view-ecouter" class="v6-view" aria-label="Écouter" hidden></section>
+    <section id="view-lire" class="v6-view" aria-label="Lire" hidden></section>
     <section id="view-mots" class="v6-view" aria-label="Mots" hidden></section>
     <section id="view-defis" class="v6-view" aria-label="Défis" hidden></section>
     <section id="view-progres" class="v6-view" aria-label="Progrès" hidden></section>
   </main>
   <button class="v6-install" id="install-button" type="button" hidden>📲 Installer l’app</button>
-  <nav class="v6-tabbar" id="tabbar" aria-label="Navigation principale">
+  <nav class="v6-tabbar tabs-7" id="tabbar" aria-label="Navigation principale">
     <button type="button" data-tab="parcours" class="v6-tab active"><span aria-hidden="true">🧭</span><span>Parcours</span></button>
-    <button type="button" data-tab="apprendre" class="v6-tab"><span aria-hidden="true">📖</span><span>Apprendre</span></button>
+    <button type="button" data-tab="apprendre" class="v6-tab"><span aria-hidden="true">🎓</span><span>Apprendre</span></button>
+    <button type="button" data-tab="ecouter" class="v6-tab"><span aria-hidden="true">🎧</span><span>Écouter</span></button>
+    <button type="button" data-tab="lire" class="v6-tab"><span aria-hidden="true">📖</span><span>Lire</span></button>
     <button type="button" data-tab="mots" class="v6-tab"><span aria-hidden="true">🔤</span><span>Mots</span></button>
     <button type="button" data-tab="defis" class="v6-tab"><span aria-hidden="true">⚡</span><span>Défis</span></button>
     <button type="button" data-tab="progres" class="v6-tab"><span aria-hidden="true">📈</span><span>Progrès</span></button>
