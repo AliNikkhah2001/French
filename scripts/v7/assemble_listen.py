@@ -40,6 +40,9 @@ for st in tat:
 sources = [
   dict(name='Tatoeba', licence='phrases CC BY 2.0 FR · audio : licence propre à chaque enregistrement (seuls CC BY, CC BY-SA et CC0 sont utilisés ; ici CC BY-SA 4.0)', url='https://tatoeba.org/fr/terms_of_use', urlLabel='tatoeba.org — conditions', note='Traductions anglaises : phrases liées de Tatoeba (CC BY 2.0 FR).'),
   dict(name='LibriVox', licence='Domaine public (enregistrements et textes)', url='https://librivox.org/pages/public-domain/', urlLabel='librivox.org — domaine public', note='Fables de La Fontaine, livre 01, lues par Ezwa ; texte : Wikisource.')]
-data = dict(version=1, note='Écouter: human recordings only. Built by scripts/v7/build_listen.py, build_librivox.py and assemble_listen.py.', sources=sources, sets=tat + lv)
+stp = os.path.join(ROOT, '.v4-logs/cache/listen_story.json')
+story = json.load(open(stp)) if os.path.exists(stp) else []
+sources.insert(0, dict(name='Le Petit Chaperon rouge (Perrault)', licence='Domaine public (audio LibriVox et texte Wikisource)', url='https://librivox.org/contes-du-temps-passe-avec-des-moralites-by-charles-perrault/', urlLabel='librivox.org — Contes du temps passé', note='Lu par Ezwa ; texte : Contes de Perrault (éd. 1902), Wikisource.'))
+data = dict(version=1, note='Écouter: human recordings only. Built by scripts/v7/build_listen.py, build_librivox.py and assemble_listen.py.', sources=sources, sets=story + tat + lv)
 json.dump(data, open(os.path.join(ROOT, 'assets/data/listen.json'), 'w'), ensure_ascii=False, indent=1)
 print('listen.json:', len(data['sets']), 'sets', sum(len(s['segments']) for s in data['sets']), 'segments')

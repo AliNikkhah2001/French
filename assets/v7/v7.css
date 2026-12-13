@@ -46,3 +46,7 @@
 .v7-word-body a.v6-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .v7-credit-list { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: .92rem; }
 #ecouter-duolingo a.v6-btn, .v6-card a.v6-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; justify-self: start; }
+.v7-story { gap: 10px; border-color: var(--lpf-blue-ink); }
+.v7-story h3 { margin: 0; font-size: 1.3rem; }
+.v7-chapter { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--lpf-line); }
+.v7-free { margin: 8px 0 0; font-size: 1.05rem; }

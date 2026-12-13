@@ -2,7 +2,7 @@
  * One segment at a time: play (auto-pause at the end of the segment), replay, 0.5× / 1× / 2×, a tap-only question,
  * then the transcript with every word tappable. English or mixed segments are shown but never quizzed. */
 import { el, store, toast, loadJson } from '../v6/util.js';
-import { dicts, tappable, renderQuestion, recordAnswer, toReview, logLoad, logSave, openCredits } from './common.js';
+import { dicts, tappable, renderQuestion, recordAnswer, toReview, logLoad, logSave, openCredits, storyCard, takePendingOpen } from './common.js';
 
 let L = null;
 const SPEEDS = [0.5, 1, 2];
@@ -13,7 +13,8 @@ const mins = (s) => Math.max(1, Math.round(s / 60));
 export async function mountEcouter(container, opts = {}) {
   container.replaceChildren(el('p', { class: 'v6-sub' }, 'Chargement…'));
   let data;
-  try { data = await listenData(); await dicts(); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, 'Les audios n’ont pas pu être chargés.')); return; }
+  let RD = { texts: [], stories: [] };
+  try { data = await listenData(); await dicts(); RD = await loadJson('assets/data/read.json').catch(() => RD); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, 'Les audios n’ont pas pu être chargés.')); return; }
   const log = logLoad();
   const due = toReview('seg:');
   const segIndex = new Map(); data.sets.forEach(s => s.segments.forEach((g, i) => segIndex.set(g.id, { set: s, i })));
@@ -21,12 +22,16 @@ export async function mountEcouter(container, opts = {}) {
   const tier = store.get(TIER_KEY, 1);
   const tierBtn = (t, label) => el('button', { type: 'button', class: 'v6-seg' + (tier === t ? ' on' : ''), 'aria-pressed': String(tier === t), 'data-tier': t, onClick: () => { store.set(TIER_KEY, t); mountEcouter(container, opts); } }, label);
   const levels = ['A1', 'A2', 'B1'];
+  const open = (id) => { const s = data.sets.find(x => x.id === id); if (s) startSession(s, container, opts); };
+  const stories = (RD.stories || []).map(st => storyCard(st, data, RD, 'ecouter', open));
   container.replaceChildren(
     el('header', { class: 'v6-head' }, el('span', { class: 'v6-kicker' }, 'Écouter'), el('h2', null, 'Compréhension orale'), el('p', { class: 'v6-sub' }, 'De vraies voix, un extrait à la fois. Écoutez, répondez, puis lisez la transcription.')),
     el('section', { class: 'v6-card' }, el('span', { class: 'v6-kicker' }, 'Niveau des questions'), el('div', { class: 'v6-segs', id: 'ecouter-tier' }, tierBtn(1, '1 · facile'), tierBtn(2, '2 · moyen'), tierBtn(3, '3 · difficile'))),
     dueSegs.length ? el('section', { class: 'v6-card', id: 'ecouter-review' }, el('b', null, '🔁 À réécouter (' + dueSegs.length + ')'), el('p', { class: 'v6-sub' }, 'Les extraits manqués reviennent ici, espacés dans le temps.'), el('button', { type: 'button', class: 'v6-btn primary', onClick: () => startSession({ title: 'À réécouter', segments: dueSegs.slice(0, 8).map(x => x.set.segments[x.i]), review: true }, container, opts) }, 'Réécouter')) : null,
-    ...levels.filter(lv => data.sets.some(s => s.level === lv)).map(lv => el('section', { class: 'v6-list' }, el('span', { class: 'v6-kicker' }, 'Niveau ' + lv),
-      ...data.sets.filter(s => s.level === lv).map(s => {
+    ...stories,
+    el('h3', { class: 'v7-free' }, 'Pratique libre'),
+    ...levels.filter(lv => data.sets.some(s => s.level === lv && !s.story)).map(lv => el('section', { class: 'v6-list' }, el('span', { class: 'v6-kicker' }, 'Niveau ' + lv),
+      ...data.sets.filter(s => s.level === lv && !s.story).map(s => {
         const st = (log.sets || {})[s.id] || {};
         const doneN = Object.keys(st.done || {}).length;
         const secs = s.segments.reduce((a, g) => a + (g.dur || 0), 0);
@@ -40,6 +45,7 @@ export async function mountEcouter(container, opts = {}) {
       el('p', { class: 'v6-sub' }, 'Histoires vraies en français facile, avec un narrateur en anglais. Contenu Duolingo (tous droits réservés) : il s’écoute sur leur site, pas dans l’app.'),
       el('a', { class: 'v6-btn', href: 'https://podcast.duolingo.com/french', target: '_blank', rel: 'noopener noreferrer' }, 'Ouvrir le podcast ↗')),
     el('button', { type: 'button', class: 'v6-btn', id: 'ecouter-credits', onClick: openCredits }, 'Crédits et licences'));
+  const pend = takePendingOpen('ecouter'); if (pend) open(pend);
 }
 
 function startSession(set, container, opts) {

@@ -255,6 +255,43 @@ export function renderQuestion(q, done, opts = {}) {
   return wrap;
 }
 
+
+/* ---------- the shared story (Lire chapter N = simple version; Écouter chapter N = the real recording) ---------- */
+export function storyCounts(ch, L, R, log = logLoad()) {
+  const t = R.texts.find(x => x.id === ch.read); const s = L.sets.find(x => x.id === ch.listen);
+  const rd = Object.keys(((log.texts || {})[ch.read] || {}).done || {}).length;
+  const ld = Object.keys(((log.sets || {})[ch.listen] || {}).done || {}).length;
+  return { rd, rt: t ? t.paragraphs.length : 0, ld, lt: s ? s.segments.length : 0 };
+}
+/** Story card shown at the top of both Lire and Écouter, with progress from both tabs. */
+export function storyCard(story, L, R, here, openHere) {
+  const log = logLoad();
+  const counts = story.chapters.map(ch => storyCounts(ch, L, R, log));
+  const done = counts.reduce((a, c) => a + c.rd + c.ld, 0); const total = counts.reduce((a, c) => a + c.rt + c.lt, 0);
+  const other = here === 'lire' ? 'ecouter' : 'lire';
+  const goOther = (ch) => { try { sessionStorage.setItem('lpf-open', JSON.stringify({ tab: other, id: other === 'lire' ? ch.read : ch.listen })); } catch { /* ignore */ } location.hash = '#' + other; };
+  const line = (icon, label, d, t) => el('div', { class: 'v6-stat-bar' }, el('div', { class: 'v6-stat-label' }, el('span', null, icon + ' ' + label), el('span', null, d + ' / ' + t)), el('div', { class: 'v6-meter', role: 'img', 'aria-label': label + ' : ' + d + ' sur ' + t }, el('span', { style: 'width:' + (t ? Math.round(100 * d / t) : 0) + '%' })));
+  return el('section', { class: 'v6-card v7-story', id: 'story-card', 'data-story': story.id },
+    el('span', { class: 'v6-kicker' }, 'Notre histoire'),
+    el('h3', { lang: 'fr' }, story.title), el('p', { class: 'v6-sub' }, story.author + ' · ' + done + ' / ' + total + ' étapes faites (Lire + Écouter)'),
+    el('p', { class: 'v6-sub' }, story.blurb),
+    ...story.chapters.map((ch, i) => {
+      const c = counts[i];
+      return el('article', { class: 'v7-chapter', 'data-chapter': ch.n },
+        el('b', { lang: 'fr' }, 'Chapitre ' + ch.n + ' · ' + ch.title),
+        line('📖', 'Lire (version simple)', c.rd, c.rt), line('🎧', 'Écouter (texte original)', c.ld, c.lt),
+        el('div', { class: 'v6-row' },
+          el('button', { type: 'button', class: 'v6-btn primary', 'data-story-open': here + '-' + ch.n, onClick: () => openHere(here === 'lire' ? ch.read : ch.listen) }, here === 'lire' ? 'Lire le chapitre ' + ch.n : 'Écouter le chapitre ' + ch.n),
+          el('button', { type: 'button', class: 'v6-btn', 'data-story-other': other + '-' + ch.n, onClick: () => goOther(ch) }, here === 'lire' ? 'Puis l’écouter →' : '← Le lire d’abord')));
+    }),
+    el('p', { class: 'v6-sub v7-credit' }, story.credit));
+}
+/** A chapter opened from the other tab. */
+export function takePendingOpen(tab) {
+  try { const p = JSON.parse(sessionStorage.getItem('lpf-open') || 'null'); if (p && p.tab === tab) { sessionStorage.removeItem('lpf-open'); return p.id; } } catch { /* ignore */ }
+  return null;
+}
+
 /* ---------- credits ---------- */
 export async function openCredits() {
   const [L, R] = await Promise.all([loadJson('assets/data/listen.json').catch(() => ({ sets: [] })), loadJson('assets/data/read.json').catch(() => ({ texts: [] }))]);

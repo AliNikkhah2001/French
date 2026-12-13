@@ -1,7 +1,7 @@
 /** Lire — reading paragraph by paragraph: the paragraph first with no dictionary, tap-only comprehension questions
  * (IELTS / DELF formats), then the same paragraph with every word tappable, then the next paragraph. */
 import { el, store, loadJson } from '../v6/util.js';
-import { dicts, tappable, renderQuestion, recordAnswer, toReview, logLoad, logSave, openCredits } from './common.js';
+import { dicts, tappable, renderQuestion, recordAnswer, toReview, logLoad, logSave, openCredits, storyCard, takePendingOpen } from './common.js';
 
 let R = null;
 export async function readData() { if (!R) R = await loadJson('assets/data/read.json'); return R; }
@@ -9,17 +9,22 @@ export async function readData() { if (!R) R = await loadJson('assets/data/read.
 export async function mountLire(container, opts = {}) {
   container.replaceChildren(el('p', { class: 'v6-sub' }, 'Chargement…'));
   let data;
-  try { data = await readData(); await dicts(); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, 'Les textes n’ont pas pu être chargés.')); return; }
+  let LD = { sets: [] };
+  try { data = await readData(); await dicts(); LD = await loadJson('assets/data/listen.json').catch(() => LD); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, 'Les textes n’ont pas pu être chargés.')); return; }
   const log = logLoad();
   const due = toReview('read:');
   const paraIndex = new Map(); data.texts.forEach(t => t.paragraphs.forEach((p, i) => paraIndex.set(p.id, { t, i })));
   const dueParas = due.map(k => paraIndex.get(k.slice(5))).filter(Boolean);
-  const groups = [...new Set(data.texts.map(t => t.kind))];
+  const groups = [...new Set(data.texts.filter(t => !t.story).map(t => t.kind))];
+  const open = (id) => { const t = data.texts.find(x => x.id === id); if (t) startReading(t, container, opts); };
+  const stories = (data.stories || []).map(st => storyCard(st, LD, data, 'lire', open));
   container.replaceChildren(
     el('header', { class: 'v6-head' }, el('span', { class: 'v6-kicker' }, 'Lire'), el('h2', null, 'Compréhension écrite'), el('p', { class: 'v6-sub' }, 'Un paragraphe à la fois : lisez sans dictionnaire, répondez, puis touchez les mots inconnus.')),
     dueParas.length ? el('section', { class: 'v6-card', id: 'lire-review' }, el('b', null, '🔁 À relire (' + dueParas.length + ')'), el('button', { type: 'button', class: 'v6-btn primary', onClick: () => startReading({ id: 'review', title: 'À relire', paragraphs: dueParas.slice(0, 6).map(x => x.t.paragraphs[x.i]), review: true }, container, opts) }, 'Relire')) : null,
+    ...stories,
+    el('h3', { class: 'v7-free' }, 'Lecture libre'),
     ...groups.map(k => el('section', { class: 'v6-list' }, el('span', { class: 'v6-kicker' }, k),
-      ...data.texts.filter(t => t.kind === k).map(t => {
+      ...data.texts.filter(t => t.kind === k && !t.story).map(t => {
         const st = (log.texts || {})[t.id] || {};
         const doneN = Object.keys(st.done || {}).length;
         return el('article', { class: 'v6-card v7-set', 'data-text': t.id },
@@ -28,6 +33,7 @@ export async function mountLire(container, opts = {}) {
             el('button', { type: 'button', class: 'v6-btn primary', 'data-open-text': t.id, onClick: () => startReading(t, container, opts) }, doneN && doneN < t.paragraphs.length ? 'Reprendre' : 'Lire')));
       }))),
     el('button', { type: 'button', class: 'v6-btn', id: 'lire-credits', onClick: openCredits }, 'Crédits et licences'));
+  const pend = takePendingOpen('lire'); if (pend) open(pend);
 }
 
 function startReading(text, container, opts) {

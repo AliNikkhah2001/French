@@ -3,14 +3,16 @@
  "note": "Texts for Lire. Adapted tales are written for the app from public-domain originals; articles are adapted from Vikidia/Wikimini under CC BY-SA 3.0.",
  "texts": [
   {
-   "id": "chaperon",
-   "title": "Le Petit Chaperon rouge",
+   "id": "chaperon-1",
+   "title": "Chapitre 1 · Le loup dans le bois",
    "level": "A1–A2",
-   "kind": "Contes et fables adaptés",
+   "kind": "Histoire",
    "credit": "Adaptation pour l’app d’après Charles Perrault (1697)",
    "licence": "Original : domaine public · adaptation : texte de l’app",
-   "url": "https://fr.wikisource.org/wiki/Le_Petit_Chaperon_rouge",
+   "url": "https://fr.wikisource.org/w/index.php?title=Contes_de_Perrault_(%C3%A9d._1902)/Le_petit_Chaperon_rouge&oldid=16249393",
    "desc": "Le conte de Perrault en français simple, au présent.",
+   "story": "chaperon",
+   "chapter": 1,
    "paragraphs": [
     {
      "id": "chaperon-p1",
@@ -45,8 +47,8 @@
     },
     {
      "id": "chaperon-p2",
-     "fr": "Un jour, sa mère dit : « Ta grand-mère est malade. Va chez elle avec ce gâteau et un petit pot de beurre. Ne parle pas aux inconnus ! » La petite fille part tout de suite. Elle est contente.",
-     "en": "One day her mother says: “Your grandmother is ill. Go to her house with this cake and a little pot of butter. Don’t talk to strangers!” The little girl leaves at once. She is happy.",
+     "fr": "Un jour, sa mère dit : « Ta grand-mère est malade. Va chez elle avec cette galette et un petit pot de beurre. Ne parle pas aux inconnus ! » La petite fille part tout de suite. Elle est contente.",
+     "en": "One day her mother says: “Your grandmother is ill. Go to her house with this galette (a flat cake) and a little pot of butter. Don’t talk to strangers!” The little girl leaves at once. She is happy.",
      "qs": [
       {
        "id": "chaperon-p2-q1",
@@ -71,12 +73,12 @@
        "stem": "Qu’est-ce que la petite fille apporte ?",
        "hint": "What does the girl bring?",
        "options": [
-        "Un gâteau et du beurre",
+        "Une galette et du beurre",
         "Du lait et des pommes",
         "Des fleurs et du pain"
        ],
        "answer": 0,
-       "why": "« Va chez elle avec ce gâteau et un petit pot de beurre. »"
+       "why": "« Va chez elle avec cette galette et un petit pot de beurre. »"
       }
      ]
     },
@@ -175,7 +177,21 @@
        "why": "« La petite fille prend le chemin le plus long. »"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "chaperon-2",
+   "title": "Chapitre 2 · Chez la mère-grand",
+   "level": "A1–A2",
+   "kind": "Histoire",
+   "credit": "Adaptation pour l’app d’après Charles Perrault (1697)",
+   "licence": "Original : domaine public · adaptation : texte de l’app",
+   "url": "https://fr.wikisource.org/w/index.php?title=Contes_de_Perrault_(%C3%A9d._1902)/Le_petit_Chaperon_rouge&oldid=16249393",
+   "desc": "Le conte de Perrault en français simple, au présent.",
+   "story": "chaperon",
+   "chapter": 2,
+   "paragraphs": [
     {
      "id": "chaperon-p6",
      "fr": "Le loup arrive le premier à la maison. Toc, toc ! « Qui est là ? » demande la grand-mère. « C’est votre petite-fille », dit le loup avec une petite voix. Il entre et il mange la grand-mère. Puis il se couche dans son lit.",
@@ -692,6 +708,29 @@
      ]
     }
    ]
+  }
+ ],
+ "stories": [
+  {
+   "id": "chaperon",
+   "title": "Le Petit Chaperon rouge",
+   "author": "Charles Perrault (1697)",
+   "blurb": "Une seule histoire, chapitre par chapitre : lisez d’abord la version simple (Lire), puis écoutez le vrai texte de Perrault lu par une voix humaine (Écouter).",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Le loup dans le bois",
+     "read": "chaperon-1",
+     "listen": "story-chaperon-1"
+    },
+    {
+     "n": 2,
+     "title": "Chez la mère-grand",
+     "read": "chaperon-2",
+     "listen": "story-chaperon-2"
+    }
+   ],
+   "credit": "Texte original : Wikisource (éd. 1902), domaine public · Audio : LibriVox, lu par Ezwa, domaine public · Version simple : écrite pour l’app"
   }
  ]
 }
