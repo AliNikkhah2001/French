@@ -522,7 +522,7 @@ Review mix (plan §9 and §15):
 - Review units: 10 / 40 / 50.
 
 ### 5.4 Concept tags
-**In assets/course/concepts.js (23):**
+**In assets/course/concepts.js (28):**
 - etre-avoir, contraction-a, prep-country, neg-ne-pas, neg-pas-de
 - elision, accents-cedilla, tu-vous, num-70-99, num-phone-price
 - er-endings, verb-forms, gender-agreement, job-no-article, work-prep
@@ -530,7 +530,7 @@ Review mix (plan §9 and §15):
 - presence, rdv-pour, sounds, spelling
 - poss-gender, poss-son-sa, comparatif, prep-transport
 
-That list has 28 names; the file defines one entry per tag. Count them in the file if an exact number matters.
+
 
 **Missing (plan §15): 7 tags to add with the Unit 9 build,** each with a teaching card from the guide section listed in plan §11:
 - pronominal
