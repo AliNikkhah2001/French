@@ -6,6 +6,7 @@
  */
 
 const IRREGULAR_VERBS = new Set(['aller', 'faire', 'prendre', 'mettre', 'venir', 'vouloir', 'pouvoir']);
+const SPELLING_VERBS = new Set(['manger', 'nager', 'appeler', 'acheter', 'lever', 'accélérer']);
 
 export const CONCEPTS = {
   'etre-avoir': {
@@ -147,11 +148,11 @@ export const CONCEPTS = {
   },
   'verb-forms': {
     title: 'Les verbes irréguliers', guide: '§5.3–§5.7', after: 'u4.l5',
-    en: 'aller, faire, prendre and mettre have their own forms. Learn them as a little song: je vais, tu vas, il va…',
-    rule: 'je vais · je fais · je prends · je mets',
-    rows: [['je va', 'je vais'], ['vous faisez', 'vous faites']],
-    examples: [{ fr: 'Nous allons au café.', en: "We're going to the café." }, { fr: 'Vous faites du sport ?', en: 'Do you do sport?' }],
-    practice: [], practiceKind: { conj: ['aller', 'faire', 'prendre', 'mettre'] }
+    en: 'aller, faire, prendre, mettre, vouloir and venir have their own forms. Learn them as a little song: je vais, tu vas, il va… je veux, je viens.',
+    rule: 'je vais · je fais · je prends · je mets · je veux · je viens',
+    rows: [['je va', 'je vais'], ['vous faisez', 'vous faites'], ['je veut', 'je veux']],
+    examples: [{ fr: 'Nous allons au café.', en: "We're going to the café." }, { fr: 'Vous faites du sport ?', en: 'Do you do sport?' }, { fr: 'Je veux un café.', en: 'I want a coffee.' }],
+    practice: [], practiceKind: { conj: ['aller', 'faire', 'prendre', 'mettre', 'vouloir', 'venir'] }
   },
   'gender-agreement': {
     title: 'Masculin et féminin', guide: '§3.1, §7.1, §20.5', after: 'u2.l3',
@@ -295,6 +296,77 @@ export const CONCEPTS = {
     examples: [{ fr: 'A, L, I', en: 'Ali' }],
     practice: [], practiceKind: { spell: true }
   },
+  'er-spelling': {
+    title: 'Les verbes en -ER qui changent', guide: '§6.5, §6.6', after: 'u4.l8',
+    en: 'Keep the e after g and c: nous mangeons, nous commençons. appeler doubles the l before a silent ending (j’appelle) but not before -ons (nous appelons). acheter and lever take è before a silent ending: j’achète, je me lève, but nous achetons, nous levons.',
+    rule: 'nous mangeons · j’appelle / nous appelons · j’achète / nous achetons',
+    rows: [['nous mangons', 'nous mangeons'], ["j'apelle", "j'appelle"], ["j'achete", "j'achète"]],
+    examples: [{ fr: 'Nous mangeons à midi.', en: 'We eat at noon.' }, { fr: "J'appelle Léa.", en: 'I call Léa.' }, { fr: "J'achète un café.", en: 'I buy a coffee.' }],
+    practice: [
+      { fr: 'Nous ___ à midi.', ans: 'mangeons', opts: ['mangons', 'mangez'], en: 'We eat at noon.', after: 'u4.l8' },
+      { fr: "J'___ Léa ce soir.", ans: 'appelle', opts: ['apelle', 'appelons'], en: 'I call Léa this evening.', after: 'u4.l8' },
+      { fr: 'Nous ___ Marc.', ans: 'appelons', opts: ['appellent', 'appellez'], en: 'We call Marc.', after: 'u4.l8' },
+      { fr: "J'___ un café.", ans: 'achète', opts: ['achetez', 'achetons'], en: 'I buy a coffee.', after: 'u4.l8' },
+      { en: 'We eat at eight. (spelling)', ans: 'Nous mangeons à huit heures.', opts: ['Nous mangons à huit heures.', 'Nous mangez à huit heures.'], after: 'u4.l8' },
+      { en: 'My name is Ali. (two p, one l)', ans: "Je m'appelle Ali.", opts: ["Je m'apelle Ali.", "Je m'appellé Ali."], after: 'u4.l8' }
+    ]
+  },
+  'pronominal': {
+    title: 'Les verbes pronominaux', guide: '§11.2, §11.3', after: 'u9.l2',
+    en: 'The little pronoun matches the subject: je me lève, tu te lèves, il se lève, nous nous levons. Before a vowel, me, te and se become m’, t’ and s’: je m’habille. In the negative, ne comes before that pronoun: je ne me lève pas.',
+    rule: 'je me lève · je m’habille · je ne me lève pas',
+    rows: [['je se lève', 'je me lève'], ['je me lève pas', 'je ne me lève pas'], ["je m'habille pas", "je ne m'habille pas"]],
+    examples: [{ fr: 'Je me lève à sept heures.', en: 'I get up at seven.' }, { fr: "Je m'habille.", en: 'I get dressed.' }, { fr: 'Je ne me lève pas tôt.', en: "I don't get up early." }],
+    practice: [
+      { fr: 'Je ___ lève à sept heures.', ans: 'me', opts: ['se', 'te'], en: 'I get up at seven.', after: 'u9.l2' },
+      { fr: 'Tu ___ lèves tôt ?', ans: 'te', opts: ['me', 'se'], en: 'Do you get up early?', after: 'u9.l2' },
+      { fr: 'Nous ___ levons à sept heures.', ans: 'nous', opts: ['se', 'vous'], en: 'We get up at seven.', after: 'u9.l2' },
+      { fr: "Je ___ habille.", ans: "m'", opts: ['me', "s'"], en: 'I get dressed.', after: 'u9.l2' },
+      { en: "I don't get up early.", ans: 'Je ne me lève pas tôt.', opts: ['Je me lève pas tôt.', 'Je ne lève pas me tôt.'], after: 'u9.l3' },
+      { en: "She doesn't go to bed at midnight.", ans: 'Elle ne se couche pas à minuit.', opts: ['Elle se couche pas à minuit.', 'Elle ne couche pas se à minuit.'], after: 'u9.l3' },
+      { fr: 'Je ___ me douche pas le soir.', ans: 'ne', opts: ['pas', 'te'], en: "I don't shower in the evening.", after: 'u9.l3' }
+    ]
+  },
+  'futur-proche': {
+    title: 'Le futur proche', guide: '§13, §5.8', after: null,
+    en: 'Near future is aller in the present plus an infinitive: je vais voyager, tu vas faire quoi ? The infinitive does not change.',
+    rule: 'aller (présent) + infinitif',
+    rows: [['je vais à voyager', 'je vais voyager'], ['je vais voyage', 'je vais voyager']],
+    examples: [{ fr: 'Je vais voyager samedi.', en: "I'm going to travel on Saturday." }, { fr: 'Tu vas faire quoi ce soir ?', en: 'What are you going to do this evening?' }],
+    practice: []
+  },
+  'meteo': {
+    title: 'Il fait ou il y a ?', guide: '§14, §9.1', after: null,
+    en: 'Weather with an adjective uses il fait: il fait beau, il fait froid. Weather with a noun uses il y a: il y a du soleil, il y a du vent. Rain and snow are verbs: il pleut, il neige.',
+    rule: 'il fait beau · il y a du soleil · il pleut',
+    rows: [['il est beau', 'il fait beau'], ['il fait du soleil', 'il y a du soleil']],
+    examples: [{ fr: 'Il fait beau aujourd’hui.', en: "It's nice weather today." }, { fr: 'Il y a du soleil.', en: "It's sunny." }, { fr: 'Il pleut.', en: "It's raining." }],
+    practice: []
+  },
+  'partitive': {
+    title: 'du, de la, des, pas de', guide: '§19, §11.4', after: null,
+    en: 'Some, not a whole one: du before a masculine noun (du pain), de la before a feminine noun (de la salade), de l’ before a vowel (de l’eau), des in the plural. After a negative, all of them become de: pas de pain. The same articles appear with sport: faire du yoga, faire de la natation.',
+    rule: 'du pain · de la salade · de l’eau · pas de café',
+    rows: [['je veux de le pain', 'je veux du pain'], ["je n'ai pas du pain", "je n'ai pas de pain"]],
+    examples: [{ fr: 'Je voudrais du pain.', en: "I'd like some bread." }, { fr: 'Elle fait de la musculation.', en: 'She does weight training.' }, { fr: "Je ne fais pas de sport.", en: "I don't do sport." }],
+    practice: []
+  },
+  'prep-place': {
+    title: 'Où est… ? dans, sur, sous', guide: '§15, §16', after: null,
+    en: 'Place: dans (inside), sur (on), sous (under), devant (in front of), derrière (behind), entre (between). Ask with où: Où est le chat ?',
+    rule: 'dans la boîte · sur la table · sous le lit · devant la porte',
+    rows: [['le chat est dans la table', 'le chat est sur la table'], ['devant de la porte', 'devant la porte']],
+    examples: [{ fr: 'Le chat est sur la table.', en: 'The cat is on the table.' }, { fr: 'Le sac est sous la chaise.', en: 'The bag is under the chair.' }],
+    practice: []
+  },
+  'adj-colour-agreement': {
+    title: 'Les couleurs et l’accord', guide: '§16', after: null,
+    en: 'Most colour adjectives agree: un sac bleu, une voiture bleue, des sacs bleus. marron and orange never change: des chaussures marron, une jupe orange.',
+    rule: 'une voiture bleue · des chaussures marron (invariable)',
+    rows: [['une voiture bleu', 'une voiture bleue'], ['des chaussures marrons', 'des chaussures marron']],
+    examples: [{ fr: 'Une voiture bleue.', en: 'A blue car.' }, { fr: 'Des chaussures marron.', en: 'Brown shoes.' }],
+    practice: []
+  },
   /* Future units: cards ready, practice arrives with their lessons. */
   'poss-gender': { title: 'mon, ma, mes', guide: '§12.3, §20.8', after: null, en: 'The possessive agrees with the thing owned: mon père, ma mère, mes parents.', rule: 'genre du nom possédé', rows: [['ma père', 'mon père']], examples: [{ fr: 'Mon père est médecin.', en: 'My father is a doctor.' }], practice: [] },
   'poss-son-sa': { title: 'son, sa, ses', guide: '§12.3, §20.8', after: null, en: 'son / sa / ses mean his AND her; they agree with the thing owned.', rule: 'pas le possesseur', rows: [['il aime son sœur', 'il aime sa sœur']], examples: [{ fr: 'Il aime sa sœur.', en: 'He loves his sister.' }], practice: [] },
@@ -341,10 +413,13 @@ export function tagsOf(ex, itemLookup = () => null) {
     else if (/(^|\s)(ne\s|n')\S.*\spas(\s|$|[.!?])/.test(ans)) tags.add('neg-ne-pas');
   }
   if (ex.type === 'conj') {
-    const verb = ex.prompt?.text;
-    if (verb === 'être' || verb === 'avoir') tags.add('etre-avoir');
+    const verb = ex.prompt?.text || '';
+    const stem = verb.startsWith("s'") ? verb.slice(2) : verb.startsWith('se ') ? verb.slice(3) : verb;
+    if (verb.startsWith('se ') || verb.startsWith("s'")) tags.add('pronominal');
+    else if (verb === 'être' || verb === 'avoir') tags.add('etre-avoir');
     else if (IRREGULAR_VERBS.has(verb)) tags.add('verb-forms');
     else tags.add('er-endings');
+    if (SPELLING_VERBS.has(verb) || SPELLING_VERBS.has(stem)) tags.add('er-spelling');
   }
   if (ex.type === 'spell') tags.add('spelling');
   if (ex.type === 'minimal') tags.add('sounds');
@@ -379,7 +454,11 @@ export const FIXES = [
   { id: 'f-ca', tokens: ['Ca', 'va'], end: '.', bad: 0, fix: 'Ça', opts: ['Sa', 'Çà'], en: "I'm fine.", tag: 'accents-cedilla', after: 'u1.l4', src: '§21.2' },
   { id: 'f-ou', tokens: ['Ou', 'êtes-vous'], end: ' ?', bad: 0, fix: 'Où', opts: ['Oú', 'Hou'], en: 'Where are you?', tag: 'accents-cedilla', after: 'u1.l5', src: '§21.2' },
   { id: 'f-vousest', tokens: ['Vous', 'est', 'où'], end: ' ?', bad: 1, fix: 'êtes', opts: ['es', 'avez'], en: 'Where are you? (polite)', tag: 'presence', after: 'u4.l1', src: '§21.2' },
-  { id: 'f-voila', tokens: ['Voila', 'mon', 'numéro'], end: '.', bad: 0, fix: 'Voilà', opts: ['Voilá', 'Voilas'], en: "Here's my number.", tag: 'accents-cedilla', after: null, src: '§21.2' }
+  { id: 'f-voila', tokens: ['Voila', 'mon', 'numéro'], end: '.', bad: 0, fix: 'Voilà', opts: ['Voilá', 'Voilas'], en: "Here's my number.", tag: 'accents-cedilla', after: null, src: '§21.2' },
+  { id: 'f-mangeons', tokens: ['Nous', 'mangons', 'à', 'midi'], end: '.', bad: 1, fix: 'mangeons', opts: ['mangez', 'mangent'], en: 'We eat at noon.', tag: 'er-spelling', after: 'u4.l8', src: '§6.5' },
+  { id: 'f-apelle', tokens: ['Je', "m'apelle", 'Léa'], end: '.', bad: 1, fix: "m'appelle", opts: ["m'appellé", 'appelle'], en: 'I call Léa.', tag: 'er-spelling', after: 'u4.l8', src: '§6.6' },
+  { id: 'f-achete', tokens: ["J'achete", 'un', 'café'], end: '.', bad: 0, fix: "J'achète", opts: ["J'achette", "J'achètez"], en: 'I buy a coffee.', tag: 'er-spelling', after: 'u4.l8', src: '§6.5' },
+  { id: 'f-neme', tokens: ['Je', 'me', 'lève', 'pas', 'tôt'], end: '.', bad: 1, fix: 'ne me', opts: ['ne', 'pas me'], en: "I don't get up early.", tag: 'pronominal', after: 'u9.l3', src: '§11.3' }
 ];
 
 export function fixSentence(f) { const t = f.tokens.slice(); t[f.bad] = f.fix; return t.join(' ').replace(/^./, c => c.toUpperCase()) + f.end; }

@@ -16,6 +16,20 @@ export const IRREGULAR = {
 };
 
 const ENDINGS = ['e', 'es', 'e', 'ons', 'ez', 'ent'];
+const REFLEX = ['me', 'te', 'se', 'nous', 'vous', 'se'];
+
+/** 'se lever' → lever, "s'habiller" → habiller. Null when the verb is not pronominal. */
+function pronominalStem(infinitive) {
+  if (infinitive.startsWith("s'")) return infinitive.slice(2);
+  if (infinitive.startsWith('se ')) return infinitive.slice(3);
+  return null;
+}
+
+function withReflex(slot, form) {
+  const pron = REFLEX[slot];
+  if ((pron === 'me' || pron === 'te' || pron === 'se') && VOWEL_START.test(form)) return pron[0] + "'" + form;
+  return pron + ' ' + form;
+}
 
 export function regularEr(infinitive) {
   if (!infinitive.endsWith('er')) throw new Error('not an -er verb: ' + infinitive);
@@ -25,6 +39,7 @@ export function regularEr(infinitive) {
     let s = stem;
     if (infinitive === 'appeler' && silent) s = 'appell';
     if (infinitive === 'acheter' && silent) s = 'achèt';
+    if (infinitive === 'lever' && silent) s = 'lèv';
     if (/é[^aeiouyé]+$/.test(stem) && silent && infinitive !== 'acheter') s = stem.replace(/é([^aeiouyé]+)$/, 'è$1');
     if (slot === 3 && stem.endsWith('g')) return s + 'e' + ending;
     if (slot === 3 && stem.endsWith('c')) return s.slice(0, -1) + 'ç' + ending;
@@ -33,6 +48,8 @@ export function regularEr(infinitive) {
 }
 
 export function forms(infinitive) {
+  const stem = pronominalStem(infinitive);
+  if (stem) return regularEr(stem).map((form, slot) => withReflex(slot, form));
   return IRREGULAR[infinitive] || regularEr(infinitive);
 }
 
