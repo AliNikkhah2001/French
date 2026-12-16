@@ -3,6 +3,10 @@ import { COURSE } from './content.js';
 import { buildIndex, buildLesson, buildCheckpoint, buildDrill, variantOf } from './generator.js';
 import { composeLesson, mixOf } from './composer.js';
 import { MODES, madnessPairs, blitzSet, comboSet, fixSet, buildBoss, miniLesson, conceptPractice, teachableTags, reached } from './challenges.js';
+import { examProfile } from './difficulty.js';
+import { highScoreStreak, paceSummary } from './pacing.js';
+import { wrongAnswerParts } from './feedback.js';
+import { HUB_CATEGORIES, hubPlan, AGGREGATE_SECONDS, PER_QUESTION_SECONDS, DEFAULT_AGGREGATE } from './practice-hub.js';
 import { CONCEPTS, FIXES, SEED_21_2, tagsOf } from './concepts.js';
 import { recordAttempt, remediationTags, weakPoints, recentAccuracy, store as errStore, appendCapped, LOG_KEY, PATTERN_KEY, SESSION_KEY } from './errors.js';
 import { MONTHS, WEEKDAYS, daysInMonth, weekdayIndex } from './fr-time.js';
@@ -219,8 +223,9 @@ function renderHome(root) {
     u.nodes.forEach((node, ni) => {
       const state = nodeState(p, node);
       const icon = state === 'done' ? (node.kind === 'drill' ? '⚡' : '✓') : state === 'locked' ? '🔒' : node.kind === 'checkpoint' ? '🏁' : node.kind === 'drill' ? '⚡' : node.kind === 'story' ? '📖' : '★';
+      const exam = examProfile(s.exam);
       const sub = node.kind === 'checkpoint'
-        ? (state === 'open' ? 'Tester l’unité pour la passer' : 'Checkpoint de l’unité')
+        ? exam.blurb
         : node.kind === 'drill' ? 'Sprint de vitesse · 60 s' : node.topic;
       const li = el('li', { class: 'lpf-step off' + (ni % 4), 'data-state': state, 'data-kind': node.kind },
         el('button', { class: 'lpf-node', type: 'button', 'data-node': node.id, disabled: state === 'locked', 'aria-label': node.title + ' — ' + state, onClick: () => startNode(node.id) },
@@ -257,8 +262,69 @@ export function mountChallenges(container, options = {}) {
   return root;
 }
 
+function chipRow(mode, values, state, paint) {
+  return el('div', { class: 'lpf-row', 'data-hub-mode': mode }, values.map(sec => el('button', {
+    type: 'button', class: 'lpf-chip' + (state.timer === mode && state.seconds === sec ? ' picked' : ''),
+    'data-hub-timer': mode, 'data-hub-secs': String(sec), text: sec + ' s',
+    onClick: () => { state.timer = mode; state.seconds = sec; paint(); }
+  })));
+}
+
+function openHubSetup() {
+  const root = defisContainer?.querySelector('#lpf-defis');
+  if (!root) return;
+  const state = { category: 'all', timer: 'aggregate', seconds: DEFAULT_AGGREGATE };
+  const paint = () => {
+    root.querySelectorAll('.lpf-hub-cat').forEach(b => b.classList.toggle('on', b.dataset.hubCat === state.category));
+    root.querySelectorAll('[data-hub-secs]').forEach(b => b.classList.toggle('picked', b.dataset.hubTimer === state.timer && Number(b.dataset.hubSecs) === state.seconds));
+  };
+  const cats = el('div', { class: 'lpf-hub-grid', id: 'lpf-hub-cats' }, HUB_CATEGORIES.map(c => el('button', {
+    type: 'button', class: 'lpf-hub-cat' + (c.id === state.category ? ' on' : ''), 'data-hub-cat': c.id,
+    onClick: () => { state.category = c.id; paint(); }
+  }, el('span', { text: c.emoji + ' ' + c.fr }), el('small', { text: c.en }))));
+  root.replaceChildren(el('section', { class: 'lpf-hub', id: 'lpf-hub-setup' },
+    el('span', { class: 'lpf-kicker', text: 'Réponses rapides' }),
+    el('b', { text: 'Choisissez un thème et un chrono' }),
+    el('p', { class: 'lpf-muted', text: 'Tout se tape. Pas de saisie libre. L’horloge, le calendrier et le shopping sont à l’écran.' }),
+    cats,
+    el('span', { class: 'lpf-kicker', text: 'Toute la série' }),
+    el('p', { class: 'lpf-muted', text: 'Autant de questions que possible avant la fin du temps. 60 secondes par défaut.' }),
+    chipRow('aggregate', AGGREGATE_SECONDS, state, paint),
+    el('span', { class: 'lpf-kicker', text: 'Par question' }),
+    el('p', { class: 'lpf-muted', text: '5, 10 ou 15 secondes pour chaque question.' }),
+    chipRow('per', PER_QUESTION_SECONDS, state, paint),
+    el('div', { class: 'lpf-row' },
+      el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-hub-back', onClick: () => renderChallenges(root, loadProgress()) }, 'Retour'),
+      el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-hub-start', onClick: () => startHub({ category: state.category, timer: state.timer, seconds: state.seconds }) }, 'C’est parti'))));
+}
+
+export function startHub(opts = {}) {
+  const plan = hubPlan({
+    category: opts.category || 'all',
+    timer: opts.timer || 'aggregate',
+    seconds: opts.seconds,
+    seed: opts.seed ?? (Date.now() ^ Math.floor(Math.random() * 1e9)),
+    count: opts.count
+  });
+  if (!plan.exercises.length) return toast('Pas de question pour ce thème.');
+  const cat = HUB_CATEGORIES.find(c => c.id === plan.category);
+  return openSession({
+    node: { id: 'hub:' + plan.category, kind: 'hub', title: 'Réponses rapides' },
+    mode: 'hub',
+    title: cat ? 'Réponses rapides · ' + cat.fr : 'Réponses rapides',
+    exercises: plan.exercises,
+    seconds: plan.seconds || null,
+    perItem: plan.perItem || null
+  });
+}
+
 function renderChallenges(root, p) {
   root.replaceChildren();
+  root.appendChild(el('section', { class: 'lpf-hub', id: 'lpf-hub' },
+    el('span', { class: 'lpf-kicker', text: 'Réponses rapides' }),
+    el('b', { text: 'Un grand bac de questions, au toucher seulement' }),
+    el('p', { class: 'lpf-muted', text: 'Couleurs, genre, verbes, grammaire, horloge, calendrier, nombres (plus de mille rien que pour 1–20), vêtements, shopping, corps, lieux, métiers, météo, comparaisons, nourriture, famille, animaux, pays et objets. Un thème, tout mélanger, ou une situation mixte.' }),
+    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-hub-open', onClick: () => openHubSetup() }, 'Choisir un thème')));
   const domains = unlockedDomains(p);
   root.appendChild(el('div', { class: 'lpf-ch-daily' },
     el('div', null, el('span', { class: 'lpf-kicker', text: 'Sprint du jour' }), el('b', { text: '⚡ 90 secondes, tout ce que vous savez' }), el('small', { class: 'lpf-muted', text: domains.length ? 'Les points à revoir passent en premier.' : 'Se débloque avec la première leçon de l’unité 1.' })),
@@ -316,9 +382,14 @@ export function startNode(nodeId, opts = {}) {
     const domain = COURSE.drills.find(d => d.id === node.domain);
     return openSession({ node, mode: 'drill', title: node.title, exercises: prioritise(buildDrill(index, domain.id, nodeId, seed, 80)), seconds: 60 });
   }
-  if (node.kind === 'checkpoint') return openSession({ node, mode: 'checkpoint', title: node.title, exercises: buildBoss(index, nodeId, seed, { speaking: s.speaking, store: srs.load() }), hearts: MODES.boss.hearts });
-  const recentAcc = recentAccuracy(sessionsLog.load());
-  const exercises = composeLesson(index, nodeId, seed, { speaking: s.speaking, store: srs.load(), recentAcc });
+  if (node.kind === 'checkpoint') {
+    const exam = examProfile(s.exam);
+    return openSession({ node, mode: 'checkpoint', title: node.title, exercises: buildBoss(index, nodeId, seed, { speaking: s.speaking, store: srs.load() }), hearts: exam.hearts, perItem: exam.perItem || null, pass: exam.pass, examLabel: exam.blurb });
+  }
+  const log = sessionsLog.load();
+  const recentAcc = recentAccuracy(log);
+  const paceStreak = highScoreStreak(log);
+  const exercises = composeLesson(index, nodeId, seed, { speaking: s.speaking, store: srs.load(), recentAcc, paceStreak });
   return openSession({ node, mode: 'lesson', title: node.title, exercises, mix: mixOf(exercises) });
 }
 
@@ -392,12 +463,13 @@ function openSession(cfg) {
   const check = el('button', { class: 'lpf-btn primary lpf-check', type: 'button', disabled: true, onClick: () => doCheck() }, 'Vérifier');
   const foot = el('footer', { class: 'lpf-foot' }, check);
   const sheet = el('div', { class: 'lpf-sheet', hidden: true, role: 'status', 'aria-live': 'polite' });
+  const examLine = cfg.examLabel ? el('p', { class: 'lpf-exam-level', id: 'lpf-exam-level', text: cfg.examLabel }) : null;
   const overlay = el('div', { class: 'lpf-session', id: 'lpf-session', 'data-mode': cfg.mode, role: 'dialog', 'aria-label': cfg.title },
     el('header', { class: 'lpf-top' },
       el('button', { class: 'lpf-close', type: 'button', 'aria-label': 'Quitter', onClick: () => { closeSession(); } }, '✕'),
       el('div', { class: 'lpf-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100' }, bar),
       heartsEl, comboEl, counter),
-    itemBar, stage, foot, sheet);
+    examLine, itemBar, stage, foot, sheet);
   document.body.appendChild(overlay);
   Object.assign(s, { overlay, bar, counter, stage, check, sheet, foot, heartsEl, comboEl, itemBar });
   paintStatus();
@@ -541,24 +613,38 @@ function noteTags(ex, ok, code) {
 
 const PRAISE = ['Bravo !', 'Excellent !', 'Parfait !', 'Super !', 'Très bien !'];
 
+function fbRow(id, kicker, body, lang) {
+  return el('div', { class: 'lpf-fb-row', id },
+    el('span', { class: 'lpf-fb-k', text: kicker }),
+    el('p', lang ? { lang } : null, body));
+}
+
 function showFeedback(ex, result) {
   const s = session;
   updateBar();
   const ok = result.correct;
-  const title = result.skipped ? 'D’accord, on continue.' : ok ? PRAISE[s.answered % PRAISE.length] : (result.almost ? 'Presque ! Attention aux accents.' : 'Pas tout à fait.');
+  const title = result.skipped ? 'D’accord, on continue.' : ok ? PRAISE[s.answered % PRAISE.length] : (result.timeout ? 'Temps écoulé.' : result.almost ? 'Presque ! Attention aux accents.' : 'Pas tout à fait.');
   const answer = speakable(ex);
   const sheet = s.sheet;
+  const parts = !ok && !result.skipped ? wrongAnswerParts(ex, id => index.items.get(id)) : null;
   sheet.className = 'lpf-sheet ' + (ok ? 'ok' : 'ko');
+  const wrong = parts ? el('div', { class: 'lpf-fb', id: 'lpf-wrong-feedback' },
+    fbRow('lpf-fb-en', 'English', parts.en, 'en'),
+    fbRow('lpf-fb-concept', 'Concept', parts.conceptTitle + ' — ' + parts.conceptRule),
+    el('div', { class: 'lpf-fb-row', id: 'lpf-fb-answer' },
+      el('span', { class: 'lpf-fb-k', text: 'Correct answer' }),
+      el('p', null, el('b', { lang: 'fr', text: parts.answer }), answer ? speakerButton(answer) : null, answer ? speakerButton(answer, true) : null)),
+    fbRow('lpf-fb-why', 'Why', parts.why)) : null;
   sheet.replaceChildren(...[
     el('div', { class: 'lpf-sheet-title', text: title }),
-    (!ok || ex.type === 'pick-french' || ex.type === 'build' || ex.type === 'gap') && answer ? el('div', { class: 'lpf-sheet-answer' },
+    wrong,
+    !wrong && (!ok || ex.type === 'pick-french' || ex.type === 'build' || ex.type === 'gap') && answer ? el('div', { class: 'lpf-sheet-answer' },
       el('span', { text: ok ? '' : 'Bonne réponse : ' }), el('b', { lang: 'fr', text: ex.answerFr }), speakerButton(answer), speakerButton(answer, true)) : null,
-    result.heard ? el('div', { class: 'lpf-muted', text: 'Entendu : « ' + result.heard + ' »' }) : null,
-    !ok && ex.why ? el('div', { class: 'lpf-why', text: ex.why }) : null,
+    result.heard ? el('div', { class: 'lpf-why', text: 'Entendu : « ' + result.heard + ' »' }) : null,
     el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-next', onClick: () => { sheet.hidden = true; showExercise(); } }, 'Continuer')].filter(Boolean));
   sheet.hidden = false;
   if (answer && !result.skipped && (!ok || !['listen-pick', 'listen-build', 'keypad', 'minimal', 'reply-listen'].includes(ex.type))) say(answer);
-  if (['drill', 'blitz', 'combo'].includes(s.mode) && ok) setTimeout(() => { if (session === s && !sheet.hidden) { sheet.hidden = true; showExercise(); } }, 650);
+  if (['drill', 'blitz', 'combo', 'hub'].includes(s.mode) && ok) setTimeout(() => { if (session === s && !sheet.hidden) { sheet.hidden = true; showExercise(); } }, 650);
 }
 
 function finishSession() {
@@ -572,8 +658,9 @@ function finishSession() {
   const seconds = Math.round((Date.now() - s.started) / 1000);
   const xp = s.correct * 2 + (s.mode === 'lesson' ? 10 : s.mode === 'checkpoint' ? 20 : 5);
   let passed = true;
+  const passAt = s.pass || MODES.boss.pass;
   if (s.mode === 'checkpoint') {
-    passed = accuracy >= MODES.boss.pass && (!s.hearts0 || s.hearts > 0) && s.pos >= s.queue.length;
+    passed = accuracy >= passAt && (!s.hearts0 || s.hearts > 0) && s.pos >= s.queue.length;
     if (passed) {
       const unit = COURSE.units.find(u => u.id === s.node.unitId);
       unit.nodes.forEach(n => { if (GATING.has(n.kind) && !p.done[n.id]) p.done[n.id] = { at: Date.now(), viaCheckpoint: true }; });
@@ -601,10 +688,11 @@ function finishSession() {
   const minutes = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   const countdown = el('p', { class: 'lpf-countdown', id: 'lpf-countdown' });
   const titleText = s.mode === 'checkpoint' ? (passed ? 'Checkpoint réussi ! 🏁' : (s.hearts0 && s.hearts <= 0 ? 'Plus de vies — on reprend ?' : 'Pas encore — on reprend ?'))
-    : s.mode === 'drill' ? 'Sprint terminé ⚡' : s.mode === 'madness' ? 'Temps écoulé ! 🧩' : s.mode === 'combo' ? 'Combo Run terminé 🔥' : s.mode === 'blitz' ? 'Blitz terminé ⚡' : s.mode === 'fix' ? 'Bien corrigé ! 🔎' : s.mode === 'deck' ? 'Paquet révisé 🃏' : s.mode === 'mini' ? 'Mini-leçon terminée ✨' : 'Leçon terminée ! 🎉';
+    : s.mode === 'drill' ? 'Sprint terminé ⚡' : s.mode === 'hub' ? 'Série terminée ⚡' : s.mode === 'madness' ? 'Temps écoulé ! 🧩' : s.mode === 'combo' ? 'Combo Run terminé 🔥' : s.mode === 'blitz' ? 'Blitz terminé ⚡' : s.mode === 'fix' ? 'Bien corrigé ! 🔎' : s.mode === 'deck' ? 'Paquet révisé 🃏' : s.mode === 'mini' ? 'Mini-leçon terminée ✨' : 'Leçon terminée ! 🎉';
+  const nextStreak = s.mode === 'lesson' ? highScoreStreak(sessionsLog.load()) : 0;
   const stats = el('div', { class: 'lpf-stats' },
     el('div', null, el('b', { text: accuracy + '%' }), el('small', { text: 'précision' })),
-    el('div', null, el('b', { id: scored ? 'lpf-score' : null, text: scored ? String(s.score) : s.mode === 'blitz' ? String(cleared) : s.mode === 'drill' ? String(s.correct) : minutes }), el('small', { text: scored ? 'score · record ' + best : s.mode === 'blitz' ? 'sorties de la file' : s.mode === 'drill' ? 'bonnes réponses' : 'temps' })),
+    el('div', null, el('b', { id: scored ? 'lpf-score' : null, text: scored ? String(s.score) : s.mode === 'blitz' ? String(cleared) : (s.mode === 'drill' || s.mode === 'hub') ? String(s.correct) : minutes }), el('small', { text: scored ? 'score · record ' + best : s.mode === 'blitz' ? 'sorties de la file' : (s.mode === 'drill' || s.mode === 'hub') ? 'bonnes réponses' : 'temps' })),
     el('div', null, el('b', { text: passed ? '+' + xp : '0' }), el('small', { text: 'XP' })));
   const buttons = el('div', { class: 'lpf-done-actions' });
   let slipped = Object.entries(s.wrongTags).filter(([t]) => CONCEPTS[t] && reached(index, CONCEPTS[t].after, s.node.id)).sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -612,7 +700,8 @@ function finishSession() {
   s.stage.replaceChildren(el('div', { class: 'lpf-done', id: 'lpf-done' },
     el('div', { class: 'lpf-done-emoji', text: passed ? '🥐' : '🌱' }),
     el('h2', { text: titleText }),
-    s.mode === 'checkpoint' && !passed ? el('p', { class: 'lpf-muted', text: 'Il faut 80 %. Vous avez ' + accuracy + ' %. Les leçons de l’unité sont toujours là.' }) : null,
+    s.mode === 'checkpoint' && !passed ? el('p', { class: 'lpf-muted', text: 'Il faut ' + passAt + ' %. Vous avez ' + accuracy + ' %. Les leçons de l’unité sont toujours là.' }) : null,
+    s.mode === 'lesson' ? el('p', { class: 'lpf-muted', id: 'lpf-pace', text: paceSummary(nextStreak).label }) : null,
     s.mode === 'lesson' && s.node.items?.length ? el('p', { class: 'lpf-muted', text: s.node.items.length + ' nouvelles expressions dans votre mémoire.' + (s.mix ? ' Révision : ' + s.mix.mistake + ' erreurs, ' + s.mix.review + ' anciens mots.' : '') }) : null,
     s.mode === 'checkpoint' && !passed && slipped.length ? el('div', { class: 'lpf-slipped', id: 'lpf-slipped' }, el('p', { class: 'lpf-muted', text: 'Les points qui ont glissé :' }),
       ...slipped.map(([t]) => el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { closeSession(true); startMini(t); } }, '📘 ' + CONCEPTS[t].title))) : null,
@@ -632,7 +721,7 @@ function finishSession() {
       el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-go-next', onClick: startNext }, 'Continuer maintenant'),
       el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-stay', onClick: () => { clearInterval(s.autoTimer); countdown.textContent = 'D’accord, on reste ici.'; goHome(); } }, 'Rester ici'));
   } else {
-    buttons.append(el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-back', onClick: goHome }, 'Retour au parcours'));
+    buttons.append(el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-back', onClick: goHome }, s.mode === 'hub' ? 'Retour aux défis' : 'Retour au parcours'));
   }
   if (s.mode === 'lesson' && queueSize(p) >= MODES.blitz.minQueue) buttons.append(el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-offer-blitz', onClick: () => { clearInterval(s.autoTimer); closeSession(true); startChallenge('blitz'); } }, '⚡ Mistake Blitz'));
 }
@@ -680,7 +769,9 @@ function renderExercise(card, ex, ctx) {
     case 'teach': return renderTeach(card, ex, ctx);
     case 'fix': return renderFix(card, ex, ctx);
     case 'clock': return renderClock(card, ex, ctx);
+    case 'clock-read': return renderClockRead(card, ex, ctx);
     case 'calendar': return renderCalendar(card, ex, ctx);
+    case 'shop': return renderChoices(card, ex, ctx);
     case 'madness': return renderMadness(card, ex, ctx);
     default: return renderChoices(card, ex, ctx);
   }
@@ -966,6 +1057,11 @@ function renderClock(card, ex, ctx) {
   paint();
 }
 
+function renderClockRead(card, ex, ctx) {
+  card.appendChild(el('div', { class: 'lpf-clock' }, clockFace(ex.answerH, ex.answerM)));
+  renderChoices(card, ex, ctx);
+}
+
 function renderCalendar(card, ex, ctx) {
   let day = null;
   const grid = el('div', { class: 'lpf-cal-grid' });
@@ -1037,6 +1133,6 @@ function renderMadness(card, ex, ctx) {
 }
 
 /* test hook */
-if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, startChallenge, startMini, startDeck, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load() };
+if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, startChallenge, startMini, startDeck, startHub, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load() };
 
 

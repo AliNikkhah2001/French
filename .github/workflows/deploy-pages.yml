@@ -29,6 +29,9 @@ jobs:
       - name: Test the v4 course engine (numbers, verbs, SRS, generator)
         run: node --test scripts/test-course.mjs
 
+      - name: Test the fast-answer hub, exam difficulty, pacing and wrong-answer feedback
+        run: node --test scripts/test-practice-hub.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 

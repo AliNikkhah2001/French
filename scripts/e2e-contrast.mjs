@@ -61,7 +61,7 @@ try {
     const current = () => page.evaluate(() => window.__lpfCurrent ? JSON.parse(JSON.stringify(window.__lpfCurrent)) : null);
 
     async function answer(ex, wrong) {
-      const choiceTypes = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj'];
+      const choiceTypes = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj', 'shop', 'clock-read'];
       if (choiceTypes.includes(ex.type)) { const k = ex.options.findIndex(o => wrong ? !o.correct : o.correct); await page.click('.lpf-option[data-i="' + k + '"]'); await page.click('.lpf-check'); return 'graded'; }
       if (['build', 'listen-build', 'spell'].includes(ex.type)) {
         const want = wrong ? ex.answer.slice().reverse() : ex.answer;
@@ -150,6 +150,23 @@ try {
     // 1b. v6 tabs, dictionary entry, Réglages, Apprendre stepper
     const tabTo = async (t) => { await page.click('[data-tab="' + t + '"]'); await sleep(500); };
     for (const t of ['defis', 'apprendre', 'ecouter', 'lire', 'mots', 'progres']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
+    await tabTo('defis');
+    await page.click('#lpf-hub-open');
+    await page.waitForSelector('#lpf-hub-setup');
+    await scan('hub-setup', '#lpf-hub-setup');
+    await shot('hub-setup');
+    await page.click('[data-hub-cat="colors"]');
+    await page.click('[data-hub-timer="aggregate"][data-hub-secs="120"]');
+    await page.click('#lpf-hub-start');
+    await page.waitForSelector('#lpf-session[data-mode="hub"]');
+    await scan('hub-q', '#lpf-session');
+    const hubEx = await current();
+    await answer(hubEx, true);
+    await page.waitForSelector('#lpf-wrong-feedback', { timeout: 8000 });
+    await scan('hub-wrong', '#lpf-session');
+    await shot('hub-wrong');
+    await page.click('.lpf-close');
+    await page.waitForSelector('#lpf-hub-open');
     await tabTo('mots'); await page.fill('#mots-search', 'heure'); await sleep(300); await scan('mots-results');
     if (await page.locator('#mots-results [data-word="heure"]').count()) { await page.click('#mots-results [data-word="heure"]'); await sleep(300); await scan('mots-entry'); await shot('mots-entry'); }
     await page.click('#settings-button'); await sleep(250); await page.click('#settings-credits summary'); await scan('reglages', '#settings-sheet'); await shot('reglages'); await page.click('#settings-close');

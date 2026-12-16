@@ -303,7 +303,7 @@ unlocks.forEach(at => {
 const untagged = index.nodes.filter(n => n.kind === 'lesson').flatMap(n => buildLesson(index, n.id, 1)).filter(e => e.type !== 'speak' && e.type !== 'story-read' && !tagsOf(e, id => index.items.get(id)).length).length;
 
 // R3 static scan: no free-typing inputs in the course UI or the app's practice/exam UI
-const scanned = ['assets/course/engine.js', 'assets/app.js'];
+const scanned = ['assets/course/engine.js', 'assets/course/practice-hub.js', 'assets/app.js'];
 scanned.forEach(file => {
   const src = readFileSync(join(root, file), 'utf8');
   [/fill-input/, /write-input/, /typing-input/, /addTypingF/, /type="text"[^>]*answer/i, /mistake-input/].forEach(rx => { if (rx.test(src)) err(file, 'free-typing answer UI found: ' + rx); });

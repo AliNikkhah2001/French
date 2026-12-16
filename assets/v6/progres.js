@@ -2,7 +2,10 @@
 import { el, store, loadJson } from './util.js';
 import { COURSE } from '../course/content.js';
 import { CONCEPTS } from '../course/concepts.js';
-import { index, loadProgress, startMini } from '../course/engine.js';
+import { index, loadProgress, startMini, settings } from '../course/engine.js';
+import { examProfile } from '../course/difficulty.js';
+import { highScoreStreak, paceSummary } from '../course/pacing.js';
+import { SESSION_KEY } from '../course/errors.js';
 import { mastered } from '../course/srs.js';
 import { weakPoints } from '../course/errors.js';
 import { learnStats, learnData } from './learn.js';
@@ -44,6 +47,9 @@ export async function mountProgres(container, opts = {}) {
       el('div', null, el('b', null, String(days)), el('small', null, '🔥 jours de suite')),
       el('div', null, el('b', null, String(itemKeys.length)), el('small', null, 'expressions vues')),
       el('div', null, el('b', null, String(itemsDue)), el('small', null, 'à revoir'))),
+    el('section', { class: 'v6-card', id: 'progres-pace' }, el('span', { class: 'v6-kicker' }, 'Rythme et examens'),
+      el('p', { id: 'progres-pace-line' }, paceSummary(highScoreStreak(store.get(SESSION_KEY, []))).label),
+      el('p', { class: 'v6-sub', id: 'progres-exam' }, 'Examens : ' + examProfile(settings().exam).blurb + '.')),
     el('section', { class: 'v6-card', id: 'progres-path' }, el('span', { class: 'v6-kicker' }, 'Parcours'),
       bar(lessonsDone, lessons.length, 'Leçons terminées'),
       bar(cpDone, checkpoints.length, 'Checkpoints passés'),

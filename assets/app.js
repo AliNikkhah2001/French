@@ -1,5 +1,8 @@
 /** Le Petit Français v7 shell: seven tabs (Parcours, Apprendre, Écouter, Lire, Mots, Défis, Progrès) and the Réglages sheet. */
 import { mountCourseHome, mountChallenges, settings, saveSettings } from './course/engine.js';
+import { EXAM_IDS, examProfile } from './course/difficulty.js';
+import { highScoreStreak, paceSummary } from './course/pacing.js';
+import { SESSION_KEY } from './course/errors.js';
 import { frenchVoices, FRENCH_VOICE_HINT } from './speech.js';
 import { el, store, toast } from './v6/util.js';
 import { mountLearn, openChapter } from './v6/learn.js';
@@ -93,6 +96,15 @@ function openSettings() {
     el('section', { class: 'v6-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'settings-title' },
       el('header', { class: 'v6-sheet-head' }, el('h2', { id: 'settings-title' }, '⚙️ Réglages'), el('button', { type: 'button', class: 'v6-icon-btn', 'aria-label': 'Fermer', id: 'settings-close', onClick: closeSettings }, '✕')),
       el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, 'Thème'), el('div', { class: 'v6-segs' }, themeBtn('light', '☀️ Clair'), themeBtn('dark', '🌙 Sombre'), themeBtn('system', 'Système'))),
+      el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, 'Difficulté des examens'),
+        el('div', { class: 'v6-segs', id: 'settings-exam' }, EXAM_IDS.map(id => {
+          const level = examProfile(id);
+          const on = examProfile(s.exam).id === id;
+          return el('button', { type: 'button', class: 'v6-seg' + (on ? ' on' : ''), 'data-exam': id, 'aria-pressed': String(on), onClick: () => { const n = settings(); n.exam = id; saveSettings(n); openSettings(); } }, level.label);
+        })),
+        el('p', { class: 'v6-sub', id: 'settings-exam-note' }, examProfile(s.exam).blurb + '. Standard garde 80 % et 3 vies. Challenging monte le seuil et réduit les vies. Intensive ajoute un chrono par question.')),
+      el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, 'Rythme des leçons'),
+        el('p', { class: 'v6-sub', id: 'settings-pace' }, paceSummary(highScoreStreak(store.get(SESSION_KEY, []))).label)),
       el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, 'Voix'),
         toggle('set-slow', 'Voix lente', s.slow, (v) => { const n = settings(); n.slow = v; saveSettings(n); }),
         toggle('set-speaking', 'Exercices oraux (micro)', s.speaking, (v) => { const n = settings(); n.speaking = v; saveSettings(n); }),
