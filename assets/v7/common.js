@@ -182,13 +182,30 @@ export const QTYPES = {
   order: 'Remettre dans l’ordre (DELF)',
   gist: 'Idée générale (TOEFL)'
 };
+function correctLabel(q) {
+  if (q.answerFr) return q.answerFr;
+  if (['choose', 'heard', 'meaning', 'reply', 'gist'].includes(q.type)) return q.options?.[q.answer] || '';
+  if (q.type === 'tfng') return q.answer === 'V' ? 'Vrai' : q.answer === 'F' ? 'Faux' : 'On ne sait pas';
+  if (q.type === 'gap') return q.answer || '';
+  if (q.type === 'order') return (q.pieces || []).join(' · ');
+  if (q.type === 'match') return (q.pairs || []).map(p => p[0] + ' = ' + p[1]).join(' · ');
+  return q.answer || '';
+}
 /** Renders one question; calls done(correct) once. Options are buttons only, never typing. */
 export function renderQuestion(q, done, opts = {}) {
   let answered = false;
   const fb = el('div', { class: 'v7-fb', 'aria-live': 'polite' });
   const finish = (ok, extra) => {
     if (answered) return; answered = true;
-    fb.replaceChildren(el('div', { class: 'lv-feedback ' + (ok ? 'ok' : 'ko') }, el('p', null, el('b', null, ok ? '✓ Bien !' : '✗ Pas tout à fait.'), extra ? ' ' + extra : ''), q.why ? el('p', { lang: 'fr' }, q.why) : null));
+    const head = el('p', null, el('b', null, ok ? '✓ Bien !' : '✗ Pas tout à fait.'), extra ? ' ' + extra : '');
+    const body = ok
+      ? [head, q.why ? el('p', { lang: 'fr' }, q.why) : null]
+      : [head, el('div', { class: 'lpf-fb', id: 'lpf-wrong-feedback' },
+        el('div', { class: 'lpf-fb-row', id: 'lpf-fb-en' }, el('span', { class: 'lpf-fb-k' }, 'English'), el('p', { lang: 'en' }, q.en || q.hint || 'The English hint for this question.')),
+        el('div', { class: 'lpf-fb-row', id: 'lpf-fb-concept' }, el('span', { class: 'lpf-fb-k' }, 'Concept'), el('p', null, q.concept || 'The right tap is the line that matches the clip or the paragraph.')),
+        el('div', { class: 'lpf-fb-row', id: 'lpf-fb-answer' }, el('span', { class: 'lpf-fb-k' }, 'Correct answer'), el('p', { lang: 'fr' }, correctLabel(q))),
+        el('div', { class: 'lpf-fb-row', id: 'lpf-fb-why' }, el('span', { class: 'lpf-fb-k' }, 'Why'), el('p', null, q.why || 'That choice is the one supported by the text.')))];
+    fb.replaceChildren(el('div', { class: 'lv-feedback ' + (ok ? 'ok' : 'ko') }, body.filter(Boolean)));
     done(ok);
   };
   const wrap = el('section', { class: 'v7-q', 'data-qtype': q.type, 'data-qid': q.id || '' },

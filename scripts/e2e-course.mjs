@@ -52,7 +52,7 @@ try {
   const barWidth = () => page.evaluate(() => parseFloat(document.querySelector('.lpf-fill')?.style.width || '0'));
 
   async function answer(ex, wrong) {
-    const choiceTypes = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj'];
+    const choiceTypes = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj', 'shop', 'clock-read'];
     if (choiceTypes.includes(ex.type)) {
       const k = ex.options.findIndex(o => wrong ? !o.correct : o.correct);
       await page.click('.lpf-option[data-i="' + k + '"]');
@@ -245,6 +245,35 @@ try {
   check('§21.2 group-chat slips preloaded into the mistake queue', seeded >= 4, seeded + ' seeded records');
   await tab('defis');
   check('Défis tab has the challenge grid and the daily sprint', await page.locator('#lpf-daily').count() === 1 && await page.locator('#lpf-ch-madness').count() === 1 && await page.locator('#lpf-ch-blitz').count() === 1, '');
+  check('Fast-answer hub is on the Défis tab', await page.locator('#lpf-hub-open').count() === 1, '');
+  await page.click('#lpf-hub-open');
+  await page.waitForSelector('#lpf-hub-setup');
+  check('Hub setup offers mix-all, a 60 s blitz and a 10 s question timer', await page.locator('[data-hub-cat="all"]').count() === 1 && await page.locator('[data-hub-timer="aggregate"][data-hub-secs="60"]').count() === 1 && await page.locator('[data-hub-timer="per"][data-hub-secs="10"]').count() === 1, '');
+  await page.click('[data-hub-cat="clock"]');
+  await page.click('[data-hub-timer="per"][data-hub-secs="15"]');
+  await page.click('#lpf-hub-start');
+  await page.waitForSelector('#lpf-session[data-mode="hub"]');
+  const hubEx = await current();
+  check('Hub question is tap-only with an English gloss', hubEx && !hubEx.input && hubEx.en && /[A-Za-z]/.test(hubEx.en) && (hubEx.options || hubEx.pairs || hubEx.type === 'clock' || hubEx.type === 'calendar'), hubEx && hubEx.type);
+  await answer(hubEx, true);
+  await page.waitForSelector('#lpf-wrong-feedback');
+  const hubParts = await page.evaluate(() => ['lpf-fb-en', 'lpf-fb-concept', 'lpf-fb-answer', 'lpf-fb-why'].map(id => (document.getElementById(id)?.innerText || '').trim()));
+  check('Wrong hub answer shows English, concept, the right answer and why', hubParts.every(t => t.length > 8), hubParts.map(t => t.slice(0, 40)).join(' | '));
+  await shot('16-hub-wrong');
+  await page.click('.lpf-close');
+  await home();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await tab('defis');
+  await page.click('#lpf-hub-open');
+  await page.waitForSelector('#lpf-hub-setup');
+  const hubOverflow = await page.evaluate(() => {
+    const box = document.getElementById('lpf-hub-setup');
+    return box.scrollWidth <= document.documentElement.clientWidth + 1 && box.getBoundingClientRect().left >= 0;
+  });
+  check('Hub setup fits a desktop width without sideways overflow', hubOverflow, '');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.click('#lpf-hub-back');
+  await page.waitForSelector('#lpf-hub-open');
   await page.locator('#lpf-ch-madness').scrollIntoViewIfNeeded();
   await shot('15-defis-grid');
 

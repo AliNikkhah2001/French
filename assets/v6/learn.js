@@ -238,13 +238,19 @@ function renderStep(ch, step, answered, nav) {
 }
 
 function feedback(ok, step, extra) {
-  const q = step.q;
-  return el('div', { class: 'lv-feedback ' + (ok ? 'ok' : 'ko'), role: 'status', 'aria-live': 'polite' },
-    el('b', null, ok ? '✓ Exact !' : '✗ Pas tout à fait.'),
-    !ok && q.a ? el('p', null, 'Réponse : ', el('b', { lang: 'fr' }, q.a), hasLetters(q.a) ? speakBtn(/___/.test(q.q || '') ? plain(q.q).replace('…', q.a) : q.a, { small: true }) : null) : null,
-    ok && q.a && hasLetters(q.a) ? el('p', null, el('span', { lang: 'fr' }, plain(/___/.test(q.q || '') ? plain(q.q).replace('…', q.a) : q.a)), speakBtn(/___/.test(q.q || '') ? plain(q.q).replace('…', q.a) : q.a, { small: true })) : null,
-    q.why ? el('p', { class: 'lv-why' }, el('span', { 'aria-hidden': 'true' }, '💡 '), md(q.why)) : null,
-    extra || null);
+  const q = step.q || {};
+  const spoken = /___/.test(q.q || '') ? plain(q.q).replace('…', q.a || '') : (q.a || '');
+  const nodes = [el('b', null, ok ? '✓ Exact !' : '✗ Pas tout à fait.')];
+  if (!ok) {
+    nodes.push(el('div', { class: 'lpf-fb', id: 'lpf-wrong-feedback' },
+      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-en' }, el('span', { class: 'lpf-fb-k' }, 'English'), el('p', { lang: 'en' }, q.en || 'Meaning of the French in this question.')),
+      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-concept' }, el('span', { class: 'lpf-fb-k' }, 'Concept'), el('p', null, q.instr || 'The rule for this step.')),
+      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-answer' }, el('span', { class: 'lpf-fb-k' }, 'Correct answer'), el('p', null, el('b', { lang: 'fr' }, q.a || ''), hasLetters(q.a) ? speakBtn(spoken, { small: true }) : null)),
+      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-why' }, el('span', { class: 'lpf-fb-k' }, 'Why'), el('p', { class: 'lv-why' }, q.why ? md(q.why) : 'Use the form that matches the English.'))));
+  } else if (q.a && hasLetters(q.a)) nodes.push(el('p', null, el('span', { lang: 'fr' }, plain(spoken)), speakBtn(spoken, { small: true })));
+  if (ok && q.why) nodes.push(el('p', { class: 'lv-why' }, el('span', { 'aria-hidden': 'true' }, '💡 '), md(q.why)));
+  if (extra) nodes.push(extra);
+  return el('div', { class: 'lv-feedback ' + (ok ? 'ok' : 'ko'), role: 'status', 'aria-live': 'polite' }, nodes);
 }
 
 function questionCard(ch, step, answered) {
