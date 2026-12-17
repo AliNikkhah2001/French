@@ -30,6 +30,12 @@ test('conjugation', () => {
   assert.equal(forms('commencer')[3], 'commençons');
   assert.equal(forms('appeler')[0], 'appelle');
   assert.equal(forms('acheter')[0], 'achète');
+  assert.equal(forms('lever')[0], 'lève');
+  assert.equal(forms('lever')[3], 'levons');
+  assert.deepEqual(forms('se lever'), ['me lève', 'te lèves', 'se lève', 'nous levons', 'vous levez', 'se lèvent']);
+  assert.equal(forms("s'habiller")[0], "m'habille");
+  assert.equal(forms("s'habiller")[3], 'nous habillons');
+  assert.equal(negative('je', forms('se lever')[0]), 'je ne me lève pas');
   assert.equal(forms('parler')[5], 'parlent');
   assert.equal(subjectFor('je', 'aime'), "j'");
   assert.equal(negative('je', 'aime').replace(/^je /, ''), "n'aime pas");
@@ -208,5 +214,6 @@ test('challenges: Boss length and hearts, Match Madness pairs', () => {
   });
   assert.equal(MODES.boss.hearts, 3); assert.equal(MODES.combo.hearts, 3);
   assert.ok(madnessPairs(index, 'u1.l3', 1).length >= 10);
-  assert.equal(COURSE.units.length, 8);
+  assert.equal(COURSE.units.length, 9);
+  assert.ok(COURSE.units.some(u => u.id === 'u9'));
 });

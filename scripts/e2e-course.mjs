@@ -95,7 +95,8 @@ try {
       return 'neutral';
     }
     if (ex.type === 'fix') {
-      const tok = wrong ? (ex.bad === 0 ? 1 : 0) : ex.bad;
+      const n = (ex.tokens || []).length;
+      const tok = wrong && n > 1 ? (ex.bad === 0 ? 1 : 0) : ex.bad;
       await page.click('.lpf-fix-tok[data-tok="' + tok + '"]');
       const k = ex.choices.indexOf(ex.fix);
       await page.locator('.lpf-fix-chips .lpf-chip').nth(k).click();
@@ -130,7 +131,8 @@ try {
       if (!ex) break;
       stats.types.add(ex.type);
       if (ex.requeued) stats.requeued = true;
-      const wrong = Boolean((opts.alwaysWrong || (opts.wrongOnce && !stats.wrongDone)) && ['pick-meaning', 'pick-french', 'listen-pick', 'gap', 'reply', 'choose', 'conj', 'fix', 'clock', 'calendar'].includes(ex.type));
+      const wrongWanted = Boolean((opts.alwaysWrong || (opts.wrongOnce && !stats.wrongDone)) && ['pick-meaning', 'pick-french', 'listen-pick', 'gap', 'reply', 'choose', 'conj', 'fix', 'clock', 'calendar'].includes(ex.type));
+      const wrong = wrongWanted && !(ex.type === 'fix' && (ex.tokens || []).length < 2);
       if (opts.shotTypes && opts.shotTypes[ex.type] && !shotDone.has(ex.type)) { shotDone.add(ex.type); await shot(opts.shotTypes[ex.type]); }
       if (ex.type === 'speak') { stats.sawSpeak = true; if (opts.shotSpeak) await shot(opts.shotSpeak); }
       if (opts.shotFirst && guard === 0) await shot(opts.shotFirst);
@@ -155,7 +157,7 @@ try {
   // 1. Path home
   await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
   await home();
-  check('path home renders with units', await page.locator('.lpf-unit').count() === 8, (await page.locator('.lpf-unit').count()) + ' units');
+  check('path home renders with units', await page.locator('.lpf-unit').count() === 9, (await page.locator('.lpf-unit').count()) + ' units');
   check('one-time rebuilt note shown', await page.locator('.lpf-note').isVisible());
   await shot('01-path-home');
   await page.click('.lpf-note button');

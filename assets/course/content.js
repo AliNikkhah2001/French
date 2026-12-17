@@ -6,6 +6,7 @@
  */
 
 import { items58, units58, drills58 } from './content-5-8.js';
+import { items9, units9, drills9 } from './content-9-plus.js';
 
 const items = [];
 function I(unit, id, fr, en, extra = {}) {
@@ -18,10 +19,10 @@ const U1 = 'u1';
 I(U1, 'u1.bonjour', 'Bonjour !', 'Hello! (daytime)', { pic: '👋', grp: 'hello' });
 I(U1, 'u1.bonsoir', 'Bonsoir !', 'Good evening!', { pic: '🌙' });
 I(U1, 'u1.salut', 'Salut !', 'Hi! / Bye! (with friends)', { pic: '🙌', grp: 'hello' });
-I(U1, 'u1.coucou', 'Coucou !', 'Hey there! (very informal)', { grp: 'hello' });
+I(U1, 'u1.coucou', 'Coucou !', 'Hey there! (very informal)', { pic: '🤗', grp: 'hello' });
 I(U1, 'u1.aurevoir', 'Au revoir !', 'Goodbye!', { pic: '🚪', grp: 'bye' });
-I(U1, 'u1.abientot', 'À bientôt !', 'See you soon!', { grp: 'bye' });
-I(U1, 'u1.aplus', 'À plus !', 'See you! (casual)', { grp: 'bye' });
+I(U1, 'u1.abientot', 'À bientôt !', 'See you soon!', { pic: '👋', grp: 'bye' });
+I(U1, 'u1.aplus', 'À plus !', 'See you! (casual)', { pic: '✌️', grp: 'bye' });
 I(U1, 'u1.ademain', 'À demain !', 'See you tomorrow!', { pic: '📅' });
 I(U1, 'u1.bonnejournee', 'Bonne journée !', 'Have a nice day!', { pic: '☀️' });
 I(U1, 'u1.bonnesoiree', 'Bonne soirée !', 'Have a nice evening!', { pic: '🌆' });
@@ -49,27 +50,27 @@ I(U1, 'u1.enchantee', 'Enchantée !', 'Nice to meet you! (said by a woman)', { g
 I(U1, 'u1.madame', 'madame', "madam / Mrs", { kind: 'word', pic: '👩' });
 I(U1, 'u1.monsieur', 'monsieur', 'sir / Mr', { kind: 'word', pic: '👨' });
 
-I(U1, 'u1.epeler', "Vous pouvez épeler, s'il vous plaît ?", 'Can you spell it, please?');
-I(U1, 'u1.pardon', 'Pardon ?', "Sorry? (I didn't hear)");
-I(U1, 'u1.prenom', 'le prénom', 'first name', { kind: 'noun', g: 'm' });
-I(U1, 'u1.nom', 'le nom de famille', 'last name', { kind: 'noun', g: 'm' });
+I(U1, 'u1.epeler', "Vous pouvez épeler, s'il vous plaît ?", 'Can you spell it, please?', { pic: '🔤' });
+I(U1, 'u1.pardon', 'Pardon ?', "Sorry? (I didn't hear)", { pic: '👂' });
+I(U1, 'u1.prenom', 'le prénom', 'first name', { kind: 'noun', g: 'm', pic: '🪪' });
+I(U1, 'u1.nom', 'le nom de famille', 'last name', { kind: 'noun', g: 'm', pic: '📛' });
 I(U1, 'u1.ville', 'la ville', 'city', { kind: 'noun', g: 'f', pic: '🏙️' });
-I(U1, 'u1.aigu', "l'accent aigu", 'acute accent (é)', { kind: 'noun', g: 'm' });
-I(U1, 'u1.grave', "l'accent grave", 'grave accent (è, à, ù)', { kind: 'noun', g: 'm' });
-I(U1, 'u1.cedille', 'la cédille', 'cedilla (ç)', { kind: 'noun', g: 'f' });
-I(U1, 'u1.votrenom', "Votre nom, s'il vous plaît ?", 'Your name, please?');
+I(U1, 'u1.aigu', "l'accent aigu", 'acute accent (é)', { kind: 'noun', g: 'm', pic: '↗️' });
+I(U1, 'u1.grave', "l'accent grave", 'grave accent (è, à, ù)', { kind: 'noun', g: 'm', pic: '↘️' });
+I(U1, 'u1.cedille', 'la cédille', 'cedilla (ç)', { kind: 'noun', g: 'f', pic: 'Ç' });
+I(U1, 'u1.votrenom', "Votre nom, s'il vous plaît ?", 'Your name, please?', { pic: '📝' });
 I(U1, 'u1.parfait', 'Parfait.', 'Perfect.', { pic: '✅' });
 
-I(U1, 'u1.svp', "s'il vous plaît", 'please (polite)', { grp: 'please' });
-I(U1, 'u1.stp', "s'il te plaît", 'please (to a friend)', { grp: 'please' });
+I(U1, 'u1.svp', "s'il vous plaît", 'please (polite)', { pic: '🙏', grp: 'please' });
+I(U1, 'u1.stp', "s'il te plaît", 'please (to a friend)', { pic: '🤝', grp: 'please' });
 I(U1, 'u1.comprendspas', 'Je ne comprends pas.', "I don't understand.", { pic: '🤔' });
-I(U1, 'u1.repeter', 'Vous pouvez répéter ?', 'Can you repeat that?');
-I(U1, 'u1.commentdit', 'Comment dit-on « book » en français ?', 'How do you say "book" in French?');
+I(U1, 'u1.repeter', 'Vous pouvez répéter ?', 'Can you repeat that?', { pic: '🔁' });
+I(U1, 'u1.commentdit', 'Comment dit-on « book » en français ?', 'How do you say "book" in French?', { pic: '💬' });
 I(U1, 'u1.camera', 'Allumez la caméra !', 'Turn on the camera!', { pic: '📷' });
 I(U1, 'u1.retard', 'Je serai en retard.', 'I will be late.', { pic: '⏰' });
-I(U1, 'u1.cours', 'Nous avons cours maintenant.', 'We have class now.');
-I(U1, 'u1.ouetesvous', 'Où êtes-vous ?', 'Where are you? (polite)');
-I(U1, 'u1.mercibeaucoup', 'Merci beaucoup !', 'Thank you very much!', { grp: 'thanks' });
+I(U1, 'u1.cours', 'Nous avons cours maintenant.', 'We have class now.', { pic: '🏫' });
+I(U1, 'u1.ouetesvous', 'Où êtes-vous ?', 'Where are you? (polite)', { pic: '📍' });
+I(U1, 'u1.mercibeaucoup', 'Merci beaucoup !', 'Thank you very much!', { pic: '💐', grp: 'thanks' });
 
 I(U1, 'u1.atous', 'Bonjour à tous !', 'Hello, everyone!');
 I(U1, 'u1.oncommence', 'On commence !', "Let's start!");
@@ -234,6 +235,17 @@ I(U4, 'u4.danser', 'danser', 'to dance', { kind: 'verb', pic: '💃' });
 I(U4, 'u4.ecouter', 'écouter', 'to listen', { kind: 'verb', pic: '🎧' });
 I(U4, 'u4.habiter', 'habiter', 'to live (somewhere)', { kind: 'verb', pic: '🏠' });
 
+I(U4, 'u4.jeveux', 'Je veux un café.', 'I want a coffee.', { pic: '☕', tags: ['verb-forms'], source: 'guide-v3 §5.7', say: 'Je veux un café' });
+I(U4, 'u4.tuveux', 'Tu veux venir ?', 'Do you want to come?', { tags: ['verb-forms'], source: 'guide-v3 §5.7', say: 'Tu veux venir' });
+I(U4, 'u4.nousvoulons', 'Nous voulons étudier.', 'We want to study.', { tags: ['verb-forms'], source: 'guide-v3 §5.7', say: 'Nous voulons étudier' });
+I(U4, 'u4.jevien', 'Je viens demain.', "I'm coming tomorrow.", { tags: ['verb-forms'], source: 'guide-v3 §5.7', say: 'Je viens demain' });
+I(U4, 'u4.ilsviennent', 'Ils viennent à dix heures.', 'They come at ten.', { tags: ['verb-forms'], source: 'guide-v3 §5.7', say: 'Ils viennent à dix heures' });
+I(U4, 'u4.mangeons', 'Nous mangeons à midi.', 'We eat at noon.', { tags: ['er-spelling'], source: 'guide-v3 §6.5', say: 'Nous mangeons à midi' });
+I(U4, 'u4.appelle', "J'appelle Léa.", 'I call Léa.', { tags: ['er-spelling'], source: 'guide-v3 §6.5', say: "J'appelle Léa" });
+I(U4, 'u4.achete', "J'achète un café.", 'I buy a coffee.', { pic: '🥐', tags: ['er-spelling'], source: 'guide-v3 §6.5', say: "J'achète un café" });
+I(U4, 'u4.appellons', 'Nous appelons Marc.', 'We call Marc.', { tags: ['er-spelling'], source: 'guide-v3 §6.5', say: 'Nous appelons Marc' });
+I(U4, 'u4.nageons', 'Nous nageons.', 'We swim.', { pic: '🏊', tags: ['er-spelling'], source: 'guide-v3 §6.5', say: 'Nous nageons' });
+
 I(U4, 'u4.pasfatigue', 'Je ne suis pas fatigué.', "I'm not tired.");
 I(U4, 'u4.pasparis', "Je n'habite pas à Paris.", "I don't live in Paris.", { why: "ne → n' before a vowel or h." });
 I(U4, 'u4.pasallemand', 'Il ne parle pas allemand.', "He doesn't speak German.");
@@ -363,6 +375,11 @@ const unit1 = {
         { word: 'FRANÇAIS', en: 'French', uses: ['u1.cedille'] }
       ],
       letters: ['E', 'I', 'G', 'J', 'U', 'R'],
+      minimal: [
+        { a: 'tu', b: 'tout', enA: 'you', enB: 'all', uses: ['u1.prenom'] },
+        { a: 'le', b: 'les', enA: 'the (one)', enB: 'the (several)', uses: ['u1.ville'] },
+        { a: 'ou', b: 'où', enA: 'or', enB: 'where', uses: ['u1.grave'] }
+      ],
       speak: ["Vous pouvez épeler, s'il vous plaît ?", 'Parfait.']
     },
     {
@@ -493,6 +510,8 @@ const unit2 = {
         cards: [{ t: 'France', b: 0 }, { t: 'Iran', b: 0 }, { t: 'Canada', b: 1 }, { t: 'Japon', b: 1 }, { t: 'États-Unis', b: 2 }, { t: 'Paris', b: 3 }, { t: 'Téhéran', b: 3 }, { t: 'Allemagne', b: 0 }, { t: 'Brésil', b: 1 }],
         uses: ['u2.enfrance', 'u2.aucanada', 'u2.auxeu', 'u2.aparis']
       }],
+      conj: ['habiter'],
+      conjItems: { habiter: { je: 'u2.jhabite', tu: 'u2.tuhabites', il: 'u2.ilhabite', elle: 'u2.ilhabite', nous: 'u2.noushabitons', vous: 'u2.voushabitez', ils: 'u2.ilshabitent', elles: 'u2.ilshabitent' } },
       speak: ["J'habite à Téhéran, en Iran.", 'Tu habites où ?']
     },
     {
@@ -612,7 +631,8 @@ const unit3 = {
       '70 = soixante-dix (60 + 10), 71 = soixante et onze, 80 = quatre-vingts (4 × 20), 81 = quatre-vingt-un, 90 = quatre-vingt-dix, 91 = quatre-vingt-onze.',
       'cent, deux cents (s), but deux cent un (no s). mille never takes an s: deux mille vingt-six.',
       'Phone numbers are read in pairs: 06 20 15 40 11 → zéro six, vingt, quinze, quarante, onze.',
-      'Prices: 3,50 € → trois euros cinquante.'
+      'Prices: 3,50 € → trois euros cinquante.',
+      '70–99 stay in the review pool: the 21–99 sprint and the nombres 70–99 card keep them in play.'
     ],
     edito: 'Édito A1 — unités 0, 1 et 4 (number sections; chapter references only).'
   },
@@ -741,6 +761,8 @@ const unit4 = {
       'faire: je fais, tu fais, il fait, nous faisons, vous faites, ils font.',
       'prendre: prends, prends, prend, prenons, prenez, prennent · mettre: mets, mets, met, mettons, mettez, mettent.',
       '-ER: remove -er, add -e, -es, -e, -ons, -ez, -ent. je parle, tu parles, il parle, ils parlent all sound the same.',
+      'Spelling changes (§6.5–§6.6): nous mangeons (keep the e), j’appelle but nous appelons, j’achète but nous achetons.',
+      'vouloir: je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent. venir: je viens, tu viens, il vient, nous venons, vous venez, ils viennent (§5.7).',
       'ne + verb + pas: je ne parle pas. Before a vowel: je n’habite pas.'
     ],
     edito: 'Édito A1 — unités 1 à 5 (verb sections; chapter references only).'
@@ -911,6 +933,39 @@ const unit4 = {
     },
     { id: 'u4.d2', kind: 'drill', title: 'Sprint : verbes en -ER', domain: 'er' },
     {
+      id: 'u4.l8', kind: 'lesson', title: 'Vouloir, venir et les verbes qui changent', topic: 'vouloir, venir, and -ER spelling changes',
+      items: ['u4.jeveux', 'u4.tuveux', 'u4.nousvoulons', 'u4.jevien', 'u4.ilsviennent', 'u4.mangeons', 'u4.appelle', 'u4.achete', 'u4.appellons', 'u4.nageons'],
+      conj: ['vouloir', 'venir', 'manger', 'appeler', 'acheter', 'nager'],
+      sentences: [
+        { fr: 'Je veux un café.', en: 'I want a coffee.', uses: ['u4.jeveux'], distract: ['veut', 'voudrais'] },
+        { fr: 'Tu veux venir ?', en: 'Do you want to come?', uses: ['u4.tuveux'], distract: ['viens', 'vient'] },
+        { fr: 'Je viens demain.', en: "I'm coming tomorrow.", uses: ['u4.jevien'], distract: ['vais', 'vient'] },
+        { fr: 'Nous mangeons à midi.', en: 'We eat at noon.', uses: ['u4.mangeons'], distract: ['mangons', 'mangez'] },
+        { fr: "J'appelle Léa.", en: 'I call Léa.', uses: ['u4.appelle'], distract: ['apelle', 'appelons'] },
+        { fr: "J'achète un café.", en: 'I buy a coffee.', uses: ['u4.achete'], distract: ['achete', 'achetons'] }
+      ],
+      gaps: [
+        { fr: 'Je ___ un café.', ans: 'veux', opts: ['veut', 'voulons'], en: 'I want a coffee.', uses: ['u4.jeveux'], tags: ['verb-forms'] },
+        { fr: 'Ils ___ à dix heures.', ans: 'viennent', opts: ['vient', 'venez'], en: 'They come at ten.', uses: ['u4.ilsviennent'], tags: ['verb-forms'] },
+        { fr: 'Nous ___ étudier.', ans: 'voulons', opts: ['voulez', 'veulent'], en: 'We want to study.', uses: ['u4.nousvoulons'], tags: ['verb-forms'] },
+        { fr: 'Nous ___ à midi.', ans: 'mangeons', opts: ['mangons', 'mangez'], en: 'We eat at noon.', uses: ['u4.mangeons'], tags: ['er-spelling'] },
+        { fr: "J'___ Léa.", ans: 'appelle', opts: ['apelle', 'appelons'], en: 'I call Léa.', uses: ['u4.appelle'], tags: ['er-spelling'] },
+        { fr: 'Nous ___ Marc.', ans: 'appelons', opts: ['appellent', 'appellez'], en: 'We call Marc.', uses: ['u4.appellons'], tags: ['er-spelling'], why: 'One l before -ons: nous appelons.' },
+        { fr: "J'___ un café.", ans: 'achète', opts: ['achetez', 'achetons'], en: 'I buy a coffee.', uses: ['u4.achete'], tags: ['er-spelling'] },
+        { fr: 'Nous ___.', ans: 'nageons', opts: ['nagons', 'nagez'], en: 'We swim.', uses: ['u4.nageons'], tags: ['er-spelling'] }
+      ],
+      chooses: [
+        { en: 'We eat at eight. (spelling)', ans: 'Nous mangeons à huit heures.', opts: ['Nous mangons à huit heures.', 'Nous mangez à huit heures.'], uses: ['u4.mangeons'], tags: ['er-spelling'] },
+        { en: 'My name is Ali. (two p, one l)', ans: "Je m'appelle Ali.", opts: ["Je m'apelle Ali.", "Je m'appellé Ali."], uses: ['u4.appelle'], tags: ['er-spelling'] },
+        { en: 'I speed up.', ans: "J'accélère.", opts: ["J'accelère.", "J'accèlere."], tags: ['er-spelling'] }
+      ],
+      replies: [
+        { ctx: [{ s: 'Léa', fr: 'Tu veux un café ?' }], ans: 'Oui, je veux un café.', opts: ['Oui, je viens un café.', 'Non, je veux pas de venir.'], uses: ['u4.jeveux', 'u4.tuveux'] },
+        { ctx: [{ s: 'Marc', fr: 'Tu viens demain ?' }], ans: 'Oui, je viens demain.', opts: ['Oui, je veux demain.', 'Non, ils viennent à dix heures, moi oui.'], uses: ['u4.jevien'] }
+      ],
+      speak: ['Je veux un café.', "J'appelle Léa.", 'Nous mangeons à midi.']
+    },
+    {
       id: 'u4.l7', kind: 'lesson', title: 'Dire non : ne… pas', topic: 'Negation',
       items: ['u4.pasfatigue', 'u4.pasparis', 'u4.pasallemand', 'u4.pasfaim', 'u4.pascinema', 'u4.pasthe', 'u4.nonmerci', 'u4.pasdutout'],
       sentences: [
@@ -963,8 +1018,8 @@ const drills = [
   { id: 'num1000', title: 'Grands nombres et années', kind: 'numbers', from: 100, to: 2100, unlockAt: 'u3.l5' },
   { id: 'phone', title: 'Téléphone et prix', kind: 'phone', unlockAt: 'u3.l7' },
   { id: 'etreavoir', title: 'être et avoir', kind: 'conj', verbs: ['être', 'avoir'], unlockAt: 'u4.l2' },
-  { id: 'verbs', title: 'aller, faire, prendre, mettre', kind: 'conj', verbs: ['aller', 'faire', 'prendre', 'mettre'], unlockAt: 'u4.l5' },
-  { id: 'er', title: 'Verbes en -ER', kind: 'conj', verbs: ['parler', 'aimer', 'manger', 'étudier', 'regarder', 'habiter', 'travailler', 'chanter', 'danser', 'écouter'], unlockAt: 'u4.l6' },
+  { id: 'verbs', title: 'aller, faire, prendre, mettre', kind: 'conj', verbs: ['aller', 'faire', 'prendre', 'mettre', 'vouloir', 'venir'], unlockAt: 'u4.l5' },
+  { id: 'er', title: 'Verbes en -ER', kind: 'conj', verbs: ['parler', 'aimer', 'manger', 'étudier', 'regarder', 'habiter', 'travailler', 'chanter', 'danser', 'écouter', 'appeler', 'acheter', 'nager'], unlockAt: 'u4.l6' },
   { id: 'neg', title: 'ne… pas', kind: 'choose', unlockAt: 'u4.l7', chooses: [
     { en: "I'm not tired.", ans: 'Je ne suis pas fatigué.', opts: ['Je suis ne pas fatigué.', 'Je ne pas suis fatigué.'] },
     { en: "I don't live in Paris.", ans: "Je n'habite pas à Paris.", opts: ['Je ne habite pas à Paris.', "Je n'habite à Paris pas."] },
@@ -977,5 +1032,5 @@ const drills = [
   ] }
 ];
 
-export const COURSE = { version: 5, items: [...items, ...items58], units: [unit1, unit2, unit3, unit4, ...units58], drills: [...drills, ...drills58], speakers: SPEAKERS };
+export const COURSE = { version: 6, items: [...items, ...items58, ...items9], units: [unit1, unit2, unit3, unit4, ...units58, ...units9], drills: [...drills, ...drills58, ...drills9], speakers: SPEAKERS };
 

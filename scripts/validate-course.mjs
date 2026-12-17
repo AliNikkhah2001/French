@@ -322,7 +322,7 @@ const counts = {
   composedSessions: p2.composed, bossSessions: p2.bosses, miniLessons: p2.minis, concepts: p2.concepts, fixSentences: p2.fixes, madnessMinPairs: p2.madnessMin, untaggedLessonExercises: untagged
 };
 console.log('Spacing notes (soft rule, braid fallback): ' + p2.spacingNotes + ' over ' + p2.composed + ' composed sessions');
-console.log('Course v5 counts: ' + JSON.stringify(counts));
+console.log('Course v' + COURSE.version + ' counts: ' + JSON.stringify(counts));
 console.log('Exercise types: ' + JSON.stringify(stats.typesSeen));
 const uniqWarn = Array.from(new Set(warnings));
 if (uniqWarn.length) console.log('Warnings (' + uniqWarn.length + '):\n  ' + uniqWarn.slice(0, 30).join('\n  '));

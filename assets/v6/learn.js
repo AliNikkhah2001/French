@@ -33,7 +33,7 @@ export async function mountLearn(container, opts = {}) {
       el('div', { class: 'v6-chapter-top' },
         el('span', { class: 'v6-emoji', 'aria-hidden': 'true' }, ch.emoji),
         el('div', null,
-          el('span', { class: 'v6-kicker' }, 'Chapitre ' + ch.n + (ch.n <= 8 ? ' · Unité ' + ch.n + ' du parcours' : '')),
+          el('span', { class: 'v6-kicker' }, 'Chapitre ' + ch.n + (ch.n <= 9 ? ' · Unité ' + ch.n + ' du parcours' : '')),
           el('h3', null, ch.title),
           el('p', { class: 'v6-sub' }, ch.guide.map(g => g.replace(/^Unité (\d+) — /, '§$1 ')).join(' · ')))),
       el('div', { class: 'v6-chapter-foot' },
@@ -231,7 +231,7 @@ function renderStep(ch, step, answered, nav) {
     const st = state();
     return el('article', { class: 'lv-card center', 'data-step': 'end' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '🎉'), el('h2', null, 'Chapitre ' + ch.n + ' terminé'), el('p', { class: 'v6-sub' }, ch.title + ' — bravo. Le parcours vous fait maintenant pratiquer ces notions.'),
       el('div', { class: 'v6-row' },
-        ch.n <= 8 && hooks.openPath ? el('button', { type: 'button', class: 'v6-btn primary', onClick: () => { closeStepper(); hooks.openPath(ch.n); } }, 'Aller au parcours') : null,
+        ch.n <= 9 && hooks.openPath ? el('button', { type: 'button', class: 'v6-btn primary', onClick: () => { closeStepper(); hooks.openPath(ch.n); } }, 'Aller au parcours') : null,
         el('button', { type: 'button', class: 'v6-btn', onClick: () => { closeStepper(); openChapter(ch.n + 1); } }, 'Chapitre suivant ▸')), st ? null : null);
   }
   return questionCard(ch, step, answered);

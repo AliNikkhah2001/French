@@ -78,6 +78,7 @@ const unit5 = {
       'No article after être + job (§7.4): Il est enseignant. With c’est: C’est un enseignant.',
       'Where you work (§7.3): travailler à + place (à l’hôpital), dans + un/une (dans une usine), chez + company (chez Picret).',
       'Questions (§7.3): Tu travailles où ? · Est-ce que tu travailles ? · Où travaillez-vous ? (inversion, with a hyphen).',
+      'Picture vocabulary (§7.5): each job and workplace has an icon, so the lesson can ask picture → word.',
       'ne … pas goes around the verb (§7.3): je ne travaille pas. After a negative, un/une → de: il n’y a pas de travail.'
     ],
     edito: 'Édito A1 — unités 1, 2 et 10 (chapter references only).'
@@ -378,9 +379,9 @@ const unit6 = {
       items: ['u6.vingtheures', 'u6.douzequarantecinq', 'u6.seizevingt', 'u6.train', 'u6.film', 'u6.arrive', 'u6.part', 'u6.horaire'],
       times24: [{ h: 20, m: 45 }, { h: 16, m: 20 }, { h: 21, m: 50 }, { h: 12, m: 45 }, { h: 14, m: 15 }, { h: 9, m: 30 }, { h: 18, m: 30 }],
       sentences: [
+        { fr: "L'horaire dit que le train arrive à quatorze heures quinze.", en: 'The timetable says the train arrives at 2:15 pm.', uses: ['u6.arrive', 'u6.horaire'], distract: ['part', 'quatre'] },
         { fr: 'Le film commence à vingt heures trente.', en: 'The film starts at 8:30 pm.', uses: ['u6.film', 'u6.vingtheures'], distract: ['quinze', 'au'] },
-        { fr: 'Le train part à neuf heures.', en: 'The train leaves at nine.', uses: ['u6.part', 'u6.train'], distract: ['arrive', 'au'] },
-        { fr: 'Le train arrive à quatorze heures quinze.', en: 'The train arrives at 2:15 pm.', uses: ['u6.arrive'], distract: ['part', 'quatre'] }
+        { fr: 'Le train part à neuf heures.', en: 'The train leaves at nine.', uses: ['u6.part', 'u6.train'], distract: ['arrive', 'au'] }
       ],
       gaps: [
         { fr: '20:45, c’est vingt heures ___.', ans: 'quarante-cinq', opts: ['moins le quart', 'et quart'], en: '20:45 in official time.', uses: ['u6.vingtheures'], tags: ['time-telling'] },
@@ -411,6 +412,11 @@ const unit6 = {
         { fr: 'Le café ouvre à 7 h. C’est le ___.', ans: 'matin', opts: ['soir', 'nuit'], en: 'The café opens at 7. It’s the morning.', uses: ['u6.matin'] },
         { fr: 'À quelle heure ___ le film ?', ans: 'commence', opts: ['commences', 'commencez'], en: 'What time does the film start?', uses: ['u6.aquelleheure'], tags: ['question-forms'] },
         { fr: 'À trois heures de l’___, je travaille.', ans: 'après-midi', opts: ['matin', 'nuit'], en: 'At three in the afternoon, I work.', uses: ['u6.apresmidi'] }
+      ],
+      chooses: [
+        { en: 'Ask what time the train arrives.', ans: 'À quelle heure arrive le train ?', opts: ['Le train arrive à quelle arrive ?', 'Est-ce que heure le train ?'], uses: ['u6.aquelleheure'], tags: ['question-forms'] },
+        { en: 'Ask what time dinner is.', ans: 'À quelle heure est le dîner ?', opts: ['À quelle heure dîne le film ?', 'Quelle est-il le dîner ?'], uses: ['u6.aquelleheure', 'u6.jedine'], tags: ['question-forms'] },
+        { en: 'Ask what time the class starts.', ans: 'À quelle heure commence le cours ?', opts: ['Le cours commence à quelle commence ?', 'Quelle heure est le cours commence ?'], uses: ['u6.commence', 'u6.aquelleheure'], tags: ['question-forms'] }
       ],
       replies: [
         { ctx: [{ s: 'Léa', fr: 'À quelle heure commence le film ?' }], ans: 'À vingt heures trente.', opts: ['Au cinéma.', 'Le soir, merci.'], uses: ['u6.aquelleheure'] },
@@ -505,7 +511,9 @@ const unit7 = {
       'Days and months take no capital letter in French: lundi, mars. hier, aujourd’hui, demain.',
       'Seasons (§9.1): au printemps, but en été, en automne, en hiver.',
       'Dates (§9.3): le premier janvier, then the normal number: le quatorze février, le vingt-cinq décembre. (The class slide also shows ordinals — guide marks this « à vérifier »; the app uses the workbook form.)',
-      'Questions (§9.4): Quelle est la date aujourd’hui ? · Quel jour sommes-nous ? — Nous sommes lundi. · Quand est ton anniversaire ?'
+      'July to December are in Les saisons, with the four seasons. This lesson stops at June on purpose.',
+      'Questions (§9.4): Quelle est la date aujourd’hui ? · Quel jour sommes-nous ? — Nous sommes lundi. · Quand est ton anniversaire ?',
+      'Oral prompts (§9.5) are speak-it lines. Date ordinals (le deuxième…) stay out of the questions: guide §23.2 marks them « à vérifier ».'
     ],
     edito: 'Édito A1 — unité 5 (chapter reference only).'
   },
@@ -605,7 +613,7 @@ const unit7 = {
         { ctx: [{ s: 'Léa', fr: 'Quand est ton anniversaire ?' }], ans: 'Le vingt et un mars.', opts: ['À huit heures.', 'Au printemps, merci.'], uses: ['u7.quand'] },
         { ctx: [{ s: 'Marc', fr: 'Quelle est ta saison préférée ?' }], ans: "Le printemps, parce que c'est Norouz.", opts: ['Le lundi, parce que je travaille.', "À midi, parce que j'ai faim."], uses: ['u7.saisonpref', 'u7.parceque', 'u7.norouz'] }
       ],
-      speak: ['Mon anniversaire est le vingt et un mars.']
+      speak: ['Mon anniversaire est le vingt et un mars.', "Ma saison préférée, c'est l'automne.", 'En hiver, il fait froid.']
     },
     {
       id: 'u7.l6', kind: 'story', title: 'Histoire : un anniversaire au printemps', topic: 'Story: birthdays and seasons (guide §9.7)',
@@ -664,6 +672,7 @@ I(U8, 'u8.malheureusement', 'malheureusement', 'unfortunately');
 I(U8, 'u8.apartirde', 'à partir de dix-huit heures', 'from 6 pm onwards');
 I(U8, 'u8.jetermine', 'Je termine le travail à dix-huit heures.', 'I finish work at 6 pm.');
 I(U8, 'u8.desole', 'Désolé.', 'Sorry.');
+I(U8, 'u8.jesuispasdispo', 'Je ne suis pas disponible.', "I'm not available.", { tags: ['neg-ne-pas'], say: 'Je ne suis pas disponible' });
 
 I(U8, 'u8.dentiste', 'le dentiste', 'the dentist', N('m', { pic: '🦷' }));
 I(U8, 'u8.secretaire', 'la secrétaire', 'the receptionist (woman)', N('f'));
@@ -675,6 +684,7 @@ I(U8, 'u8.uninstant', 'Un instant, je regarde.', "One moment, I'll check.");
 I(U8, 'u8.dure', 'Combien de temps dure le rendez-vous ?', 'How long does the appointment last?');
 I(U8, 'u8.demiheure', 'une demi-heure', 'half an hour', N('f'));
 
+I(U8, 'u8.telephone', 'le téléphone', 'the telephone', N('m', { pic: '☎️' }));
 I(U8, 'u8.allo', 'Allô ?', 'Hello? (on the phone)', { pic: '📞' });
 I(U8, 'u8.appareil', "Madame Léon à l'appareil.", 'Madame Léon speaking.');
 I(U8, 'u8.parlera', 'Est-il possible de parler à monsieur Pirard ?', 'May I speak to Mr Pirard?');
@@ -687,13 +697,13 @@ I(U8, 'u8.passe', 'Je vous le passe.', "I'll put you through.");
 
 I(U8, 'u8.musee', 'le musée', 'the museum', N('m', { pic: '🏛️' }));
 I(U8, 'u8.resto', 'le resto', 'the restaurant (casual)', N('m', { pic: '🍽️' }));
-I(U8, 'u8.balade', 'On fait une balade ?', 'Shall we go for a walk?');
+I(U8, 'u8.balade', 'On fait une balade ?', 'Shall we go for a walk?', { pic: '🚶' });
 I(U8, 'u8.avecplaisir', 'Avec plaisir !', 'With pleasure!', { grp: 'accept' });
 I(U8, 'u8.biensur', 'Bien sûr !', 'Of course!', { grp: 'accept' });
 I(U8, 'u8.daccord', "Elle est d'accord.", 'She agrees.');
 I(U8, 'u8.onsevoit', 'On se voit mercredi ?', 'Shall we meet on Wednesday?');
 I(U8, 'u8.vers', 'vers vingt heures', 'around 8 pm');
-I(U8, 'u8.devant', 'devant le cinéma', 'in front of the cinema');
+I(U8, 'u8.devant', 'devant le cinéma', 'in front of the cinema', { pic: '🎬' });
 I(U8, 'u8.pasdeprobleme', 'Pas de problème !', 'No problem!');
 
 I(U8, 'u8.cabinetdu', 'Cabinet du docteur Martin, bonjour !', "Dr Martin's practice, hello!");
@@ -739,15 +749,15 @@ const unit8 = {
     },
     {
       id: 'u8.l2', kind: 'lesson', title: 'Disponible ?', topic: 'Availability; je ne suis pas dispo',
-      items: ['u8.disponible', 'u8.etesvous', 'u8.tuesdispo', 'u8.suisdispo', 'u8.passdispo', 'u8.malheureusement', 'u8.apartirde', 'u8.jetermine', 'u8.desole'],
+      items: ['u8.disponible', 'u8.etesvous', 'u8.tuesdispo', 'u8.suisdispo', 'u8.passdispo', 'u8.jesuispasdispo', 'u8.malheureusement', 'u8.apartirde', 'u8.jetermine', 'u8.desole'],
       times24: [{ h: 18, m: 30 }, { h: 18, m: 0 }],
       sentences: [
-        { fr: 'Je ne suis pas disponible mardi.', en: "I'm not available on Tuesday.", uses: ['u8.disponible'], distract: ['es', 'lundi'] },
+        { fr: 'Je ne suis pas disponible mardi.', en: "I'm not available on Tuesday.", uses: ['u8.jesuispasdispo', 'u8.disponible'], distract: ['es', 'lundi'] },
         { fr: 'Êtes-vous disponible à dix-huit heures ?', en: 'Are you available at 6 pm?', uses: ['u8.etesvous'], distract: ['es', 'au'] },
         { fr: 'Malheureusement, je travaille.', en: "Unfortunately, I'm working.", uses: ['u8.malheureusement'], distract: ['travailles', 'ne'] }
       ],
       chooses: [
-        { en: "No, I'm not available.", ans: 'Non, je ne suis pas disponible.', opts: ['Non, je ne suis disponible pas.', 'Non, je suis pas disponible.'], uses: ['u8.disponible'], tags: ['neg-ne-pas'] },
+        { en: "No, I'm not available.", ans: 'Non, je ne suis pas disponible.', opts: ['Non, je ne suis disponible pas.', 'Non, je suis pas disponible.'], uses: ['u8.jesuispasdispo'], tags: ['neg-ne-pas'] },
         { en: "No, I'm not free. (casual)", ans: 'Non, je ne suis pas dispo.', opts: ['Non, je ne suis dispo pas.', 'Non, je pas suis dispo.'], uses: ['u8.passdispo'], tags: ['neg-ne-pas'] }
       ],
       gaps: [
@@ -760,7 +770,7 @@ const unit8 = {
         { ctx: [{ s: 'Annie', fr: 'Tu es dispo mercredi ?' }], ans: 'Oui, je suis dispo !', opts: ['Oui, je ne suis pas dispo.', 'Non, je suis dispo.'], uses: ['u8.tuesdispo'] },
         { ctx: [{ s: 'Léa', fr: 'On va au café à midi ?' }], sit: "You can't.", ans: 'Désolé, je ne suis pas dispo.', opts: ['Avec plaisir, je ne suis pas dispo.', 'Oui, désolé.'], uses: ['u8.desole', 'u8.passdispo'] }
       ],
-      speak: ['Je ne suis pas disponible mardi.']
+      speak: ['Je ne suis pas disponible.', 'Non, je ne suis pas dispo.']
     },
     {
       id: 'u8.l3', kind: 'lesson', title: 'Changer un rendez-vous', topic: 'Postpone, bring forward, cancel',
@@ -786,12 +796,13 @@ const unit8 = {
     { id: 'u8.d1', kind: 'drill', title: 'Sprint : répondre poliment', domain: 'rdv' },
     {
       id: 'u8.l4', kind: 'lesson', title: 'Allô ?', topic: 'Phone formulas',
-      items: ['u8.allo', 'u8.appareil', 'u8.parlera', 'u8.nequittezpas', 'u8.absent', 'u8.rappeler', 'u8.message', 'u8.entendu', 'u8.passe'],
+      items: ['u8.telephone', 'u8.allo', 'u8.appareil', 'u8.parlera', 'u8.nequittezpas', 'u8.absent', 'u8.rappeler', 'u8.message', 'u8.entendu', 'u8.passe'],
       conj: ['pouvoir'],
       sentences: [
         { fr: 'Ne quittez pas, je vous le passe.', en: "Hold the line, I'll put you through.", uses: ['u8.nequittezpas', 'u8.passe'], distract: ['quitte', 'la'] },
         { fr: 'Il est absent pour le moment.', en: "He's not in at the moment.", uses: ['u8.absent'], distract: ['a', 'par'] },
-        { fr: 'Je peux laisser un message ?', en: 'Can I leave a message?', uses: ['u8.message'], distract: ['peut', 'une'] }
+        { fr: 'Je peux laisser un message ?', en: 'Can I leave a message?', uses: ['u8.message'], distract: ['peut', 'une'] },
+        { fr: 'Allô ? Je suis au téléphone.', en: "Hello? I'm on the phone.", uses: ['u8.telephone', 'u8.allo'], distract: ['message', 'absent'] }
       ],
       gaps: [
         { fr: "Madame Léon à l'___.", ans: 'appareil', opts: ['allô', 'absent'], en: 'Madame Léon speaking.', uses: ['u8.appareil'] },
