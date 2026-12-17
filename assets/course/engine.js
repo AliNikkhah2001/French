@@ -247,7 +247,7 @@ function renderHome(root) {
     unitEl.appendChild(list);
     root.appendChild(unitEl);
   });
-  root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Les unités A2 (18 et après) arrivent dans les prochaines phases.' }));
+  root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Les unités B1 (37 et après) arrivent dans les prochaines phases.' }));
 }
 
 function renderMini(root, p) {
