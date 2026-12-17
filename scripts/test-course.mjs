@@ -5,6 +5,7 @@ import { forms, conjugate, negative, subjectFor } from '../assets/course/conjuga
 import { review, mastered, dueKeys } from '../assets/course/srs.js';
 import { tokensOf, sameTokens, speechAccepted, makeRng } from '../assets/course/text.js';
 import { COURSE } from '../assets/course/content.js';
+import { nodesClearedByCheckpoint } from '../assets/course/engine.js';
 import { buildIndex, buildLesson, buildDrill, buildCheckpoint, variantOf } from '../assets/course/generator.js';
 
 test('numbers 0–999999 in traditional French spelling', () => {
@@ -214,6 +215,16 @@ test('challenges: Boss length and hearts, Match Madness pairs', () => {
   });
   assert.equal(MODES.boss.hearts, 3); assert.equal(MODES.combo.hearts, 3);
   assert.ok(madnessPairs(index, 'u1.l3', 1).length >= 10);
-  assert.equal(COURSE.units.length, 9);
+  const clearedByBoss = nodesClearedByCheckpoint(COURSE.units.find(u => u.id === 'u17'), COURSE.units.find(u => u.id === 'u17').nodes.find(n => n.id === 'u17.cp')).map(n => n.id);
+  assert.ok(clearedByBoss.includes('u17.l1') && clearedByBoss.includes('u17.cp'));
+  assert.ok(!clearedByBoss.includes('u17.exam'));
+  const clearedByExam = nodesClearedByCheckpoint(COURSE.units.find(u => u.id === 'u17'), COURSE.units.find(u => u.id === 'u17').nodes.find(n => n.id === 'u17.exam')).map(n => n.id);
+  assert.ok(clearedByExam.includes('u17.exam') && clearedByExam.includes('u17.cp'));
+  assert.equal(COURSE.units.length, 17);
   assert.ok(COURSE.units.some(u => u.id === 'u9'));
+  assert.ok(COURSE.units.some(u => u.id === 'u17'));
+  const u17 = COURSE.units.find(u => u.id === 'u17');
+  const exam = u17.nodes.find(n => n.id === 'u17.exam');
+  assert.equal(exam.bandExam, 'A1');
+  assert.equal(exam.kind, 'checkpoint');
 });
