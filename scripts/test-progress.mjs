@@ -71,7 +71,7 @@ test('deck review: tap-only, one correct answer, unique options, word:* memory k
 
 const L = JSON.parse(fs.readFileSync('assets/data/learn.json', 'utf8'));
 test('Learn: same chaptering as the path, whole guide covered', () => {
-  assert.equal(L.chapters.length, 36);
+  assert.equal(L.chapters.length, 45);
   COURSE.units.forEach((u, i) => assert.equal(L.chapters[i].title, u.title));
   const units = new Set(L.chapters.flatMap(c => c.guide.map(g => +g.match(/Unité (\d+)/)[1])));
   for (let n = 0; n <= 21; n++) assert.ok(units.has(n), 'guide unit ' + n + ' taught');
@@ -107,9 +107,9 @@ test('shell: seven tabs, settings gear, no stale Atelier parts', () => {
   assert.ok(html.includes('id="settings-button"'));
   ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Accueil', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
 });
-test('service worker v27 precaches only files that exist', () => {
+test('service worker v28 precaches only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v27'"));
+  assert.ok(sw.includes("'atelier-francais-v28'"));
   const list = [...sw.match(/PRECACHE_URLS = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]).filter(u => u !== './');
   list.forEach(u => assert.ok(fs.existsSync(u), u + ' exists'));
 });

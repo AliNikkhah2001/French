@@ -1421,3 +1421,1227 @@ const unit41 = {
     { id: 'u41.cp', kind: 'checkpoint', title: 'Boss dit' }
   ]
 };
+
+/* ============ UNIT 42 — Le discours rapporté au passé ============ */
+const U42 = 'u42';
+const SRC42 = 'original B1; sequence of tenses after public grammar notes, no text copied';
+
+I(U42, 'u42.adis', 'Il a dit qu\'il était fatigué.', 'He said that he was tired.', { tags: ['discours-passe', 'imparfait'], why: 'A present in the quote becomes the imparfait after a dit.', introducedIn: 'u42.l1', source: SRC42 });
+I(U42, 'u42.aditvenue', 'Elle a dit qu\'elle venait.', 'She said that she was coming.', { tags: ['discours-passe', 'imparfait'], introducedIn: 'u42.l1', source: SRC42 });
+I(U42, 'u42.ontdit', 'Ils ont dit que le cours était utile.', 'They said that the class was useful.', { tags: ['discours-passe', 'imparfait'], introducedIn: 'u42.l1', source: SRC42 });
+I(U42, 'u42.explique2', 'Il a expliqué que le bus était en retard.', 'He explained that the bus was late.', { tags: ['discours-passe', 'imparfait'], introducedIn: 'u42.l1', source: SRC42 });
+I(U42, 'u42.affirme2', 'Elle a affirmé que c\'était vrai.', 'She stated that it was true.', { tags: ['discours-passe', 'imparfait'], introducedIn: 'u42.l1', source: SRC42 });
+I(U42, 'u42.hier42', 'Hier, Marc a parlé.', 'Yesterday, Marc spoke.', { tags: ['discours-passe', 'passe-avoir'], introducedIn: 'u42.l1', source: SRC42 });
+I(U42, 'u42.journal', 'le journal', 'the newspaper', N('m', { pic: '📰', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l1', source: SRC42 }));
+I(U42, 'u42.article', "l'article", 'the article', N('m', { pic: '📄', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l1', source: SRC42 }));
+
+I(U42, 'u42.avaitmange', 'Il a dit qu\'il avait mangé.', 'He said that he had eaten.', { tags: ['discours-passe', 'pqp'], why: 'The passé composé in the quote becomes the plus-que-parfait.', introducedIn: 'u42.l2', source: SRC42 });
+I(U42, 'u42.etaitpartie', 'Elle a dit qu\'elle était partie.', 'She said that she had left.', { tags: ['discours-passe', 'pqp', 'passe-etre'], why: 'partir takes être, and the participle agrees: partie.', introducedIn: 'u42.l2', source: SRC42 });
+I(U42, 'u42.avaientfini', 'Ils ont dit qu\'ils avaient fini.', 'They said that they had finished.', { tags: ['discours-passe', 'pqp'], introducedIn: 'u42.l2', source: SRC42 });
+I(U42, 'u42.avaitvu', 'Il a dit qu\'il avait vu Léa.', 'He said that he had seen Léa.', { tags: ['discours-passe', 'pqp'], introducedIn: 'u42.l2', source: SRC42 });
+I(U42, 'u42.deja42', 'déjà', 'already', { kind: 'word', tags: ['discours-passe', 'pqp'], introducedIn: 'u42.l2', source: SRC42 });
+I(U42, 'u42.avant42', 'avant hier soir', 'before last night', { tags: ['discours-passe'], introducedIn: 'u42.l2', source: SRC42 });
+I(U42, 'u42.recit', 'le récit', 'the account', N('m', { pic: '🗣️', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l2', source: SRC42 }));
+I(U42, 'u42.fait42', 'le fait', 'the fact', N('m', { pic: '📌', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l2', source: SRC42 }));
+
+I(U42, 'u42.serait', 'Il a dit qu\'il serait en retard.', 'He said that he would be late.', { tags: ['discours-passe', 'conditionnel'], why: 'A future in the quote becomes the conditional.', introducedIn: 'u42.l3', source: SRC42 });
+I(U42, 'u42.viendrait', 'Elle a dit qu\'elle viendrait.', 'She said that she would come.', { tags: ['discours-passe', 'conditionnel'], introducedIn: 'u42.l3', source: SRC42 });
+I(U42, 'u42.pourrait2', 'Il a dit qu\'il pourrait aider.', 'He said that he could help.', { tags: ['discours-passe', 'conditionnel'], introducedIn: 'u42.l3', source: SRC42 });
+I(U42, 'u42.irait', 'Elle a dit qu\'elle irait à Lyon.', 'She said that she would go to Lyon.', { tags: ['discours-passe', 'conditionnel'], introducedIn: 'u42.l3', source: SRC42 });
+I(U42, 'u42.ferait', 'Il a dit qu\'il ferait le gâteau.', 'He said that he would make the cake.', { tags: ['discours-passe', 'conditionnel'], introducedIn: 'u42.l3', source: SRC42 });
+I(U42, 'u42.lendemain', 'le lendemain', 'the next day', N('m', { pic: '📅', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l3', source: SRC42 }));
+I(U42, 'u42.avenir', "l'avenir", 'the future', N('m', { pic: '🔮', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l3', source: SRC42 }));
+I(U42, 'u42.promesse', 'la promesse', 'the promise', N('f', { pic: '🤝', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l3', source: SRC42 }));
+
+I(U42, 'u42.ademandesi', 'Il a demandé si je venais.', 'He asked whether I was coming.', { tags: ['discours-passe', 'imparfait'], introducedIn: 'u42.l4', source: SRC42 });
+I(U42, 'u42.ademandeou', 'Elle a demandé où j\'habitais.', 'She asked where I lived.', { tags: ['discours-passe', 'imparfait'], introducedIn: 'u42.l4', source: SRC42 });
+I(U42, 'u42.aditde', 'Il m\'a dit de venir.', 'He told me to come.', { tags: ['discours-passe'], why: 'An order stays de + infinitive in the past.', introducedIn: 'u42.l4', source: SRC42 });
+I(U42, 'u42.aditdepas', 'Elle m\'a dit de ne pas attendre.', 'She told me not to wait.', { tags: ['discours-passe', 'neg-ne-pas'], introducedIn: 'u42.l4', source: SRC42 });
+I(U42, 'u42.ademandequand', 'Il a demandé quand j\'arrivais.', 'He asked when I was arriving.', { tags: ['discours-passe', 'imparfait'], introducedIn: 'u42.l4', source: SRC42 });
+I(U42, 'u42.journaliste', 'le journaliste', 'the journalist', N('m', { pic: '🎙️', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l4', source: SRC42 }));
+I(U42, 'u42.journalistef', 'la journaliste', 'the journalist (woman)', N('f', { pic: '🎙️', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l4', source: SRC42 }));
+I(U42, 'u42.source42', 'la source', 'the source', N('f', { pic: '🔗', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l4', source: SRC42 }));
+
+I(U42, 'u42.fatigue', 'Il a dit qu\'il était fatigué.', 'He said that he was tired. (man)', { tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l5', source: SRC42 });
+I(U42, 'u42.fatiguee', 'Elle a dit qu\'elle était fatiguée.', 'She said that she was tired.', { tags: ['discours-passe', 'gender-agreement'], why: 'fatiguée agrees with elle.', introducedIn: 'u42.l5', source: SRC42 });
+I(U42, 'u42.partis', 'Ils ont dit qu\'ils étaient partis.', 'They said that they had left.', { tags: ['discours-passe', 'pqp', 'passe-etre'], introducedIn: 'u42.l5', source: SRC42 });
+I(U42, 'u42.partie2', 'Elle a dit qu\'elle était déjà partie.', 'She said that she had already left.', { tags: ['discours-passe', 'pqp', 'passe-etre'], introducedIn: 'u42.l5', source: SRC42 });
+I(U42, 'u42.contents42', 'Ils ont dit qu\'ils étaient contents.', 'They said that they were glad.', { tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l5', source: SRC42 });
+I(U42, 'u42.contentes', 'Elles ont dit qu\'elles étaient contentes.', 'They said that they were glad. (women)', { tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l5', source: SRC42 });
+I(U42, 'u42.accord42', "l'accord", 'the agreement of the adjective', N('m', { pic: '✅', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l5', source: SRC42 }));
+I(U42, 'u42.detail', 'le détail', 'the detail', N('m', { pic: '🔎', tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l5', source: SRC42 }));
+
+I(U42, 'u42.lu', 'J\'ai lu l\'article hier.', 'I read the article yesterday.', { tags: ['discours-passe', 'passe-avoir'], introducedIn: 'u42.l6', source: SRC42 });
+I(U42, 'u42.selon42', 'Selon l\'article, le train était parti.', 'According to the article, the train had left.', { tags: ['discours-passe', 'pqp'], introducedIn: 'u42.l6', source: SRC42 });
+I(U42, 'u42.promettait', 'Sara a dit qu\'elle viendrait le lendemain.', 'Sara said that she would come the next day.', { tags: ['discours-passe', 'conditionnel'], introducedIn: 'u42.l6', source: SRC42 });
+I(U42, 'u42.croyais', 'Je croyais que tu savais.', 'I thought that you knew.', { tags: ['discours-passe', 'imparfait'], introducedIn: 'u42.l6', source: SRC42 });
+I(U42, 'u42.nouvelle42', 'La nouvelle était bonne.', 'The news was good.', { tags: ['discours-passe', 'gender-agreement'], introducedIn: 'u42.l6', source: SRC42 });
+I(U42, 'u42.suite42', 'La suite était dans le journal.', 'The rest was in the newspaper.', { tags: ['discours-passe'], introducedIn: 'u42.l6', source: SRC42 });
+
+const unit42 = {
+  id: 'u42', title: 'Le discours rapporté au passé', emoji: '📰', topic: 'Report what someone said yesterday',
+  can: 'Je peux rapporter au passé: le présent devient l\'imparfait, le passé composé le plus-que-parfait, et le futur le conditionnel.',
+  classRef: 'B1 · map U42',
+  guide: {
+    notes: [
+      'After il a dit, a present becomes the imparfait: il est fatigué → il a dit qu\'il était fatigué.',
+      'A passé composé becomes the plus-que-parfait: il a mangé → il a dit qu\'il avait mangé. être still agrees.',
+      'A future becomes the conditional: je viendrai → elle a dit qu\'elle viendrait.',
+      'Questions shift too: si je venais, où j\'habitais. Orders stay de + infinitive.'
+    ],
+    edito: 'Édito B1 — récit (chapter reference only).'
+  },
+  nodes: [
+    {
+      id: 'u42.l1', kind: 'lesson', title: 'Hier', topic: 'present becomes imparfait',
+      items: ['u42.adis', 'u42.aditvenue', 'u42.ontdit', 'u42.explique2', 'u42.affirme2', 'u42.hier42', 'u42.journal', 'u42.article'],
+      sentences: [
+        s('Il a dit qu\'il était fatigué.', 'He said that he was tired.', 'u42.adis', ['est', 'a été']),
+        s('Elle a dit qu\'elle venait.', 'She said that she was coming.', 'u42.aditvenue', ['vient', 'viendra']),
+        s('Ils ont dit que le cours était utile.', 'They said that the class was useful.', 'u42.ontdit', ['est', 'sera']),
+        s('Elle a affirmé que c\'était vrai.', 'She stated that it was true.', 'u42.affirme2', ['est', 'sera'])
+      ],
+      gaps: [
+        g('Il a dit qu\'il ___ fatigué.', 'était', ['est', 'sera'], 'He said that he was tired.', 'u42.adis', 'imparfait', 'After a dit, the present becomes the imparfait.'),
+        g('Elle a dit qu\'elle ___.', 'venait', ['vient', 'viendra'], 'She said that she was coming.', 'u42.aditvenue', 'imparfait'),
+        g('Ils ont dit que le cours ___ utile.', 'était', ['est', 'sera'], 'They said that the class was useful.', 'u42.ontdit', 'imparfait'),
+        g('Il a expliqué que le bus ___ en retard.', 'était', ['est', 'sera'], 'He explained that the bus was late.', 'u42.explique2', 'imparfait'),
+        g('Elle a affirmé que c\'___ vrai.', 'était', ['est', 'sera'], 'She stated that it was true.', 'u42.affirme2', 'imparfait'),
+        g('___, Marc a parlé.', 'Hier', ['Demain', 'Maintenant'], 'Yesterday, Marc spoke.', 'u42.hier42', 'discours-passe'),
+        g('Je lis le ___.', 'journal', ['article', 'fait'], 'I am reading the newspaper.', 'u42.journal', 'gender-agreement'),
+        g('Je lis l\'___.', 'article', ['journal', 'récit'], 'I am reading the article.', 'u42.article', 'gender-agreement')
+      ],
+      chooses: [
+        ch('He said that he was tired.', 'Il a dit qu\'il était fatigué.', ['Il a dit qu\'il est fatigué.', 'Il a dit qu\'il sera fatigué.'], 'u42.adis', 'imparfait'),
+        ch('She said that she was coming.', 'Elle a dit qu\'elle venait.', ['Elle a dit qu\'elle vient.', 'Elle a dit qu\'elle viendra.'], 'u42.aditvenue', 'imparfait')
+      ],
+      replies: [
+        rp('Sara', 'Qu\'est-ce qu\'il a dit ?', 'Il a dit qu\'il était fatigué.', ['Il a dit qu\'il est fatigué.', 'Il a dit qu\'il serait mangé.'], 'u42.adis'),
+        rp('Marc', 'Et Léa ?', 'Elle a dit qu\'elle venait.', ['Elle a dit qu\'elle vient.', 'Elle a dit de venait.'], 'u42.aditvenue')
+      ],
+      sorts: [so('Présent cité ou imparfait ?', ['cité', 'rapporté'], [
+        { t: 'je suis fatigué', b: 0 }, { t: 'je viens', b: 0 }, { t: 'c\'est vrai', b: 0 },
+        { t: 'il était fatigué', b: 1 }, { t: 'elle venait', b: 1 }, { t: 'c\'était vrai', b: 1 }
+      ], ['u42.adis', 'u42.aditvenue', 'u42.affirme2', 'u42.hier42', 'u42.journal', 'u42.article'], 'discours-passe')],
+      speak: ['Il a dit qu\'il était fatigué.', 'Elle a dit qu\'elle venait.']
+    },
+    {
+      id: 'u42.l2', kind: 'lesson', title: 'Avait', topic: 'passé composé becomes plus-que-parfait',
+      conj: ['parler', 'aller', 'finir'], conjTense: 'pqp',
+      items: ['u42.avaitmange', 'u42.etaitpartie', 'u42.avaientfini', 'u42.avaitvu', 'u42.deja42', 'u42.avant42', 'u42.recit', 'u42.fait42'],
+      sentences: [
+        s('Il a dit qu\'il avait mangé.', 'He said that he had eaten.', 'u42.avaitmange', ['a mangé', 'mangeait']),
+        s('Elle a dit qu\'elle était partie.', 'She said that she had left.', 'u42.etaitpartie', ['a parti', 'partait']),
+        s('Ils ont dit qu\'ils avaient fini.', 'They said that they had finished.', 'u42.avaientfini', ['ont fini', 'finissaient']),
+        s('Il a dit qu\'il avait vu Léa.', 'He said that he had seen Léa.', 'u42.avaitvu', ['a vu', 'voyait'])
+      ],
+      gaps: [
+        g('Il a dit qu\'il ___ mangé.', 'avait', ['a', 'était'], 'He said that he had eaten.', 'u42.avaitmange', 'pqp', 'avoir in the imparfait + the participle.'),
+        g('Elle a dit qu\'elle ___ partie.', 'était', ['avait', 'a'], 'She said that she had left.', 'u42.etaitpartie', 'passe-etre'),
+        g('Ils ont dit qu\'ils ___ fini.', 'avaient', ['ont', 'étaient'], 'They said that they had finished.', 'u42.avaientfini', 'pqp'),
+        g('Il a dit qu\'il ___ vu Léa.', 'avait', ['a', 'était'], 'He said that he had seen Léa.', 'u42.avaitvu', 'pqp'),
+        g('Il avait ___ mangé.', 'déjà', ['avant', 'hier'], 'He had already eaten.', 'u42.deja42', 'pqp'),
+        g('C\'était ___ hier soir.', 'avant', ['déjà', 'demain'], 'It was before last night.', 'u42.avant42', 'discours-passe'),
+        g('Écoute son ___.', 'récit', ['fait', 'article'], 'Listen to his account.', 'u42.recit', 'gender-agreement'),
+        g('C\'est un ___.', 'fait', ['récit', 'journal'], 'It is a fact.', 'u42.fait42', 'gender-agreement')
+      ],
+      chooses: [
+        ch('He said that he had eaten.', 'Il a dit qu\'il avait mangé.', ['Il a dit qu\'il a mangé.', 'Il a dit qu\'il était mangé.'], 'u42.avaitmange', 'pqp'),
+        ch('She said that she had left.', 'Elle a dit qu\'elle était partie.', ['Elle a dit qu\'elle avait partie.', 'Elle a dit qu\'elle était parti.'], 'u42.etaitpartie', 'passe-etre')
+      ],
+      replies: [
+        rp('Sara', 'Il a mangé ?', 'Il a dit qu\'il avait mangé.', ['Il a dit qu\'il a mangé.', 'Il a dit qu\'il mangeait déjà fini.'], 'u42.avaitmange'),
+        rp('Marc', 'Léa est partie ?', 'Elle a dit qu\'elle était partie.', ['Elle a dit qu\'elle a partie.', 'Elle a dit qu\'elle avait parti.'], 'u42.etaitpartie')
+      ],
+      sorts: [so('avoir ou être ?', ['avoir', 'être'], [
+        { t: 'avait mangé', b: 0 }, { t: 'avait vu', b: 0 }, { t: 'avaient fini', b: 0 },
+        { t: 'était partie', b: 1 }, { t: 'étaient partis', b: 1 }, { t: 'le fait', b: 0 }
+      ], ['u42.avaitmange', 'u42.avaitvu', 'u42.avaientfini', 'u42.etaitpartie', 'u42.recit', 'u42.fait42'], 'pqp')],
+      speak: ['Il a dit qu\'il avait mangé.', 'Elle a dit qu\'elle était partie.']
+    },
+    { id: 'u42.d1', kind: 'drill', title: 'Sprint avait', domain: 'b42pqp' },
+    {
+      id: 'u42.l3', kind: 'lesson', title: 'Serait', topic: 'future becomes conditional',
+      conj: ['être', 'aller', 'venir', 'pouvoir'], conjTense: 'cond',
+      items: ['u42.serait', 'u42.viendrait', 'u42.pourrait2', 'u42.irait', 'u42.ferait', 'u42.lendemain', 'u42.avenir', 'u42.promesse'],
+      sentences: [
+        s('Il a dit qu\'il serait en retard.', 'He said that he would be late.', 'u42.serait', ['sera', 'était']),
+        s('Elle a dit qu\'elle viendrait.', 'She said that she would come.', 'u42.viendrait', ['viendra', 'venait']),
+        s('Il a dit qu\'il pourrait aider.', 'He said that he could help.', 'u42.pourrait2', ['pourra', 'peut']),
+        s('Elle a dit qu\'elle irait à Lyon.', 'She said that she would go to Lyon.', 'u42.irait', ['ira', 'allait'])
+      ],
+      gaps: [
+        g('Il a dit qu\'il ___ en retard.', 'serait', ['sera', 'était'], 'He said that he would be late.', 'u42.serait', 'conditionnel', 'The future becomes the conditional.'),
+        g('Elle a dit qu\'elle ___.', 'viendrait', ['viendra', 'venait'], 'She said that she would come.', 'u42.viendrait', 'conditionnel'),
+        g('Il a dit qu\'il ___ aider.', 'pourrait', ['pourra', 'peut'], 'He said that he could help.', 'u42.pourrait2', 'conditionnel'),
+        g('Elle a dit qu\'elle ___ à Lyon.', 'irait', ['ira', 'allait'], 'She said that she would go to Lyon.', 'u42.irait', 'conditionnel'),
+        g('Il a dit qu\'il ___ le gâteau.', 'ferait', ['fera', 'faisait'], 'He said that he would make the cake.', 'u42.ferait', 'conditionnel'),
+        g('Elle viendrait le ___.', 'lendemain', ['avenir', 'jour où'], 'She would come the next day.', 'u42.lendemain', 'discours-passe'),
+        g('On parle de l\'___.', 'avenir', ['lendemain', 'passé'], 'We are talking about the future.', 'u42.avenir', 'gender-agreement'),
+        g('C\'est une ___.', 'promesse', ['avenir', 'fait'], 'It is a promise.', 'u42.promesse', 'gender-agreement')
+      ],
+      chooses: [
+        ch('He said that he would be late.', 'Il a dit qu\'il serait en retard.', ['Il a dit qu\'il sera en retard.', 'Il a dit qu\'il était en retard demain.'], 'u42.serait', 'conditionnel'),
+        ch('She said that she would come.', 'Elle a dit qu\'elle viendrait.', ['Elle a dit qu\'elle viendra.', 'Elle a dit qu\'elle venait demain sûr.'], 'u42.viendrait', 'conditionnel')
+      ],
+      replies: [
+        rp('Léa', 'Il sera en retard ?', 'Il a dit qu\'il serait en retard.', ['Il a dit qu\'il sera en retard.', 'Il a dit qu\'il était sera.'], 'u42.serait'),
+        rp('Sara', 'Tu iras à Lyon ?', 'Elle a dit qu\'elle irait à Lyon.', ['Elle a dit qu\'elle ira à Lyon.', 'Elle a dit qu\'elle allait ira.'], 'u42.irait')
+      ],
+      sorts: [so('Futur cité ou conditionnel ?', ['futur', 'conditionnel'], [
+        { t: 'je serai', b: 0 }, { t: 'je viendrai', b: 0 }, { t: 'je pourrai', b: 0 },
+        { t: 'il serait', b: 1 }, { t: 'elle viendrait', b: 1 }, { t: 'il pourrait', b: 1 }
+      ], ['u42.serait', 'u42.viendrait', 'u42.pourrait2', 'u42.irait', 'u42.lendemain', 'u42.promesse'], 'conditionnel')],
+      speak: ['Il a dit qu\'il serait en retard.', 'Elle a dit qu\'elle viendrait.']
+    },
+    {
+      id: 'u42.l4', kind: 'lesson', title: 'Demande', topic: 'questions in the past',
+      items: ['u42.ademandesi', 'u42.ademandeou', 'u42.aditde', 'u42.aditdepas', 'u42.ademandequand', 'u42.journaliste', 'u42.journalistef', 'u42.source42'],
+      sentences: [
+        s('Il a demandé si je venais.', 'He asked whether I was coming.', 'u42.ademandesi', ['viens', 'viendrais']),
+        s('Elle a demandé où j\'habitais.', 'She asked where I lived.', 'u42.ademandeou', ['habite', 'habiterai']),
+        s('Il m\'a dit de venir.', 'He told me to come.', 'u42.aditde', ['que je venais', 'si venir']),
+        s('Elle m\'a dit de ne pas attendre.', 'She told me not to wait.', 'u42.aditdepas', ['de pas', 'que j\'attendais pas'])
+      ],
+      gaps: [
+        g('Il a demandé si je ___.', 'venais', ['viens', 'viendrai'], 'He asked whether I was coming.', 'u42.ademandesi', 'imparfait'),
+        g('Elle a demandé où j\'___.', 'habitais', ['habite', 'habiterai'], 'She asked where I lived.', 'u42.ademandeou', 'imparfait'),
+        g('Il m\'a dit ___ venir.', 'de', ['que', 'si'], 'He told me to come.', 'u42.aditde', 'discours-passe'),
+        g('Elle m\'a dit de ___ attendre.', 'ne pas', ['pas ne', 'ne de'], 'She told me not to wait.', 'u42.aditdepas', 'neg-ne-pas'),
+        g('Il a demandé quand j\'___.', 'arrivais', ['arrive', 'arriverai'], 'He asked when I was arriving.', 'u42.ademandequand', 'imparfait'),
+        g('C\'est un ___.', 'journaliste', ['journaliste e', 'source'], 'He is a journalist.', 'u42.journaliste', 'gender-agreement'),
+        g('C\'est une ___.', 'journaliste', ['journaliste s', 'source'], 'She is a journalist.', 'u42.journalistef', 'gender-agreement'),
+        g('Vérifie la ___.', 'source', ['article', 'fait'], 'Check the source.', 'u42.source42', 'gender-agreement')
+      ],
+      chooses: [
+        ch('He asked whether I was coming.', 'Il a demandé si je venais.', ['Il a demandé si je viens.', 'Il a demandé que je venais.'], 'u42.ademandesi', 'imparfait'),
+        ch('He told me to come.', 'Il m\'a dit de venir.', ['Il m\'a dit que venir.', 'Il m\'a dit de je venais.'], 'u42.aditde', 'discours-passe')
+      ],
+      replies: [
+        rp('Marc', 'Il a demandé quoi ?', 'Il a demandé si je venais.', ['Il a demandé si je viens.', 'Il a demandé de si je venais.'], 'u42.ademandesi'),
+        rp('Léa', 'Et l\'ordre ?', 'Il m\'a dit de venir.', ['Il m\'a dit que je venais de venir.', 'Il m\'a dit si venir.'], 'u42.aditde')
+      ],
+      sorts: [so('Question ou ordre ?', ['question', 'ordre'], [
+        { t: 'si je venais', b: 0 }, { t: 'où j\'habitais', b: 0 }, { t: 'quand j\'arrivais', b: 0 },
+        { t: 'de venir', b: 1 }, { t: 'de ne pas attendre', b: 1 }, { t: 'la source', b: 0 }
+      ], ['u42.ademandesi', 'u42.ademandeou', 'u42.ademandequand', 'u42.aditde', 'u42.aditdepas', 'u42.source42'], 'discours-passe')],
+      speak: ['Il a demandé si je venais.', 'Il m\'a dit de venir.']
+    },
+    {
+      id: 'u42.l5', kind: 'lesson', title: 'Accord', topic: 'agreement in the reported clause',
+      items: ['u42.fatigue', 'u42.fatiguee', 'u42.partis', 'u42.partie2', 'u42.contents42', 'u42.contentes', 'u42.accord42', 'u42.detail'],
+      sentences: [
+        s('Il a dit qu\'il était fatigué.', 'He said that he was tired.', 'u42.fatigue', ['fatiguée', 'fatigués']),
+        s('Elle a dit qu\'elle était fatiguée.', 'She said that she was tired.', 'u42.fatiguee', ['fatigué', 'fatigués']),
+        s('Ils ont dit qu\'ils étaient partis.', 'They said that they had left.', 'u42.partis', ['parti', 'parties']),
+        s('Elles ont dit qu\'elles étaient contentes.', 'They said that they were glad.', 'u42.contentes', ['contents', 'content'])
+      ],
+      gaps: [
+        g('Il a dit qu\'il était ___.', 'fatigué', ['fatiguée', 'fatigués'], 'He said that he was tired.', 'u42.fatigue', 'gender-agreement'),
+        g('Elle a dit qu\'elle était ___.', 'fatiguée', ['fatigué', 'fatigués'], 'She said that she was tired.', 'u42.fatiguee', 'gender-agreement', 'elle takes fatiguée.'),
+        g('Ils ont dit qu\'ils étaient ___.', 'partis', ['parti', 'parties'], 'They said that they had left.', 'u42.partis', 'passe-etre'),
+        g('Elle a dit qu\'elle était déjà ___.', 'partie', ['parti', 'partis'], 'She said that she had already left.', 'u42.partie2', 'passe-etre'),
+        g('Ils ont dit qu\'ils étaient ___.', 'contents', ['content', 'contentes'], 'They said that they were glad.', 'u42.contents42', 'gender-agreement'),
+        g('Elles ont dit qu\'elles étaient ___.', 'contentes', ['contents', 'contente'], 'They said that they were glad.', 'u42.contentes', 'gender-agreement'),
+        g('Vérifie l\'___.', 'accord', ['détail', 'fait'], 'Check the agreement.', 'u42.accord42', 'gender-agreement'),
+        g('Ajoute un ___.', 'détail', ['accord', 'fait'], 'Add a detail.', 'u42.detail', 'gender-agreement')
+      ],
+      chooses: [
+        ch('She said that she was tired.', 'Elle a dit qu\'elle était fatiguée.', ['Elle a dit qu\'elle était fatigué.', 'Elle a dit qu\'elle était fatigués.'], 'u42.fatiguee', 'gender-agreement'),
+        ch('They said that they had left.', 'Ils ont dit qu\'ils étaient partis.', ['Ils ont dit qu\'ils étaient parti.', 'Ils ont dit qu\'ils avaient partis.'], 'u42.partis', 'passe-etre')
+      ],
+      replies: [
+        rp('Sara', 'Léa était fatiguée ?', 'Elle a dit qu\'elle était fatiguée.', ['Elle a dit qu\'elle était fatigué.', 'Il a dit qu\'elle était fatigué.'], 'u42.fatiguee'),
+        rp('Marc', 'Ils sont partis ?', 'Ils ont dit qu\'ils étaient partis.', ['Ils ont dit qu\'ils étaient parti.', 'Ils ont dit qu\'ils avaient partis.'], 'u42.partis')
+      ],
+      sorts: [so('Masculin ou féminin ?', ['masculin', 'féminin'], [
+        { t: 'il était fatigué', b: 0 }, { t: 'ils étaient partis', b: 0 }, { t: 'ils étaient contents', b: 0 },
+        { t: 'elle était fatiguée', b: 1 }, { t: 'elle était partie', b: 1 }, { t: 'elles étaient contentes', b: 1 }
+      ], ['u42.fatigue', 'u42.partis', 'u42.contents42', 'u42.fatiguee', 'u42.partie2', 'u42.contentes'], 'gender-agreement')],
+      speak: ['Elle a dit qu\'elle était fatiguée.', 'Ils ont dit qu\'ils étaient partis.']
+    },
+    {
+      id: 'u42.l6', kind: 'story', title: 'Journal', topic: 'Report yesterday\'s news',
+      items: ['u42.lu', 'u42.selon42', 'u42.promettait', 'u42.croyais', 'u42.nouvelle42', 'u42.suite42'],
+      sentences: [
+        s('J\'ai lu l\'article hier.', 'I read the article yesterday.', 'u42.lu', ['lisais', 'lirai']),
+        s('Selon l\'article, le train était parti.', 'According to the article, the train had left.', 'u42.selon42', ['est parti', 'partait']),
+        s('Sara a dit qu\'elle viendrait le lendemain.', 'Sara said that she would come the next day.', 'u42.promettait', ['viendra', 'venait']),
+        s('Je croyais que tu savais.', 'I thought that you knew.', 'u42.croyais', ['sais', 'sauras'])
+      ],
+      gaps: [
+        g('J\'ai ___ l\'article hier.', 'lu', ['lire', 'lis'], 'I read the article yesterday.', 'u42.lu', 'passe-avoir'),
+        g('Selon l\'article, le train ___ parti.', 'était', ['a', 'avait'], 'According to the article, the train had left.', 'u42.selon42', 'pqp'),
+        g('Sara a dit qu\'elle ___ le lendemain.', 'viendrait', ['viendra', 'venait'], 'Sara said that she would come the next day.', 'u42.promettait', 'conditionnel'),
+        g('Je croyais que tu ___.', 'savais', ['sais', 'sauras'], 'I thought that you knew.', 'u42.croyais', 'imparfait'),
+        g('La nouvelle ___ bonne.', 'était', ['est', 'sera'], 'The news was good.', 'u42.nouvelle42', 'imparfait'),
+        g('La ___ était dans le journal.', 'suite', ['source', 'promesse'], 'The rest was in the newspaper.', 'u42.suite42', 'discours-passe')
+      ],
+      replies: [
+        rp('Léa', 'Tu as lu quoi ?', 'J\'ai lu l\'article hier.', ['Je lis l\'article demain.', 'J\'ai lu que l\'article viendra.'], 'u42.lu'),
+        rp('Marc', 'Sara vient quand ?', 'Elle a dit qu\'elle viendrait le lendemain.', ['Elle a dit qu\'elle viendra le lendemain.', 'Elle a dit qu\'elle venait le futur.'], 'u42.promettait')
+      ],
+      story: {
+        title: 'L\'article d\'hier',
+        lines: [
+          { s: 'Ali', fr: 'J\'ai lu l\'article hier.', en: 'I read the article yesterday.' },
+          { s: 'Ali', fr: 'Selon l\'article, le train était parti.', en: 'According to the article, the train had left.' },
+          { s: 'Sara', fr: 'J\'ai dit que je viendrais le lendemain.', en: 'I said that I would come the next day.' },
+          { s: 'Marc', fr: 'Je croyais que tu savais.', en: 'I thought that you knew.' },
+          { s: 'Léa', fr: 'La nouvelle était bonne.', en: 'The news was good.' },
+          { s: 'Ali', fr: 'La suite était dans le journal.', en: 'The rest was in the newspaper.' }
+        ],
+        qs: [
+          { q: 'Le train était encore là ?', ans: 'Non, il était parti.', opts: ['Oui.', 'Il arrive demain.'], lines: [1] },
+          { q: 'Sara a promis de venir quand ?', ans: 'Le lendemain.', opts: ['Hier soir.', 'Elle ne vient pas.'], lines: [2] },
+          { q: 'La nouvelle était comment ?', ans: 'Bonne.', opts: ['Mauvaise.', 'Fausse.'], lines: [4] }
+        ]
+      },
+      speak: ['Selon l\'article, le train était parti.', 'Sara a dit qu\'elle viendrait le lendemain.']
+    },
+    { id: 'u42.d2', kind: 'drill', title: 'Sprint serait', domain: 'b42cond' },
+    { id: 'u42.cp', kind: 'checkpoint', title: 'Boss hier' }
+  ]
+};
+
+/* ============ UNIT 43 — Cause, conséquence, but ============ */
+const U43 = 'u43';
+const SRC43 = 'original B1; logical links after public grammar notes, no text copied';
+
+I(U43, 'u43.parce', 'Je reste à la maison parce que je suis malade.', 'I stay home because I am ill.', { tags: ['liens-logiques', 'connecteurs'], why: 'parce que gives the cause, then the indicative.', introducedIn: 'u43.l1', source: SRC43 });
+I(U43, 'u43.car', 'Je pars plus tôt, car il est tard.', 'I leave earlier, since it is late.', { tags: ['liens-logiques', 'connecteurs'], introducedIn: 'u43.l1', source: SRC43 });
+I(U43, 'u43.puisque', 'Puisque tu es là, on peut commencer.', 'Since you are here, we can start.', { tags: ['liens-logiques', 'connecteurs'], introducedIn: 'u43.l1', source: SRC43 });
+I(U43, 'u43.comme', 'Comme il pleut, je prends le bus.', 'As it is raining, I take the bus.', { tags: ['liens-logiques', 'connecteurs'], introducedIn: 'u43.l1', source: SRC43 });
+I(U43, 'u43.cause', 'la cause', 'the cause', N('f', { pic: '🔍', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l1', source: SRC43 }));
+I(U43, 'u43.motif', 'le motif', 'the motive', N('m', { pic: '🎯', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l1', source: SRC43 }));
+I(U43, 'u43.origine', "l'origine", 'the origin', N('f', { pic: '🌱', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l1', source: SRC43 }));
+I(U43, 'u43.raison43', 'la raison du choix', 'the reason for the choice', N('f', { pic: '❓', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l1', source: SRC43 }));
+
+I(U43, 'u43.grace', 'J\'ai réussi grâce à Léa.', 'I succeeded thanks to Léa.', { tags: ['liens-logiques'], why: 'grâce à names a positive cause.', introducedIn: 'u43.l2', source: SRC43 });
+I(U43, 'u43.gracecours', 'Grâce à ce livre, je parle mieux.', 'Thanks to this book, I speak better.', { tags: ['liens-logiques'], introducedIn: 'u43.l2', source: SRC43 });
+I(U43, 'u43.acause', 'Je suis en retard à cause du bus.', 'I am late because of the bus.', { tags: ['liens-logiques'], why: 'à cause de names a negative cause. de + le = du.', introducedIn: 'u43.l2', source: SRC43 });
+I(U43, 'u43.acausepluie', 'À cause de la pluie, on reste ici.', 'Because of the rain, we stay here.', { tags: ['liens-logiques'], introducedIn: 'u43.l2', source: SRC43 });
+I(U43, 'u43.pluie', 'la pluie', 'the rain', N('f', { pic: '🌧️', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l2', source: SRC43 }));
+I(U43, 'u43.merite', 'le mérite', 'the credit', N('m', { pic: '🏅', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l2', source: SRC43 }));
+I(U43, 'u43.faute', 'la faute', 'the fault', N('f', { pic: '⚠️', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l2', source: SRC43 }));
+I(U43, 'u43.soutien', 'le soutien', 'the support', N('m', { pic: '🤝', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l2', source: SRC43 }));
+
+I(U43, 'u43.donc', 'Le bus est en retard, donc je marche.', 'The bus is late, so I walk.', { tags: ['liens-logiques', 'connecteurs'], why: 'donc gives the result.', introducedIn: 'u43.l3', source: SRC43 });
+I(U43, 'u43.alors', 'Je suis malade, alors je reste.', 'I am ill, so I stay.', { tags: ['liens-logiques', 'connecteurs'], introducedIn: 'u43.l3', source: SRC43 });
+I(U43, 'u43.pourquoi43', 'C\'est pourquoi je reste à la maison.', 'That is why I stay home.', { tags: ['liens-logiques', 'connecteurs'], introducedIn: 'u43.l3', source: SRC43 });
+I(U43, 'u43.consequent', 'Par conséquent, j\'arrive en retard.', 'As a result, I arrive late.', { tags: ['liens-logiques', 'connecteurs'], introducedIn: 'u43.l3', source: SRC43 });
+I(U43, 'u43.ainsi', 'Ainsi, on arrive à l\'heure.', 'So we arrive on time.', { tags: ['liens-logiques', 'connecteurs'], introducedIn: 'u43.l3', source: SRC43 });
+I(U43, 'u43.resultat', 'le résultat', 'the result', N('m', { pic: '📊', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l3', source: SRC43 }));
+I(U43, 'u43.effet', "l'effet", 'the effect', N('m', { pic: '✨', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l3', source: SRC43 }));
+I(U43, 'u43.consequence', 'la conséquence', 'the consequence', N('f', { pic: '➡️', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l3', source: SRC43 }));
+
+I(U43, 'u43.pour', 'Je travaille pour réussir.', 'I work in order to succeed.', { tags: ['liens-logiques'], why: 'pour + infinitive gives the purpose.', introducedIn: 'u43.l4', source: SRC43 });
+I(U43, 'u43.afin', 'J\'étudie afin de réussir.', 'I study in order to succeed.', { tags: ['liens-logiques'], introducedIn: 'u43.l4', source: SRC43 });
+I(U43, 'u43.pournepas', 'Je pars tôt pour ne pas être en retard.', 'I leave early so as not to be late.', { tags: ['liens-logiques', 'neg-ne-pas'], introducedIn: 'u43.l4', source: SRC43 });
+I(U43, 'u43.afinpas', 'Je note tout afin de ne pas oublier.', 'I write everything down so as not to forget.', { tags: ['liens-logiques', 'neg-ne-pas'], introducedIn: 'u43.l4', source: SRC43 });
+I(U43, 'u43.but', 'le but', 'the goal', N('m', { pic: '🎯', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l4', source: SRC43 }));
+I(U43, 'u43.objectif', "l'objectif", 'the objective', N('m', { pic: '🏁', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l4', source: SRC43 }));
+I(U43, 'u43.projet43', 'le projet de voyage', 'the travel plan', N('m', { pic: '🗺️', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l4', source: SRC43 }));
+I(U43, 'u43.reussite', 'la réussite', 'success', N('f', { pic: '🏆', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l4', source: SRC43 }));
+
+I(U43, 'u43.pourque', 'Je parle lentement pour que tu comprennes.', 'I speak slowly so that you understand.', { tags: ['liens-logiques', 'subjonctif'], why: 'pour que takes the subjunctive: tu comprennes.', introducedIn: 'u43.l5', source: SRC43 });
+I(U43, 'u43.afinque', 'J\'écris afin que tu saches.', 'I write so that you know.', { tags: ['liens-logiques', 'subjonctif'], introducedIn: 'u43.l5', source: SRC43 });
+I(U43, 'u43.pourquil', 'Je répète pour qu\'il comprenne.', 'I repeat so that he understands.', { tags: ['liens-logiques', 'subjonctif'], introducedIn: 'u43.l5', source: SRC43 });
+I(U43, 'u43.pournous', 'On attend pour que nous partions ensemble.', 'We wait so that we leave together.', { tags: ['liens-logiques', 'subjonctif'], introducedIn: 'u43.l5', source: SRC43 });
+I(U43, 'u43.poursoit', 'Je prépare le sac pour que tu sois prêt.', 'I pack the bag so that you are ready.', { tags: ['liens-logiques', 'subjonctif'], introducedIn: 'u43.l5', source: SRC43 });
+I(U43, 'u43.afinpuisse', 'J\'ouvre la porte afin qu\'elle puisse entrer.', 'I open the door so that she can come in.', { tags: ['liens-logiques', 'subjonctif'], introducedIn: 'u43.l5', source: SRC43 });
+I(U43, 'u43.consigne', 'la consigne', 'the instruction', N('f', { pic: '📋', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l5', source: SRC43 }));
+I(U43, 'u43.ensemble', 'ensemble', 'together', { kind: 'word', tags: ['liens-logiques'], introducedIn: 'u43.l5', source: SRC43 });
+
+I(U43, 'u43.choisi', 'J\'ai choisi cette formation pour parler.', 'I chose this training in order to speak.', { tags: ['liens-logiques', 'passe-avoir'], introducedIn: 'u43.l6', source: SRC43 });
+I(U43, 'u43.formation', 'la formation', 'the training', N('f', { pic: '🎓', tags: ['liens-logiques', 'gender-agreement'], introducedIn: 'u43.l6', source: SRC43 }));
+I(U43, 'u43.inscrit', 'Je me suis inscrit pour progresser.', 'I signed up in order to improve.', { tags: ['liens-logiques', 'passe-etre'], introducedIn: 'u43.l6', source: SRC43 });
+I(U43, 'u43.inscrite', 'Léa s\'est inscrite afin de voyager.', 'Léa signed up in order to travel.', { tags: ['liens-logiques', 'passe-etre', 'gender-agreement'], introducedIn: 'u43.l6', source: SRC43 });
+I(U43, 'u43.butfinal', 'Mon but, c\'est de parler avec des amis.', 'My goal is to speak with friends.', { tags: ['liens-logiques'], introducedIn: 'u43.l6', source: SRC43 });
+I(U43, 'u43.continue', 'C\'est pourquoi je continue.', 'That is why I carry on.', { tags: ['liens-logiques', 'connecteurs'], introducedIn: 'u43.l6', source: SRC43 });
+
+const unit43 = {
+  id: 'u43', title: 'Cause, conséquence, but', emoji: '🎯', topic: 'Cause, result, and purpose',
+  can: 'Je peux expliquer une cause, un résultat et un but, avec pour que et le subjonctif.',
+  classRef: 'B1 · map U43',
+  guide: {
+    notes: [
+      'Cause: parce que, car, puisque, comme. grâce à is positive. à cause de is negative.',
+      'Result: donc, alors, c\'est pourquoi, par conséquent, ainsi.',
+      'Purpose with the same subject: pour or afin de + infinitive. Negative: pour ne pas.',
+      'Purpose with a different subject: pour que or afin que + subjunctive.'
+    ],
+    edito: 'Édito B1 — liens (chapter reference only).'
+  },
+  nodes: [
+    {
+      id: 'u43.l1', kind: 'lesson', title: 'Cause', topic: 'because',
+      items: ['u43.parce', 'u43.car', 'u43.puisque', 'u43.comme', 'u43.cause', 'u43.motif', 'u43.origine', 'u43.raison43'],
+      sentences: [
+        s('Je reste à la maison parce que je suis malade.', 'I stay home because I am ill.', 'u43.parce', ['donc', 'mais']),
+        s('Je pars plus tôt, car il est tard.', 'I leave earlier, since it is late.', 'u43.car', ['donc', 'mais']),
+        s('Puisque tu es là, on peut commencer.', 'Since you are here, we can start.', 'u43.puisque', ['donc', 'mais']),
+        s('Comme il pleut, je prends le bus.', 'As it is raining, I take the bus.', 'u43.comme', ['donc', 'mais'])
+      ],
+      gaps: [
+        g('Je reste à la maison ___ je suis malade.', 'parce que', ['donc', 'mais'], 'I stay home because I am ill.', 'u43.parce', 'liens-logiques', 'The cause comes after parce que.'),
+        g('Je pars plus tôt, ___ il est tard.', 'car', ['donc', 'où'], 'I leave earlier, since it is late.', 'u43.car', 'connecteurs'),
+        g('___ tu es là, on peut commencer.', 'Puisque', ['Donc', 'Mais'], 'Since you are here, we can start.', 'u43.puisque', 'connecteurs'),
+        g('___ il pleut, je prends le bus.', 'Comme', ['Donc', 'Mais'], 'As it is raining, I take the bus.', 'u43.comme', 'connecteurs'),
+        g('Cherche la ___.', 'cause', ['motif', 'but'], 'Look for the cause.', 'u43.cause', 'gender-agreement'),
+        g('Quel est le ___ ?', 'motif', ['cause', 'but'], 'What is the motive?', 'u43.motif', 'gender-agreement'),
+        g('On cherche l\'___.', 'origine', ['effet', 'but'], 'We are looking for the origin.', 'u43.origine', 'gender-agreement'),
+        g('Voici la ___ du choix.', 'raison', ['motif', 'but'], 'Here is the reason for the choice.', 'u43.raison43', 'gender-agreement')
+      ],
+      chooses: [
+        ch('I stay home because I am ill.', 'Je reste à la maison parce que je suis malade.', ['Je reste à la maison donc je suis malade.', 'Je reste à la maison, car que je suis malade.'], 'u43.parce', 'liens-logiques'),
+        ch('As it is raining, I take the bus.', 'Comme il pleut, je prends le bus.', ['Donc il pleut, je prends le bus.', 'Mais il pleut, je prends le bus pour la cause.'], 'u43.comme', 'connecteurs')
+      ],
+      replies: [
+        rp('Sara', 'Pourquoi tu restes ?', 'Parce que je suis malade.', ['Donc je suis malade, et c\'est la question.', 'Mais je suis malade, sans cause.'], 'u43.parce'),
+        rp('Marc', 'Pourquoi le bus ?', 'Comme il pleut, je prends le bus.', ['Donc il pleut, je prends le bus.', 'Pour il pleut, je prends le bus.'], 'u43.comme')
+      ],
+      sorts: [so('Cause ou nom ?', ['cause', 'nom'], [
+        { t: 'parce que', b: 0 }, { t: 'car', b: 0 }, { t: 'puisque', b: 0 },
+        { t: 'la cause', b: 1 }, { t: 'le motif', b: 1 }, { t: 'l\'origine', b: 1 }
+      ], ['u43.parce', 'u43.car', 'u43.puisque', 'u43.cause', 'u43.motif', 'u43.origine'], 'liens-logiques')],
+      speak: ['Je reste à la maison parce que je suis malade.', 'Comme il pleut, je prends le bus.']
+    },
+    {
+      id: 'u43.l2', kind: 'lesson', title: 'Grâce', topic: 'thanks to, because of',
+      items: ['u43.grace', 'u43.gracecours', 'u43.acause', 'u43.acausepluie', 'u43.pluie', 'u43.merite', 'u43.faute', 'u43.soutien'],
+      sentences: [
+        s('J\'ai réussi grâce à Léa.', 'I succeeded thanks to Léa.', 'u43.grace', ['à cause', 'pour']),
+        s('Grâce à ce livre, je parle mieux.', 'Thanks to this book, I speak better.', 'u43.gracecours', ['à cause', 'donc']),
+        s('Je suis en retard à cause du bus.', 'I am late because of the bus.', 'u43.acause', ['grâce au', 'pour le']),
+        s('À cause de la pluie, on reste ici.', 'Because of the rain, we stay here.', 'u43.acausepluie', ['grâce à', 'pour'])
+      ],
+      gaps: [
+        g('J\'ai réussi ___ Léa.', 'grâce à', ['à cause de', 'pour'], 'I succeeded thanks to Léa.', 'u43.grace', 'liens-logiques', 'A happy cause takes grâce à.'),
+        g('___ ce livre, je parle mieux.', 'Grâce à', ['À cause de', 'Pour'], 'Thanks to this book, I speak better.', 'u43.gracecours', 'liens-logiques'),
+        g('Je suis en retard ___ bus.', 'à cause du', ['grâce au', 'pour le'], 'I am late because of the bus.', 'u43.acause', 'liens-logiques'),
+        g('___ la pluie, on reste ici.', 'À cause de', ['Grâce à', 'Pour'], 'Because of the rain, we stay here.', 'u43.acausepluie', 'liens-logiques'),
+        g('Il y a de la ___.', 'pluie', ['faute', 'mérite'], 'There is rain.', 'u43.pluie', 'gender-agreement'),
+        g('Le ___ est à Léa.', 'mérite', ['faute', 'pluie'], 'The credit goes to Léa.', 'u43.merite', 'gender-agreement'),
+        g('Ce n\'est pas ma ___.', 'faute', ['mérite', 'pluie'], 'It is not my fault.', 'u43.faute', 'gender-agreement'),
+        g('Merci pour ton ___.', 'soutien', ['faute', 'pluie'], 'Thanks for your support.', 'u43.soutien', 'gender-agreement')
+      ],
+      chooses: [
+        ch('I succeeded thanks to Léa.', 'J\'ai réussi grâce à Léa.', ['J\'ai réussi à cause de Léa.', 'J\'ai réussi pour Léa de la cause.'], 'u43.grace', 'liens-logiques'),
+        ch('I am late because of the bus.', 'Je suis en retard à cause du bus.', ['Je suis en retard grâce au bus.', 'Je suis en retard à cause de le bus.'], 'u43.acause', 'liens-logiques')
+      ],
+      replies: [
+        rp('Léa', 'Tu as réussi comment ?', 'Grâce à toi.', ['À cause de toi, et c\'était bien.', 'Pour toi de la réussite.'], 'u43.grace'),
+        rp('Marc', 'Pourquoi tu es en retard ?', 'À cause du bus.', ['Grâce au bus.', 'À cause de le bus.'], 'u43.acause')
+      ],
+      sorts: [so('Positif ou négatif ?', ['positif', 'négatif'], [
+        { t: 'grâce à Léa', b: 0 }, { t: 'grâce à ce livre', b: 0 }, { t: 'le mérite', b: 0 },
+        { t: 'à cause du bus', b: 1 }, { t: 'à cause de la pluie', b: 1 }, { t: 'la faute', b: 1 }
+      ], ['u43.grace', 'u43.gracecours', 'u43.merite', 'u43.acause', 'u43.acausepluie', 'u43.faute'], 'liens-logiques')],
+      speak: ['J\'ai réussi grâce à Léa.', 'Je suis en retard à cause du bus.']
+    },
+    { id: 'u43.d1', kind: 'drill', title: 'Sprint cause', domain: 'b43cause' },
+    {
+      id: 'u43.l3', kind: 'lesson', title: 'Donc', topic: 'so, therefore',
+      items: ['u43.donc', 'u43.alors', 'u43.pourquoi43', 'u43.consequent', 'u43.ainsi', 'u43.resultat', 'u43.effet', 'u43.consequence'],
+      sentences: [
+        s('Le bus est en retard, donc je marche.', 'The bus is late, so I walk.', 'u43.donc', ['parce que', 'mais']),
+        s('Je suis malade, alors je reste.', 'I am ill, so I stay.', 'u43.alors', ['parce que', 'mais']),
+        s('C\'est pourquoi je reste à la maison.', 'That is why I stay home.', 'u43.pourquoi43', ['parce que', 'mais']),
+        s('Par conséquent, j\'arrive en retard.', 'As a result, I arrive late.', 'u43.consequent', ['parce que', 'malgré'])
+      ],
+      gaps: [
+        g('Le bus est en retard, ___ je marche.', 'donc', ['parce que', 'mais'], 'The bus is late, so I walk.', 'u43.donc', 'liens-logiques', 'donc introduces the result.'),
+        g('Je suis malade, ___ je reste.', 'alors', ['parce que', 'car'], 'I am ill, so I stay.', 'u43.alors', 'connecteurs'),
+        g('___ je reste à la maison.', 'C\'est pourquoi', ['Parce que', 'Malgré'], 'That is why I stay home.', 'u43.pourquoi43', 'connecteurs'),
+        g('___, j\'arrive en retard.', 'Par conséquent', ['Parce que', 'Malgré'], 'As a result, I arrive late.', 'u43.consequent', 'connecteurs'),
+        g('___, on arrive à l\'heure.', 'Ainsi', ['Parce que', 'Malgré'], 'So we arrive on time.', 'u43.ainsi', 'connecteurs'),
+        g('Voici le ___.', 'résultat', ['cause', 'but'], 'Here is the result.', 'u43.resultat', 'gender-agreement'),
+        g('Quel est l\'___ ?', 'effet', ['cause', 'but'], 'What is the effect?', 'u43.effet', 'gender-agreement'),
+        g('Voici la ___.', 'conséquence', ['cause', 'but'], 'Here is the consequence.', 'u43.consequence', 'gender-agreement')
+      ],
+      chooses: [
+        ch('The bus is late, so I walk.', 'Le bus est en retard, donc je marche.', ['Le bus est en retard, parce que je marche.', 'Le bus est en retard, mais je marche pour la pluie.'], 'u43.donc', 'liens-logiques'),
+        ch('That is why I stay home.', 'C\'est pourquoi je reste à la maison.', ['Parce que je reste à la maison, c\'est le résultat.', 'Malgré je reste à la maison.'], 'u43.pourquoi43', 'connecteurs')
+      ],
+      replies: [
+        rp('Sara', 'Le bus est en retard. Tu fais quoi ?', 'Donc je marche.', ['Parce que je marche.', 'Malgré je marche.'], 'u43.donc'),
+        rp('Marc', 'Tu es malade ?', 'Oui, alors je reste.', ['Oui, parce que je reste.', 'Oui, malgré je reste.'], 'u43.alors')
+      ],
+      sorts: [so('Résultat ou nom ?', ['résultat', 'nom'], [
+        { t: 'donc', b: 0 }, { t: 'alors', b: 0 }, { t: 'c\'est pourquoi', b: 0 },
+        { t: 'le résultat', b: 1 }, { t: 'l\'effet', b: 1 }, { t: 'la conséquence', b: 1 }
+      ], ['u43.donc', 'u43.alors', 'u43.pourquoi43', 'u43.resultat', 'u43.effet', 'u43.consequence'], 'liens-logiques')],
+      speak: ['Le bus est en retard, donc je marche.', 'C\'est pourquoi je reste à la maison.']
+    },
+    {
+      id: 'u43.l4', kind: 'lesson', title: 'But', topic: 'in order to',
+      items: ['u43.pour', 'u43.afin', 'u43.pournepas', 'u43.afinpas', 'u43.but', 'u43.objectif', 'u43.projet43', 'u43.reussite'],
+      sentences: [
+        s('Je travaille pour réussir.', 'I work in order to succeed.', 'u43.pour', ['parce que', 'donc']),
+        s('J\'étudie afin de réussir.', 'I study in order to succeed.', 'u43.afin', ['parce que', 'donc']),
+        s('Je pars tôt pour ne pas être en retard.', 'I leave early so as not to be late.', 'u43.pournepas', ['pour pas', 'parce que']),
+        s('Je note tout afin de ne pas oublier.', 'I write everything down so as not to forget.', 'u43.afinpas', ['afin pas', 'donc'])
+      ],
+      gaps: [
+        g('Je travaille ___ réussir.', 'pour', ['parce que', 'donc'], 'I work in order to succeed.', 'u43.pour', 'liens-logiques', 'Same subject: pour + infinitive.'),
+        g('J\'étudie ___ réussir.', 'afin de', ['afin que', 'parce que'], 'I study in order to succeed.', 'u43.afin', 'liens-logiques'),
+        g('Je pars tôt pour ___ être en retard.', 'ne pas', ['pas ne', 'ne de'], 'I leave early so as not to be late.', 'u43.pournepas', 'neg-ne-pas'),
+        g('Je note tout afin de ___ oublier.', 'ne pas', ['pas', 'ne'], 'I write everything down so as not to forget.', 'u43.afinpas', 'neg-ne-pas'),
+        g('Quel est ton ___ ?', 'but', ['cause', 'effet'], 'What is your goal?', 'u43.but', 'gender-agreement'),
+        g('Voici mon ___.', 'objectif', ['but e', 'cause'], 'Here is my objective.', 'u43.objectif', 'gender-agreement'),
+        g('J\'ai un ___ de voyage.', 'projet', ['but', 'cause'], 'I have a travel plan.', 'u43.projet43', 'gender-agreement'),
+        g('Bravo pour ta ___.', 'réussite', ['but', 'cause'], 'Well done on your success.', 'u43.reussite', 'gender-agreement')
+      ],
+      chooses: [
+        ch('I work in order to succeed.', 'Je travaille pour réussir.', ['Je travaille pour que réussir.', 'Je travaille parce que réussir.'], 'u43.pour', 'liens-logiques'),
+        ch('I leave early so as not to be late.', 'Je pars tôt pour ne pas être en retard.', ['Je pars tôt pour pas être en retard.', 'Je pars tôt pour ne être pas en retard.'], 'u43.pournepas', 'neg-ne-pas')
+      ],
+      replies: [
+        rp('Sara', 'Pourquoi tu travailles ?', 'Pour réussir.', ['Parce que réussir.', 'Donc réussir, sans but.'], 'u43.pour'),
+        rp('Marc', 'Pourquoi tu pars tôt ?', 'Pour ne pas être en retard.', ['Pour pas être en retard.', 'Afin que ne pas être en retard.'], 'u43.pournepas')
+      ],
+      sorts: [so('But ou nom ?', ['but', 'nom'], [
+        { t: 'pour réussir', b: 0 }, { t: 'afin de réussir', b: 0 }, { t: 'pour ne pas être en retard', b: 0 },
+        { t: 'le but', b: 1 }, { t: 'l\'objectif', b: 1 }, { t: 'la réussite', b: 1 }
+      ], ['u43.pour', 'u43.afin', 'u43.pournepas', 'u43.but', 'u43.objectif', 'u43.reussite'], 'liens-logiques')],
+      speak: ['Je travaille pour réussir.', 'Je pars tôt pour ne pas être en retard.']
+    },
+    {
+      id: 'u43.l5', kind: 'lesson', title: 'Pour que', topic: 'so that + subjunctive',
+      items: ['u43.pourque', 'u43.afinque', 'u43.pourquil', 'u43.pournous', 'u43.poursoit', 'u43.afinpuisse', 'u43.consigne', 'u43.ensemble'],
+      sentences: [
+        s('Je parle lentement pour que tu comprennes.', 'I speak slowly so that you understand.', 'u43.pourque', ['comprends', 'comprendre']),
+        s('J\'écris afin que tu saches.', 'I write so that you know.', 'u43.afinque', ['sais', 'savoir']),
+        s('Je répète pour qu\'il comprenne.', 'I repeat so that he understands.', 'u43.pourquil', ['comprend', 'comprendre']),
+        s('J\'ouvre la porte afin qu\'elle puisse entrer.', 'I open the door so that she can come in.', 'u43.afinpuisse', ['peut', 'pouvoir'])
+      ],
+      gaps: [
+        g('Je parle lentement pour que tu ___.', 'comprennes', ['comprends', 'comprendre'], 'I speak slowly so that you understand.', 'u43.pourque', 'subjonctif', 'A different subject takes pour que + subjunctive.'),
+        g('J\'écris afin que tu ___.', 'saches', ['sais', 'savoir'], 'I write so that you know.', 'u43.afinque', 'subjonctif'),
+        g('Je répète pour qu\'il ___.', 'comprenne', ['comprend', 'comprendre'], 'I repeat so that he understands.', 'u43.pourquil', 'subjonctif'),
+        g('On attend pour que nous ___ ensemble.', 'partions', ['partons', 'partir'], 'We wait so that we leave together.', 'u43.pournous', 'subjonctif'),
+        g('Je prépare le sac pour que tu ___ prêt.', 'sois', ['es', 'seras'], 'I pack the bag so that you are ready.', 'u43.poursoit', 'subjonctif'),
+        g('J\'ouvre la porte afin qu\'elle ___ entrer.', 'puisse', ['peut', 'pouvoir'], 'I open the door so that she can come in.', 'u43.afinpuisse', 'subjonctif'),
+        g('Lis la ___.', 'consigne', ['cause', 'but'], 'Read the instruction.', 'u43.consigne', 'gender-agreement'),
+        g('On part ___.', 'ensemble', ['seul', 'tard'], 'We leave together.', 'u43.ensemble', 'liens-logiques')
+      ],
+      chooses: [
+        ch('I speak slowly so that you understand.', 'Je parle lentement pour que tu comprennes.', ['Je parle lentement pour que tu comprends.', 'Je parle lentement pour tu comprendre.'], 'u43.pourque', 'subjonctif'),
+        ch('I write so that you know.', 'J\'écris afin que tu saches.', ['J\'écris afin de tu saches.', 'J\'écris afin que tu sais.'], 'u43.afinque', 'subjonctif')
+      ],
+      replies: [
+        rp('Sara', 'Pourquoi tu parles lentement ?', 'Pour que tu comprennes.', ['Pour que tu comprends.', 'Pour tu comprendre.'], 'u43.pourque'),
+        rp('Marc', 'Pourquoi tu ouvres la porte ?', 'Afin qu\'elle puisse entrer.', ['Afin qu\'elle peut entrer.', 'Afin de elle entrer.'], 'u43.afinpuisse')
+      ],
+      sorts: [so('Infinitif ou subjonctif ?', ['infinitif', 'subjonctif'], [
+        { t: 'pour réussir', b: 0 }, { t: 'afin de réussir', b: 0 }, { t: 'pour que tu comprennes', b: 1 },
+        { t: 'afin que tu saches', b: 1 }, { t: 'pour qu\'il comprenne', b: 1 }, { t: 'la consigne', b: 0 }
+      ], ['u43.pour', 'u43.afin', 'u43.pourque', 'u43.afinque', 'u43.pourquil', 'u43.consigne'], 'subjonctif')],
+      speak: ['Je parle lentement pour que tu comprennes.', 'J\'écris afin que tu saches.']
+    },
+    {
+      id: 'u43.l6', kind: 'story', title: 'Choix', topic: 'Why I chose this training',
+      items: ['u43.choisi', 'u43.formation', 'u43.inscrit', 'u43.inscrite', 'u43.butfinal', 'u43.continue'],
+      sentences: [
+        s('J\'ai choisi cette formation pour parler.', 'I chose this training in order to speak.', 'u43.choisi', ['parce que parler', 'donc parler']),
+        s('Je me suis inscrit pour progresser.', 'I signed up in order to improve.', 'u43.inscrit', ['inscrite', 'inscrire']),
+        s('Léa s\'est inscrite afin de voyager.', 'Léa signed up in order to travel.', 'u43.inscrite', ['inscrit', 'inscrire']),
+        s('C\'est pourquoi je continue.', 'That is why I carry on.', 'u43.continue', ['parce que', 'malgré'])
+      ],
+      gaps: [
+        g('J\'ai choisi cette ___ pour parler.', 'formation', ['cause', 'but'], 'I chose this training in order to speak.', 'u43.formation', 'gender-agreement'),
+        g('J\'ai ___ cette formation pour parler.', 'choisi', ['choisir', 'choisie'], 'I chose this training in order to speak.', 'u43.choisi', 'passe-avoir'),
+        g('Je me suis ___ pour progresser.', 'inscrit', ['inscrite', 'inscrire'], 'I signed up in order to improve.', 'u43.inscrit', 'passe-etre'),
+        g('Léa s\'est ___ afin de voyager.', 'inscrite', ['inscrit', 'inscrire'], 'Léa signed up in order to travel.', 'u43.inscrite', 'gender-agreement'),
+        g('Mon ___, c\'est de parler avec des amis.', 'but', ['cause', 'effet'], 'My goal is to speak with friends.', 'u43.butfinal', 'liens-logiques'),
+        g('C\'est ___ je continue.', 'pourquoi', ['parce', 'malgré'], 'That is why I carry on.', 'u43.continue', 'connecteurs')
+      ],
+      replies: [
+        rp('Sara', 'Pourquoi cette formation ?', 'Je l\'ai choisie pour parler.', ['Je l\'ai choisie parce que parler.', 'Je l\'ai choisie donc parler.'], 'u43.choisi'),
+        rp('Marc', 'Et Léa ?', 'Elle s\'est inscrite afin de voyager.', ['Elle s\'est inscrit afin de voyager.', 'Elle a inscrit afin de voyager.'], 'u43.inscrite')
+      ],
+      story: {
+        title: 'Pourquoi cette formation',
+        lines: [
+          { s: 'Sara', fr: 'Pourquoi cette formation ?', en: 'Why this training?' },
+          { s: 'Ali', fr: 'Je l\'ai choisie pour parler.', en: 'I chose it in order to speak.' },
+          { s: 'Ali', fr: 'Je me suis inscrit pour progresser.', en: 'I signed up in order to improve.' },
+          { s: 'Léa', fr: 'Moi, je me suis inscrite afin de voyager.', en: 'I signed up in order to travel.' },
+          { s: 'Ali', fr: 'Mon but, c\'est de parler avec des amis.', en: 'My goal is to speak with friends.' },
+          { s: 'Sara', fr: 'C\'est pourquoi tu continues.', en: 'That is why you carry on.' }
+        ],
+        qs: [
+          { q: 'Ali a choisi la formation pourquoi ?', ans: 'Pour parler.', opts: ['À cause de la pluie.', 'Pour ne pas parler.'], lines: [1] },
+          { q: 'Léa veut quoi ?', ans: 'Voyager.', opts: ['Rester malade.', 'Rater le bus.'], lines: [3] },
+          { q: 'Le but d\'Ali, c\'est quoi ?', ans: 'Parler avec des amis.', opts: ['Rester seul.', 'Oublier le français.'], lines: [4] }
+        ]
+      },
+      speak: ['J\'ai choisi cette formation pour parler.', 'C\'est pourquoi je continue.']
+    },
+    { id: 'u43.d2', kind: 'drill', title: 'Sprint but', domain: 'b43but' },
+    { id: 'u43.cp', kind: 'checkpoint', title: 'Boss cause' }
+  ]
+};
+
+/* ============ UNIT 44 — Opposition et concession ============ */
+const U44 = 'u44';
+const SRC44 = 'original B1; contrast links after public grammar notes, no text copied';
+
+I(U44, 'u44.mais', 'J\'aime le film, mais il est long.', 'I like the film, but it is long.', { tags: ['concession', 'connecteurs'], introducedIn: 'u44.l1', source: SRC44 });
+I(U44, 'u44.cependant', 'Il pleut. Cependant, je sors.', 'It is raining. However, I go out.', { tags: ['concession', 'connecteurs'], introducedIn: 'u44.l1', source: SRC44 });
+I(U44, 'u44.pourtant', 'Il est tard, pourtant je reste.', 'It is late, yet I stay.', { tags: ['concession', 'connecteurs'], introducedIn: 'u44.l1', source: SRC44 });
+I(U44, 'u44.quandmeme', 'Il pleut, je sors quand même.', 'It is raining; I go out anyway.', { tags: ['concession', 'connecteurs'], introducedIn: 'u44.l1', source: SRC44 });
+I(U44, 'u44.neanmoins', 'C\'est cher. Néanmoins, je l\'achète.', 'It is expensive. Nevertheless, I buy it.', { tags: ['concession', 'connecteurs'], introducedIn: 'u44.l1', source: SRC44 });
+I(U44, 'u44.parcontre', 'J\'aime le thé. Par contre, je n\'aime pas le café.', 'I like tea. On the other hand, I do not like coffee.', { tags: ['concession', 'connecteurs'], introducedIn: 'u44.l1', source: SRC44 });
+I(U44, 'u44.contraste', 'le contraste', 'the contrast', N('m', { pic: '⚖️', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l1', source: SRC44 }));
+I(U44, 'u44.difference', 'la différence', 'the difference', N('f', { pic: '↔️', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l1', source: SRC44 }));
+
+I(U44, 'u44.ecoute', 'Je ne suis pas d\'accord, mais je t\'écoute.', 'I do not agree, but I am listening to you.', { tags: ['concession', 'opinion-que'], introducedIn: 'u44.l2', source: SRC44 });
+I(U44, 'u44.comprends', 'Je comprends. Cependant, je pense autrement.', 'I understand. However, I think otherwise.', { tags: ['concession'], introducedIn: 'u44.l2', source: SRC44 });
+I(U44, 'u44.respecte', 'Je respecte ton avis.', 'I respect your view.', { tags: ['concession'], introducedIn: 'u44.l2', source: SRC44 });
+I(U44, 'u44.avis44', "l'avis", 'the view in a discussion', N('m', { pic: '💬', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l2', source: SRC44 }));
+I(U44, 'u44.desaccord', 'le désaccord', 'the disagreement', N('m', { pic: '🤝', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l2', source: SRC44 }));
+I(U44, 'u44.echange', "l'échange", 'the exchange of views', N('m', { pic: '🔁', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l2', source: SRC44 }));
+I(U44, 'u44.poliment', 'poliment', 'politely', { kind: 'word', tags: ['concession'], introducedIn: 'u44.l2', source: SRC44 });
+I(U44, 'u44.ecoutef', "l'écoute", 'the act of listening', N('f', { pic: '👂', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l2', source: SRC44 }));
+
+I(U44, 'u44.bienque', 'Bien qu\'il pleuve, je sors.', 'Although it is raining, I go out.', { tags: ['concession', 'subjonctif'], why: 'bien que takes the subjunctive: il pleuve.', introducedIn: 'u44.l3', source: SRC44 });
+I(U44, 'u44.bienquetu', 'Bien que tu sois fatigué, tu restes.', 'Although you are tired, you stay.', { tags: ['concession', 'subjonctif'], introducedIn: 'u44.l3', source: SRC44 });
+I(U44, 'u44.bienquelle', 'Bien qu\'elle soit en retard, elle sourit.', 'Although she is late, she smiles.', { tags: ['concession', 'subjonctif'], introducedIn: 'u44.l3', source: SRC44 });
+I(U44, 'u44.quoique', 'Quoiqu\'il soit tard, on parle encore.', 'Although it is late, we are still talking.', { tags: ['concession', 'subjonctif'], introducedIn: 'u44.l3', source: SRC44 });
+I(U44, 'u44.bienquenous', 'Bien que nous soyons pressés, on attend.', 'Although we are in a hurry, we wait.', { tags: ['concession', 'subjonctif'], introducedIn: 'u44.l3', source: SRC44 });
+I(U44, 'u44.concession', 'la concession', 'the concession in a debate', N('f', { pic: '🏳️', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l3', source: SRC44 }));
+I(U44, 'u44.sourire', 'le sourire', 'the smile', N('m', { pic: '😊', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l3', source: SRC44 }));
+I(U44, 'u44.retard44', 'le retard', 'the lateness', N('m', { pic: '⏰', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l3', source: SRC44 }));
+
+I(U44, 'u44.malgre', 'Malgré la pluie, je sors.', 'Despite the rain, I go out.', { tags: ['concession'], why: 'malgré is followed by a noun, not by que.', introducedIn: 'u44.l4', source: SRC44 });
+I(U44, 'u44.malgrelui', 'Malgré lui, il rit.', 'In spite of himself, he laughs.', { tags: ['concession'], introducedIn: 'u44.l4', source: SRC44 });
+I(U44, 'u44.malgreheure', 'Malgré l\'heure, on reste.', 'Despite the time, we stay.', { tags: ['concession'], introducedIn: 'u44.l4', source: SRC44 });
+I(U44, 'u44.malgrefatigue', 'Malgré la fatigue, elle travaille.', 'Despite the tiredness, she works.', { tags: ['concession'], introducedIn: 'u44.l4', source: SRC44 });
+I(U44, 'u44.fatigue44', 'la fatigue', 'the tiredness', N('f', { pic: '😴', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l4', source: SRC44 }));
+I(U44, 'u44.obstacle', "l'obstacle", 'the obstacle', N('m', { pic: '🧱', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l4', source: SRC44 }));
+I(U44, 'u44.difficulte', 'la difficulté', 'the difficulty', N('f', { pic: '🧩', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l4', source: SRC44 }));
+I(U44, 'u44.effort', "l'effort", 'the effort', N('m', { pic: '💪', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l4', source: SRC44 }));
+
+I(U44, 'u44.jevois', 'Je vois ce que tu veux dire.', 'I see what you mean.', { tags: ['concession', 'relatifs-complexes'], introducedIn: 'u44.l5', source: SRC44 });
+I(U44, 'u44.maisje', 'Mais je ne suis pas d\'accord.', 'But I do not agree.', { tags: ['concession', 'opinion-que'], introducedIn: 'u44.l5', source: SRC44 });
+I(U44, 'u44.duncote', 'D\'un côté, c\'est utile.', 'On one hand, it is useful.', { tags: ['concession'], introducedIn: 'u44.l5', source: SRC44 });
+I(U44, 'u44.delautre', 'De l\'autre, c\'est cher.', 'On the other, it is expensive.', { tags: ['concession'], introducedIn: 'u44.l5', source: SRC44 });
+I(U44, 'u44.toutefois', 'C\'est vrai. Toutefois, je doute.', 'It is true. However, I have doubts.', { tags: ['concession'], introducedIn: 'u44.l5', source: SRC44 });
+I(U44, 'u44.revanche', 'En revanche, le bus est calme.', 'On the other hand, the bus is quiet.', { tags: ['concession'], introducedIn: 'u44.l5', source: SRC44 });
+I(U44, 'u44.ton', 'le ton', 'the tone of voice', N('m', { pic: '🎵', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l5', source: SRC44 }));
+I(U44, 'u44.respect', 'le respect', 'respect', N('m', { pic: '🙏', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l5', source: SRC44 }));
+
+I(U44, 'u44.velo', 'Je suis pour le vélo en ville.', 'I am in favour of bikes in town.', { tags: ['concession', 'opinion-que'], introducedIn: 'u44.l6', source: SRC44 });
+I(U44, 'u44.voiture', 'la voiture', 'the car', N('f', { pic: '🚗', tags: ['concession', 'gender-agreement'], introducedIn: 'u44.l6', source: SRC44 }));
+I(U44, 'u44.pollue', 'La voiture est pratique, mais elle pollue.', 'The car is handy, but it pollutes.', { tags: ['concession'], introducedIn: 'u44.l6', source: SRC44 });
+I(U44, 'u44.poli', 'Je ne suis pas d\'accord. Cependant, je t\'écoute.', 'I do not agree. However, I am listening.', { tags: ['concession'], introducedIn: 'u44.l6', source: SRC44 });
+I(U44, 'u44.sourit', 'Elle sourit quand même.', 'She smiles anyway.', { tags: ['concession'], introducedIn: 'u44.l6', source: SRC44 });
+I(U44, 'u44.amis44', 'Bien qu\'on ne soit pas d\'accord, on reste amis.', 'Although we disagree, we stay friends.', { tags: ['concession', 'subjonctif'], introducedIn: 'u44.l6', source: SRC44 });
+
+const unit44 = {
+  id: 'u44', title: 'Opposition et concession', emoji: '⚖️', topic: 'Contrast and polite disagreement',
+  can: 'Je peux opposer deux idées avec mais, cependant, bien que et malgré, sans être dur.',
+  classRef: 'B1 · map U44',
+  guide: {
+    notes: [
+      'mais, cependant, pourtant, néanmoins, quand même and par contre contrast two facts. The verb stays normal.',
+      'bien que and quoique take the subjunctive: bien qu\'il pleuve.',
+      'malgré is followed by a noun: malgré la pluie. Not malgré que.',
+      'To disagree politely: je comprends, cependant… / je respecte ton avis, mais…'
+    ],
+    edito: 'Édito B1 — contraste (chapter reference only).'
+  },
+  nodes: [
+    {
+      id: 'u44.l1', kind: 'lesson', title: 'Mais', topic: 'but, however',
+      items: ['u44.mais', 'u44.cependant', 'u44.pourtant', 'u44.quandmeme', 'u44.neanmoins', 'u44.parcontre', 'u44.contraste', 'u44.difference'],
+      sentences: [
+        s('J\'aime le film, mais il est long.', 'I like the film, but it is long.', 'u44.mais', ['donc', 'parce que']),
+        s('Il pleut. Cependant, je sors.', 'It is raining. However, I go out.', 'u44.cependant', ['donc', 'parce que']),
+        s('Il est tard, pourtant je reste.', 'It is late, yet I stay.', 'u44.pourtant', ['donc', 'parce que']),
+        s('C\'est cher. Néanmoins, je l\'achète.', 'It is expensive. Nevertheless, I buy it.', 'u44.neanmoins', ['donc', 'parce que'])
+      ],
+      gaps: [
+        g('J\'aime le film, ___ il est long.', 'mais', ['donc', 'car'], 'I like the film, but it is long.', 'u44.mais', 'concession'),
+        g('Il pleut. ___, je sors.', 'Cependant', ['Donc', 'Car'], 'It is raining. However, I go out.', 'u44.cependant', 'concession'),
+        g('Il est tard, ___ je reste.', 'pourtant', ['donc', 'car'], 'It is late, yet I stay.', 'u44.pourtant', 'concession'),
+        g('Il pleut, je sors ___.', 'quand même', ['parce que', 'donc'], 'It is raining; I go out anyway.', 'u44.quandmeme', 'concession'),
+        g('C\'est cher. ___, je l\'achète.', 'Néanmoins', ['Donc', 'Car'], 'It is expensive. Nevertheless, I buy it.', 'u44.neanmoins', 'concession'),
+        g('J\'aime le thé. ___, je n\'aime pas le café.', 'Par contre', ['Parce que', 'Donc'], 'I like tea. On the other hand, I do not like coffee.', 'u44.parcontre', 'concession'),
+        g('Note le ___.', 'contraste', ['différence', 'avis'], 'Note the contrast.', 'u44.contraste', 'gender-agreement'),
+        g('Voici la ___.', 'différence', ['contraste', 'avis'], 'Here is the difference.', 'u44.difference', 'gender-agreement')
+      ],
+      chooses: [
+        ch('It is raining. However, I go out.', 'Il pleut. Cependant, je sors.', ['Il pleut. Donc, je sors parce que la pluie.', 'Il pleut. Parce que je sors.'], 'u44.cependant', 'concession'),
+        ch('It is late, yet I stay.', 'Il est tard, pourtant je reste.', ['Il est tard, donc je reste sans raison.', 'Il est tard, parce que je reste.'], 'u44.pourtant', 'concession')
+      ],
+      replies: [
+        rp('Sara', 'Tu sors ? Il pleut.', 'Cependant, je sors.', ['Parce que je sors.', 'Donc la pluie veut sortir.'], 'u44.cependant'),
+        rp('Marc', 'Il est tard.', 'Pourtant je reste.', ['Parce que je reste, et il est tôt.', 'Donc il est tard, je pars déjà.'], 'u44.pourtant')
+      ],
+      sorts: [so('Contraste ou nom ?', ['contraste', 'nom'], [
+        { t: 'mais', b: 0 }, { t: 'cependant', b: 0 }, { t: 'pourtant', b: 0 },
+        { t: 'le contraste', b: 1 }, { t: 'la différence', b: 1 }, { t: 'quand même', b: 0 }
+      ], ['u44.mais', 'u44.cependant', 'u44.pourtant', 'u44.contraste', 'u44.difference', 'u44.quandmeme'], 'concession')],
+      speak: ['J\'aime le film, mais il est long.', 'Il pleut. Cependant, je sors.']
+    },
+    {
+      id: 'u44.l2', kind: 'lesson', title: 'Pourtant', topic: 'disagree and still listen',
+      items: ['u44.ecoute', 'u44.comprends', 'u44.respecte', 'u44.avis44', 'u44.desaccord', 'u44.echange', 'u44.poliment', 'u44.ecoutef'],
+      sentences: [
+        s('Je ne suis pas d\'accord, mais je t\'écoute.', 'I do not agree, but I am listening to you.', 'u44.ecoute', ['donc', 'car']),
+        s('Je comprends. Cependant, je pense autrement.', 'I understand. However, I think otherwise.', 'u44.comprends', ['donc', 'car']),
+        s('Je respecte ton avis.', 'I respect your view.', 'u44.respecte', ['nie', 'oublie']),
+        s('Je parle poliment.', 'I speak politely.', ['u44.poliment'], ['fort', 'tard'])
+      ],
+      gaps: [
+        g('Je ne suis pas d\'accord, ___ je t\'écoute.', 'mais', ['donc', 'car'], 'I do not agree, but I am listening to you.', 'u44.ecoute', 'concession'),
+        g('Je comprends. ___, je pense autrement.', 'Cependant', ['Donc', 'Car'], 'I understand. However, I think otherwise.', 'u44.comprends', 'concession'),
+        g('Je ___ ton avis.', 'respecte', ['nie', 'oublie'], 'I respect your view.', 'u44.respecte', 'concession'),
+        g('Donne ton ___.', 'avis', ['désaccord', 'ton'], 'Give your view.', 'u44.avis44', 'gender-agreement'),
+        g('Il y a un ___.', 'désaccord', ['avis', 'respect'], 'There is a disagreement.', 'u44.desaccord', 'gender-agreement'),
+        g('J\'aime cet ___.', 'échange', ['avis', 'ton'], 'I like this exchange.', 'u44.echange', 'gender-agreement'),
+        g('Parle ___.', 'poliment', ['poli', 'polie'], 'Speak politely.', 'u44.poliment', 'concession'),
+        g('Merci pour ton ___.', 'écoute', ['avis', 'ton'], 'Thanks for listening.', 'u44.ecoutef', 'gender-agreement')
+      ],
+      chooses: [
+        ch('I do not agree, but I am listening to you.', 'Je ne suis pas d\'accord, mais je t\'écoute.', ['Je ne suis pas d\'accord, donc je t\'écoute pas.', 'Je suis pas d\'accord, mais je t\'écoute.'], 'u44.ecoute', 'concession'),
+        ch('I respect your view.', 'Je respecte ton avis.', ['Je respecte ta avis.', 'Je respecte ton avis pas du tout sans écouter.'], 'u44.respecte', 'concession')
+      ],
+      replies: [
+        rp('Léa', 'Tu n\'es pas d\'accord ?', 'Non, mais je t\'écoute.', ['Non, donc je pars sans mot.', 'Non, et je ne respecte rien.'], 'u44.ecoute'),
+        rp('Sara', 'Tu comprends ?', 'Oui. Cependant, je pense autrement.', ['Oui. Donc je pense comme toi sans mot.', 'Oui. Parce que je pense autrement, c\'est la même chose.'], 'u44.comprends')
+      ],
+      sorts: [so('Poli ou nom ?', ['poli', 'nom'], [
+        { t: 'je t\'écoute', b: 0 }, { t: 'je respecte', b: 0 }, { t: 'poliment', b: 0 },
+        { t: 'l\'avis', b: 1 }, { t: 'le désaccord', b: 1 }, { t: 'l\'échange', b: 1 }
+      ], ['u44.ecoute', 'u44.respecte', 'u44.poliment', 'u44.avis44', 'u44.desaccord', 'u44.echange'], 'concession')],
+      speak: ['Je ne suis pas d\'accord, mais je t\'écoute.', 'Je respecte ton avis.']
+    },
+    { id: 'u44.d1', kind: 'drill', title: 'Sprint mais', domain: 'b44mais' },
+    {
+      id: 'u44.l3', kind: 'lesson', title: 'Bien que', topic: 'although + subjunctive',
+      items: ['u44.bienque', 'u44.bienquetu', 'u44.bienquelle', 'u44.quoique', 'u44.bienquenous', 'u44.concession', 'u44.sourire', 'u44.retard44'],
+      sentences: [
+        s('Bien qu\'il pleuve, je sors.', 'Although it is raining, I go out.', 'u44.bienque', ['pleut', 'pleuvoir']),
+        s('Bien que tu sois fatigué, tu restes.', 'Although you are tired, you stay.', 'u44.bienquetu', ['es', 'seras']),
+        s('Bien qu\'elle soit en retard, elle sourit.', 'Although she is late, she smiles.', 'u44.bienquelle', ['est', 'sera']),
+        s('Quoiqu\'il soit tard, on parle encore.', 'Although it is late, we are still talking.', 'u44.quoique', ['est', 'sera'])
+      ],
+      gaps: [
+        g('Bien qu\'il ___, je sors.', 'pleuve', ['pleut', 'pleuvoir'], 'Although it is raining, I go out.', 'u44.bienque', 'subjonctif', 'bien que + subjunctive.'),
+        g('Bien que tu ___ fatigué, tu restes.', 'sois', ['es', 'seras'], 'Although you are tired, you stay.', 'u44.bienquetu', 'subjonctif'),
+        g('Bien qu\'elle ___ en retard, elle sourit.', 'soit', ['est', 'sera'], 'Although she is late, she smiles.', 'u44.bienquelle', 'subjonctif'),
+        g('Quoiqu\'il ___ tard, on parle encore.', 'soit', ['est', 'sera'], 'Although it is late, we are still talking.', 'u44.quoique', 'subjonctif'),
+        g('Bien que nous ___ pressés, on attend.', 'soyons', ['sommes', 'serons'], 'Although we are in a hurry, we wait.', 'u44.bienquenous', 'subjonctif'),
+        g('C\'est une ___.', 'concession', ['sourire', 'retard'], 'It is a concession.', 'u44.concession', 'gender-agreement'),
+        g('Elle a un beau ___.', 'sourire', ['retard', 'pluie'], 'She has a nice smile.', 'u44.sourire', 'gender-agreement'),
+        g('Excuse le ___.', 'retard', ['sourire', 'pluie'], 'Excuse the lateness.', 'u44.retard44', 'gender-agreement')
+      ],
+      chooses: [
+        ch('Although it is raining, I go out.', 'Bien qu\'il pleuve, je sors.', ['Bien qu\'il pleut, je sors.', 'Malgré qu\'il pleuve, je sors.'], 'u44.bienque', 'subjonctif'),
+        ch('Although you are tired, you stay.', 'Bien que tu sois fatigué, tu restes.', ['Bien que tu es fatigué, tu restes.', 'Bien que tu soit fatigué, tu restes.'], 'u44.bienquetu', 'subjonctif')
+      ],
+      replies: [
+        rp('Sara', 'Tu sors sous la pluie ?', 'Oui, bien qu\'il pleuve.', ['Oui, bien qu\'il pleut.', 'Oui, malgré qu\'il pleuve.'], 'u44.bienque'),
+        rp('Marc', 'Tu restes ?', 'Oui, bien que je sois fatigué.', ['Oui, bien que je suis fatigué.', 'Oui, malgré que je sois fatigué.'], 'u44.bienquetu')
+      ],
+      sorts: [so('bien que ou nom ?', ['bien que', 'nom'], [
+        { t: 'bien qu\'il pleuve', b: 0 }, { t: 'bien que tu sois', b: 0 }, { t: 'quoiqu\'il soit', b: 0 },
+        { t: 'la concession', b: 1 }, { t: 'le sourire', b: 1 }, { t: 'le retard', b: 1 }
+      ], ['u44.bienque', 'u44.bienquetu', 'u44.quoique', 'u44.concession', 'u44.sourire', 'u44.retard44'], 'subjonctif')],
+      speak: ['Bien qu\'il pleuve, je sors.', 'Bien que tu sois fatigué, tu restes.']
+    },
+    {
+      id: 'u44.l4', kind: 'lesson', title: 'Malgré', topic: 'despite + noun',
+      items: ['u44.malgre', 'u44.malgrelui', 'u44.malgreheure', 'u44.malgrefatigue', 'u44.fatigue44', 'u44.obstacle', 'u44.difficulte', 'u44.effort'],
+      sentences: [
+        s('Malgré la pluie, je sors.', 'Despite the rain, I go out.', 'u44.malgre', ['bien que', 'parce que']),
+        s('Malgré lui, il rit.', 'In spite of himself, he laughs.', 'u44.malgrelui', ['bien qu\'il', 'parce que']),
+        s('Malgré l\'heure, on reste.', 'Despite the time, we stay.', 'u44.malgreheure', ['bien que', 'donc']),
+        s('Malgré la fatigue, elle travaille.', 'Despite the tiredness, she works.', 'u44.malgrefatigue', ['bien qu\'elle', 'parce que'])
+      ],
+      gaps: [
+        g('___ la pluie, je sors.', 'Malgré', ['Bien que', 'Parce que'], 'Despite the rain, I go out.', 'u44.malgre', 'concession', 'malgré + noun.'),
+        g('___ lui, il rit.', 'Malgré', ['Bien qu\'', 'Parce que'], 'In spite of himself, he laughs.', 'u44.malgrelui', 'concession'),
+        g('___ l\'heure, on reste.', 'Malgré', ['Bien que', 'Donc'], 'Despite the time, we stay.', 'u44.malgreheure', 'concession'),
+        g('___ la fatigue, elle travaille.', 'Malgré', ['Bien qu\'', 'Parce que'], 'Despite the tiredness, she works.', 'u44.malgrefatigue', 'concession'),
+        g('Elle a de la ___.', 'fatigue', ['pluie', 'effort'], 'She is tired.', 'u44.fatigue44', 'gender-agreement'),
+        g('Il y a un ___.', 'obstacle', ['fatigue', 'difficulté'], 'There is an obstacle.', 'u44.obstacle', 'gender-agreement'),
+        g('C\'est une ___.', 'difficulté', ['obstacle', 'effort'], 'It is a difficulty.', 'u44.difficulte', 'gender-agreement'),
+        g('Bravo pour l\'___.', 'effort', ['obstacle', 'fatigue'], 'Well done for the effort.', 'u44.effort', 'gender-agreement')
+      ],
+      chooses: [
+        ch('Despite the rain, I go out.', 'Malgré la pluie, je sors.', ['Malgré qu\'il pleuve, je sors.', 'Bien que la pluie, je sors.'], 'u44.malgre', 'concession'),
+        ch('Despite the tiredness, she works.', 'Malgré la fatigue, elle travaille.', ['Malgré qu\'elle est fatiguée, elle travaille.', 'Bien que la fatigue, elle travaille.'], 'u44.malgrefatigue', 'concession')
+      ],
+      replies: [
+        rp('Léa', 'Tu sors ?', 'Oui, malgré la pluie.', ['Oui, malgré qu\'il pleut.', 'Oui, bien que la pluie.'], 'u44.malgre'),
+        rp('Sara', 'Elle travaille encore ?', 'Oui, malgré la fatigue.', ['Oui, malgré qu\'elle fatigue.', 'Oui, bien que la fatigue.'], 'u44.malgrefatigue')
+      ],
+      sorts: [so('malgré ou bien que ?', ['malgré', 'bien que'], [
+        { t: 'malgré la pluie', b: 0 }, { t: 'malgré la fatigue', b: 0 }, { t: 'malgré l\'heure', b: 0 },
+        { t: 'bien qu\'il pleuve', b: 1 }, { t: 'bien que tu sois', b: 1 }, { t: 'quoiqu\'il soit', b: 1 }
+      ], ['u44.malgre', 'u44.malgrefatigue', 'u44.malgreheure', 'u44.bienque', 'u44.bienquetu', 'u44.quoique'], 'concession')],
+      speak: ['Malgré la pluie, je sors.', 'Malgré la fatigue, elle travaille.']
+    },
+    {
+      id: 'u44.l5', kind: 'lesson', title: 'Poli', topic: 'disagree politely',
+      items: ['u44.jevois', 'u44.maisje', 'u44.duncote', 'u44.delautre', 'u44.toutefois', 'u44.revanche', 'u44.ton', 'u44.respect'],
+      sentences: [
+        s('Je vois ce que tu veux dire.', 'I see what you mean.', 'u44.jevois', ['ce qui', 'ce dont']),
+        s('Mais je ne suis pas d\'accord.', 'But I do not agree.', 'u44.maisje', ['donc', 'car']),
+        s('D\'un côté, c\'est utile.', 'On one hand, it is useful.', 'u44.duncote', ['de l\'autre', 'donc']),
+        s('En revanche, le bus est calme.', 'On the other hand, the bus is quiet.', 'u44.revanche', ['parce que', 'donc'])
+      ],
+      gaps: [
+        g('Je vois ___ tu veux dire.', 'ce que', ['ce qui', 'ce dont'], 'I see what you mean.', 'u44.jevois', 'relatifs-complexes'),
+        g('___ je ne suis pas d\'accord.', 'Mais', ['Donc', 'Car'], 'But I do not agree.', 'u44.maisje', 'concession'),
+        g('___, c\'est utile.', 'D\'un côté', ['De l\'autre', 'Donc'], 'On one hand, it is useful.', 'u44.duncote', 'concession'),
+        g('___, c\'est cher.', 'De l\'autre', ['D\'un côté', 'Donc'], 'On the other, it is expensive.', 'u44.delautre', 'concession'),
+        g('C\'est vrai. ___, je doute.', 'Toutefois', ['Donc', 'Car'], 'It is true. However, I have doubts.', 'u44.toutefois', 'concession'),
+        g('___, le bus est calme.', 'En revanche', ['Parce que', 'Donc'], 'On the other hand, the bus is quiet.', 'u44.revanche', 'concession'),
+        g('Garde un ___ calme.', 'ton', ['respect', 'avis'], 'Keep a calm tone.', 'u44.ton', 'gender-agreement'),
+        g('Merci pour le ___.', 'respect', ['ton', 'avis'], 'Thanks for the respect.', 'u44.respect', 'gender-agreement')
+      ],
+      chooses: [
+        ch('I see what you mean.', 'Je vois ce que tu veux dire.', ['Je vois ce qui tu veux dire.', 'Je vois ce dont tu veux dire.'], 'u44.jevois', 'relatifs-complexes'),
+        ch('On one hand, it is useful.', 'D\'un côté, c\'est utile.', ['D\'une côté, c\'est utile.', 'De un côté, c\'est utile.'], 'u44.duncote', 'concession')
+      ],
+      replies: [
+        rp('Marc', 'Le vélo est utile, non ?', 'Je vois ce que tu veux dire. Mais je ne suis pas d\'accord.', ['Donc je suis d\'accord sans t\'écouter.', 'Je ne vois pas, et je crie.'], ['u44.jevois', 'u44.maisje']),
+        rp('Léa', 'Et le prix ?', 'D\'un côté, c\'est utile. De l\'autre, c\'est cher.', ['Donc c\'est utile et cher de la même cause.', 'Parce que c\'est cher, c\'est utile.'], ['u44.duncote', 'u44.delautre'])
+      ],
+      sorts: [so('Un côté ou l\'autre ?', ['un côté', 'l\'autre'], [
+        { t: 'd\'un côté, utile', b: 0 }, { t: 'je vois ce que tu veux dire', b: 0 }, { t: 'le respect', b: 0 },
+        { t: 'de l\'autre, cher', b: 1 }, { t: 'en revanche', b: 1 }, { t: 'toutefois', b: 1 }
+      ], ['u44.duncote', 'u44.jevois', 'u44.respect', 'u44.delautre', 'u44.revanche', 'u44.toutefois'], 'concession')],
+      speak: ['Je vois ce que tu veux dire.', 'D\'un côté, c\'est utile.']
+    },
+    {
+      id: 'u44.l6', kind: 'story', title: 'Salon', topic: 'Disagree politely',
+      items: ['u44.velo', 'u44.voiture', 'u44.pollue', 'u44.poli', 'u44.sourit', 'u44.amis44'],
+      sentences: [
+        s('Je suis pour le vélo en ville.', 'I am in favour of bikes in town.', 'u44.velo', ['contre', 'voiture']),
+        s('La voiture est pratique, mais elle pollue.', 'The car is handy, but it pollutes.', 'u44.pollue', ['donc', 'parce que']),
+        s('Elle sourit quand même.', 'She smiles anyway.', 'u44.sourit', ['pleure', 'part']),
+        s('Bien qu\'on ne soit pas d\'accord, on reste amis.', 'Although we disagree, we stay friends.', 'u44.amis44', ['sommes', 'serons'])
+      ],
+      gaps: [
+        g('Je suis pour le ___ en ville.', 'vélo', ['voiture', 'bus'], 'I am in favour of bikes in town.', 'u44.velo', 'opinion-que'),
+        g('La ___ est pratique, mais elle pollue.', 'voiture', ['vélo', 'pluie'], 'The car is handy, but it pollutes.', 'u44.voiture', 'gender-agreement'),
+        g('La voiture est pratique, ___ elle pollue.', 'mais', ['donc', 'car'], 'The car is handy, but it pollutes.', 'u44.pollue', 'concession'),
+        g('Je ne suis pas d\'accord. ___, je t\'écoute.', 'Cependant', ['Donc', 'Car'], 'I do not agree. However, I am listening.', 'u44.poli', 'concession'),
+        g('Elle ___ quand même.', 'sourit', ['sourire', 'souri'], 'She smiles anyway.', 'u44.sourit', 'concession'),
+        g('Bien qu\'on ne ___ pas d\'accord, on reste amis.', 'soit', ['est', 'sommes'], 'Although we disagree, we stay friends.', 'u44.amis44', 'subjonctif')
+      ],
+      replies: [
+        rp('Marc', 'La voiture est mieux, non ?', 'Je ne suis pas d\'accord. Cependant, je t\'écoute.', ['Tu as tort, et je crie.', 'Donc la voiture est le vélo.'], 'u44.poli'),
+        rp('Léa', 'On reste amis ?', 'Oui, bien qu\'on ne soit pas d\'accord.', ['Oui, bien qu\'on n\'est pas d\'accord.', 'Non, malgré les amis.'], 'u44.amis44')
+      ],
+      story: {
+        title: 'Vélo ou voiture',
+        lines: [
+          { s: 'Ali', fr: 'Je suis pour le vélo en ville.', en: 'I am in favour of bikes in town.' },
+          { s: 'Marc', fr: 'La voiture est pratique, mais elle pollue.', en: 'The car is handy, but it pollutes.' },
+          { s: 'Léa', fr: 'Je ne suis pas d\'accord. Cependant, je t\'écoute.', en: 'I do not agree. However, I am listening.' },
+          { s: 'Sara', fr: 'Malgré la pluie, je prends le vélo.', en: 'Despite the rain, I take the bike.' },
+          { s: 'Léa', fr: 'Elle sourit quand même.', en: 'She smiles anyway.' },
+          { s: 'Ali', fr: 'Bien qu\'on ne soit pas d\'accord, on reste amis.', en: 'Although we disagree, we stay friends.' }
+        ],
+        qs: [
+          { q: 'Ali est pour quoi ?', ans: 'Le vélo.', opts: ['La voiture.', 'Rester à la maison.'], lines: [0] },
+          { q: 'Léa est d\'accord avec Marc ?', ans: 'Non, mais elle écoute.', opts: ['Oui, sans réserve.', 'Elle part.'], lines: [2] },
+          { q: 'Ils restent amis ?', ans: 'Oui.', opts: ['Non.', 'Ils ne se parlent plus.'], lines: [5] }
+        ]
+      },
+      speak: ['La voiture est pratique, mais elle pollue.', 'Bien qu\'on ne soit pas d\'accord, on reste amis.']
+    },
+    { id: 'u44.d2', kind: 'drill', title: 'Sprint bien', domain: 'b44bien' },
+    { id: 'u44.cp', kind: 'checkpoint', title: 'Boss mais' }
+  ]
+};
+
+/* ============ UNIT 45 — Condition et hypothèse ============ */
+const U45 = 'u45';
+const SRC45 = 'original B1; si + imparfait after public grammar notes, no text copied';
+
+I(U45, 'u45.siavais', 'Si j\'avais le temps, je lirais.', 'If I had time, I would read.', { tags: ['hypothese', 'conditionnel', 'imparfait'], why: 'si + imparfait, then the conditional. Not si + conditional.', introducedIn: 'u45.l1', source: SRC45 });
+I(U45, 'u45.sietais', 'Si j\'étais à Paris, je marcherais.', 'If I were in Paris, I would walk.', { tags: ['hypothese', 'conditionnel', 'imparfait'], introducedIn: 'u45.l1', source: SRC45 });
+I(U45, 'u45.sifaisait', 'S\'il faisait beau, nous sortirions.', 'If the weather were nice, we would go out.', { tags: ['hypothese', 'conditionnel', 'imparfait'], introducedIn: 'u45.l1', source: SRC45 });
+I(U45, 'u45.sipouvais', 'Si tu pouvais venir, je serais content.', 'If you could come, I would be glad.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l1', source: SRC45 });
+I(U45, 'u45.siavait', 'Si elle avait un vélo, elle irait au cours.', 'If she had a bike, she would go to class.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l1', source: SRC45 });
+I(U45, 'u45.hypothese', "l'hypothèse", 'the hypothesis', N('f', { pic: '💭', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l1', source: SRC45 }));
+I(U45, 'u45.condition45', 'la condition', 'the condition', N('f', { pic: '🔑', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l1', source: SRC45 }));
+I(U45, 'u45.cas', 'le cas', 'the case', N('m', { pic: '📁', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l1', source: SRC45 }));
+
+I(U45, 'u45.serais', 'Je serais content de venir.', 'I would be glad to come.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l2', source: SRC45 });
+I(U45, 'u45.aurais', 'J\'aurais plus de temps.', 'I would have more time.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l2', source: SRC45 });
+I(U45, 'u45.ferais', 'Je ferais un gâteau pour toi.', 'I would make a cake for you.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l2', source: SRC45 });
+I(U45, 'u45.irais', 'J\'irais à Lyon avec Léa.', 'I would go to Lyon with Léa.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l2', source: SRC45 });
+I(U45, 'u45.viendrais', 'Je viendrais avec toi.', 'I would come with you.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l2', source: SRC45 });
+I(U45, 'u45.pourrais', 'Je pourrais t\'aider demain.', 'I could help you tomorrow.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l2', source: SRC45 });
+I(U45, 'u45.voudrais', 'Je voudrais voyager loin.', 'I would like to travel far.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l2', source: SRC45 });
+I(U45, 'u45.devrais', 'Tu devrais dormir ce soir.', 'You should sleep tonight.', { tags: ['hypothese', 'conditionnel'], why: 'tu devrais gives advice.', introducedIn: 'u45.l2', source: SRC45 });
+
+I(U45, 'u45.saurais', 'Je saurais la réponse.', 'I would know the answer.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l3', source: SRC45 });
+I(U45, 'u45.verrais', 'Je verrais la mer.', 'I would see the sea.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l3', source: SRC45 });
+I(U45, 'u45.enverrais', 'J\'enverrais une carte.', 'I would send a card.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l3', source: SRC45 });
+I(U45, 'u45.faudrait', 'Il faudrait partir tôt.', 'One would have to leave early.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l3', source: SRC45 });
+I(U45, 'u45.pleuvrait', 'Il pleuvrait toute la journée.', 'It would rain all day.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l3', source: SRC45 });
+I(U45, 'u45.tiendrais', 'Je tiendrais ma promesse.', 'I would keep my promise.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l3', source: SRC45 });
+I(U45, 'u45.mer', 'la mer', 'the sea', N('f', { pic: '🌊', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l3', source: SRC45 }));
+I(U45, 'u45.carte45', 'la carte', 'the postcard', N('f', { pic: '💌', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l3', source: SRC45 }));
+
+I(U45, 'u45.reposer', 'Tu devrais te reposer.', 'You should rest.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l4', source: SRC45 });
+I(U45, 'u45.devriez', 'Vous devriez demander de l\'aide.', 'You should ask for help.', { tags: ['hypothese', 'conditionnel', 'tu-vous'], introducedIn: 'u45.l4', source: SRC45 });
+I(U45, 'u45.essayer', 'Tu pourrais essayer encore.', 'You could try again.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l4', source: SRC45 });
+I(U45, 'u45.place', 'À ta place, j\'attendrais.', 'In your place, I would wait.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l4', source: SRC45 });
+I(U45, 'u45.placeN', 'la place', 'the place of someone', N('f', { pic: '📍', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l4', source: SRC45 }));
+I(U45, 'u45.conseil45', 'le conseil du jour', 'the advice of the day', N('m', { pic: '💡', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l4', source: SRC45 }));
+I(U45, 'u45.vaudrait', 'Il vaudrait mieux partir.', 'It would be better to leave.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l4', source: SRC45 });
+I(U45, 'u45.aide45', 'demander de l\'aide', 'to ask for help', { tags: ['hypothese'], introducedIn: 'u45.l4', source: SRC45 });
+
+I(U45, 'u45.sigagnais', 'Si je gagnais, je voyagerais.', 'If I won, I would travel.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l5', source: SRC45 });
+I(U45, 'u45.sijapon', 'Si je gagnais au jeu, j\'irais au Japon.', 'If I won the game, I would go to Japan.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l5', source: SRC45 });
+I(U45, 'u45.silibre', 'Si j\'étais libre demain, je lirais un roman.', 'If I were free tomorrow, I would read a novel.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l5', source: SRC45 });
+I(U45, 'u45.reve', 'le rêve', 'the dream', N('m', { pic: '🌙', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l5', source: SRC45 }));
+I(U45, 'u45.chance', 'la chance', 'luck', N('f', { pic: '🍀', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l5', source: SRC45 }));
+I(U45, 'u45.jeu', 'le jeu', 'the game', N('m', { pic: '🎲', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l5', source: SRC45 }));
+I(U45, 'u45.voyage45', 'le voyage rêvé', 'the dream trip', N('m', { pic: '✈️', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l5', source: SRC45 }));
+I(U45, 'u45.imagination', "l'imagination", 'the imagination', N('f', { pic: '🎨', tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l5', source: SRC45 }));
+
+I(U45, 'u45.billet', 'Si j\'avais un billet, je partirais.', 'If I had a ticket, I would leave.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l6', source: SRC45 });
+I(U45, 'u45.sara45', 'Si tu gagnais, tu ferais quoi ?', 'If you won, what would you do?', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l6', source: SRC45 });
+I(U45, 'u45.ecrirais', 'Je voyagerais, et je t\'écrirais.', 'I would travel, and I would write to you.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l6', source: SRC45 });
+I(U45, 'u45.beaureve', 'C\'est un beau rêve.', 'It is a beautiful dream.', { tags: ['hypothese', 'gender-agreement'], introducedIn: 'u45.l6', source: SRC45 });
+I(U45, 'u45.resterais', 'Moi, je resterais ici.', 'I would stay here.', { tags: ['hypothese', 'conditionnel'], introducedIn: 'u45.l6', source: SRC45 });
+I(U45, 'u45.rit45', 'On rit quand même.', 'We laugh anyway.', { tags: ['hypothese'], introducedIn: 'u45.l6', source: SRC45 });
+
+const unit45 = {
+  id: 'u45', title: 'Condition et hypothèse', emoji: '🌙', topic: 'If I had… I would…',
+  can: 'Je peux imaginer une situation avec si et l\'imparfait, et donner un conseil au conditionnel.',
+  classRef: 'B1 · map U45',
+  guide: {
+    notes: [
+      'For an unreal present: si + imparfait, then the conditional. Si j\'avais le temps, je lirais.',
+      'Never si + conditional: not si j\'aurais.',
+      'Advice: tu devrais, vous devriez, tu pourrais, à ta place j\'attendrais.',
+      'Irregular stems: je serais, j\'aurais, j\'irais, je ferais, je verrais, j\'enverrais, il faudrait.'
+    ],
+    edito: 'Édito B1 — hypothèses (chapter reference only).'
+  },
+  nodes: [
+    {
+      id: 'u45.l1', kind: 'lesson', title: 'Si', topic: 'if + imparfait',
+      items: ['u45.siavais', 'u45.sietais', 'u45.sifaisait', 'u45.sipouvais', 'u45.siavait', 'u45.hypothese', 'u45.condition45', 'u45.cas'],
+      sentences: [
+        s('Si j\'avais le temps, je lirais.', 'If I had time, I would read.', 'u45.siavais', ['aurais', 'ai']),
+        s('Si j\'étais à Paris, je marcherais.', 'If I were in Paris, I would walk.', 'u45.sietais', ['serais', 'suis']),
+        s('S\'il faisait beau, nous sortirions.', 'If the weather were nice, we would go out.', 'u45.sifaisait', ['ferait', 'fait']),
+        s('Si elle avait un vélo, elle irait au cours.', 'If she had a bike, she would go to class.', 'u45.siavait', ['aurait', 'a'])
+      ],
+      gaps: [
+        g('Si j\'___ le temps, je lirais.', 'avais', ['aurais', 'ai'], 'If I had time, I would read.', 'u45.siavais', 'hypothese', 'After si, use the imparfait, not the conditional.'),
+        g('Si j\'___ à Paris, je marcherais.', 'étais', ['serais', 'suis'], 'If I were in Paris, I would walk.', 'u45.sietais', 'imparfait'),
+        g('S\'il ___ beau, nous sortirions.', 'faisait', ['ferait', 'fait'], 'If the weather were nice, we would go out.', 'u45.sifaisait', 'imparfait'),
+        g('Si tu ___ venir, je serais content.', 'pouvais', ['pourrais', 'peux'], 'If you could come, I would be glad.', 'u45.sipouvais', 'hypothese'),
+        g('Si elle ___ un vélo, elle irait au cours.', 'avait', ['aurait', 'a'], 'If she had a bike, she would go to class.', 'u45.siavait', 'hypothese'),
+        g('C\'est une ___.', 'hypothèse', ['condition', 'cas'], 'It is a hypothesis.', 'u45.hypothese', 'gender-agreement'),
+        g('À quelle ___ ?', 'condition', ['hypothèse', 'cas'], 'On what condition?', 'u45.condition45', 'gender-agreement'),
+        g('Dans ce ___.', 'cas', ['condition', 'rêve'], 'In that case.', 'u45.cas', 'gender-agreement')
+      ],
+      chooses: [
+        ch('If I had time, I would read.', 'Si j\'avais le temps, je lirais.', ['Si j\'aurais le temps, je lirais.', 'Si j\'avais le temps, je lisais.'], 'u45.siavais', 'hypothese'),
+        ch('If the weather were nice, we would go out.', 'S\'il faisait beau, nous sortirions.', ['S\'il ferait beau, nous sortirions.', 'Si il faisait beau, nous sortions.'], 'u45.sifaisait', 'hypothese')
+      ],
+      replies: [
+        rp('Sara', 'Tu lis ce soir ?', 'Si j\'avais le temps, je lirais.', ['Si j\'aurais le temps, je lirais.', 'Si j\'ai le temps, je lirais.'], 'u45.siavais'),
+        rp('Marc', 'On sort ?', 'S\'il faisait beau, nous sortirions.', ['S\'il ferait beau, nous sortirions.', 'Si il fait beau, nous sortirions.'], 'u45.sifaisait')
+      ],
+      sorts: [so('si ou résultat ?', ['si', 'résultat'], [
+        { t: 'si j\'avais', b: 0 }, { t: 'si j\'étais', b: 0 }, { t: 's\'il faisait', b: 0 },
+        { t: 'je lirais', b: 1 }, { t: 'je marcherais', b: 1 }, { t: 'nous sortirions', b: 1 }
+      ], ['u45.siavais', 'u45.sietais', 'u45.sifaisait', 'u45.hypothese', 'u45.condition45', 'u45.cas'], 'hypothese')],
+      speak: ['Si j\'avais le temps, je lirais.', 'S\'il faisait beau, nous sortirions.']
+    },
+    {
+      id: 'u45.l2', kind: 'lesson', title: 'Serais', topic: 'conditional forms',
+      conj: ['être', 'avoir', 'aller', 'faire', 'vouloir', 'pouvoir'], conjTense: 'cond',
+      items: ['u45.serais', 'u45.aurais', 'u45.ferais', 'u45.irais', 'u45.viendrais', 'u45.pourrais', 'u45.voudrais', 'u45.devrais'],
+      sentences: [
+        s('Je serais content de venir.', 'I would be glad to come.', 'u45.serais', ['serai', 'suis']),
+        s('J\'aurais plus de temps.', 'I would have more time.', 'u45.aurais', ['aurai', 'ai']),
+        s('J\'irais à Lyon avec Léa.', 'I would go to Lyon with Léa.', 'u45.irais', ['irai', 'vais']),
+        s('Tu devrais dormir ce soir.', 'You should sleep tonight.', 'u45.devrais', ['dois', 'devras'])
+      ],
+      gaps: [
+        g('Je ___ content de venir.', 'serais', ['serai', 'suis'], 'I would be glad to come.', 'u45.serais', 'conditionnel'),
+        g('J\'___ plus de temps.', 'aurais', ['aurai', 'ai'], 'I would have more time.', 'u45.aurais', 'conditionnel'),
+        g('Je ___ un gâteau pour toi.', 'ferais', ['ferai', 'fais'], 'I would make a cake for you.', 'u45.ferais', 'conditionnel'),
+        g('J\'___ à Lyon avec Léa.', 'irais', ['irai', 'vais'], 'I would go to Lyon with Léa.', 'u45.irais', 'conditionnel'),
+        g('Je ___ avec toi.', 'viendrais', ['viendrai', 'viens'], 'I would come with you.', 'u45.viendrais', 'conditionnel'),
+        g('Je ___ t\'aider demain.', 'pourrais', ['pourrai', 'peux'], 'I could help you tomorrow.', 'u45.pourrais', 'conditionnel'),
+        g('Je ___ voyager loin.', 'voudrais', ['voudrai', 'veux'], 'I would like to travel far.', 'u45.voudrais', 'conditionnel'),
+        g('Tu ___ dormir ce soir.', 'devrais', ['dois', 'devras'], 'You should sleep tonight.', 'u45.devrais', 'conditionnel')
+      ],
+      chooses: [
+        ch('I would be glad to come.', 'Je serais content de venir.', ['Je serai content de venir, dans un rêve.', 'Je suis content de venir, au conditionnel.'], 'u45.serais', 'conditionnel'),
+        ch('You should sleep tonight.', 'Tu devrais dormir ce soir.', ['Tu dois dormir ce soir, comme un conseil imaginaire.', 'Tu devras dormir ce soir, si tu veux un conseil.'], 'u45.devrais', 'conditionnel')
+      ],
+      replies: [
+        rp('Léa', 'Tu viens à Lyon ?', 'J\'irais avec toi.', ['J\'irai avec toi, dans ce rêve.', 'Je vais avec toi, si c\'était vrai.'], 'u45.irais'),
+        rp('Sara', 'Je suis fatigué.', 'Tu devrais dormir.', ['Tu dois dormir, c\'est un rêve.', 'Tu devras dormir hier.'], 'u45.devrais')
+      ],
+      sorts: [so('Conditionnel ou futur ?', ['conditionnel', 'futur'], [
+        { t: 'je serais', b: 0 }, { t: 'j\'aurais', b: 0 }, { t: 'j\'irais', b: 0 },
+        { t: 'je serai', b: 1 }, { t: 'j\'aurai', b: 1 }, { t: 'j\'irai', b: 1 }
+      ], ['u45.serais', 'u45.aurais', 'u45.irais', 'u45.ferais', 'u45.voudrais', 'u45.devrais'], 'conditionnel')],
+      speak: ['Je serais content de venir.', 'Tu devrais dormir ce soir.']
+    },
+    { id: 'u45.d1', kind: 'drill', title: 'Sprint si', domain: 'b45si' },
+    {
+      id: 'u45.l3', kind: 'lesson', title: 'Verbe', topic: 'irregular conditional stems',
+      conj: ['savoir', 'voir', 'envoyer', 'venir', 'devoir'], conjTense: 'cond',
+      items: ['u45.saurais', 'u45.verrais', 'u45.enverrais', 'u45.faudrait', 'u45.pleuvrait', 'u45.tiendrais', 'u45.mer', 'u45.carte45'],
+      sentences: [
+        s('Je saurais la réponse.', 'I would know the answer.', 'u45.saurais', ['saurai', 'sais']),
+        s('Je verrais la mer.', 'I would see the sea.', 'u45.verrais', ['verrai', 'vois']),
+        s('J\'enverrais une carte.', 'I would send a card.', 'u45.enverrais', ['enverrai', 'envoie']),
+        s('Il faudrait partir tôt.', 'One would have to leave early.', 'u45.faudrait', ['faudra', 'faut'])
+      ],
+      gaps: [
+        g('Je ___ la réponse.', 'saurais', ['saurai', 'sais'], 'I would know the answer.', 'u45.saurais', 'conditionnel'),
+        g('Je ___ la mer.', 'verrais', ['verrai', 'vois'], 'I would see the sea.', 'u45.verrais', 'conditionnel'),
+        g('J\'___ une carte.', 'enverrais', ['enverrai', 'envoie'], 'I would send a card.', 'u45.enverrais', 'conditionnel'),
+        g('Il ___ partir tôt.', 'faudrait', ['faudra', 'faut'], 'One would have to leave early.', 'u45.faudrait', 'conditionnel'),
+        g('Il ___ toute la journée.', 'pleuvrait', ['pleuvra', 'pleut'], 'It would rain all day.', 'u45.pleuvrait', 'conditionnel'),
+        g('Je ___ ma promesse.', 'tiendrais', ['tiendrai', 'tiens'], 'I would keep my promise.', 'u45.tiendrais', 'conditionnel'),
+        g('Je verrais la ___.', 'mer', ['carte', 'ville'], 'I would see the sea.', 'u45.mer', 'gender-agreement'),
+        g('J\'enverrais une ___.', 'carte', ['mer', 'lettre e'], 'I would send a card.', 'u45.carte45', 'gender-agreement')
+      ],
+      chooses: [
+        ch('I would see the sea.', 'Je verrais la mer.', ['Je verrai la mer, dans ce rêve.', 'Je vois la mer, si c\'était vrai.'], 'u45.verrais', 'conditionnel'),
+        ch('I would send a card.', 'J\'enverrais une carte.', ['J\'enverrai une carte, au conditionnel.', 'J\'envoie une carte, si j\'avais le temps.'], 'u45.enverrais', 'conditionnel')
+      ],
+      replies: [
+        rp('Sara', 'Tu saurais la réponse ?', 'Dans ce cas, je saurais la réponse.', ['Dans ce cas, je saurai la réponse hier.', 'Dans ce cas, je sais la réponse au rêve.'], 'u45.saurais'),
+        rp('Marc', 'Il pleut demain, tu crois ?', 'Il pleuvrait toute la journée.', ['Il pleuvra toute la journée, dans le rêve d\'hier.', 'Il pleut toute la journée, si c\'était vrai.'], 'u45.pleuvrait')
+      ],
+      sorts: [so('Tige irrégulière ?', ['voir / savoir', 'envoyer / falloir'], [
+        { t: 'je saurais', b: 0 }, { t: 'je verrais', b: 0 }, { t: 'j\'enverrais', b: 1 },
+        { t: 'il faudrait', b: 1 }, { t: 'il pleuvrait', b: 1 }, { t: 'je tiendrais', b: 0 }
+      ], ['u45.saurais', 'u45.verrais', 'u45.enverrais', 'u45.faudrait', 'u45.pleuvrait', 'u45.tiendrais'], 'conditionnel')],
+      speak: ['Je verrais la mer.', 'J\'enverrais une carte.']
+    },
+    {
+      id: 'u45.l4', kind: 'lesson', title: 'Devrais', topic: 'advice in the conditional',
+      items: ['u45.reposer', 'u45.devriez', 'u45.essayer', 'u45.place', 'u45.placeN', 'u45.conseil45', 'u45.vaudrait', 'u45.aide45'],
+      sentences: [
+        s('Tu devrais te reposer.', 'You should rest.', 'u45.reposer', ['dois', 'devras']),
+        s('Vous devriez demander de l\'aide.', 'You should ask for help.', 'u45.devriez', ['devez', 'devrez']),
+        s('À ta place, j\'attendrais.', 'In your place, I would wait.', 'u45.place', ['j\'attends', 'j\'attendrai']),
+        s('Il vaudrait mieux partir.', 'It would be better to leave.', 'u45.vaudrait', ['vaut', 'vaudra'])
+      ],
+      gaps: [
+        g('Tu ___ te reposer.', 'devrais', ['dois', 'devras'], 'You should rest.', 'u45.reposer', 'conditionnel'),
+        g('Vous ___ demander de l\'aide.', 'devriez', ['devez', 'devrez'], 'You should ask for help.', 'u45.devriez', 'tu-vous'),
+        g('Tu ___ essayer encore.', 'pourrais', ['peux', 'pourras'], 'You could try again.', 'u45.essayer', 'conditionnel'),
+        g('À ta place, j\'___.', 'attendrais', ['attends', 'attendrai'], 'In your place, I would wait.', 'u45.place', 'conditionnel'),
+        g('Prends ma ___.', 'place', ['conseil', 'aide'], 'Take my place.', 'u45.placeN', 'gender-agreement'),
+        g('Voici le ___ du jour.', 'conseil', ['place', 'aide'], 'Here is the advice of the day.', 'u45.conseil45', 'gender-agreement'),
+        g('Il ___ mieux partir.', 'vaudrait', ['vaut', 'vaudra'], 'It would be better to leave.', 'u45.vaudrait', 'conditionnel'),
+        g('Tu devrais demander de l\'___.', 'aide', ['place', 'conseil'], 'You should ask for help.', 'u45.aide45', 'conditionnel')
+      ],
+      chooses: [
+        ch('You should ask for help.', 'Vous devriez demander de l\'aide.', ['Vous devez demander de l\'aide, dans ce rêve.', 'Tu devriez demander de l\'aide, monsieur.'], 'u45.devriez', 'tu-vous'),
+        ch('In your place, I would wait.', 'À ta place, j\'attendrais.', ['À ta place, j\'attendrai.', 'À ta place, j\'attendais.'], 'u45.place', 'conditionnel')
+      ],
+      replies: [
+        rp('Léa', 'Je suis fatiguée.', 'Tu devrais te reposer.', ['Tu dois te reposer hier.', 'Tu devras te reposer, c\'est un ordre d\'hier.'], 'u45.reposer'),
+        rp('Prof', 'Je ne comprends pas.', 'Vous devriez demander de l\'aide.', ['Tu devriez demander de l\'aide, madame.', 'Vous devez demander, au passé.'], 'u45.devriez')
+      ],
+      sorts: [so('tu ou vous ?', ['tu', 'vous'], [
+        { t: 'tu devrais', b: 0 }, { t: 'tu pourrais', b: 0 }, { t: 'à ta place', b: 0 },
+        { t: 'vous devriez', b: 1 }, { t: 'demander de l\'aide', b: 1 }, { t: 'le conseil', b: 0 }
+      ], ['u45.reposer', 'u45.essayer', 'u45.place', 'u45.devriez', 'u45.aide45', 'u45.conseil45'], 'tu-vous')],
+      speak: ['Tu devrais te reposer.', 'À ta place, j\'attendrais.']
+    },
+    {
+      id: 'u45.l5', kind: 'lesson', title: 'Rêve', topic: 'if I won',
+      items: ['u45.sigagnais', 'u45.sijapon', 'u45.silibre', 'u45.reve', 'u45.chance', 'u45.jeu', 'u45.voyage45', 'u45.imagination'],
+      sentences: [
+        s('Si je gagnais, je voyagerais.', 'If I won, I would travel.', 'u45.sigagnais', ['gagnerais', 'gagne']),
+        s('Si je gagnais au jeu, j\'irais au Japon.', 'If I won the game, I would go to Japan.', 'u45.sijapon', ['gagnerais', 'vais']),
+        s('Si j\'étais libre demain, je lirais un roman.', 'If I were free tomorrow, I would read a novel.', 'u45.silibre', ['serais', 'suis']),
+        s('C\'est un beau rêve.', 'It is a beautiful dream.', 'u45.reve', ['voyage', 'jeu'])
+      ],
+      gaps: [
+        g('Si je ___, je voyagerais.', 'gagnais', ['gagnerais', 'gagne'], 'If I won, I would travel.', 'u45.sigagnais', 'hypothese'),
+        g('Si je gagnais au jeu, j\'___ au Japon.', 'irais', ['irai', 'vais'], 'If I won the game, I would go to Japan.', 'u45.sijapon', 'conditionnel'),
+        g('Si j\'___ libre demain, je lirais un roman.', 'étais', ['serais', 'suis'], 'If I were free tomorrow, I would read a novel.', 'u45.silibre', 'imparfait'),
+        g('C\'est un beau ___.', 'rêve', ['jeu', 'voyage'], 'It is a beautiful dream.', 'u45.reve', 'gender-agreement'),
+        g('J\'ai de la ___.', 'chance', ['jeu', 'rêve'], 'I am lucky.', 'u45.chance', 'gender-agreement'),
+        g('C\'est un ___.', 'jeu', ['rêve', 'voyage'], 'It is a game.', 'u45.jeu', 'gender-agreement'),
+        g('Quel ___ !', 'voyage', ['rêve', 'jeu'], 'What a trip!', 'u45.voyage45', 'gender-agreement'),
+        g('Quelle ___ !', 'imagination', ['chance', 'rêve'], 'What an imagination!', 'u45.imagination', 'gender-agreement')
+      ],
+      chooses: [
+        ch('If I won, I would travel.', 'Si je gagnais, je voyagerais.', ['Si je gagnerais, je voyagerais.', 'Si je gagnais, je voyageais.'], 'u45.sigagnais', 'hypothese'),
+        ch('If I were free tomorrow, I would read a novel.', 'Si j\'étais libre demain, je lirais un roman.', ['Si je serais libre demain, je lirais un roman.', 'Si j\'étais libre demain, je lisais un roman.'], 'u45.silibre', 'hypothese')
+      ],
+      replies: [
+        rp('Sara', 'Si tu gagnais ?', 'Je voyagerais.', ['Je voyageais.', 'Je voyagerai hier.'], 'u45.sigagnais'),
+        rp('Marc', 'Tu es libre demain ?', 'Si j\'étais libre, je lirais.', ['Si je serais libre, je lirais.', 'Si j\'étais libre, je lis.'], 'u45.silibre')
+      ],
+      sorts: [so('Rêve ou nom ?', ['rêve', 'nom'], [
+        { t: 'si je gagnais', b: 0 }, { t: 'je voyagerais', b: 0 }, { t: 'j\'irais au Japon', b: 0 },
+        { t: 'le rêve', b: 1 }, { t: 'la chance', b: 1 }, { t: 'le jeu', b: 1 }
+      ], ['u45.sigagnais', 'u45.sijapon', 'u45.reve', 'u45.chance', 'u45.jeu', 'u45.voyage45'], 'hypothese')],
+      speak: ['Si je gagnais, je voyagerais.', 'Si j\'étais libre demain, je lirais un roman.']
+    },
+    {
+      id: 'u45.l6', kind: 'story', title: 'Gain', topic: 'If I had a ticket',
+      items: ['u45.billet', 'u45.sara45', 'u45.ecrirais', 'u45.beaureve', 'u45.resterais', 'u45.rit45'],
+      sentences: [
+        s('Si j\'avais un billet, je partirais.', 'If I had a ticket, I would leave.', 'u45.billet', ['aurais', 'ai']),
+        s('Si tu gagnais, tu ferais quoi ?', 'If you won, what would you do?', 'u45.sara45', ['gagnerais', 'fais']),
+        s('Je voyagerais, et je t\'écrirais.', 'I would travel, and I would write to you.', 'u45.ecrirais', ['voyage', 'écris']),
+        s('Moi, je resterais ici.', 'I would stay here.', 'u45.resterais', ['reste', 'resterai'])
+      ],
+      gaps: [
+        g('Si j\'___ un billet, je partirais.', 'avais', ['aurais', 'ai'], 'If I had a ticket, I would leave.', 'u45.billet', 'hypothese'),
+        g('Si tu ___, tu ferais quoi ?', 'gagnais', ['gagnerais', 'gagnes'], 'If you won, what would you do?', 'u45.sara45', 'hypothese'),
+        g('Je voyagerais, et je t\'___.', 'écrirais', ['écrirai', 'écris'], 'I would travel, and I would write to you.', 'u45.ecrirais', 'conditionnel'),
+        g('C\'est un beau ___.', 'rêve', ['jeu', 'billet'], 'It is a beautiful dream.', 'u45.beaureve', 'gender-agreement'),
+        g('Moi, je ___ ici.', 'resterais', ['reste', 'resterai'], 'I would stay here.', 'u45.resterais', 'conditionnel'),
+        g('On ___ quand même.', 'rit', ['rire', 'ri'], 'We laugh anyway.', 'u45.rit45', 'hypothese')
+      ],
+      replies: [
+        rp('Sara', 'Si tu gagnais, tu ferais quoi ?', 'Je voyagerais, et je t\'écrirais.', ['Je voyage, et je t\'écris hier.', 'Si je gagnerais, je voyageais.'], 'u45.ecrirais'),
+        rp('Marc', 'Et toi ?', 'Moi, je resterais ici.', ['Moi, je reste ici demain au passé.', 'Moi, je resterai hier.'], 'u45.resterais')
+      ],
+      story: {
+        title: 'Si je gagnais',
+        lines: [
+          { s: 'Sara', fr: 'Si tu gagnais, tu ferais quoi ?', en: 'If you won, what would you do?' },
+          { s: 'Ali', fr: 'Si j\'avais un billet, je partirais.', en: 'If I had a ticket, I would leave.' },
+          { s: 'Ali', fr: 'Je voyagerais, et je t\'écrirais.', en: 'I would travel, and I would write to you.' },
+          { s: 'Marc', fr: 'Moi, je resterais ici.', en: 'I would stay here.' },
+          { s: 'Léa', fr: 'C\'est un beau rêve.', en: 'It is a beautiful dream.' },
+          { s: 'Sara', fr: 'On rit quand même.', en: 'We laugh anyway.' }
+        ],
+        qs: [
+          { q: 'Ali partirait à quelle condition ?', ans: 'S\'il avait un billet.', opts: ['S\'il pleut demain.', 'S\'il est déjà parti.'], lines: [1] },
+          { q: 'Marc partirait aussi ?', ans: 'Non, il resterait ici.', opts: ['Oui, il irait au Japon.', 'Il est déjà parti.'], lines: [3] },
+          { q: 'Léa trouve le rêve comment ?', ans: 'Beau.', opts: ['Triste.', 'Impossible à dire.'], lines: [4] }
+        ]
+      },
+      speak: ['Si j\'avais un billet, je partirais.', 'Je voyagerais, et je t\'écrirais.']
+    },
+    { id: 'u45.d2', kind: 'drill', title: 'Sprint rêve', domain: 'b45cond' },
+    { id: 'u45.cp', kind: 'checkpoint', title: 'Boss si' }
+  ]
+};
+
+export const unitsB1a = [unit37, unit38, unit39, unit40, unit41, unit42, unit43, unit44, unit45];
+
+export const drillsB1a = [
+  { id: 'b37avis', title: 'Avis', kind: 'items', items: ['u37.pense', 'u37.crois', 'u37.trouve', 'u37.avis', 'u37.selon', 'u37.opinion', 'u37.idee', 'u37.point'], unlockAt: 'u37.l1' },
+  { id: 'b37car', title: 'Car', kind: 'gaps', unlockAt: 'u37.l5', gaps: [
+    { fr: 'Je reste ___ c\'est juste.', ans: 'parce que', opts: ['donc', 'mais'], en: 'I stay because it is fair.' },
+    { fr: 'Je vote pour, ___ c\'est utile.', ans: 'car', opts: ['donc', 'où'], en: 'I vote in favour, since it is useful.' },
+    { fr: '___ tu es libre, viens.', ans: 'Puisque', opts: ['Donc', 'Mais'], en: 'Since you are free, come.' },
+    { fr: 'Ce film est ___.', ans: 'bon', opts: ['bonne', 'bons'], en: 'This film is good.' },
+    { fr: 'Cette idée est ___.', ans: 'bonne', opts: ['bon', 'bons'], en: 'This idea is good.' },
+    { fr: 'Une raison ___.', ans: 'claire', opts: ['clair', 'clairs'], en: 'A clear reason.' }
+  ] },
+  { id: 'b38forme', title: 'Forme', kind: 'gaps', unlockAt: 'u38.l2', gaps: [
+    { fr: 'Il faut que tu ___.', ans: 'parles', opts: ['parler', 'parlons'], en: 'You have to speak.' },
+    { fr: 'Il faut que nous ___.', ans: 'partions', opts: ['partons', 'partir'], en: 'We have to leave.' },
+    { fr: 'Je veux que tu ___.', ans: 'restes', opts: ['rester', 'resté'], en: 'I want you to stay.' },
+    { fr: 'Elle veut que je ___.', ans: 'vienne', opts: ['viens', 'venir'], en: 'She wants me to come.' },
+    { fr: 'Je souhaite que tu ___.', ans: 'réussisses', opts: ['réussis', 'réussir'], en: 'I hope you succeed.' },
+    { fr: 'Je te conseille ___ dormir.', ans: 'de', opts: ['que', 'à'], en: 'I advise you to sleep.' }
+  ] },
+  { id: 'b38subj', title: 'Soit', kind: 'conj', verbs: ['parler', 'finir', 'être', 'avoir', 'aller', 'faire'], tense: 'subj', unlockAt: 'u38.l4' },
+  { id: 'b39peur', title: 'Peur', kind: 'items', items: ['u39.contentque', 'u39.contenteque', 'u39.heureux', 'u39.heureuse', 'u39.peurque', 'u39.crains', 'u39.desole', 'u39.peur'], unlockAt: 'u39.l2' },
+  { id: 'b39tri', title: 'Tri', kind: 'gaps', unlockAt: 'u39.l5', gaps: [
+    { fr: 'Je pense qu\'il ___ venir.', ans: 'peut', opts: ['puisse', 'pouvoir'], en: 'I think that he can come.' },
+    { fr: 'Je doute qu\'il ___ venir.', ans: 'puisse', opts: ['peut', 'pouvoir'], en: 'I doubt that he can come.' },
+    { fr: 'Je sais qu\'elle ___ la nouvelle.', ans: 'sait', opts: ['sache', 'savoir'], en: 'I know that she knows the news.' },
+    { fr: 'J\'espère qu\'il ___ ce soir.', ans: 'vient', opts: ['vienne', 'venir'], en: 'I hope that he is coming tonight.' },
+    { fr: 'Je ne crois pas qu\'elle ___.', ans: 'sache', opts: ['sait', 'savoir'], en: 'I do not think that she knows.' },
+    { fr: 'Il faut que tu ___ la vérité.', ans: 'saches', opts: ['sais', 'savoir'], en: 'You must know the truth.' }
+  ] },
+  { id: 'b40dont', title: 'Dont', kind: 'gaps', unlockAt: 'u40.l2', gaps: [
+    { fr: 'C\'est le livre ___ je parle.', ans: 'dont', opts: ['que', 'qui'], en: 'It is the book I am talking about.' },
+    { fr: 'La ville ___ il vient est Lyon.', ans: 'dont', opts: ['où', 'que'], en: 'The town he comes from is Lyon.' },
+    { fr: 'Le jour ___ il arrive est lundi.', ans: 'où', opts: ['que', 'dont'], en: 'The day he arrives is Monday.' },
+    { fr: 'Le café ___ on se retrouve est petit.', ans: 'où', opts: ['que', 'dont'], en: 'The café where we meet is small.' },
+    { fr: '___ me plaît, c\'est le calme.', ans: 'Ce qui', opts: ['Ce que', 'Ce dont'], en: 'What I like is the quiet.' },
+    { fr: 'Voilà ___ j\'ai besoin.', ans: 'ce dont', opts: ['ce qui', 'ce que'], en: 'That is what I need.' }
+  ] },
+  { id: 'b40lequel', title: 'Lequel', kind: 'gaps', unlockAt: 'u40.l5', gaps: [
+    { fr: 'Le livre sur ___ je travaille est long.', ans: 'lequel', opts: ['laquelle', 'lesquels'], en: 'The book I am working on is long.' },
+    { fr: 'La table sur ___ je pose le sac est ronde.', ans: 'laquelle', opts: ['lequel', 'lesquels'], en: 'The table I put the bag on is round.' },
+    { fr: 'Le projet ___ je pense est clair.', ans: 'auquel', opts: ['duquel', 'laquelle'], en: 'The project I am thinking of is clear.' },
+    { fr: 'La raison pour ___ je reste est simple.', ans: 'laquelle', opts: ['lequel', 'lesquelles'], en: 'The reason I am staying is simple.' },
+    { fr: '___ je veux, c\'est du temps.', ans: 'Ce que', opts: ['Ce qui', 'Ce dont'], en: 'What I want is time.' },
+    { fr: 'Je comprends ___ tu parles.', ans: 'ce dont', opts: ['ce qui', 'ce que'], en: 'I understand what you are talking about.' }
+  ] },
+  { id: 'b41dit', title: 'Dit', kind: 'items', items: ['u41.ditque', 'u41.ditelle', 'u41.affirme', 'u41.explique', 'u41.demandesi', 'u41.demandeou', 'u41.demandequand', 'u41.demandepq'], unlockAt: 'u41.l2' },
+  { id: 'b41ordre', title: 'Ordre', kind: 'gaps', unlockAt: 'u41.l3', gaps: [
+    { fr: 'Il dit ___ il est fatigué.', ans: 'qu\'', opts: ['si', 'de'], en: 'He says that he is tired.' },
+    { fr: 'Il demande ___ tu viens.', ans: 'si', opts: ['que', 'de'], en: 'He asks whether you are coming.' },
+    { fr: 'Il me dit ___ venir.', ans: 'de', opts: ['que', 'si'], en: 'He tells me to come.' },
+    { fr: 'Il me dit de ___ attendre.', ans: 'ne pas', opts: ['pas ne', 'ne de'], en: 'He tells me not to wait.' },
+    { fr: 'Marc dit qu\'___ est fatigué.', ans: 'il', opts: ['je', 'tu'], en: 'Marc says that he is tired.' },
+    { fr: 'Je confirme ___ je viens.', ans: 'que', opts: ['si', 'de'], en: 'I confirm that I am coming.' }
+  ] },
+  { id: 'b42pqp', title: 'Avait', kind: 'conj', verbs: ['parler', 'aller', 'finir'], tense: 'pqp', unlockAt: 'u42.l2' },
+  { id: 'b42cond', title: 'Serait', kind: 'conj', verbs: ['être', 'aller', 'venir', 'pouvoir'], tense: 'cond', unlockAt: 'u42.l3' },
+  { id: 'b43cause', title: 'Cause', kind: 'gaps', unlockAt: 'u43.l2', gaps: [
+    { fr: 'Je reste ___ je suis malade.', ans: 'parce que', opts: ['donc', 'mais'], en: 'I stay because I am ill.' },
+    { fr: 'J\'ai réussi ___ Léa.', ans: 'grâce à', opts: ['à cause de', 'pour'], en: 'I succeeded thanks to Léa.' },
+    { fr: 'Je suis en retard ___ bus.', ans: 'à cause du', opts: ['grâce au', 'pour le'], en: 'I am late because of the bus.' },
+    { fr: 'Le bus est en retard, ___ je marche.', ans: 'donc', opts: ['parce que', 'mais'], en: 'The bus is late, so I walk.' },
+    { fr: 'Je travaille ___ réussir.', ans: 'pour', opts: ['parce que', 'donc'], en: 'I work in order to succeed.' },
+    { fr: 'Je parle lentement pour que tu ___.', ans: 'comprennes', opts: ['comprends', 'comprendre'], en: 'I speak slowly so that you understand.' }
+  ] },
+  { id: 'b43but', title: 'But', kind: 'gaps', unlockAt: 'u43.l5', gaps: [
+    { fr: 'J\'étudie ___ réussir.', ans: 'afin de', opts: ['afin que', 'parce que'], en: 'I study in order to succeed.' },
+    { fr: 'Je pars tôt pour ___ être en retard.', ans: 'ne pas', opts: ['pas ne', 'ne de'], en: 'I leave early so as not to be late.' },
+    { fr: 'J\'écris afin que tu ___.', ans: 'saches', opts: ['sais', 'savoir'], en: 'I write so that you know.' },
+    { fr: 'Je répète pour qu\'il ___.', ans: 'comprenne', opts: ['comprend', 'comprendre'], en: 'I repeat so that he understands.' },
+    { fr: 'Je me suis ___ pour progresser.', ans: 'inscrit', opts: ['inscrite', 'inscrire'], en: 'I signed up in order to improve.' },
+    { fr: 'Léa s\'est ___ afin de voyager.', ans: 'inscrite', opts: ['inscrit', 'inscrire'], en: 'Léa signed up in order to travel.' }
+  ] },
+  { id: 'b44mais', title: 'Mais', kind: 'gaps', unlockAt: 'u44.l2', gaps: [
+    { fr: 'J\'aime le film, ___ il est long.', ans: 'mais', opts: ['donc', 'car'], en: 'I like the film, but it is long.' },
+    { fr: 'Il pleut. ___, je sors.', ans: 'Cependant', opts: ['Donc', 'Car'], en: 'It is raining. However, I go out.' },
+    { fr: 'Il est tard, ___ je reste.', ans: 'pourtant', opts: ['donc', 'car'], en: 'It is late, yet I stay.' },
+    { fr: 'Bien qu\'il ___, je sors.', ans: 'pleuve', opts: ['pleut', 'pleuvoir'], en: 'Although it is raining, I go out.' },
+    { fr: '___ la pluie, je sors.', ans: 'Malgré', opts: ['Bien que', 'Parce que'], en: 'Despite the rain, I go out.' },
+    { fr: 'Je vois ___ tu veux dire.', ans: 'ce que', opts: ['ce qui', 'ce dont'], en: 'I see what you mean.' }
+  ] },
+  { id: 'b44bien', title: 'Bien que', kind: 'gaps', unlockAt: 'u44.l4', gaps: [
+    { fr: 'Bien que tu ___ fatigué, tu restes.', ans: 'sois', opts: ['es', 'seras'], en: 'Although you are tired, you stay.' },
+    { fr: 'Quoiqu\'il ___ tard, on parle encore.', ans: 'soit', opts: ['est', 'sera'], en: 'Although it is late, we are still talking.' },
+    { fr: '___ la fatigue, elle travaille.', ans: 'Malgré', opts: ['Bien qu\'', 'Parce que'], en: 'Despite the tiredness, she works.' },
+    { fr: '___, c\'est utile.', ans: 'D\'un côté', opts: ['De l\'autre', 'Donc'], en: 'On one hand, it is useful.' },
+    { fr: '___, c\'est cher.', ans: 'De l\'autre', opts: ['D\'un côté', 'Donc'], en: 'On the other, it is expensive.' },
+    { fr: 'Bien qu\'on ne ___ pas d\'accord, on reste amis.', ans: 'soit', opts: ['est', 'sommes'], en: 'Although we disagree, we stay friends.' }
+  ] },
+  { id: 'b45si', title: 'Si', kind: 'gaps', unlockAt: 'u45.l1', gaps: [
+    { fr: 'Si j\'___ le temps, je lirais.', ans: 'avais', opts: ['aurais', 'ai'], en: 'If I had time, I would read.' },
+    { fr: 'Si j\'___ à Paris, je marcherais.', ans: 'étais', opts: ['serais', 'suis'], en: 'If I were in Paris, I would walk.' },
+    { fr: 'S\'il ___ beau, nous sortirions.', ans: 'faisait', opts: ['ferait', 'fait'], en: 'If the weather were nice, we would go out.' },
+    { fr: 'Je ___ content de venir.', ans: 'serais', opts: ['serai', 'suis'], en: 'I would be glad to come.' },
+    { fr: 'Tu ___ dormir ce soir.', ans: 'devrais', opts: ['dois', 'devras'], en: 'You should sleep tonight.' },
+    { fr: 'Si je ___, je voyagerais.', ans: 'gagnais', opts: ['gagnerais', 'gagne'], en: 'If I won, I would travel.' }
+  ] },
+  { id: 'b45cond', title: 'Rêve', kind: 'conj', verbs: ['être', 'avoir', 'aller', 'faire', 'savoir', 'voir', 'envoyer', 'devoir'], tense: 'cond', unlockAt: 'u45.l3' }
+];

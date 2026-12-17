@@ -826,6 +826,123 @@ export const CONCEPTS = {
       { fr: 'Elle était déjà ___.', ans: 'sortie', opts: ['sorti', 'sortis'], en: 'She had already gone out.', after: 'u35.l3' },
       { en: 'I had already booked.', ans: "J'avais déjà réservé.", opts: ["J'ai déjà réservé avant hier.", "J'étais déjà réservé."], after: 'u35.l3' }
     ]
+  },
+  'opinion-que': {
+    title: 'Je pense que + indicatif', guide: '§37.1', after: 'u37.l2',
+    en: 'je pense que, je crois que and je trouve que take the indicative. parce que, car and puisque give the reason, also with the indicative.',
+    rule: 'je pense que c’est bon · je reste parce que c’est juste',
+    rows: [['je pense que ce film soit bon', 'je pense que ce film est bon'], ['je reste car que c’est juste', 'je reste parce que c’est juste']],
+    examples: [{ fr: 'Je pense que ce film est bon.', en: 'I think this film is good.' }, { fr: 'Je reste parce que c’est juste.', en: 'I stay because it is fair.' }, { fr: 'Selon moi, ce livre est clair.', en: 'In my view, this book is clear.' }],
+    practice: [
+      { fr: 'Je pense que ce film ___ bon.', ans: 'est', opts: ['soit', 'sois'], en: 'I think this film is good.', after: 'u37.l1' },
+      { fr: 'Je reste ___ c’est juste.', ans: 'parce que', opts: ['donc', 'mais'], en: 'I stay because it is fair.', after: 'u37.l2' },
+      { fr: 'Cette idée est ___.', ans: 'bonne', opts: ['bon', 'bons'], en: 'This idea is good.', after: 'u37.l5' },
+      { en: 'I think this film is good.', ans: 'Je pense que ce film est bon.', opts: ['Je pense que ce film soit bon.', 'Je pense ce film est bon.'], after: 'u37.l1' }
+    ]
+  },
+  'subjonctif': {
+    title: 'il faut que + subjonctif', guide: '§38.1', after: 'u38.l4',
+    en: 'il faut que, je veux que and il est important que take the present subjunctive. Regular: je parle, nous parlions, tu finisses. être: sois, soit. avoir: aie, ait. aller: aille. faire: fasse. conseiller de takes the infinitive.',
+    rule: 'il faut que tu sois · il faut que j’aille · je te conseille de dormir',
+    rows: [['il faut que tu es là', 'il faut que tu sois là'], ['il faut que je vais', 'il faut que j’aille'], ['je te conseille que dormir', 'je te conseille de dormir']],
+    examples: [{ fr: 'Il faut que tu sois là.', en: 'You must be there.' }, { fr: 'Il faut que j’aille au cours.', en: 'I must go to class.' }, { fr: 'Je veux que tu restes.', en: 'I want you to stay.' }],
+    practice: [
+      { fr: 'Il faut que tu ___ là.', ans: 'sois', opts: ['es', 'est'], en: 'You must be there.', after: 'u38.l4' },
+      { fr: 'Il faut que j’___ au cours.', ans: 'aille', opts: ['vais', 'aller'], en: 'I must go to class.', after: 'u38.l4' },
+      { fr: 'Il faut que nous ___.', ans: 'parlions', opts: ['parlons', 'parler'], en: 'We must speak.', after: 'u38.l3' },
+      { en: 'You must be there.', ans: 'Il faut que tu sois là.', opts: ['Il faut que tu es là.', 'Il faut que tu soit là.'], after: 'u38.l4' }
+    ]
+  },
+  'subjonctif-emo': {
+    title: 'Émotion, doute, indicatif', guide: '§39.1', after: 'u39.l5',
+    en: 'Emotion, doubt and possibility take the subjunctive. A sure opinion stays in the indicative: je pense que, je sais que, j’espère que. pouvoir: puisse. savoir: sache.',
+    rule: 'content que tu sois · je doute qu’il puisse · je pense qu’il peut',
+    rows: [['je suis content que tu es là', 'je suis content que tu sois là'], ['je doute qu’il peut venir', 'je doute qu’il puisse venir'], ['je pense qu’il puisse venir', 'je pense qu’il peut venir']],
+    examples: [{ fr: 'Je suis content que tu sois là.', en: 'I am glad that you are here.' }, { fr: 'Je doute qu’il puisse venir.', en: 'I doubt that he can come.' }, { fr: 'Je pense qu’il peut venir.', en: 'I think that he can come.' }],
+    practice: [
+      { fr: 'Je suis content que tu ___ là.', ans: 'sois', opts: ['es', 'est'], en: 'I am glad that you are here.', after: 'u39.l1' },
+      { fr: 'Je doute qu’il ___ venir.', ans: 'puisse', opts: ['peut', 'pouvoir'], en: 'I doubt that he can come.', after: 'u39.l4' },
+      { fr: 'Je pense qu’il ___ venir.', ans: 'peut', opts: ['puisse', 'pouvoir'], en: 'I think that he can come.', after: 'u39.l5' },
+      { en: 'I am glad that you are here.', ans: 'Je suis content que tu sois là.', opts: ['Je suis content que tu es là.', 'Je suis content que tu soit là.'], after: 'u39.l1' }
+    ]
+  },
+  'relatifs-complexes': {
+    title: 'dont, lequel, ce qui', guide: '§40.8', after: 'u40.l5',
+    en: 'dont replaces de. lequel agrees, and contracts: auquel, duquel. ce qui is the subject, ce que the object, ce dont replaces de + a thing.',
+    rule: 'le livre dont je parle · le projet auquel je pense · ce qui me plaît',
+    rows: [['le livre que je parle', 'le livre dont je parle'], ['le projet à lequel je pense', 'le projet auquel je pense'], ['ce que me plaît', 'ce qui me plaît']],
+    examples: [{ fr: 'C’est le livre dont je parle.', en: 'It is the book I am talking about.' }, { fr: 'Le projet auquel je pense est clair.', en: 'The project I am thinking of is clear.' }, { fr: 'Ce qui me plaît, c’est le calme.', en: 'What I like is the quiet.' }],
+    practice: [
+      { fr: 'C’est le livre ___ je parle.', ans: 'dont', opts: ['que', 'qui'], en: 'It is the book I am talking about.', after: 'u40.l1' },
+      { fr: 'Le projet ___ je pense est clair.', ans: 'auquel', opts: ['duquel', 'laquelle'], en: 'The project I am thinking of is clear.', after: 'u40.l4' },
+      { fr: '___ me plaît, c’est le calme.', ans: 'Ce qui', opts: ['Ce que', 'Ce dont'], en: 'What I like is the quiet.', after: 'u40.l5' },
+      { en: 'It is the book I am talking about.', ans: 'C’est le livre dont je parle.', opts: ['C’est le livre que je parle.', 'C’est le livre qui je parle.'], after: 'u40.l1' }
+    ]
+  },
+  'discours-present': {
+    title: 'Il dit que, il demande si', guide: '§41.3', after: 'u41.l3',
+    en: 'In the present, a statement becomes que, a yes/no question becomes si, and an order becomes de + infinitive. A negative order is de ne pas + infinitive.',
+    rule: 'il dit qu’il est fatigué · il demande si tu viens · il me dit de venir',
+    rows: [['il dit si il est fatigué', 'il dit qu’il est fatigué'], ['il me dit que venir', 'il me dit de venir'], ['il me dit de pas attendre', 'il me dit de ne pas attendre']],
+    examples: [{ fr: 'Il dit qu’il est fatigué.', en: 'He says that he is tired.' }, { fr: 'Il demande si tu viens.', en: 'He asks whether you are coming.' }, { fr: 'Il me dit de venir.', en: 'He tells me to come.' }],
+    practice: [
+      { fr: 'Il dit ___ il est fatigué.', ans: 'qu’', opts: ['si', 'de'], en: 'He says that he is tired.', after: 'u41.l1' },
+      { fr: 'Il demande ___ tu viens.', ans: 'si', opts: ['que', 'de'], en: 'He asks whether you are coming.', after: 'u41.l2' },
+      { fr: 'Il me dit ___ venir.', ans: 'de', opts: ['que', 'si'], en: 'He tells me to come.', after: 'u41.l3' },
+      { en: 'He tells me not to wait.', ans: 'Il me dit de ne pas attendre.', opts: ['Il me dit de pas attendre.', 'Il me dit que ne pas attendre.'], after: 'u41.l3' }
+    ]
+  },
+  'discours-passe': {
+    title: 'Il a dit que + temps', guide: '§42.3', after: 'u42.l3',
+    en: 'After a past reporting verb, the present becomes the imparfait, the passé composé becomes the plus-que-parfait, and the future becomes the conditional. être still agrees.',
+    rule: 'il était fatigué · il avait mangé · elle viendrait',
+    rows: [['il a dit qu’il est fatigué', 'il a dit qu’il était fatigué'], ['il a dit qu’il a mangé', 'il a dit qu’il avait mangé'], ['elle a dit qu’elle viendra', 'elle a dit qu’elle viendrait']],
+    examples: [{ fr: 'Il a dit qu’il était fatigué.', en: 'He said that he was tired.' }, { fr: 'Il a dit qu’il avait mangé.', en: 'He said that he had eaten.' }, { fr: 'Elle a dit qu’elle viendrait.', en: 'She said that she would come.' }],
+    practice: [
+      { fr: 'Il a dit qu’il ___ fatigué.', ans: 'était', opts: ['est', 'sera'], en: 'He said that he was tired.', after: 'u42.l1' },
+      { fr: 'Il a dit qu’il ___ mangé.', ans: 'avait', opts: ['a', 'était'], en: 'He said that he had eaten.', after: 'u42.l2' },
+      { fr: 'Elle a dit qu’elle ___.', ans: 'viendrait', opts: ['viendra', 'venait'], en: 'She said that she would come.', after: 'u42.l3' },
+      { en: 'She said that she had left.', ans: 'Elle a dit qu’elle était partie.', opts: ['Elle a dit qu’elle avait partie.', 'Elle a dit qu’elle était parti.'], after: 'u42.l2' }
+    ]
+  },
+  'liens-logiques': {
+    title: 'Cause, résultat, but', guide: '§43.4', after: 'u43.l5',
+    en: 'grâce à is a happy cause and à cause de is an unhappy one. donc gives the result. pour + infinitive is the purpose when the subject is the same. pour que + subjunctive is the purpose when the subject changes.',
+    rule: 'grâce à Léa · à cause du bus · pour que tu comprennes',
+    rows: [['j’ai réussi à cause de Léa', 'j’ai réussi grâce à Léa'], ['à cause de le bus', 'à cause du bus'], ['pour que tu comprends', 'pour que tu comprennes']],
+    examples: [{ fr: 'J’ai réussi grâce à Léa.', en: 'I succeeded thanks to Léa.' }, { fr: 'Je suis en retard à cause du bus.', en: 'I am late because of the bus.' }, { fr: 'Je parle lentement pour que tu comprennes.', en: 'I speak slowly so that you understand.' }],
+    practice: [
+      { fr: 'J’ai réussi ___ Léa.', ans: 'grâce à', opts: ['à cause de', 'pour'], en: 'I succeeded thanks to Léa.', after: 'u43.l2' },
+      { fr: 'Je suis en retard ___ bus.', ans: 'à cause du', opts: ['grâce au', 'pour le'], en: 'I am late because of the bus.', after: 'u43.l2' },
+      { fr: 'Je parle lentement pour que tu ___.', ans: 'comprennes', opts: ['comprends', 'comprendre'], en: 'I speak slowly so that you understand.', after: 'u43.l5' },
+      { en: 'I succeeded thanks to Léa.', ans: 'J’ai réussi grâce à Léa.', opts: ['J’ai réussi à cause de Léa.', 'J’ai réussi pour Léa de la cause.'], after: 'u43.l2' }
+    ]
+  },
+  'concession': {
+    title: 'bien que, malgré', guide: '§44.2', after: 'u44.l4',
+    en: 'mais, cependant and pourtant contrast two facts. bien que and quoique take the subjunctive. malgré is followed by a noun.',
+    rule: 'bien qu’il pleuve · malgré la pluie · cependant je t’écoute',
+    rows: [['bien qu’il pleut', 'bien qu’il pleuve'], ['malgré qu’il pleuve', 'malgré la pluie'], ['bien que tu es fatigué', 'bien que tu sois fatigué']],
+    examples: [{ fr: 'Bien qu’il pleuve, je sors.', en: 'Although it is raining, I go out.' }, { fr: 'Malgré la pluie, je sors.', en: 'Despite the rain, I go out.' }, { fr: 'Il pleut. Cependant, je sors.', en: 'It is raining. However, I go out.' }],
+    practice: [
+      { fr: 'Bien qu’il ___, je sors.', ans: 'pleuve', opts: ['pleut', 'pleuvoir'], en: 'Although it is raining, I go out.', after: 'u44.l3' },
+      { fr: '___ la pluie, je sors.', ans: 'Malgré', opts: ['Bien que', 'Parce que'], en: 'Despite the rain, I go out.', after: 'u44.l4' },
+      { fr: 'Bien que tu ___ fatigué, tu restes.', ans: 'sois', opts: ['es', 'seras'], en: 'Although you are tired, you stay.', after: 'u44.l3' },
+      { en: 'Although it is raining, I go out.', ans: 'Bien qu’il pleuve, je sors.', opts: ['Bien qu’il pleut, je sors.', 'Malgré qu’il pleuve, je sors.'], after: 'u44.l3' }
+    ]
+  },
+  'hypothese': {
+    title: 'si + imparfait, conditionnel', guide: '§45.3', after: 'u45.l2',
+    en: 'An unreal present uses si + imparfait, then the conditional. Advice uses tu devrais, vous devriez or à ta place, j’attendrais.',
+    rule: 'si j’avais le temps, je lirais · tu devrais · à ta place, j’attendrais',
+    rows: [['si j’aurais le temps, je lirais', 'si j’avais le temps, je lirais'], ['si j’avais le temps, je lisais', 'si j’avais le temps, je lirais'], ['à ta place, j’attendrai', 'à ta place, j’attendrais']],
+    examples: [{ fr: 'Si j’avais le temps, je lirais.', en: 'If I had time, I would read.' }, { fr: 'Tu devrais dormir ce soir.', en: 'You should sleep tonight.' }, { fr: 'À ta place, j’attendrais.', en: 'In your place, I would wait.' }],
+    practice: [
+      { fr: 'Si j’___ le temps, je lirais.', ans: 'avais', opts: ['aurais', 'ai'], en: 'If I had time, I would read.', after: 'u45.l1' },
+      { fr: 'Tu ___ dormir ce soir.', ans: 'devrais', opts: ['dois', 'devras'], en: 'You should sleep tonight.', after: 'u45.l2' },
+      { fr: 'À ta place, j’___.', ans: 'attendrais', opts: ['attends', 'attendrai'], en: 'In your place, I would wait.', after: 'u45.l4' },
+      { en: 'If I had time, I would read.', ans: 'Si j’avais le temps, je lirais.', opts: ['Si j’aurais le temps, je lirais.', 'Si j’avais le temps, je lisais.'], after: 'u45.l1' }
+    ]
   }
 };
 
@@ -960,7 +1077,25 @@ export const FIXES = [
   { id: 'f-contente', tokens: ['Léa', 'est', 'content'], end: '.', bad: 2, fix: 'contente', opts: ['contents', 'contentes'], en: 'Léa is glad.', tag: 'emotions', after: 'u34.l1', src: 'A2' },
   { id: 'f-meilleurchante', tokens: ['Elle', 'chante', 'meilleur', 'que', 'lui'], end: '.', bad: 2, fix: 'mieux', opts: ['bien', 'bon'], en: 'She sings better than he does.', tag: 'adv-comp', after: 'u34.l4', src: 'A2' },
   { id: 'f-avaisreserve', tokens: ["J'ai", 'déjà', 'réservé', 'avant'], end: '.', bad: 0, fix: "J'avais", opts: ["J'étais", 'Je suis'], en: 'I had already booked.', tag: 'pqp', after: 'u35.l3', src: 'A2' },
-  { id: 'f-trainparti', tokens: ['Le', 'train', 'a', 'déjà', 'parti'], end: '.', bad: 2, fix: 'était', opts: ['est', 'avait'], en: 'The train had already left.', tag: 'pqp', after: 'u35.l2', src: 'A2' }
+  { id: 'f-trainparti', tokens: ['Le', 'train', 'a', 'déjà', 'parti'], end: '.', bad: 2, fix: 'était', opts: ['est', 'avait'], en: 'The train had already left.', tag: 'pqp', after: 'u35.l2', src: 'A2' },
+  { id: 'f-pensesubj', tokens: ['Je', 'pense', 'que', 'ce', 'film', 'soit', 'bon'], end: '.', bad: 5, fix: 'est', opts: ['sois', 'sera'], en: 'I think this film is good.', tag: 'opinion-que', after: 'u37.l1', src: 'B1' },
+  { id: 'f-carque', tokens: ['Je', 'reste', 'car que', "c'est", 'juste'], end: '.', bad: 2, fix: 'parce que', opts: ['donc', 'mais'], en: 'I stay because it is fair.', tag: 'opinion-que', after: 'u37.l2', src: 'B1' },
+  { id: 'f-fautes', tokens: ['Il', 'faut', 'que', 'tu', 'es', 'là'], end: '.', bad: 4, fix: 'sois', opts: ['est', 'soit'], en: 'You must be there.', tag: 'subjonctif', after: 'u38.l4', src: 'B1' },
+  { id: 'f-fautvais', tokens: ['Il', 'faut', 'que', 'je vais'], end: '.', bad: 3, fix: "j'aille", opts: ['je vas', 'je aller'], en: 'I must go.', tag: 'subjonctif', after: 'u38.l4', src: 'B1' },
+  { id: 'f-contentes', tokens: ['Je', 'suis', 'content', 'que', 'tu', 'es', 'là'], end: '.', bad: 5, fix: 'sois', opts: ['est', 'soit'], en: 'I am glad that you are here.', tag: 'subjonctif-emo', after: 'u39.l1', src: 'B1' },
+  { id: 'f-doutepeut', tokens: ['Je', 'doute', "qu'il", 'peut', 'venir'], end: '.', bad: 3, fix: 'puisse', opts: ['peut pas', 'pouvoir'], en: 'I doubt that he can come.', tag: 'subjonctif-emo', after: 'u39.l4', src: 'B1' },
+  { id: 'f-livreque', tokens: ["C'est", 'le', 'livre', 'que', 'je', 'parle'], end: '.', bad: 3, fix: 'dont', opts: ['qui', 'où'], en: 'It is the book I am talking about.', tag: 'relatifs-complexes', after: 'u40.l1', src: 'B1' },
+  { id: 'f-alequel', tokens: ['Le', 'projet', 'à lequel', 'je', 'pense'], end: '.', bad: 2, fix: 'auquel', opts: ['duquel', 'dont'], en: 'The project I am thinking of.', tag: 'relatifs-complexes', after: 'u40.l4', src: 'B1' },
+  { id: 'f-ditsi', tokens: ['Il', 'dit', 'si il', 'est', 'fatigué'], end: '.', bad: 2, fix: "qu'il", opts: ['de il', 'où il'], en: 'He says that he is tired.', tag: 'discours-present', after: 'u41.l1', src: 'B1' },
+  { id: 'f-ditvenir', tokens: ['Il', 'me', 'dit', 'que', 'venir'], end: '.', bad: 3, fix: 'de', opts: ['si', 'à'], en: 'He tells me to come.', tag: 'discours-present', after: 'u41.l3', src: 'B1' },
+  { id: 'f-ditest', tokens: ['Il', 'a', 'dit', "qu'il", 'est', 'fatigué'], end: '.', bad: 4, fix: 'était', opts: ['sera', 'soit'], en: 'He said that he was tired.', tag: 'discours-passe', after: 'u42.l1', src: 'B1' },
+  { id: 'f-ditviendra', tokens: ['Elle', 'a', 'dit', "qu'elle", 'viendra'], end: '.', bad: 4, fix: 'viendrait', opts: ['venait', 'vient'], en: 'She said that she would come.', tag: 'discours-passe', after: 'u42.l3', src: 'B1' },
+  { id: 'f-acauselea', tokens: ["J'ai", 'réussi', 'à cause de', 'Léa'], end: '.', bad: 2, fix: 'grâce à', opts: ['pour', 'donc'], en: 'I succeeded thanks to Léa.', tag: 'liens-logiques', after: 'u43.l2', src: 'B1' },
+  { id: 'f-pourcomprends', tokens: ['Je', 'parle', 'pour que', 'tu', 'comprends'], end: '.', bad: 4, fix: 'comprennes', opts: ['comprendre', 'compris'], en: 'I speak so that you understand.', tag: 'liens-logiques', after: 'u43.l5', src: 'B1' },
+  { id: 'f-bienpleut', tokens: ['Bien', "qu'il", 'pleut,', 'je', 'sors'], end: '.', bad: 2, fix: 'pleuve,', opts: ['pleuvoir,', 'pleuvait,'], en: 'Although it is raining, I go out.', tag: 'concession', after: 'u44.l3', src: 'B1' },
+  { id: 'f-malgreque', tokens: ["Malgré qu'il pleuve", 'je', 'sors'], end: '.', bad: 0, fix: 'Malgré la pluie,', opts: ['Bien que la pluie,', 'Parce que la pluie,'], en: 'Despite the rain, I go out.', tag: 'concession', after: 'u44.l4', src: 'B1' },
+  { id: 'f-siaurais', tokens: ['Si', "j'aurais", 'le', 'temps,', 'je', 'lirais'], end: '.', bad: 1, fix: "j'avais", opts: ["j'ai", "j'aurai"], en: 'If I had time, I would read.', tag: 'hypothese', after: 'u45.l1', src: 'B1' },
+  { id: 'f-ataplace', tokens: ['À', 'ta', 'place,', "j'attendrai"], end: '.', bad: 3, fix: "j'attendrais", opts: ["j'attendais", "j'attends"], en: 'In your place, I would wait.', tag: 'hypothese', after: 'u45.l4', src: 'B1' }
 ];
 
 export function fixSentence(f) { const t = f.tokens.slice(); t[f.bad] = f.fix; return t.join(' ').replace(/^./, c => c.toUpperCase()) + f.end; }

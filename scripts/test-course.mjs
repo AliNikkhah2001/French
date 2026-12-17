@@ -65,6 +65,21 @@ test('conjugation', () => {
   assert.equal(conjugate('se lever', 'elle', 'pqp'), "s'était levée");
   assert.equal(conjugate('avoir', 'je', 'pqp'), 'avais eu');
   assert.equal(conjugate('finir', 'tu', 'pqp'), 'avais fini');
+  assert.equal(conjugate('parler', 'je', 'subj'), 'parle');
+  assert.equal(conjugate('parler', 'nous', 'subj'), 'parlions');
+  assert.equal(conjugate('finir', 'je', 'subj'), 'finisse');
+  assert.equal(conjugate('finir', 'nous', 'subj'), 'finissions');
+  assert.equal(conjugate('être', 'tu', 'subj'), 'sois');
+  assert.equal(conjugate('être', 'nous', 'subj'), 'soyons');
+  assert.equal(conjugate('avoir', 'je', 'subj'), 'aie');
+  assert.equal(conjugate('aller', 'je', 'subj'), 'aille');
+  assert.equal(conjugate('faire', 'nous', 'subj'), 'fassions');
+  assert.equal(conjugate('pouvoir', 'il', 'subj'), 'puisse');
+  assert.equal(conjugate('savoir', 'elle', 'subj'), 'sache');
+  assert.equal(conjugate('vouloir', 'tu', 'subj'), 'veuilles');
+  assert.equal(conjugate('vouloir', 'nous', 'subj'), 'voulions');
+  assert.equal(conjugate('manger', 'nous', 'subj'), 'mangions');
+  assert.equal(conjugate('se lever', 'elle', 'subj'), 'se lève');
   assert.deepEqual(forms('devoir'), ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent']);
 });
 
@@ -245,7 +260,7 @@ test('challenges: Boss length and hearts, Match Madness pairs', () => {
   assert.ok(!clearedByBoss.includes('u17.exam'));
   const clearedByExam = nodesClearedByCheckpoint(COURSE.units.find(u => u.id === 'u17'), COURSE.units.find(u => u.id === 'u17').nodes.find(n => n.id === 'u17.exam')).map(n => n.id);
   assert.ok(clearedByExam.includes('u17.exam') && clearedByExam.includes('u17.cp'));
-  assert.equal(COURSE.units.length, 36);
+  assert.equal(COURSE.units.length, 45);
   assert.ok(COURSE.units.some(u => u.id === 'u9'));
   assert.ok(COURSE.units.some(u => u.id === 'u17'));
   const u17 = COURSE.units.find(u => u.id === 'u17');

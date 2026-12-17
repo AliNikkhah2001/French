@@ -10,6 +10,7 @@ import { items9, units9, drills9 } from './content-9-plus.js';
 import { itemsA1, unitsA1, drillsA1 } from './content-a1-10-17.js';
 import { itemsA2, unitsA2, drillsA2 } from './content-a2-18-27.js';
 import { itemsA2b, unitsA2b, drillsA2b } from './content-a2-28-36.js';
+import { itemsB1a, unitsB1a, drillsB1a } from './content-b1-37-45.js';
 
 const items = [];
 function I(unit, id, fr, en, extra = {}) {
@@ -1035,5 +1036,5 @@ const drills = [
   ] }
 ];
 
-export const COURSE = { version: 9, items: [...items, ...items58, ...items9, ...itemsA1, ...itemsA2, ...itemsA2b], units: [unit1, unit2, unit3, unit4, ...units58, ...units9, ...unitsA1, ...unitsA2, ...unitsA2b], drills: [...drills, ...drills58, ...drills9, ...drillsA1, ...drillsA2, ...drillsA2b], speakers: SPEAKERS };
+export const COURSE = { version: 10, items: [...items, ...items58, ...items9, ...itemsA1, ...itemsA2, ...itemsA2b, ...itemsB1a], units: [unit1, unit2, unit3, unit4, ...units58, ...units9, ...unitsA1, ...unitsA2, ...unitsA2b, ...unitsB1a], drills: [...drills, ...drills58, ...drills9, ...drillsA1, ...drillsA2, ...drillsA2b, ...drillsB1a], speakers: SPEAKERS };
 
