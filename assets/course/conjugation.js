@@ -1,7 +1,8 @@
 /** Conjugation for the course verbs.
  * Present is the default (Units 1–17). Passé composé, imparfait and futur simple
  * are added for A2 (Units 22–25). Conditionnel présent and plus-que-parfait
- * are added for Units 29 and 35. Six present slots: je, tu, il/elle/on, nous, vous, ils/elles.
+ * are added for Units 29 and 35. The present subjunctive is added for Units 38–39.
+ * Six present slots: je, tu, il/elle/on, nous, vous, ils/elles.
  * `conjugate(verb, person, tense)` agrees the past participle for elle/elles.
  */
 
@@ -209,6 +210,39 @@ function conditionnelForm(infinitive, person) {
   return form;
 }
 
+/** Present subjunctive of the verbs whose ils-stem is not the subjunctive stem. */
+const SUBJ = {
+  'être': ['sois', 'sois', 'soit', 'soyons', 'soyez', 'soient'],
+  'avoir': ['aie', 'aies', 'ait', 'ayons', 'ayez', 'aient'],
+  'aller': ['aille', 'ailles', 'aille', 'allions', 'alliez', 'aillent'],
+  'faire': ['fasse', 'fasses', 'fasse', 'fassions', 'fassiez', 'fassent'],
+  'pouvoir': ['puisse', 'puisses', 'puisse', 'puissions', 'puissiez', 'puissent'],
+  'savoir': ['sache', 'saches', 'sache', 'sachions', 'sachiez', 'sachent'],
+  'vouloir': ['veuille', 'veuilles', 'veuille', 'voulions', 'vouliez', 'veuillent']
+};
+
+/**
+ * Present subjunctive. Regular verbs take the ils stem for je/tu/il/ils
+ * and the nous stem for nous/vous (parle/parlions, finisse/finissions).
+ */
+function subjonctifForm(infinitive, person) {
+  const stem = pronominalStem(infinitive);
+  const lexical = stem || infinitive;
+  let form;
+  if (SUBJ[lexical]) form = SUBJ[lexical][SLOT[person]];
+  else {
+    const pres = presentForms(lexical);
+    const ilsStem = pres[5].replace(/ent$/, '');
+    let nousStem = pres[3].replace(/ons$/, '');
+    if (nousStem.endsWith('ç')) nousStem = nousStem.slice(0, -1) + 'c';
+    if (lexical.endsWith('ger') && nousStem.endsWith('ge')) nousStem = nousStem.slice(0, -1);
+    const slot = SLOT[person];
+    form = ((slot === 3 || slot === 4) ? nousStem : ilsStem) + ['e', 'es', 'e', 'ions', 'iez', 'ent'][slot];
+  }
+  if (stem) return glue(reflexToken(person, form), form);
+  return form;
+}
+
 /** Plus-que-parfait: imparfait of avoir or être + past participle (j'avais parlé, elle était allée). */
 function pqpForm(infinitive, person) {
   const stem = pronominalStem(infinitive);
@@ -220,7 +254,7 @@ function pqpForm(infinitive, person) {
   return aux + ' ' + pp;
 }
 
-/** Present by default. tense: 'present' | 'pc' | 'imparfait' | 'futur' | 'cond' | 'pqp'. */
+/** Present by default. tense: 'present' | 'pc' | 'imparfait' | 'futur' | 'cond' | 'pqp' | 'subj'. */
 export function forms(infinitive, tense = 'present') {
   if (tense === 'present') return presentForms(infinitive);
   const persons = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
@@ -234,6 +268,7 @@ export function conjugate(infinitive, person, tense = 'present') {
   if (tense === 'futur') return futurForm(infinitive, person);
   if (tense === 'cond') return conditionnelForm(infinitive, person);
   if (tense === 'pqp') return pqpForm(infinitive, person);
+  if (tense === 'subj') return subjonctifForm(infinitive, person);
   throw new Error('unknown tense: ' + tense);
 }
 

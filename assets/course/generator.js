@@ -224,7 +224,7 @@ export function exMinimal(pair, rng) {
   return { type: 'minimal', fmt: 'listen', itemIds: pair.uses || [], drillKey: 'min:' + pair.a + '/' + pair.b, prompt: { audio: target, label: 'Lequel entendez-vous ?' }, options: rng.shuffle([opt(pair.a, pair.a === target, { gloss: pair.enA }), opt(pair.b, pair.b === target, { gloss: pair.enB })]), answerFr: target };
 }
 
-const TENSE_LABEL = { present: 'Conjuguez', pc: 'Passé composé', imparfait: 'Imparfait', futur: 'Futur simple', cond: 'Conditionnel', pqp: 'Plus-que-parfait' };
+const TENSE_LABEL = { present: 'Conjuguez', pc: 'Passé composé', imparfait: 'Imparfait', futur: 'Futur simple', cond: 'Conditionnel', pqp: 'Plus-que-parfait', subj: 'Subjonctif' };
 
 export function exConj(verb, person, rng, itemIds = [], tense = 'present') {
   const right = conjugate(verb, person, tense);
@@ -233,7 +233,7 @@ export function exConj(verb, person, rng, itemIds = [], tense = 'present') {
   const subject = subjectFor(person, right);
   const shown = subject.endsWith("'") ? subject + '___' : subject + ' ___';
   const key = 'conj:' + verb + ':' + person + (tense && tense !== 'present' ? ':' + tense : '');
-  return { type: 'conj', fmt: 'conj', itemIds: itemIds.length ? itemIds : ['conj:' + verb], drillKey: key, prompt: { fr: shown, text: verb, label: TENSE_LABEL[tense] || 'Conjuguez' }, options: rng.shuffle([opt(right, true), ...wrong.slice(0, 3).map(w => opt(w, false))]), answerFr: (subject.endsWith("'") ? subject + right : subject + ' ' + right) };
+  return { type: 'conj', fmt: 'conj', itemIds: itemIds.length ? itemIds : ['conj:' + verb], drillKey: key, ...(tense === 'subj' ? { tags: ['subjonctif'] } : {}), prompt: { fr: shown, text: verb, label: TENSE_LABEL[tense] || 'Conjuguez' }, options: rng.shuffle([opt(right, true), ...wrong.slice(0, 3).map(w => opt(w, false))]), answerFr: (subject.endsWith("'") ? subject + right : subject + ' ' + right) };
 }
 
 export function exSpeak(text, en, itemIds = []) {
