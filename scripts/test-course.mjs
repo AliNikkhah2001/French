@@ -41,6 +41,16 @@ test('conjugation', () => {
   assert.equal(subjectFor('je', 'aime'), "j'");
   assert.equal(negative('je', 'aime').replace(/^je /, ''), "n'aime pas");
   assert.ok(conjugate('faire', 'nous').includes('faisons'));
+  assert.equal(conjugate('parler', 'je', 'pc'), 'ai parlé');
+  assert.equal(conjugate('aller', 'elle', 'pc'), 'est allée');
+  assert.equal(conjugate('se lever', 'elle', 'pc'), "s'est levée");
+  assert.equal(conjugate('prendre', 'je', 'pc'), 'ai pris');
+  assert.equal(conjugate('être', 'nous', 'imparfait'), 'étions');
+  assert.equal(conjugate('finir', 'je', 'imparfait'), 'finissais');
+  assert.equal(conjugate('aller', 'je', 'futur'), 'irai');
+  assert.equal(conjugate('être', 'je', 'futur'), 'serai');
+  assert.equal(conjugate('avoir', 'tu', 'futur'), 'auras');
+  assert.deepEqual(forms('devoir'), ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent']);
 });
 
 test('SRS: Leitner boxes, misses reset, mastery needs speed and spread', () => {
@@ -220,7 +230,7 @@ test('challenges: Boss length and hearts, Match Madness pairs', () => {
   assert.ok(!clearedByBoss.includes('u17.exam'));
   const clearedByExam = nodesClearedByCheckpoint(COURSE.units.find(u => u.id === 'u17'), COURSE.units.find(u => u.id === 'u17').nodes.find(n => n.id === 'u17.exam')).map(n => n.id);
   assert.ok(clearedByExam.includes('u17.exam') && clearedByExam.includes('u17.cp'));
-  assert.equal(COURSE.units.length, 17);
+  assert.equal(COURSE.units.length, 22);
   assert.ok(COURSE.units.some(u => u.id === 'u9'));
   assert.ok(COURSE.units.some(u => u.id === 'u17'));
   const u17 = COURSE.units.find(u => u.id === 'u17');

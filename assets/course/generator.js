@@ -1,7 +1,7 @@
 /** Builds lesson sessions, checkpoints and speed drills from the course content. Pure: no DOM, seeded randomness. */
 import { norm, tokensOf, makeRng } from './text.js';
 import { numberToFrench, phoneToFrench, formatPhone, priceToFrench, formatPrice, priceDigits } from './fr-numbers.js';
-import { forms, subjectFor, negative } from './conjugation.js';
+import { conjugate, subjectFor } from './conjugation.js';
 import { timeInformal, timeOfficial, itIs, clockText, hText, dateToFrench, MONTHS, WEEKDAYS, weekdayIndex, daysInMonth } from './fr-time.js';
 
 export const CAL_YEAR = 2027;
@@ -224,14 +224,16 @@ export function exMinimal(pair, rng) {
   return { type: 'minimal', fmt: 'listen', itemIds: pair.uses || [], drillKey: 'min:' + pair.a + '/' + pair.b, prompt: { audio: target, label: 'Lequel entendez-vous ?' }, options: rng.shuffle([opt(pair.a, pair.a === target, { gloss: pair.enA }), opt(pair.b, pair.b === target, { gloss: pair.enB })]), answerFr: target };
 }
 
-export function exConj(verb, person, rng, itemIds = []) {
-  const all = forms(verb);
-  const slot = { je: 0, tu: 1, il: 2, elle: 2, on: 2, nous: 3, vous: 4, ils: 5, elles: 5 }[person];
-  const right = all[slot];
+const TENSE_LABEL = { present: 'Conjuguez', pc: 'Passé composé', imparfait: 'Imparfait', futur: 'Futur simple' };
+
+export function exConj(verb, person, rng, itemIds = [], tense = 'present') {
+  const right = conjugate(verb, person, tense);
+  const all = ['je', 'tu', 'il', 'elle', 'nous', 'vous', 'ils', 'elles'].map(p => conjugate(verb, p, tense));
   const wrong = rng.shuffle(Array.from(new Set(all.filter(f => f !== right))));
   const subject = subjectFor(person, right);
   const shown = subject.endsWith("'") ? subject + '___' : subject + ' ___';
-  return { type: 'conj', fmt: 'conj', itemIds: itemIds.length ? itemIds : ['conj:' + verb], drillKey: 'conj:' + verb + ':' + person, prompt: { fr: shown, text: verb, label: 'Conjuguez' }, options: rng.shuffle([opt(right, true), ...wrong.slice(0, 3).map(w => opt(w, false))]), answerFr: (subject.endsWith("'") ? subject + right : subject + ' ' + right) };
+  const key = 'conj:' + verb + ':' + person + (tense && tense !== 'present' ? ':' + tense : '');
+  return { type: 'conj', fmt: 'conj', itemIds: itemIds.length ? itemIds : ['conj:' + verb], drillKey: key, prompt: { fr: shown, text: verb, label: TENSE_LABEL[tense] || 'Conjuguez' }, options: rng.shuffle([opt(right, true), ...wrong.slice(0, 3).map(w => opt(w, false))]), answerFr: (subject.endsWith("'") ? subject + right : subject + ' ' + right) };
 }
 
 export function exSpeak(text, en, itemIds = []) {
@@ -366,7 +368,8 @@ export function buildLesson(index, nodeId, seed = Date.now(), opts = {}) {
   (lesson.letters || []).forEach(l => candidates.push(exLetter(l, rng)));
   (lesson.conj || []).forEach(verb => {
     const map = lesson.conjItems?.[verb] || {};
-    rng.shuffle(PERSON_SET).slice(0, 3).forEach(p => candidates.push(exConj(verb, p, rng, map[p] ? [map[p]] : [])));
+    const tense = lesson.conjTense || 'present';
+    rng.shuffle(PERSON_SET).slice(0, 3).forEach(p => candidates.push(exConj(verb, p, rng, map[p] ? [map[p]] : [], tense)));
   });
   if (lesson.numbers) {
     const known = numbersKnown(index, nodeId);
@@ -440,7 +443,7 @@ export function buildCheckpoint(index, nodeId, seed = Date.now(), opts = {}) {
     (l.sentences || []).forEach(s => ctx.push(() => exBuild(s, lessons.flatMap(x => x.sentences || []), rng, rng.next() < 0.4)));
     (l.replies || []).forEach(r => ctx.push(() => exReply(r, rng)));
     (l.chooses || []).forEach(c => ctx.push(() => exChoose(c, rng)));
-    (l.conj || []).forEach(v => ctx.push(() => exConj(v, rng.pick(PERSON_SET), rng)));
+    (l.conj || []).forEach(v => ctx.push(() => exConj(v, rng.pick(PERSON_SET), rng, [], l.conjTense || 'present')));
     (l.clocks || []).forEach(t => ctx.push(() => exClock(t.h, t.m, rng)));
     (l.times24 || []).forEach(t => ctx.push(() => exTimeKeypad(t.h, t.m)));
     (l.dates || []).forEach(d => ctx.push(() => exCalendar(d.d, d.m, rng, d.wd)));
@@ -499,7 +502,7 @@ export function buildDrill(index, domainId, uptoNodeId, seed = Date.now(), count
     } else if (domain.kind === 'conj') {
       const verbs = domain.verbs.filter(v => (index.verbs.get(uptoNodeId) || new Set()).has(v));
       if (!verbs.length) break;
-      ex = exConj(rng.pick(verbs), rng.pick(PERSON_SET), rng);
+      ex = exConj(rng.pick(verbs), rng.pick(PERSON_SET), rng, [], domain.tense || 'present');
     } else if (domain.kind === 'letters') {
       ex = f === 2 ? exSpell(rng.pick(domain.words), rng) : exLetter(rng.pick(domain.letters), rng);
     } else if (domain.kind === 'items') {

@@ -8,6 +8,7 @@
 import { items58, units58, drills58 } from './content-5-8.js';
 import { items9, units9, drills9 } from './content-9-plus.js';
 import { itemsA1, unitsA1, drillsA1 } from './content-a1-10-17.js';
+import { itemsA2, unitsA2, drillsA2 } from './content-a2-18-27.js';
 
 const items = [];
 function I(unit, id, fr, en, extra = {}) {
@@ -1033,5 +1034,5 @@ const drills = [
   ] }
 ];
 
-export const COURSE = { version: 7, items: [...items, ...items58, ...items9, ...itemsA1], units: [unit1, unit2, unit3, unit4, ...units58, ...units9, ...unitsA1], drills: [...drills, ...drills58, ...drills9, ...drillsA1], speakers: SPEAKERS };
+export const COURSE = { version: 8, items: [...items, ...items58, ...items9, ...itemsA1, ...itemsA2], units: [unit1, unit2, unit3, unit4, ...units58, ...units9, ...unitsA1, ...unitsA2], drills: [...drills, ...drills58, ...drills9, ...drillsA1, ...drillsA2], speakers: SPEAKERS };
 

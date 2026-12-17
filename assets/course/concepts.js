@@ -5,7 +5,7 @@
  * practice: tap items (gap or choose) shown after a card; each has 'after' = the first path node where its words are known.
  */
 
-const IRREGULAR_VERBS = new Set(['aller', 'faire', 'prendre', 'mettre', 'venir', 'vouloir', 'pouvoir']);
+const IRREGULAR_VERBS = new Set(['aller', 'faire', 'prendre', 'mettre', 'venir', 'vouloir', 'pouvoir', 'devoir', 'savoir', 'voir', 'dire', 'lire', 'écrire', 'boire', 'sortir', 'partir', 'dormir', 'mourir', 'naître', 'ouvrir', 'finir']);
 const SPELLING_VERBS = new Set(['manger', 'nager', 'appeler', 'acheter', 'lever', 'accélérer']);
 
 export const CONCEPTS = {
@@ -480,6 +480,102 @@ export const CONCEPTS = {
       { fr: 'Je vais ___ musée.', ans: 'au', opts: ['à le', 'à la'], en: "I'm going to the museum.", after: 'u14.l5' },
       { en: 'I walk to the station.', ans: 'Je vais à la gare à pied.', opts: ['Je vais à la gare en pied.', 'Je vais au gare à pied.'], after: 'u14.l2' }
     ]
+  },
+  'vais-prendre': {
+    title: 'Je vais prendre', guide: '§40.1', after: 'u18.l2',
+    en: 'To order, use aller in the present plus prendre, or je voudrais. prendre stays in the infinitive: je vais prendre le plat, not je vais prends.',
+    rule: 'je vais prendre · je voudrais · de l’eau',
+    rows: [['je vais prends', 'je vais prendre'], ['je voudrais le soupe', 'je voudrais la soupe']],
+    examples: [{ fr: 'Je vais prendre le plat.', en: "I'm going to have the main course." }, { fr: 'Je voudrais la soupe.', en: "I'd like the soup." }, { fr: "Je vais prendre de l'eau.", en: "I'm going to have some water." }],
+    practice: [
+      { fr: 'Je vais ___ le plat.', ans: 'prendre', opts: ['prends', 'pris'], en: "I'm going to have the main course.", after: 'u18.l2' },
+      { fr: 'Je ___ la soupe.', ans: 'voudrais', opts: ['voudrait', 'prendre'], en: "I'd like the soup.", after: 'u18.l2' },
+      { fr: "Je vais prendre ___ eau.", ans: "de l'", opts: ['du', 'de la'], en: "I'm going to have some water.", after: 'u18.l2' },
+      { en: "I'm going to have the main course.", ans: 'Je vais prendre le plat.', opts: ['Je vais prends le plat.', 'Je suis prendre le plat.'], after: 'u18.l2' }
+    ]
+  },
+  'demonstratif': {
+    title: 'ce, cet, cette, ces', guide: '§40.2', after: 'u19.l3',
+    en: 'ce before a masculine noun that starts with a consonant (ce pantalon). cet before a masculine noun that starts with a vowel or a silent h (cet imperméable). cette before a feminine noun (cette robe). ces before any plural (ces chaussures).',
+    rule: 'ce pantalon · cet imperméable · cette robe · ces chaussures',
+    rows: [['ce robe', 'cette robe'], ['ce imperméable', 'cet imperméable'], ['cette chaussures', 'ces chaussures']],
+    examples: [{ fr: 'Je prends ce pantalon.', en: 'I take this pair of trousers.' }, { fr: 'Je prends cet imperméable.', en: 'I take this raincoat.' }, { fr: 'Je prends cette robe.', en: 'I take this dress.' }],
+    practice: [
+      { fr: 'Je prends ___ pantalon.', ans: 'ce', opts: ['cet', 'cette'], en: 'I take this pair of trousers.', after: 'u19.l3' },
+      { fr: 'Je prends ___ imperméable.', ans: 'cet', opts: ['ce', 'cette'], en: 'I take this raincoat.', after: 'u19.l3' },
+      { fr: 'Je prends ___ robe.', ans: 'cette', opts: ['ce', 'cet'], en: 'I take this dress.', after: 'u19.l3' },
+      { fr: 'Je prends ___ chaussures.', ans: 'ces', opts: ['ce', 'cette'], en: 'I take these shoes.', after: 'u19.l3' },
+      { en: 'I take this dress.', ans: 'Je prends cette robe.', opts: ['Je prends ce robe.', 'Je prends cet robe.'], after: 'u19.l3' }
+    ]
+  },
+  'trop-assez': {
+    title: 'trop et assez', guide: '§40.3', after: 'u19.l2',
+    en: 'trop means too, assez means enough. The adjective still agrees: une robe trop grande, un manteau trop cher, la robe est trop chère.',
+    rule: 'trop grand · assez grand · trop chère',
+    rows: [['la robe est trop grand', 'la robe est trop grande'], ['c’est trop assez', 'c’est assez grand']],
+    examples: [{ fr: "C'est trop grand.", en: "It's too big." }, { fr: "C'est assez grand.", en: "It's big enough." }, { fr: 'La robe est trop chère.', en: 'The dress is too expensive.' }],
+    practice: [
+      { fr: "C'est ___ grand.", ans: 'trop', opts: ['assez', 'très'], en: "It's too big.", after: 'u19.l2' },
+      { fr: "C'est ___ grand.", ans: 'assez', opts: ['trop', 'moins'], en: "It's big enough.", after: 'u19.l2' },
+      { fr: 'La robe est trop ___.', ans: 'grande', opts: ['grand', 'grands'], en: 'The dress is too big.', after: 'u19.l2' },
+      { fr: 'La robe est trop ___.', ans: 'chère', opts: ['cher', 'chers'], en: 'The dress is too expensive.', after: 'u19.l5' },
+      { en: 'The dress is too big.', ans: 'La robe est trop grande.', opts: ['La robe est trop grand.', 'La robe est assez trop.'], after: 'u19.l2' }
+    ]
+  },
+  'mal-a': {
+    title: 'avoir mal à', guide: '§40.4', after: 'u20.l2',
+    en: 'Pain uses avoir, not être: j’ai mal à la tête. à + le becomes au (au dos), à + les becomes aux (aux jambes). à + la stays à la.',
+    rule: 'à la tête · au dos · aux jambes',
+    rows: [['je suis mal à la tête', 'j’ai mal à la tête'], ['j’ai mal à le dos', 'j’ai mal au dos'], ['j’ai mal à les jambes', 'j’ai mal aux jambes']],
+    examples: [{ fr: "J'ai mal à la tête.", en: 'My head hurts.' }, { fr: "J'ai mal au dos.", en: 'My back hurts.' }, { fr: "J'ai mal aux jambes.", en: 'My legs hurt.' }],
+    practice: [
+      { fr: "J'ai mal ___ la tête.", ans: 'à', opts: ['au', 'aux'], en: 'My head hurts.', after: 'u20.l2' },
+      { fr: "J'ai mal ___ dos.", ans: 'au', opts: ['à la', 'aux'], en: 'My back hurts.', after: 'u20.l2' },
+      { fr: "J'ai mal ___ jambes.", ans: 'aux', opts: ['au', 'à la'], en: 'My legs hurt.', after: 'u20.l2' },
+      { en: 'My back hurts.', ans: "J'ai mal au dos.", opts: ["J'ai mal à le dos.", "Je suis mal au dos."], after: 'u20.l2' }
+    ]
+  },
+  'il-faut': {
+    title: 'il faut + infinitif', guide: '§40.5', after: 'u20.l5',
+    en: 'il faut is followed by an infinitive, with no de: il faut rester. devoir agrees with the person: je dois, tu dois, vous devez, then the infinitive. Negative: il ne faut pas sortir, tu ne dois pas travailler.',
+    rule: 'il faut rester · tu dois · il ne faut pas',
+    rows: [['il faut de rester', 'il faut rester'], ['il faut ne pas sortir', 'il ne faut pas sortir']],
+    examples: [{ fr: 'Il faut rester au lit.', en: 'You have to stay in bed.' }, { fr: 'Tu dois te reposer.', en: 'You must rest.' }, { fr: 'Il ne faut pas sortir.', en: 'You must not go out.' }],
+    practice: [
+      { fr: 'Il faut ___ au lit.', ans: 'rester', opts: ['de rester', 'resté'], en: 'You have to stay in bed.', after: 'u20.l5' },
+      { fr: 'Tu ___ te reposer.', ans: 'dois', opts: ['doit', 'devez'], en: 'You must rest.', after: 'u20.l5' },
+      { fr: 'Vous ___ rester au lit.', ans: 'devez', opts: ['dois', 'doit'], en: 'You must stay in bed.', after: 'u20.l5' },
+      { fr: 'Il ne ___ pas sortir.', ans: 'faut', opts: ['dois', 'falloir'], en: 'You must not go out.', after: 'u20.l5' },
+      { en: 'You have to stay in bed.', ans: 'Il faut rester au lit.', opts: ['Il faut de rester au lit.', 'Il faut resté au lit.'], after: 'u20.l5' }
+    ]
+  },
+  'imperatif': {
+    title: 'L’impératif', guide: '§40.6', after: 'u21.l3',
+    en: 'Orders have no subject. vous: tournez, prenez, continuez. tu of an -er verb drops the final s: tourne, continue. nous: tournons, allons. Negative: ne tournez pas.',
+    rule: 'tourne · tournons · tournez · ne tournez pas',
+    rows: [['tournes à droite', 'tourne à droite'], ['ne pas tournez', 'ne tournez pas']],
+    examples: [{ fr: 'Tournez à gauche.', en: 'Turn left. (polite)' }, { fr: 'Tourne à droite.', en: 'Turn right. (friend)' }, { fr: 'Ne tournez pas à droite.', en: "Don't turn right." }],
+    practice: [
+      { fr: '___ à gauche.', ans: 'Tournez', opts: ['Tournes', 'Tu tournez'], en: 'Turn left. (polite)', after: 'u21.l2' },
+      { fr: '___ à droite.', ans: 'Tourne', opts: ['Tournes', 'Tournez'], en: 'Turn right. (friend)', after: 'u21.l3' },
+      { fr: '___ à gauche.', ans: 'Tournons', opts: ['Tourne', 'Tournez'], en: "Let's turn left.", after: 'u21.l3' },
+      { fr: 'Ne ___ pas à droite.', ans: 'tournez', opts: ['tourne', 'tournons'], en: "Don't turn right.", after: 'u21.l3' },
+      { en: 'Turn right. (friend)', ans: 'Tourne à droite.', opts: ['Tournes à droite.', 'Tu tourne à droite.'], after: 'u21.l3' }
+    ]
+  },
+  'passe-avoir': {
+    title: 'Le passé avec avoir', guide: '§40.7', after: 'u22.l1',
+    en: 'A finished event in the past: present of avoir + past participle. Regular: parlé, fini. Irregular: fait, pris, eu, vu. Negation wraps avoir: je n’ai pas parlé. With avoir, the participle does not agree: elle a pris, elle a vu.',
+    rule: 'j’ai parlé · j’ai pris · je n’ai pas parlé',
+    rows: [['j’ai parler', 'j’ai parlé'], ['j’ai prendu', 'j’ai pris'], ['j’ai pas parlé', 'je n’ai pas parlé'], ['elle a prise', 'elle a pris']],
+    examples: [{ fr: "J'ai parlé avec Sara.", en: 'I spoke with Sara.' }, { fr: "J'ai pris le bus.", en: 'I took the bus.' }, { fr: "Je n'ai pas parlé.", en: "I didn't speak." }],
+    practice: [
+      { fr: "J'ai ___ avec Sara.", ans: 'parlé', opts: ['parler', 'parlai'], en: 'I spoke with Sara.', after: 'u22.l1' },
+      { fr: "J'ai ___ le bus.", ans: 'pris', opts: ['prendre', 'prendu'], en: 'I took the bus.', after: 'u22.l2' },
+      { fr: "J'ai ___ un film.", ans: 'vu', opts: ['voir', 'vue'], en: 'I saw a film.', after: 'u22.l2' },
+      { fr: 'Elle a ___ le train.', ans: 'pris', opts: ['prise', 'prendre'], en: 'She took the train.', after: 'u22.l2' },
+      { en: "I didn't speak.", ans: "Je n'ai pas parlé.", opts: ["J'ai pas parlé.", 'Je ne ai pas parlé.'], after: 'u22.l3' }
+    ]
   }
 };
 
@@ -578,7 +674,17 @@ export const FIXES = [
   { id: 'f-bleue', tokens: ['Une', 'voiture', 'bleu'], end: '.', bad: 2, fix: 'bleue', opts: ['bleus', 'bleu e'], en: 'A blue car.', tag: 'adj-colour-agreement', after: 'u13.l5', src: '§15.6' },
   { id: 'f-marrons', tokens: ['Des', 'sacs', 'marrons'], end: '.', bad: 2, fix: 'marron', opts: ['marronne', 'marronnes'], en: 'Brown bags.', tag: 'adj-colour-agreement', after: 'u13.l5', src: '§15.6' },
   { id: 'f-plusmeilleur', tokens: ['Ce', 'café', 'est', 'plus meilleur'], end: '.', bad: 3, fix: 'meilleur', opts: ['mieux', 'pire'], en: 'This coffee is better.', tag: 'comparatif', after: 'u15.l3', src: '§18.4' },
-  { id: 'f-pasdejardin', tokens: ['Il', "n'y", 'a', 'pas', 'un', 'jardin'], end: '.', bad: 4, fix: 'de', opts: ['du', 'le'], en: 'There is no garden.', tag: 'il-y-a', after: 'u13.l3', src: '§15.5' }
+  { id: 'f-pasdejardin', tokens: ['Il', "n'y", 'a', 'pas', 'un', 'jardin'], end: '.', bad: 4, fix: 'de', opts: ['du', 'le'], en: 'There is no garden.', tag: 'il-y-a', after: 'u13.l3', src: '§15.5' },
+  { id: 'f-vaisprends', tokens: ['Je', 'vais', 'prends', 'le', 'plat'], end: '.', bad: 2, fix: 'prendre', opts: ['prend', 'pris'], en: "I'm going to have the main course.", tag: 'vais-prendre', after: 'u18.l2', src: 'A2' },
+  { id: 'f-cerobe', tokens: ['Je', 'prends', 'ce', 'robe'], end: '.', bad: 2, fix: 'cette', opts: ['cet', 'ces'], en: 'I take this dress.', tag: 'demonstratif', after: 'u19.l3', src: 'A2' },
+  { id: 'f-ceimp', tokens: ['Je', 'prends', 'ce', 'imperméable'], end: '.', bad: 2, fix: 'cet', opts: ['cette', 'ces'], en: 'I take this raincoat.', tag: 'demonstratif', after: 'u19.l3', src: 'A2' },
+  { id: 'f-tropgrand', tokens: ['La', 'robe', 'est', 'trop', 'grand'], end: '.', bad: 4, fix: 'grande', opts: ['grands', 'grand e'], en: 'The dress is too big.', tag: 'trop-assez', after: 'u19.l2', src: 'A2' },
+  { id: 'f-malale', tokens: ["J'ai", 'mal', 'à le', 'dos'], end: '.', bad: 2, fix: 'au', opts: ['à la', 'aux'], en: 'My back hurts.', tag: 'mal-a', after: 'u20.l2', src: 'A2' },
+  { id: 'f-ilfautde', tokens: ['Il', 'faut', 'de rester', 'au', 'lit'], end: '.', bad: 2, fix: 'rester', opts: ['resté', 'reste'], en: 'You have to stay in bed.', tag: 'il-faut', after: 'u20.l5', src: 'A2' },
+  { id: 'f-tournes', tokens: ['Tournes', 'à', 'droite'], end: '.', bad: 0, fix: 'Tourne', opts: ['Tournez', 'Tournons'], en: 'Turn right.', tag: 'imperatif', after: 'u21.l3', src: 'A2' },
+  { id: 'f-aiparle', tokens: ["J'ai", 'parler', 'avec', 'Sara'], end: '.', bad: 1, fix: 'parlé', opts: ['parle', 'parlai'], en: 'I spoke with Sara.', tag: 'passe-avoir', after: 'u22.l1', src: 'A2' },
+  { id: 'f-aipris', tokens: ["J'ai", 'prendu', 'le', 'bus'], end: '.', bad: 1, fix: 'pris', opts: ['prendre', 'prise'], en: 'I took the bus.', tag: 'passe-avoir', after: 'u22.l2', src: 'A2' },
+  { id: 'f-aipas', tokens: ["J'ai", 'pas', 'parlé'], end: '.', bad: 0, fix: "Je n'ai", opts: ['Je ne', "J'ai ne"], en: "I didn't speak.", tag: 'passe-avoir', after: 'u22.l3', src: 'A2' }
 ];
 
 export function fixSentence(f) { const t = f.tokens.slice(); t[f.bad] = f.fix; return t.join(' ').replace(/^./, c => c.toUpperCase()) + f.end; }
