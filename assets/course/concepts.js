@@ -328,50 +328,159 @@ export const CONCEPTS = {
     ]
   },
   'futur-proche': {
-    title: 'Le futur proche', guide: '§13, §5.8', after: null,
-    en: 'Near future is aller in the present plus an infinitive: je vais voyager, tu vas faire quoi ? The infinitive does not change.',
+    title: 'Le futur proche', guide: '§13.1', after: 'u11.l1',
+    en: 'Near future is aller in the present plus an infinitive: je vais voyager, tu vas faire quoi ? The infinitive does not change. In the negative, ne… pas wraps the form of aller: je ne vais pas voyager.',
     rule: 'aller (présent) + infinitif',
-    rows: [['je vais à voyager', 'je vais voyager'], ['je vais voyage', 'je vais voyager']],
-    examples: [{ fr: 'Je vais voyager samedi.', en: "I'm going to travel on Saturday." }, { fr: 'Tu vas faire quoi ce soir ?', en: 'What are you going to do this evening?' }],
-    practice: []
+    rows: [['je vais à voyager', 'je vais voyager'], ['je vais voyage', 'je vais voyager'], ['je vais pas voyager', 'je ne vais pas voyager']],
+    examples: [{ fr: 'Je vais voyager samedi.', en: "I'm going to travel on Saturday." }, { fr: 'Tu vas faire quoi ce soir ?', en: 'What are you going to do this evening?' }, { fr: 'Je ne vais pas voyager.', en: "I'm not going to travel." }],
+    practice: [
+      { fr: 'Je ___ voyager.', ans: 'vais', opts: ['vas', 'voyagerai'], en: "I'm going to travel.", after: 'u11.l1' },
+      { fr: 'Tu ___ venir ?', ans: 'vas', opts: ['vais', 'vont'], en: 'Are you going to come?', after: 'u11.l1' },
+      { fr: 'Nous ___ manger.', ans: 'allons', opts: ['allez', 'vont'], en: "We're going to eat.", after: 'u11.l1' },
+      { fr: 'Je ne ___ pas voyager.', ans: 'vais', opts: ['vas', 'aller'], en: "I'm not going to travel.", after: 'u11.l2' },
+      { fr: 'Je vais sortir ___.', ans: 'ce soir', opts: ['hier', 'jamais'], en: "I'm going to go out this evening.", after: 'u11.l4' },
+      { en: "I'm going to travel on Saturday.", ans: 'Je vais voyager samedi.', opts: ['Je voyagerai samedi.', 'Je suis voyager samedi.'], after: 'u11.l5' }
+    ]
+  },
+  'futur-simple-reco': {
+    title: 'Reconnaître le futur', guide: '§13.1', after: 'u11.l5',
+    en: 'A form like je voyagerai or tu feras is the simple future. You only need to recognise it when you read. To talk about a plan, use aller + infinitive.',
+    rule: 'je voyagerai = lecture · je vais voyager = plan',
+    rows: [['je vais voyager (plan)', 'je voyagerai (lecture)']],
+    examples: [{ fr: 'Je voyagerai samedi.', en: 'I will travel on Saturday. (recognise)' }, { fr: 'Je vais voyager samedi.', en: "I'm going to travel on Saturday." }],
+    practice: [
+      { fr: 'Je ___ samedi. (written future)', ans: 'voyagerai', opts: ['vais voyager', 'voyage'], en: 'I will travel on Saturday.', after: 'u11.l5' },
+      { fr: 'Tu ___ un gâteau. (written future)', ans: 'feras', opts: ['vas faire', 'fais'], en: 'You will make a cake.', after: 'u11.l5' },
+      { en: 'A plan, not the written future.', ans: 'Je vais lire un livre.', opts: ['Je lirai un livre.', 'Je suis lire un livre.'], after: 'u11.l5' }
+    ]
   },
   'meteo': {
-    title: 'Il fait ou il y a ?', guide: '§14, §9.1', after: null,
+    title: 'Il fait ou il y a ?', guide: '§14.3, §14.4', after: 'u12.l1',
     en: 'Weather with an adjective uses il fait: il fait beau, il fait froid. Weather with a noun uses il y a: il y a du soleil, il y a du vent. Rain and snow are verbs: il pleut, il neige.',
     rule: 'il fait beau · il y a du soleil · il pleut',
     rows: [['il est beau', 'il fait beau'], ['il fait du soleil', 'il y a du soleil']],
     examples: [{ fr: 'Il fait beau aujourd’hui.', en: "It's nice weather today." }, { fr: 'Il y a du soleil.', en: "It's sunny." }, { fr: 'Il pleut.', en: "It's raining." }],
-    practice: []
+    practice: [
+      { fr: 'Il ___ beau.', ans: 'fait', opts: ['est', 'a'], en: "It's nice weather.", after: 'u12.l1' },
+      { fr: 'Il fait ___.', ans: 'froid', opts: ['soleil', 'pluie'], en: "It's cold.", after: 'u12.l1' },
+      { fr: 'Il ___ du soleil.', ans: 'y a', opts: ['fait', 'est'], en: "It's sunny.", after: 'u12.l2' },
+      { fr: 'Il y a ___ vent.', ans: 'du', opts: ['de la', 'de'], en: "It's windy.", after: 'u12.l2' },
+      { fr: 'Il ___.', ans: 'pleut', opts: ['pleuvoir', 'fait pluie'], en: "It's raining.", after: 'u12.l3' },
+      { fr: '___ hiver, il neige.', ans: 'En', opts: ['Au', 'À le'], en: 'In winter, it snows.', after: 'u12.l4' }
+    ]
   },
   'partitive': {
-    title: 'du, de la, des, pas de', guide: '§19, §11.4', after: null,
-    en: 'Some, not a whole one: du before a masculine noun (du pain), de la before a feminine noun (de la salade), de l’ before a vowel (de l’eau), des in the plural. After a negative, all of them become de: pas de pain. The same articles appear with sport: faire du yoga, faire de la natation.',
+    title: 'du, de la, des, pas de', guide: '§11.4, §19.7', after: 'u9.l4',
+    en: 'Some, not a whole one: du before a masculine noun (du pain), de la before a feminine noun (de la salade), de l’ before a vowel (de l’eau), des in the plural. After a negative, all of them become de: pas de pain. The same articles appear with sport: faire du yoga, faire de la musculation.',
     rule: 'du pain · de la salade · de l’eau · pas de café',
     rows: [['je veux de le pain', 'je veux du pain'], ["je n'ai pas du pain", "je n'ai pas de pain"]],
     examples: [{ fr: 'Je voudrais du pain.', en: "I'd like some bread." }, { fr: 'Elle fait de la musculation.', en: 'She does weight training.' }, { fr: "Je ne fais pas de sport.", en: "I don't do sport." }],
-    practice: []
+    practice: [
+      { fr: 'Elle fait ___ jogging.', ans: 'du', opts: ['de la', 'de'], en: 'She goes jogging.', after: 'u9.l4' },
+      { fr: 'Il fait ___ musculation.', ans: 'de la', opts: ['du', 'de le'], en: 'He does weight training.', after: 'u9.l4' },
+      { fr: 'Je ne fais pas ___ sport.', ans: 'de', opts: ['du', 'de la'], en: "I don't do any sport.", after: 'u9.l4' },
+      { fr: 'Je voudrais ___ pain.', ans: 'du', opts: ['de la', 'de le'], en: "I'd like some bread.", after: 'u16.l4' },
+      { fr: 'Je voudrais ___ salade.', ans: 'de la', opts: ['du', 'de le'], en: "I'd like some lettuce.", after: 'u16.l4' },
+      { fr: 'Je voudrais ___ eau.', ans: "de l'", opts: ['du', 'de la'], en: "I'd like some water.", after: 'u16.l4' },
+      { fr: 'Je ne veux pas ___ café.', ans: 'de', opts: ['du', 'de la'], en: "I don't want any coffee.", after: 'u16.l4' }
+    ]
   },
   'prep-place': {
-    title: 'Où est… ? dans, sur, sous', guide: '§15, §16', after: null,
+    title: 'Où est… ? dans, sur, sous', guide: '§15.1', after: 'u13.l4',
     en: 'Place: dans (inside), sur (on), sous (under), devant (in front of), derrière (behind), entre (between). Ask with où: Où est le chat ?',
-    rule: 'dans la boîte · sur la table · sous le lit · devant la porte',
+    rule: 'dans le sac · sur la table · sous la chaise · devant la porte',
     rows: [['le chat est dans la table', 'le chat est sur la table'], ['devant de la porte', 'devant la porte']],
     examples: [{ fr: 'Le chat est sur la table.', en: 'The cat is on the table.' }, { fr: 'Le sac est sous la chaise.', en: 'The bag is under the chair.' }],
-    practice: []
+    practice: [
+      { fr: 'Le chat est ___ la table.', ans: 'sur', opts: ['dans', 'sous'], en: 'The cat is on the table.', after: 'u13.l4' },
+      { fr: 'Le sac est ___ la chaise.', ans: 'sous', opts: ['sur', 'devant'], en: 'The bag is under the chair.', after: 'u13.l4' },
+      { fr: 'Le livre est ___ le sac.', ans: 'dans', opts: ['sur', 'sous'], en: 'The book is in the bag.', after: 'u13.l4' },
+      { fr: 'Le chat est ___ la porte.', ans: 'devant', opts: ['derrière', 'sous'], en: 'The cat is in front of the door.', after: 'u13.l4' },
+      { fr: 'La lampe est ___ la table et la chaise.', ans: 'entre', opts: ['dans', 'sur'], en: 'The lamp is between the table and the chair.', after: 'u13.l4' }
+    ]
+  },
+  'il-y-a': {
+    title: 'Il y a / il n’y a pas de', guide: '§15.5', after: 'u13.l3',
+    en: 'Il y a means there is or there are. The noun keeps un, une or a number. In the negative, that article becomes de: il n’y a pas de jardin.',
+    rule: 'il y a un salon · il n’y a pas de jardin',
+    rows: [["il n'y a pas un jardin", "il n'y a pas de jardin"], ["il n'y a pas du lait", "il n'y a pas de lait"]],
+    examples: [{ fr: 'Il y a un salon.', en: 'There is a living room.' }, { fr: "Il n'y a pas de jardin.", en: 'There is no garden.' }],
+    practice: [
+      { fr: 'Il y a ___ salon.', ans: 'un', opts: ['une', 'de'], en: 'There is a living room.', after: 'u13.l3' },
+      { fr: "Il n'y a pas ___ jardin.", ans: 'de', opts: ['un', 'du'], en: 'There is no garden.', after: 'u13.l3' },
+      { fr: "Il n'y a pas ___ balcon.", ans: 'de', opts: ['un', 'le'], en: 'There is no balcony.', after: 'u13.l3' },
+      { en: 'There is no garden.', ans: "Il n'y a pas de jardin.", opts: ["Il n'y a pas un jardin.", "Il n'y a pas du jardin."], after: 'u13.l3' }
+    ]
   },
   'adj-colour-agreement': {
-    title: 'Les couleurs et l’accord', guide: '§16', after: null,
-    en: 'Most colour adjectives agree: un sac bleu, une voiture bleue, des sacs bleus. marron and orange never change: des chaussures marron, une jupe orange.',
-    rule: 'une voiture bleue · des chaussures marron (invariable)',
-    rows: [['une voiture bleu', 'une voiture bleue'], ['des chaussures marrons', 'des chaussures marron']],
-    examples: [{ fr: 'Une voiture bleue.', en: 'A blue car.' }, { fr: 'Des chaussures marron.', en: 'Brown shoes.' }],
-    practice: []
+    title: 'Les couleurs et l’accord', guide: '§15.6', after: 'u13.l5',
+    en: 'Most colour adjectives agree: un sac bleu, une voiture bleue. marron and orange never change: des sacs marron, une lampe orange.',
+    rule: 'une voiture bleue · des sacs marron (invariable)',
+    rows: [['une voiture bleu', 'une voiture bleue'], ['des sacs marrons', 'des sacs marron']],
+    examples: [{ fr: 'Une voiture bleue.', en: 'A blue car.' }, { fr: 'Des sacs marron.', en: 'Brown bags.' }, { fr: 'Une lampe orange.', en: 'An orange lamp.' }],
+    practice: [
+      { fr: 'Une voiture ___.', ans: 'bleue', opts: ['bleu', 'bleus'], en: 'A blue car.', after: 'u13.l5' },
+      { fr: 'Un sac ___.', ans: 'noir', opts: ['noire', 'noirs'], en: 'A black bag.', after: 'u13.l5' },
+      { fr: 'Des sacs ___.', ans: 'marron', opts: ['marrons', 'marronne'], en: 'Brown bags.', after: 'u13.l5' },
+      { fr: 'Une lampe ___.', ans: 'orange', opts: ['oranges', 'orangee'], en: 'An orange lamp.', after: 'u13.l5' },
+      { en: 'A blue car.', ans: 'Une voiture bleue.', opts: ['Une voiture bleu.', 'Une voiture bleus.'], after: 'u13.l5' }
+    ]
   },
-  /* Future units: cards ready, practice arrives with their lessons. */
-  'poss-gender': { title: 'mon, ma, mes', guide: '§12.3, §20.8', after: null, en: 'The possessive agrees with the thing owned: mon père, ma mère, mes parents.', rule: 'genre du nom possédé', rows: [['ma père', 'mon père']], examples: [{ fr: 'Mon père est médecin.', en: 'My father is a doctor.' }], practice: [] },
-  'poss-son-sa': { title: 'son, sa, ses', guide: '§12.3, §20.8', after: null, en: 'son / sa / ses mean his AND her; they agree with the thing owned.', rule: 'pas le possesseur', rows: [['il aime son sœur', 'il aime sa sœur']], examples: [{ fr: 'Il aime sa sœur.', en: 'He loves his sister.' }], practice: [] },
-  'comparatif': { title: 'plus, moins, aussi … que', guide: '§18.1, §20.8', after: null, en: 'moins is spelt with -s.', rule: 'moins cher', rows: [['moin cher', 'moins cher']], examples: [{ fr: 'Paris est moins grande que Téhéran.', en: 'Paris is smaller than Tehran.' }], practice: [] },
-  'prep-transport': { title: 'en bus, à pied', guide: '§17.2, §20.8', after: null, en: 'en + vehicle you get into (en bus, en métro); à for pied and vélo.', rule: 'à pied · en métro', rows: [['en pied', 'à pied']], examples: [{ fr: 'Je vais au travail à pied.', en: 'I walk to work.' }], practice: [] }
+  'poss-gender': {
+    title: 'mon, ma, mes', guide: '§12.3, §20.8', after: 'u10.l3',
+    en: 'The possessive agrees with the thing owned, not with the person who owns it: mon père, ma sœur, mes parents. Before a vowel, ma becomes mon: mon amie.',
+    rule: 'mon père · ma sœur · mon amie · mes parents',
+    rows: [['ma père', 'mon père'], ['ma amie', 'mon amie'], ['mon sœur', 'ma sœur']],
+    examples: [{ fr: 'Mon père est médecin.', en: 'My father is a doctor.' }, { fr: "Mon amie s'appelle Léa.", en: 'My female friend is called Léa.' }],
+    practice: [
+      { fr: '___ père est médecin.', ans: 'Mon', opts: ['Ma', 'Mes'], en: 'My father is a doctor.', after: 'u10.l3' },
+      { fr: '___ sœur habite à Paris.', ans: 'Ma', opts: ['Mon', 'Mes'], en: 'My sister lives in Paris.', after: 'u10.l3' },
+      { fr: "___ amie s'appelle Léa.", ans: 'Mon', opts: ['Ma', 'Mes'], en: 'My female friend is called Léa.', after: 'u10.l3' },
+      { fr: '___ parents sont iraniens.', ans: 'Mes', opts: ['Mon', 'Ma'], en: 'My parents are Iranian.', after: 'u10.l3' },
+      { en: 'My father is a doctor.', ans: 'Mon père est médecin.', opts: ['Ma père est médecin.', 'Mes père est médecin.'], after: 'u10.l3' }
+    ]
+  },
+  'poss-son-sa': {
+    title: 'son, sa, ses', guide: '§12.3, §20.8', after: 'u10.l4',
+    en: 'son / sa / ses mean his AND her. They agree with the thing, not with the owner: il aime sa sœur, elle aime son frère.',
+    rule: 'pas le possesseur · sa sœur · son frère',
+    rows: [['il aime son sœur', 'il aime sa sœur'], ['elle aime sa frère', 'elle aime son frère']],
+    examples: [{ fr: 'Il aime sa sœur.', en: 'He loves his sister.' }, { fr: 'Elle aime son frère.', en: 'She loves her brother.' }],
+    practice: [
+      { fr: 'Il aime ___ sœur.', ans: 'sa', opts: ['son', 'ses'], en: 'He loves his sister.', after: 'u10.l4' },
+      { fr: 'Elle aime ___ frère.', ans: 'son', opts: ['sa', 'ses'], en: 'She loves her brother.', after: 'u10.l4' },
+      { fr: '___ chat est ici.', ans: 'Leur', opts: ['Notre', 'Son'], en: 'Their cat is here.', after: 'u10.l4' },
+      { en: 'He loves his sister.', ans: 'Il aime sa sœur.', opts: ['Il aime son sœur.', 'Il aime ses sœur.'], after: 'u10.l4' }
+    ]
+  },
+  'comparatif': {
+    title: 'plus, moins, aussi … que', guide: '§18.1, §20.8', after: 'u15.l1',
+    en: 'plus, moins or aussi, then the adjective, then que. moins is spelt with -s. meilleur and pire go with a noun; mieux goes with a verb. Never plus meilleur. Before a noun, plus de / moins de, with no article.',
+    rule: 'moins grande · meilleur (nom) · mieux (verbe) · plus de livres',
+    rows: [['moin cher', 'moins cher'], ['plus meilleur', 'meilleur'], ['plus des livres', 'plus de livres']],
+    examples: [{ fr: 'Paris est moins grande que Téhéran.', en: 'Paris is smaller than Tehran.' }, { fr: 'Il parle mieux français.', en: 'He speaks French better.' }, { fr: "J'ai plus de livres.", en: 'I have more books.' }],
+    practice: [
+      { fr: 'Paris est ___ grande que Téhéran.', ans: 'moins', opts: ['moin', 'plus'], en: 'Paris is smaller than Tehran.', after: 'u15.l1' },
+      { fr: 'Ce café est ___.', ans: 'meilleur', opts: ['mieux', 'meilleure'], en: 'This coffee is better.', after: 'u15.l3' },
+      { fr: 'Il parle ___ français.', ans: 'mieux', opts: ['meilleur', 'meilleure'], en: 'He speaks French better.', after: 'u15.l3' },
+      { fr: "J'ai plus ___ livres.", ans: 'de', opts: ['des', 'du'], en: 'I have more books.', after: 'u15.l5' },
+      { en: 'This coffee is better.', ans: 'Ce café est meilleur.', opts: ['Ce café est plus meilleur.', 'Ce café est plus mieux.'], after: 'u15.l3' }
+    ]
+  },
+  'prep-transport': {
+    title: 'en bus, à pied', guide: '§17.2, §20.8', after: 'u14.l2',
+    en: 'en + a vehicle you get into: en bus, en métro, en train, en avion, en taxi, en voiture. à pied and à vélo. à + le becomes au: au travail. à + la stays à la: à la gare.',
+    rule: 'à pied · à vélo · en métro · au travail · à la gare',
+    rows: [['en pied', 'à pied'], ['en vélo', 'à vélo'], ['à le travail', 'au travail']],
+    examples: [{ fr: 'Je vais au travail en bus.', en: 'I go to work by bus.' }, { fr: 'Je vais à la gare à pied.', en: 'I walk to the station.' }],
+    practice: [
+      { fr: 'Je vais au travail ___ bus.', ans: 'en', opts: ['à', 'au'], en: 'I go to work by bus.', after: 'u14.l2' },
+      { fr: 'Je vais à la gare ___ pied.', ans: 'à', opts: ['en', 'au'], en: 'I walk to the station.', after: 'u14.l2' },
+      { fr: 'Je vais au parc ___ vélo.', ans: 'à', opts: ['en', 'au'], en: 'I go to the park by bicycle.', after: 'u14.l2' },
+      { fr: 'Je vais ___ musée.', ans: 'au', opts: ['à le', 'à la'], en: "I'm going to the museum.", after: 'u14.l5' },
+      { en: 'I walk to the station.', ans: 'Je vais à la gare à pied.', opts: ['Je vais à la gare en pied.', 'Je vais au gare à pied.'], after: 'u14.l2' }
+    ]
+  }
 };
 
 /** Items that carry a tag directly (Units 1–4 were written before tags existed). */
@@ -444,21 +553,32 @@ export const FIXES = [
   { id: 'f-suisfaim', tokens: ['Je suis', 'faim'], end: '.', bad: 0, fix: "J'ai", opts: ['Je es', 'Je sommes'], en: "I'm hungry.", tag: 'etre-avoir', after: 'u4.l2', src: '§20.8' },
   { id: 'f-suisans', tokens: ['Je suis', 'vingt-cinq', 'ans'], end: '.', bad: 0, fix: "J'ai", opts: ['Je es', 'Je sommes'], en: "I'm 25.", tag: 'etre-avoir', after: 'u4.l2', src: '§20.8' },
   { id: 'f-rdvde', tokens: ["J'ai", 'un', 'rendez-vous', 'de', 'mardi'], end: '.', bad: 3, fix: 'pour', opts: ['en', 'au'], en: 'I have an appointment for Tuesday.', tag: 'rdv-pour', after: 'u8.l1', src: '§20.8' },
-  { id: 'f-mapere', tokens: ['Ma', 'père', 'est', 'médecin'], end: '.', bad: 0, fix: 'Mon', opts: ['Mes', 'Ta'], en: 'My father is a doctor.', tag: 'poss-gender', after: null, src: '§20.8' },
-  { id: 'f-sonsoeur', tokens: ['Il', 'aime', 'son', 'sœur'], end: '.', bad: 2, fix: 'sa', opts: ['ses', 'ma'], en: 'He loves his sister.', tag: 'poss-son-sa', after: null, src: '§20.8' },
-  { id: 'f-moin', tokens: ['Paris', 'est', 'moin', 'grande'], end: '.', bad: 2, fix: 'moins', opts: ['mois', 'moint'], en: 'Paris is less big.', tag: 'comparatif', after: null, src: '§20.8' },
-  { id: 'f-enpied', tokens: ['Je', 'vais', 'au', 'travail', 'en', 'pied'], end: '.', bad: 4, fix: 'à', opts: ['au', 'de'], en: 'I walk to work.', tag: 'prep-transport', after: null, src: '§20.8' },
+  { id: 'f-mapere', tokens: ['Ma', 'père', 'est', 'médecin'], end: '.', bad: 0, fix: 'Mon', opts: ['Mes', 'Ta'], en: 'My father is a doctor.', tag: 'poss-gender', after: 'u10.l3', src: '§20.8' },
+  { id: 'f-sonsoeur', tokens: ['Il', 'aime', 'son', 'sœur'], end: '.', bad: 2, fix: 'sa', opts: ['ses', 'ma'], en: 'He loves his sister.', tag: 'poss-son-sa', after: 'u10.l4', src: '§20.8' },
+  { id: 'f-moin', tokens: ['Paris', 'est', 'moin', 'grande'], end: '.', bad: 2, fix: 'moins', opts: ['mois', 'moint'], en: 'Paris is less big.', tag: 'comparatif', after: 'u15.l1', src: '§20.8' },
+  { id: 'f-enpied', tokens: ['Je', 'vais', 'au', 'travail', 'en', 'pied'], end: '.', bad: 4, fix: 'à', opts: ['au', 'de'], en: 'I walk to work.', tag: 'prep-transport', after: 'u14.l2', src: '§20.8' },
   { id: 'f-bojour', tokens: ['Bojour'], end: ' !', bad: 0, fix: 'Bonjour', opts: ['Bonjours', 'Bonjur'], en: 'Hello!', tag: 'spelling', after: 'u1.l4', src: '§21.2' },
   { id: 'f-tuas', tokens: ['Tu', 'as', 'ici'], end: ' ?', bad: 1, fix: 'es', opts: ['a', 'ai'], en: 'Are you here?', tag: 'presence', after: 'u4.l1', src: '§21.2' },
   { id: 'f-sil', tokens: ['Sil', 'vous', 'plaît'], end: '.', bad: 0, fix: "S'il", opts: ['Si il', 'Cil'], en: 'Please.', tag: 'elision', after: 'u1.l5', src: '§21.2' },
   { id: 'f-ca', tokens: ['Ca', 'va'], end: '.', bad: 0, fix: 'Ça', opts: ['Sa', 'Çà'], en: "I'm fine.", tag: 'accents-cedilla', after: 'u1.l4', src: '§21.2' },
   { id: 'f-ou', tokens: ['Ou', 'êtes-vous'], end: ' ?', bad: 0, fix: 'Où', opts: ['Oú', 'Hou'], en: 'Where are you?', tag: 'accents-cedilla', after: 'u1.l5', src: '§21.2' },
   { id: 'f-vousest', tokens: ['Vous', 'est', 'où'], end: ' ?', bad: 1, fix: 'êtes', opts: ['es', 'avez'], en: 'Where are you? (polite)', tag: 'presence', after: 'u4.l1', src: '§21.2' },
-  { id: 'f-voila', tokens: ['Voila', 'mon', 'numéro'], end: '.', bad: 0, fix: 'Voilà', opts: ['Voilá', 'Voilas'], en: "Here's my number.", tag: 'accents-cedilla', after: null, src: '§21.2' },
+  { id: 'f-voila', tokens: ['Voila', 'mon', 'numéro'], end: '.', bad: 0, fix: 'Voilà', opts: ['Voilá', 'Voilas'], en: "Here's my number.", tag: 'accents-cedilla', after: 'u10.l2', src: '§21.2' },
   { id: 'f-mangeons', tokens: ['Nous', 'mangons', 'à', 'midi'], end: '.', bad: 1, fix: 'mangeons', opts: ['mangez', 'mangent'], en: 'We eat at noon.', tag: 'er-spelling', after: 'u4.l8', src: '§6.5' },
   { id: 'f-apelle', tokens: ['Je', "m'apelle", 'Léa'], end: '.', bad: 1, fix: "m'appelle", opts: ["m'appellé", 'appelle'], en: 'I call Léa.', tag: 'er-spelling', after: 'u4.l8', src: '§6.6' },
   { id: 'f-achete', tokens: ["J'achete", 'un', 'café'], end: '.', bad: 0, fix: "J'achète", opts: ["J'achette", "J'achètez"], en: 'I buy a coffee.', tag: 'er-spelling', after: 'u4.l8', src: '§6.5' },
-  { id: 'f-neme', tokens: ['Je', 'me', 'lève', 'pas', 'tôt'], end: '.', bad: 1, fix: 'ne me', opts: ['ne', 'pas me'], en: "I don't get up early.", tag: 'pronominal', after: 'u9.l3', src: '§11.3' }
+  { id: 'f-neme', tokens: ['Je', 'me', 'lève', 'pas', 'tôt'], end: '.', bad: 1, fix: 'ne me', opts: ['ne', 'pas me'], en: "I don't get up early.", tag: 'pronominal', after: 'u9.l3', src: '§11.3' },
+  { id: 'f-maamie', tokens: ['Ma', 'amie', "s'appelle", 'Léa'], end: '.', bad: 0, fix: 'Mon', opts: ['Mes', 'Ta'], en: 'My friend Léa.', tag: 'poss-gender', after: 'u10.l3', src: '§12.3' },
+  { id: 'f-vaisinf', tokens: ['Je', 'vais', 'voyagerai'], end: '.', bad: 2, fix: 'voyager', opts: ['voyage', 'voyages'], en: "I'm going to travel.", tag: 'futur-proche', after: 'u11.l5', src: '§13.1' },
+  { id: 'f-ilestbeau', tokens: ['Il', 'est', 'beau'], end: '.', bad: 1, fix: 'fait', opts: ['a', 'y a'], en: "It's nice weather.", tag: 'meteo', after: 'u12.l1', src: '§14.3' },
+  { id: 'f-faitsol', tokens: ['Il', 'fait', 'du', 'soleil'], end: '.', bad: 1, fix: 'y a', opts: ['est', 'a'], en: "It's sunny.", tag: 'meteo', after: 'u12.l2', src: '§14.4' },
+  { id: 'f-delepain', tokens: ['Je', 'veux', 'de le', 'pain'], end: '.', bad: 2, fix: 'du', opts: ['de la', 'des'], en: 'I want some bread.', tag: 'partitive', after: 'u16.l4', src: '§19.7' },
+  { id: 'f-pasdupain', tokens: ['Je', "n'ai", 'pas', 'du', 'pain'], end: '.', bad: 3, fix: 'de', opts: ['de la', 'le'], en: "I don't have any bread.", tag: 'partitive', after: 'u16.l4', src: '§19.7' },
+  { id: 'f-chattable', tokens: ['Le', 'chat', 'est', 'dans', 'la', 'table'], end: '.', bad: 3, fix: 'sur', opts: ['sous', 'entre'], en: 'The cat is on the table.', tag: 'prep-place', after: 'u13.l4', src: '§15.1' },
+  { id: 'f-bleue', tokens: ['Une', 'voiture', 'bleu'], end: '.', bad: 2, fix: 'bleue', opts: ['bleus', 'bleu e'], en: 'A blue car.', tag: 'adj-colour-agreement', after: 'u13.l5', src: '§15.6' },
+  { id: 'f-marrons', tokens: ['Des', 'sacs', 'marrons'], end: '.', bad: 2, fix: 'marron', opts: ['marronne', 'marronnes'], en: 'Brown bags.', tag: 'adj-colour-agreement', after: 'u13.l5', src: '§15.6' },
+  { id: 'f-plusmeilleur', tokens: ['Ce', 'café', 'est', 'plus meilleur'], end: '.', bad: 3, fix: 'meilleur', opts: ['mieux', 'pire'], en: 'This coffee is better.', tag: 'comparatif', after: 'u15.l3', src: '§18.4' },
+  { id: 'f-pasdejardin', tokens: ['Il', "n'y", 'a', 'pas', 'un', 'jardin'], end: '.', bad: 4, fix: 'de', opts: ['du', 'le'], en: 'There is no garden.', tag: 'il-y-a', after: 'u13.l3', src: '§15.5' }
 ];
 
 export function fixSentence(f) { const t = f.tokens.slice(); t[f.bad] = f.fix; return t.join(' ').replace(/^./, c => c.toUpperCase()) + f.end; }
