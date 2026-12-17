@@ -1355,7 +1355,7 @@ const unit41 = {
         s('Je confirme que je viens.', 'I confirm that I am coming.', 'u41.confirmer', ['si', 'de'])
       ],
       gaps: [
-        g('Je te ___ le message.', 'passe', ['passer', 'passé'], 'I pass the message on to you.', 'u41.passer', 'discours-present'),
+        g('Je te ___ le message.', 'passe', ['donne', 'garde'], 'I pass the message on to you.', 'u41.passer', 'discours-present'),
         g('Je vais le ___ ce soir.', 'rappeler', ['rappelle', 'rappelé'], 'I am going to call him back tonight.', 'u41.rappeler', 'futur-proche'),
         g('Elle m\'écrit ___ tout va bien.', 'que', ['si', 'de'], 'She writes to me that everything is fine.', 'u41.ecritque', 'discours-present'),
         g('J\'envoie un ___.', 'texto', ['appel', 'note'], 'I send a text message.', 'u41.texto', 'gender-agreement'),
