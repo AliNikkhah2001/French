@@ -224,7 +224,7 @@ export function exMinimal(pair, rng) {
   return { type: 'minimal', fmt: 'listen', itemIds: pair.uses || [], drillKey: 'min:' + pair.a + '/' + pair.b, prompt: { audio: target, label: 'Lequel entendez-vous ?' }, options: rng.shuffle([opt(pair.a, pair.a === target, { gloss: pair.enA }), opt(pair.b, pair.b === target, { gloss: pair.enB })]), answerFr: target };
 }
 
-const TENSE_LABEL = { present: 'Conjuguez', pc: 'Passé composé', imparfait: 'Imparfait', futur: 'Futur simple' };
+const TENSE_LABEL = { present: 'Conjuguez', pc: 'Passé composé', imparfait: 'Imparfait', futur: 'Futur simple', cond: 'Conditionnel', pqp: 'Plus-que-parfait' };
 
 export function exConj(verb, person, rng, itemIds = [], tense = 'present') {
   const right = conjugate(verb, person, tense);

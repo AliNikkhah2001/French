@@ -1,6 +1,7 @@
 /** Conjugation for the course verbs.
  * Present is the default (Units 1–17). Passé composé, imparfait and futur simple
- * are added for A2 (Units 22–25). Six present slots: je, tu, il/elle/on, nous, vous, ils/elles.
+ * are added for A2 (Units 22–25). Conditionnel présent and plus-que-parfait
+ * are added for Units 29 and 35. Six present slots: je, tu, il/elle/on, nous, vous, ils/elles.
  * `conjugate(verb, person, tense)` agrees the past participle for elle/elles.
  */
 
@@ -199,7 +200,27 @@ function futurForm(infinitive, person) {
   return form;
 }
 
-/** Present by default. tense: 'present' | 'pc' | 'imparfait' | 'futur'. */
+/** Conditionnel présent: futur stem + imparfait endings (je parlerais, je voudrais). */
+function conditionnelForm(infinitive, person) {
+  const stem = pronominalStem(infinitive);
+  const lexical = stem || infinitive;
+  const form = futurStem(lexical) + IMP_END[SLOT[person]];
+  if (stem) return glue(reflexToken(person, form), form);
+  return form;
+}
+
+/** Plus-que-parfait: imparfait of avoir or être + past participle (j'avais parlé, elle était allée). */
+function pqpForm(infinitive, person) {
+  const stem = pronominalStem(infinitive);
+  const lexical = stem || infinitive;
+  const etre = usesEtre(lexical, Boolean(stem));
+  const aux = imparfaitForm(etre ? 'être' : 'avoir', person);
+  const pp = agreeParticiple(participle(lexical), etre ? person : 'il');
+  if (stem) return glue(reflexToken(person, aux), aux + ' ' + pp);
+  return aux + ' ' + pp;
+}
+
+/** Present by default. tense: 'present' | 'pc' | 'imparfait' | 'futur' | 'cond' | 'pqp'. */
 export function forms(infinitive, tense = 'present') {
   if (tense === 'present') return presentForms(infinitive);
   const persons = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
@@ -211,6 +232,8 @@ export function conjugate(infinitive, person, tense = 'present') {
   if (tense === 'pc') return pcForm(infinitive, person);
   if (tense === 'imparfait') return imparfaitForm(infinitive, person);
   if (tense === 'futur') return futurForm(infinitive, person);
+  if (tense === 'cond') return conditionnelForm(infinitive, person);
+  if (tense === 'pqp') return pqpForm(infinitive, person);
   throw new Error('unknown tense: ' + tense);
 }
 
