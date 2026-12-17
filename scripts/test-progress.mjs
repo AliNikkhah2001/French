@@ -71,7 +71,7 @@ test('deck review: tap-only, one correct answer, unique options, word:* memory k
 
 const L = JSON.parse(fs.readFileSync('assets/data/learn.json', 'utf8'));
 test('Learn: same chaptering as the path, whole guide covered', () => {
-  assert.equal(L.chapters.length, 22);
+  assert.equal(L.chapters.length, 27);
   COURSE.units.forEach((u, i) => assert.equal(L.chapters[i].title, u.title));
   const units = new Set(L.chapters.flatMap(c => c.guide.map(g => +g.match(/Unité (\d+)/)[1])));
   for (let n = 0; n <= 21; n++) assert.ok(units.has(n), 'guide unit ' + n + ' taught');

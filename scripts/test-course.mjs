@@ -230,7 +230,7 @@ test('challenges: Boss length and hearts, Match Madness pairs', () => {
   assert.ok(!clearedByBoss.includes('u17.exam'));
   const clearedByExam = nodesClearedByCheckpoint(COURSE.units.find(u => u.id === 'u17'), COURSE.units.find(u => u.id === 'u17').nodes.find(n => n.id === 'u17.exam')).map(n => n.id);
   assert.ok(clearedByExam.includes('u17.exam') && clearedByExam.includes('u17.cp'));
-  assert.equal(COURSE.units.length, 22);
+  assert.equal(COURSE.units.length, 27);
   assert.ok(COURSE.units.some(u => u.id === 'u9'));
   assert.ok(COURSE.units.some(u => u.id === 'u17'));
   const u17 = COURSE.units.find(u => u.id === 'u17');
