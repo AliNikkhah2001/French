@@ -683,6 +683,149 @@ export const CONCEPTS = {
       { fr: "J'ai commencé ___ deux ans.", ans: 'il y a', opts: ['depuis', 'pendant'], en: 'I started two years ago.', after: 'u27.l3' },
       { en: 'I started two years ago.', ans: "J'ai commencé il y a deux ans.", opts: ["J'ai commencé depuis deux ans.", 'Je commence il y a deux ans.'], after: 'u27.l3' }
     ]
+  },
+  'connecteurs': {
+    title: 'D’abord, parce que, donc', guide: '§43.1', after: 'u28.l2',
+    en: 'd’abord, ensuite, puis and enfin put events in order. parce que gives a reason. mais contrasts. donc and alors give the result.',
+    rule: 'd’abord … ensuite … enfin · parce que · donc',
+    rows: [['je reste pour que je suis fatigué', 'je reste parce que je suis fatigué'], ['dabord le train', "d'abord le train"]],
+    examples: [{ fr: "D'abord, on prend le train.", en: 'First, we take the train.' }, { fr: 'Il pleut, donc je reste.', en: 'It is raining, so I stay.' }, { fr: 'Je reste parce que je suis fatigué.', en: 'I stay because I am tired.' }],
+    practice: [
+      { fr: 'Je reste ___ je suis fatigué.', ans: 'parce que', opts: ['donc', 'mais'], en: 'I stay because I am tired.', after: 'u28.l2' },
+      { fr: 'Il pleut, ___ je reste.', ans: 'donc', opts: ['parce que', 'où'], en: 'It is raining, so I stay.', after: 'u28.l2' },
+      { fr: '___, on prend le train.', ans: "D'abord", opts: ['Enfin', 'Soudain'], en: 'First, we take the train.', after: 'u28.l1' },
+      { en: 'It is raining, so I stay.', ans: 'Il pleut, donc je reste.', opts: ['Il pleut, parce que je reste.', 'Il pleut, mais je reste au soleil.'], after: 'u28.l2' }
+    ]
+  },
+  'relatifs': {
+    title: 'qui, que, où', guide: '§43.2', after: 'u28.l4',
+    en: 'qui replaces the subject. que replaces the object. où replaces a place.',
+    rule: 'l’homme qui parle · le livre que je lis · la ville où j’habite',
+    rows: [["l'homme que parle", "l'homme qui parle"], ["la ville qui j'habite", "la ville où j'habite"]],
+    examples: [{ fr: "C'est l'homme qui parle.", en: 'It is the man who is speaking.' }, { fr: 'Le livre que je lis est court.', en: 'The book that I am reading is short.' }, { fr: "La ville où j'habite est calme.", en: 'The town where I live is quiet.' }],
+    practice: [
+      { fr: "C'est l'homme ___ parle.", ans: 'qui', opts: ['que', 'où'], en: 'It is the man who is speaking.', after: 'u28.l3' },
+      { fr: 'Le livre ___ je lis est court.', ans: 'que', opts: ['qui', 'où'], en: 'The book that I am reading is short.', after: 'u28.l4' },
+      { fr: "La ville ___ j'habite est calme.", ans: 'où', opts: ['qui', 'que'], en: 'The town where I live is quiet.', after: 'u28.l4' },
+      { en: 'The book that I am reading is short.', ans: 'Le livre que je lis est court.', opts: ['Le livre qui je lis est court.', 'Le livre où je lis est court.'], after: 'u28.l4' }
+    ]
+  },
+  'neg-autres': {
+    title: 'jamais, rien, personne, plus', guide: '§43.3', after: 'u28.l5',
+    en: 'These words replace pas. ne comes before the verb: je ne sors jamais, je ne vois rien, je ne vois personne, je ne voyage plus. After plus, say de.',
+    rule: 'ne … jamais · ne … rien · ne … personne · ne … plus de',
+    rows: [['je ne jamais sors', 'je ne sors jamais'], ["je n'ai plus du pain", "je n'ai plus de pain"]],
+    examples: [{ fr: 'Je ne sors jamais le lundi.', en: 'I never go out on Monday.' }, { fr: 'Je ne vois personne.', en: 'I do not see anyone.' }, { fr: "Je n'ai plus de pain.", en: 'I do not have any bread left.' }],
+    practice: [
+      { fr: 'Je ne sors ___ le lundi.', ans: 'jamais', opts: ['rien', 'personne'], en: 'I never go out on Monday.', after: 'u28.l5' },
+      { fr: 'Je ne vois ___.', ans: 'rien', opts: ['jamais', 'personne'], en: 'I do not see anything.', after: 'u28.l5' },
+      { fr: "Je n'ai plus ___ pain.", ans: 'de', opts: ['du', 'le'], en: 'I do not have any bread left.', after: 'u28.l5' },
+      { en: 'I never go out on Monday.', ans: 'Je ne sors jamais le lundi.', opts: ['Je ne jamais sors le lundi.', 'Je sors jamais le lundi.'], after: 'u28.l5' }
+    ]
+  },
+  'conditionnel': {
+    title: 'Le conditionnel de politesse', guide: '§44.1', after: 'u29.l2',
+    en: 'The conditionnel présent uses the futur stem and the imparfait endings: je voudrais, je pourrais, vous pourriez, je serais. It is the polite way to ask. The futur is for a plan you present as sure: je voudrai means I will want.',
+    rule: 'je voudrais · pourriez-vous · je serais',
+    rows: [['je voudrai un café', 'je voudrais un café'], ['pourrez-vous répéter', 'pourriez-vous répéter']],
+    examples: [{ fr: 'Je voudrais un café.', en: 'I would like a coffee.' }, { fr: 'Pourriez-vous répéter ?', en: 'Could you repeat that?' }, { fr: 'Je serais content de venir.', en: 'I would be glad to come.' }],
+    practice: [
+      { fr: 'Je ___ un café.', ans: 'voudrais', opts: ['voudrai', 'veux'], en: 'I would like a coffee.', after: 'u29.l1' },
+      { fr: '___-vous répéter ?', ans: 'Pourriez', opts: ['Pouvez', 'Pourrez'], en: 'Could you repeat that?', after: 'u29.l1' },
+      { fr: 'Je ___ content de venir.', ans: 'serais', opts: ['serai', 'suis'], en: 'I would be glad to come.', after: 'u29.l2' },
+      { en: 'Could you repeat that?', ans: 'Pourriez-vous répéter ?', opts: ['Pourrez-vous répéter ?', 'Tu pourriez répéter, monsieur ?'], after: 'u29.l1' }
+    ]
+  },
+  'pron-double': {
+    title: 'Deux pronoms', guide: '§45.1', after: 'u31.l3',
+    en: 'The thing comes before the person: je le lui donne. In a positive order they follow the verb: donne-le-moi. In a negative order they come before it: ne me le donne pas. In the passé composé they stay before avoir: je le lui ai donné.',
+    rule: 'je le lui donne · donne-le-moi · ne me le donne pas',
+    rows: [['je lui le donne', 'je le lui donne'], ['donne-moi-le', 'donne-le-moi'], ['ne donne-le-moi pas', 'ne me le donne pas']],
+    examples: [{ fr: 'Je le lui donne.', en: 'I give it to her.' }, { fr: 'Donne-le-moi.', en: 'Give it to me.' }, { fr: "Je le lui ai donné.", en: 'I gave it to her.' }],
+    practice: [
+      { fr: 'Je ___ lui donne.', ans: 'le', opts: ['lui', 'me'], en: 'I give it to her.', after: 'u31.l3' },
+      { fr: 'Donne-___-moi.', ans: 'le', opts: ['lui', 'me'], en: 'Give it to me.', after: 'u31.l3' },
+      { fr: 'Ne me ___ donne pas.', ans: 'le', opts: ['lui', 'moi'], en: 'Do not give it to me.', after: 'u31.l3' },
+      { en: 'I give it to her.', ans: 'Je le lui donne.', opts: ['Je lui le donne.', 'Je donne le lui.'], after: 'u31.l3' }
+    ]
+  },
+  'souhaits': {
+    title: 'Bonne année, joyeux anniversaire', guide: '§45.2', after: 'u32.l2',
+    en: 'The wish agrees with the noun. année and fête are feminine: bonne. anniversaire and Noël take joyeux. vœux is masculine plural: meilleurs vœux.',
+    rule: 'bonne année · joyeux anniversaire · meilleurs vœux',
+    rows: [['bon année', 'bonne année'], ['joyeuse anniversaire', 'joyeux anniversaire'], ['meilleures vœux', 'meilleurs vœux']],
+    examples: [{ fr: 'Bonne année !', en: 'Happy New Year!' }, { fr: 'Joyeux anniversaire !', en: 'Happy birthday!' }, { fr: 'Meilleurs vœux.', en: 'Best wishes.' }],
+    practice: [
+      { fr: '___ année !', ans: 'Bonne', opts: ['Bon', 'Joyeux'], en: 'Happy New Year!', after: 'u32.l2' },
+      { fr: '___ anniversaire !', ans: 'Joyeux', opts: ['Joyeuse', 'Bonne'], en: 'Happy birthday!', after: 'u32.l2' },
+      { fr: '___ vœux.', ans: 'Meilleurs', opts: ['Meilleures', 'Meilleur'], en: 'Best wishes.', after: 'u32.l2' },
+      { en: 'Happy birthday!', ans: 'Joyeux anniversaire !', opts: ['Joyeuse anniversaire !', 'Bonne anniversaire !'], after: 'u32.l2' }
+    ]
+  },
+  'jouer-prep': {
+    title: 'jouer à, jouer de, faire de', guide: '§46.1', after: 'u33.l2',
+    en: 'jouer à a sport: au football, au tennis. jouer de an instrument: du piano, de la guitare. faire de an activity: du vélo, de la natation.',
+    rule: 'jouer au football · jouer du piano · faire de la natation',
+    rows: [['je joue du football', 'je joue au football'], ['elle joue au piano', 'elle joue du piano']],
+    examples: [{ fr: 'Je joue au football.', en: 'I play football.' }, { fr: 'Elle joue du piano.', en: 'She plays the piano.' }, { fr: 'Elle fait de la natation.', en: 'She goes swimming.' }],
+    practice: [
+      { fr: 'Je joue ___ football.', ans: 'au', opts: ['du', 'de la'], en: 'I play football.', after: 'u33.l2' },
+      { fr: 'Elle joue ___ piano.', ans: 'du', opts: ['au', 'de la'], en: 'She plays the piano.', after: 'u33.l2' },
+      { fr: 'Il joue ___ guitare.', ans: 'de la', opts: ['du', 'au'], en: 'He plays the guitar.', after: 'u33.l2' },
+      { en: 'She plays the piano.', ans: 'Elle joue du piano.', opts: ['Elle joue au piano.', 'Elle joue de le piano.'], after: 'u33.l2' }
+    ]
+  },
+  'gerondif': {
+    title: 'en + participe présent', guide: '§46.2', after: 'u33.l3',
+    en: 'en plus the present participle links two actions at the same time: en regardant, en écoutant, en parlant. prendre becomes prenant.',
+    rule: 'en regardant · en parlant · en prenant',
+    rows: [['en regarder', 'en regardant'], ['en prendre', 'en prenant']],
+    examples: [{ fr: 'Je mange en regardant un film.', en: 'I eat while watching a film.' }, { fr: 'Il apprend en parlant.', en: 'He learns by speaking.' }, { fr: 'Elle part en prenant le bus.', en: 'She leaves by taking the bus.' }],
+    practice: [
+      { fr: 'Je mange en ___ un film.', ans: 'regardant', opts: ['regarder', 'regardé'], en: 'I eat while watching a film.', after: 'u33.l3' },
+      { fr: 'Il apprend en ___.', ans: 'parlant', opts: ['parler', 'parlé'], en: 'He learns by speaking.', after: 'u33.l3' },
+      { fr: 'Elle part en ___ le bus.', ans: 'prenant', opts: ['prendre', 'pris'], en: 'She leaves by taking the bus.', after: 'u33.l3' },
+      { en: 'I eat while watching a film.', ans: 'Je mange en regardant un film.', opts: ['Je mange en regarder un film.', 'Je mange en regardé un film.'], after: 'u33.l3' }
+    ]
+  },
+  'emotions': {
+    title: 'avoir peur, être content', guide: '§47.1', after: 'u34.l2',
+    en: 'Some feelings use être and the adjective agrees: content / contente, fâché / fâchée. Fear, shame and envy use avoir: j’ai peur, j’ai honte, j’ai envie. en colère does not agree.',
+    rule: 'je suis content · j’ai peur · elle est en colère',
+    rows: [['je suis peur', "j'ai peur"], ['elle est content', 'elle est contente']],
+    examples: [{ fr: 'Je suis content.', en: 'I am glad.' }, { fr: "J'ai peur.", en: 'I am afraid.' }, { fr: 'Elle est en colère.', en: 'She is angry.' }],
+    practice: [
+      { fr: "J'___ peur.", ans: 'ai', opts: ['suis', 'es'], en: 'I am afraid.', after: 'u34.l2' },
+      { fr: 'Léa est ___.', ans: 'contente', opts: ['content', 'contents'], en: 'Léa is glad.', after: 'u34.l1' },
+      { fr: 'Elle est en ___.', ans: 'colère', opts: ['colères', 'peur'], en: 'She is angry.', after: 'u34.l2' },
+      { en: 'I am afraid.', ans: "J'ai peur.", opts: ['Je suis peur.', 'Je ai peur.'], after: 'u34.l2' }
+    ]
+  },
+  'adv-comp': {
+    title: 'mieux, plus vite', guide: '§47.2', after: 'u34.l4',
+    en: 'mieux compares a verb. meilleur compares a noun. Also plus vite, aussi bien, moins fort, plus doucement.',
+    rule: 'elle chante mieux · le meilleur film · plus vite',
+    rows: [['elle chante meilleur', 'elle chante mieux'], ['parle moins forte', 'parle moins fort']],
+    examples: [{ fr: 'Elle chante mieux que lui.', en: 'She sings better than he does.' }, { fr: 'Il court plus vite que moi.', en: 'He runs faster than I do.' }, { fr: 'Parle moins fort.', en: 'Speak less loudly.' }],
+    practice: [
+      { fr: 'Elle chante ___ que lui.', ans: 'mieux', opts: ['meilleur', 'bien'], en: 'She sings better than he does.', after: 'u34.l4' },
+      { fr: 'Il court plus ___ que moi.', ans: 'vite', opts: ['vites', 'lent'], en: 'He runs faster than I do.', after: 'u34.l4' },
+      { fr: 'Parle moins ___.', ans: 'fort', opts: ['forte', 'forts'], en: 'Speak less loudly.', after: 'u34.l4' },
+      { en: 'She sings better than he does.', ans: 'Elle chante mieux que lui.', opts: ['Elle chante meilleur que lui.', 'Elle chante plus bon que lui.'], after: 'u34.l4' }
+    ]
+  },
+  'pqp': {
+    title: 'Le plus-que-parfait', guide: '§48.1', after: 'u35.l3',
+    en: 'The plus-que-parfait is an earlier past: the imparfait of avoir or être, plus the participle. j’avais déjà réservé, le train était déjà parti. être still agrees: elle était sortie.',
+    rule: 'j’avais réservé · elle était sortie · le train était parti',
+    rows: [["j'ai déjà réservé avant", "j'avais déjà réservé"], ['le train a déjà parti', 'le train était déjà parti'], ['elle était déjà sorti', 'elle était déjà sortie']],
+    examples: [{ fr: "J'avais déjà réservé.", en: 'I had already booked.' }, { fr: 'Le train était déjà parti.', en: 'The train had already left.' }, { fr: 'Elle était déjà sortie.', en: 'She had already gone out.' }],
+    practice: [
+      { fr: "J'___ déjà réservé.", ans: 'avais', opts: ['ai', 'suis'], en: 'I had already booked.', after: 'u35.l3' },
+      { fr: 'Le train était déjà ___.', ans: 'parti', opts: ['partait', 'partir'], en: 'The train had already left.', after: 'u35.l2' },
+      { fr: 'Elle était déjà ___.', ans: 'sortie', opts: ['sorti', 'sortis'], en: 'She had already gone out.', after: 'u35.l3' },
+      { en: 'I had already booked.', ans: "J'avais déjà réservé.", opts: ["J'ai déjà réservé avant hier.", "J'étais déjà réservé."], after: 'u35.l3' }
+    ]
   }
 };
 
@@ -799,7 +942,25 @@ export const FIXES = [
   { id: 'f-jelap', tokens: ['Je', 'prends', 'la'], end: '.', bad: 1, fix: 'la prends', opts: ['le prends', 'lui prends'], en: 'I take it.', tag: 'pron-cod', after: 'u26.l1', src: 'A2' },
   { id: 'f-neprendsle', tokens: ['Ne', 'prends-le', 'pas'], end: '.', bad: 1, fix: 'le prends', opts: ['la prends', 'lui prends'], en: "Don't take it.", tag: 'pron-place', after: 'u26.l5', src: 'A2' },
   { id: 'f-plusgrand', tokens: ["C'est", 'la', 'plus', 'grand'], end: '.', bad: 3, fix: 'grande', opts: ['grands', 'grand e'], en: "It's the biggest.", tag: 'superlatif', after: 'u27.l2', src: 'A2' },
-  { id: 'f-depuisago', tokens: ['Je', 'travaille', 'ici', 'il y a', 'deux', 'ans'], end: '.', bad: 3, fix: 'depuis', opts: ['pendant', 'pour'], en: "I've worked here for two years.", tag: 'depuis', after: 'u27.l3', src: 'A2' }
+  { id: 'f-depuisago', tokens: ['Je', 'travaille', 'ici', 'il y a', 'deux', 'ans'], end: '.', bad: 3, fix: 'depuis', opts: ['pendant', 'pour'], en: "I've worked here for two years.", tag: 'depuis', after: 'u27.l3', src: 'A2' },
+  { id: 'f-parceque', tokens: ['Je', 'reste', 'pour que', 'je', 'suis', 'fatigué'], end: '.', bad: 2, fix: 'parce que', opts: ['donc', 'mais'], en: 'I stay because I am tired.', tag: 'connecteurs', after: 'u28.l2', src: 'A2' },
+  { id: 'f-dabord', tokens: ['Dabord', 'on', 'prend', 'le', 'train'], end: '.', bad: 0, fix: "D'abord", opts: ['Enfin', 'Avant'], en: 'First, we take the train.', tag: 'connecteurs', after: 'u28.l1', src: 'A2' },
+  { id: 'f-quiparler', tokens: ["C'est", "l'homme", 'que', 'parle'], end: '.', bad: 2, fix: 'qui', opts: ['où', 'dont'], en: 'It is the man who is speaking.', tag: 'relatifs', after: 'u28.l3', src: 'A2' },
+  { id: 'f-ouhabite', tokens: ['La', 'ville', 'qui', "j'habite"], end: '.', bad: 2, fix: 'où', opts: ['que', 'dont'], en: 'The town where I live.', tag: 'relatifs', after: 'u28.l4', src: 'A2' },
+  { id: 'f-jamais', tokens: ['Je ne jamais sors'], end: '.', bad: 0, fix: 'Je ne sors jamais', opts: ['Je jamais ne sors', 'Je sors ne pas'], en: 'I never go out.', tag: 'neg-autres', after: 'u28.l5', src: 'A2' },
+  { id: 'f-plusde', tokens: ['Je', "n'ai", 'plus', 'du', 'pain'], end: '.', bad: 3, fix: 'de', opts: ['le', 'un'], en: 'I have no bread left.', tag: 'neg-autres', after: 'u28.l5', src: 'A2' },
+  { id: 'f-voudrai', tokens: ['Je', 'voudrai', 'un', 'café'], end: '.', bad: 1, fix: 'voudrais', opts: ['veux', 'vouloir'], en: 'I would like a coffee.', tag: 'conditionnel', after: 'u29.l1', src: 'A2' },
+  { id: 'f-pourrez', tokens: ['Pourrez-vous', 'répéter'], end: ' ?', bad: 0, fix: 'Pourriez-vous', opts: ['Pouvez-vous', 'Pourrai-vous'], en: 'Could you repeat that?', tag: 'conditionnel', after: 'u29.l1', src: 'A2' },
+  { id: 'f-luile', tokens: ['Je', 'lui le', 'donne'], end: '.', bad: 1, fix: 'le lui', opts: ['la lui', 'leur le'], en: 'I give it to her.', tag: 'pron-double', after: 'u31.l3', src: 'A2' },
+  { id: 'f-moile', tokens: ['Donne-moi-le'], end: '.', bad: 0, fix: 'Donne-le-moi', opts: ['Donne-lui-le', 'Le-donne-moi'], en: 'Give it to me.', tag: 'pron-double', after: 'u31.l3', src: 'A2' },
+  { id: 'f-bonannee', tokens: ['Bon', 'année'], end: ' !', bad: 0, fix: 'Bonne', opts: ['Joyeux', 'Bons'], en: 'Happy New Year!', tag: 'souhaits', after: 'u32.l2', src: 'A2' },
+  { id: 'f-jouedu', tokens: ['Je', 'joue', 'du', 'football'], end: '.', bad: 2, fix: 'au', opts: ['de la', 'à le'], en: 'I play football.', tag: 'jouer-prep', after: 'u33.l2', src: 'A2' },
+  { id: 'f-enregarder', tokens: ['Je', 'mange', 'en', 'regarder'], end: '.', bad: 3, fix: 'regardant', opts: ['regardé', 'regarde'], en: 'I eat while watching.', tag: 'gerondif', after: 'u33.l3', src: 'A2' },
+  { id: 'f-suispeur', tokens: ['Je', 'suis', 'peur'], end: '.', bad: 1, fix: 'ai', opts: ['es', 'as'], en: 'I am afraid.', tag: 'emotions', after: 'u34.l2', src: 'A2' },
+  { id: 'f-contente', tokens: ['Léa', 'est', 'content'], end: '.', bad: 2, fix: 'contente', opts: ['contents', 'contentes'], en: 'Léa is glad.', tag: 'emotions', after: 'u34.l1', src: 'A2' },
+  { id: 'f-meilleurchante', tokens: ['Elle', 'chante', 'meilleur', 'que', 'lui'], end: '.', bad: 2, fix: 'mieux', opts: ['bien', 'bon'], en: 'She sings better than he does.', tag: 'adv-comp', after: 'u34.l4', src: 'A2' },
+  { id: 'f-avaisreserve', tokens: ["J'ai", 'déjà', 'réservé', 'avant'], end: '.', bad: 0, fix: "J'avais", opts: ["J'étais", 'Je suis'], en: 'I had already booked.', tag: 'pqp', after: 'u35.l3', src: 'A2' },
+  { id: 'f-trainparti', tokens: ['Le', 'train', 'a', 'déjà', 'parti'], end: '.', bad: 2, fix: 'était', opts: ['est', 'avait'], en: 'The train had already left.', tag: 'pqp', after: 'u35.l2', src: 'A2' }
 ];
 
 export function fixSentence(f) { const t = f.tokens.slice(); t[f.bad] = f.fix; return t.join(' ').replace(/^./, c => c.toUpperCase()) + f.end; }
