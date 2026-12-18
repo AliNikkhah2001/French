@@ -63,8 +63,11 @@ export function blitzSet(index, uptoNodeId, store, seed = Date.now(), maxItems =
       const n = Number(key.slice(4)); const known2 = numbersKnown(index, uptoNodeId);
       pair = [exNumberListen(n, known2, rng), exKeypad('num', n)];
     } else if (key.startsWith('conj:')) {
-      const [, verb, person] = key.split(':');
-      pair = [exConj(verb, person || 'je', rng), exConj(verb, rng.pick(PERSONS.filter(p => p !== person)), rng)];
+      const parts = key.split(':');
+      const verb = parts[1];
+      const person = parts[2] || 'je';
+      const tense = parts[3] || 'present';
+      pair = [exConj(verb, person, rng, [], tense), exConj(verb, rng.pick(PERSONS.filter(p => p !== person)), rng, [], tense)];
     } else if (key.startsWith('fix:')) {
       const f = FIXES.find(x => 'fix:' + x.id === key);
       if (f) pair = [exFix(f, rng)];

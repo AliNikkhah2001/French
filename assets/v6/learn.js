@@ -47,7 +47,7 @@ export async function mountLearn(container, opts = {}) {
     el('header', { class: 'v6-head' },
       el('span', { class: 'v6-kicker' }, 'Apprendre'),
       el('h2', null, 'Le guide, pas à pas'),
-      el('p', { class: 'v6-sub' }, 'Tout votre guide A1-1, dans le même ordre que le parcours. Une notion, puis une à trois questions. Pas de note : juste la réponse et le pourquoi.')),
+      el('p', { class: 'v6-sub' }, 'Le guide A1, puis l’A2, dans le même ordre que le parcours. Une notion, puis une à trois questions. Pas de note : juste la réponse et le pourquoi.')),
     list);
 }
 
@@ -232,7 +232,7 @@ function renderStep(ch, step, answered, nav) {
     const st = state();
     return el('article', { class: 'lv-card center', 'data-step': 'end' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '🎉'), el('h2', null, 'Chapitre ' + ch.n + ' terminé'), el('p', { class: 'v6-sub' }, ch.title + ' — bravo. Le parcours vous fait maintenant pratiquer ces notions.'),
       el('div', { class: 'v6-row' },
-        ch.n <= 9 && hooks.openPath ? el('button', { type: 'button', class: 'v6-btn primary', onClick: () => { closeStepper(); hooks.openPath(ch.n); } }, 'Aller au parcours') : null,
+        ch.n <= COURSE.units.length && hooks.openPath ? el('button', { type: 'button', class: 'v6-btn primary', onClick: () => { closeStepper(); hooks.openPath(ch.n); } }, 'Aller au parcours') : null,
         el('button', { type: 'button', class: 'v6-btn', onClick: () => { closeStepper(); openChapter(ch.n + 1); } }, 'Chapitre suivant ▸')), st ? null : null);
   }
   return questionCard(ch, step, answered);

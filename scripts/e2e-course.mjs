@@ -157,7 +157,7 @@ try {
   // 1. Path home
   await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
   await home();
-  check('path home renders with units', await page.locator('.lpf-unit').count() === 17, (await page.locator('.lpf-unit').count()) + ' units');
+  check('path home renders with units', await page.locator('.lpf-unit').count() === 27, (await page.locator('.lpf-unit').count()) + ' units');
   check('one-time rebuilt note shown', await page.locator('.lpf-note').isVisible());
   await shot('01-path-home');
   await page.click('.lpf-note button');
@@ -418,7 +418,7 @@ try {
   await page.click('#settings-close');
   await tab('apprendre');
   await page.waitForSelector('#learn-chapters [data-chapter]');
-  check('Apprendre lists 17 chapters in path order', await page.locator('#learn-chapters [data-chapter]').count() === 17);
+  check('Apprendre lists 27 chapters in path order', await page.locator('#learn-chapters [data-chapter]').count() === 27);
   await shot('v6-04-apprendre');
   await page.click('[data-open-chapter="1"]');
   await page.waitForSelector('#lv-stepper');
