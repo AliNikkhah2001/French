@@ -2,6 +2,7 @@
  *  Teaching cards, then 1–3 questions with instant feedback and a "why". No score, no hearts, no XP. */
 import { el, md, plain, say, speakBtn, store, loadJson, shuffle, hasLetters } from './util.js';
 import { CONCEPTS } from '../course/concepts.js';
+import { COURSE } from '../course/content.js';
 import { MONTHS, WEEKDAYS, timeInformal, itIs, daysInMonth, weekdayIndex } from '../course/fr-time.js';
 
 const KEY = 'lpf-learn-v1';
@@ -33,7 +34,7 @@ export async function mountLearn(container, opts = {}) {
       el('div', { class: 'v6-chapter-top' },
         el('span', { class: 'v6-emoji', 'aria-hidden': 'true' }, ch.emoji),
         el('div', null,
-          el('span', { class: 'v6-kicker' }, 'Chapitre ' + ch.n + (ch.n <= 9 ? ' · Unité ' + ch.n + ' du parcours' : '')),
+          el('span', { class: 'v6-kicker' }, 'Chapitre ' + ch.n + (ch.n <= COURSE.units.length ? ' · Unité ' + ch.n + ' du parcours' : '')),
           el('h3', null, ch.title),
           el('p', { class: 'v6-sub' }, ch.guide.map(g => g.replace(/^Unité (\d+) — /, '§$1 ')).join(' · ')))),
       el('div', { class: 'v6-chapter-foot' },

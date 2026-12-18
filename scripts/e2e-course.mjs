@@ -157,7 +157,7 @@ try {
   // 1. Path home
   await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
   await home();
-  check('path home renders with units', await page.locator('.lpf-unit').count() === 9, (await page.locator('.lpf-unit').count()) + ' units');
+  check('path home renders with units', await page.locator('.lpf-unit').count() === 17, (await page.locator('.lpf-unit').count()) + ' units');
   check('one-time rebuilt note shown', await page.locator('.lpf-note').isVisible());
   await shot('01-path-home');
   await page.click('.lpf-note button');

@@ -85,6 +85,15 @@ function speakerButton(text, slow) {
 
 const GATING = new Set(['lesson', 'story', 'checkpoint']);
 
+/** Nodes a passed checkpoint marks done. A unit Boss does not skip the band exam. */
+export function nodesClearedByCheckpoint(unit, passedNode) {
+  return unit.nodes.filter(n => {
+    if (!GATING.has(n.kind)) return false;
+    if (n.bandExam && n.id !== passedNode.id) return false;
+    return true;
+  });
+}
+
 /* ---------------- path state ---------------- */
 
 export function nodeDone(p, node) {
@@ -224,9 +233,11 @@ function renderHome(root) {
       const state = nodeState(p, node);
       const icon = state === 'done' ? (node.kind === 'drill' ? '⚡' : '✓') : state === 'locked' ? '🔒' : node.kind === 'checkpoint' ? '🏁' : node.kind === 'drill' ? '⚡' : node.kind === 'story' ? '📖' : '★';
       const exam = examProfile(s.exam);
-      const sub = node.kind === 'checkpoint'
-        ? exam.blurb
-        : node.kind === 'drill' ? 'Sprint de vitesse · 60 s' : node.topic;
+      const sub = node.bandExam
+        ? ('Examen ' + node.bandExam + ' · ' + exam.blurb)
+        : node.kind === 'checkpoint'
+          ? exam.blurb
+          : node.kind === 'drill' ? 'Sprint de vitesse · 60 s' : node.topic;
       const li = el('li', { class: 'lpf-step off' + (ni % 4), 'data-state': state, 'data-kind': node.kind },
         el('button', { class: 'lpf-node', type: 'button', 'data-node': node.id, disabled: state === 'locked', 'aria-label': node.title + ' — ' + state, onClick: () => startNode(node.id) },
           el('span', { class: 'lpf-dot', text: icon })),
@@ -236,7 +247,7 @@ function renderHome(root) {
     unitEl.appendChild(list);
     root.appendChild(unitEl);
   });
-  root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Les unités suivantes (9–17, puis A2) arrivent dans les prochaines phases.' }));
+  root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Les unités A2 (18 et après) arrivent dans les prochaines phases.' }));
 }
 
 function renderMini(root, p) {
@@ -663,7 +674,9 @@ function finishSession() {
     passed = accuracy >= passAt && (!s.hearts0 || s.hearts > 0) && s.pos >= s.queue.length;
     if (passed) {
       const unit = COURSE.units.find(u => u.id === s.node.unitId);
-      unit.nodes.forEach(n => { if (GATING.has(n.kind) && !p.done[n.id]) p.done[n.id] = { at: Date.now(), viaCheckpoint: true }; });
+      nodesClearedByCheckpoint(unit, s.node).forEach(n => {
+        if (!p.done[n.id]) p.done[n.id] = { at: Date.now(), viaCheckpoint: n.id !== s.node.id };
+      });
     }
   } else if (s.mode === 'lesson') {
     p.done[s.node.id] = { at: Date.now(), accuracy };

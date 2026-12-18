@@ -135,7 +135,7 @@ test('adaptive pace moves review into new material and stops at the cap and the 
 
 test('a wrong answer always has English, a concept, the right answer and a why', () => {
   const index = buildIndex(COURSE);
-  for (const id of ['u1.l1', 'u3.l3', 'u6.l2', 'u8.l4', 'u9.l2']) {
+  for (const id of ['u1.l1', 'u3.l3', 'u6.l2', 'u8.l4', 'u9.l2', 'u12.l1', 'u16.l4', 'u17.l2']) {
     for (const ex of buildLesson(index, id, 2)) {
       if (['speak', 'story-read', 'teach'].includes(ex.type)) continue;
       const parts = wrongAnswerParts(ex, itemId => index.items.get(itemId));
