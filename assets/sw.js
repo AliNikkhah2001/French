@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v27';
+const CACHE_NAME = 'atelier-francais-v28';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -40,6 +40,23 @@ const PRECACHE_URLS = [
   'assets/course/difficulty.js',
   'assets/course/pacing.js',
   'assets/course/feedback.js',
+  'assets/course/classe.js',
+  'assets/course/classe.css',
+  'assets/course/class-weeks.js',
+  'assets/course/class-homework.js',
+  'assets/course/class-homework-util.js',
+  'assets/course/class-homework-c1.js',
+  'assets/course/class-homework-c2.js',
+  'assets/course/class-homework-c3.js',
+  'assets/course/class-homework-c4.js',
+  'assets/course/class-homework-c5.js',
+  'assets/course/class-homework-c6.js',
+  'assets/course/class-homework-c7.js',
+  'assets/course/class-homework-c8.js',
+  'assets/course/class-homework-c9.js',
+  'assets/course/fastforward.js',
+  'assets/course/lesson-pace.js',
+  'assets/notify.js',
   'assets/manifest.webmanifest',
   'assets/icons/icon.svg',
   'assets/icons/icon-192.png',
@@ -125,4 +142,30 @@ self.addEventListener('fetch', event => {
 
 self.addEventListener('message', event => {
   if (event.data === 'skipWaiting') self.skipWaiting();
+  if (event.data && event.data.type === 'lpf-notify') {
+    event.waitUntil(self.registration.showNotification(event.data.title || 'Le Petit Français', {
+      body: event.data.body || '',
+      icon: 'assets/icons/icon-192.png',
+      tag: event.data.tag || 'lpf-reminder'
+    }));
+  }
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || './#parcours';
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const client of list) { if ('focus' in client) return client.focus(); }
+    if (self.clients.openWindow) return self.clients.openWindow(url);
+  }));
+});
+
+self.addEventListener('periodicsync', event => {
+  if (event.tag === 'lpf-reminders') {
+    event.waitUntil(self.registration.showNotification('Le Petit Français', {
+      body: 'A short French session keeps the streak going.',
+      icon: 'assets/icons/icon-192.png',
+      tag: 'lpf-periodic'
+    }));
+  }
 });

@@ -2,6 +2,8 @@
 import { COURSE } from './content.js';
 import { buildIndex, buildLesson, buildCheckpoint, buildDrill, variantOf } from './generator.js';
 import { composeLesson, mixOf } from './composer.js';
+import { applyFastForward, canOfferFastForward } from './fastforward.js';
+import { lessonPaceOf, trimChoices } from './lesson-pace.js';
 import { MODES, madnessPairs, blitzSet, comboSet, fixSet, buildBoss, miniLesson, conceptPractice, teachableTags, reached } from './challenges.js';
 import { examProfile } from './difficulty.js';
 import { highScoreStreak, paceSummary } from './pacing.js';
@@ -56,7 +58,7 @@ function writeJson(key, value) { try { localStorage.setItem(key, JSON.stringify(
 
 export function loadProgress() {
   const p = readJson(PROGRESS_KEY, null) || {};
-  return { done: p.done || {}, drills: p.drills || {}, xp: p.xp || 0, lessonsFinished: p.lessonsFinished || 0 };
+  return { done: p.done || {}, drills: p.drills || {}, xp: p.xp || 0, lessonsFinished: p.lessonsFinished || 0, fastForward: p.fastForward || {} };
 }
 function saveProgress(p) { writeJson(PROGRESS_KEY, p); }
 export function settings() { return { speaking: true, slow: false, ...readJson(SETTINGS_KEY, {}) }; }
@@ -113,6 +115,7 @@ export function nodeState(p, rawNode) {
   if (GATING.has(node.kind)) {
     if (front && front.id === node.id) return 'current';
     if (node.kind === 'checkpoint' && front && front.unitId === node.unitId) return 'open';
+    if (node.kind === 'checkpoint') return 'fastforward';
     return 'locked';
   }
   return blockers.length ? 'locked' : 'open';
@@ -231,7 +234,7 @@ function renderHome(root) {
     const list = el('ol', { class: 'lpf-path' });
     u.nodes.forEach((node, ni) => {
       const state = nodeState(p, node);
-      const icon = state === 'done' ? (node.kind === 'drill' ? '⚡' : '✓') : state === 'locked' ? '🔒' : node.kind === 'checkpoint' ? '🏁' : node.kind === 'drill' ? '⚡' : node.kind === 'story' ? '📖' : '★';
+      const icon = state === 'done' ? (node.kind === 'drill' ? '⚡' : '✓') : state === 'locked' ? '🔒' : state === 'fastforward' ? '⏩' : node.kind === 'checkpoint' ? '🏁' : node.kind === 'drill' ? '⚡' : node.kind === 'story' ? '📖' : '★';
       const exam = examProfile(s.exam);
       const sub = node.bandExam
         ? ('Examen ' + node.bandExam + ' · ' + exam.blurb)
@@ -239,9 +242,10 @@ function renderHome(root) {
           ? exam.blurb
           : node.kind === 'drill' ? 'Sprint de vitesse · 60 s' : node.topic;
       const li = el('li', { class: 'lpf-step off' + (ni % 4), 'data-state': state, 'data-kind': node.kind },
-        el('button', { class: 'lpf-node', type: 'button', 'data-node': node.id, disabled: state === 'locked', 'aria-label': node.title + ' — ' + state, onClick: () => startNode(node.id) },
+        el('button', { class: 'lpf-node', type: 'button', 'data-node': node.id, disabled: state === 'locked', 'aria-label': node.title + ' — ' + state, onClick: () => state === 'fastforward' ? offerFastForward(node) : startNode(node.id) },
           el('span', { class: 'lpf-dot', text: icon })),
-        el('div', { class: 'lpf-step-label' }, el('b', { text: node.title }), el('small', { text: sub })));
+        el('div', { class: 'lpf-step-label' }, el('b', { text: node.title }), el('small', { text: state === 'fastforward' ? 'Fast-Forward · examen de placement' : sub }),
+          state === 'fastforward' ? el('button', { class: 'lpf-btn small lpf-ff', type: 'button', 'data-ff': node.id, onClick: () => offerFastForward(node) }, 'Fast-Forward') : null));
       list.appendChild(li);
     });
     unitEl.appendChild(list);
@@ -386,7 +390,9 @@ export function startNode(nodeId, opts = {}) {
   const node = index.byId.get(nodeId);
   if (!node) return;
   const p = loadProgress();
-  if (nodeState(p, node) === 'locked' && !opts.force) return;
+  const state = nodeState(p, node);
+  if (state === 'locked' && !opts.force) return;
+  if (state === 'fastforward' && !opts.force && !opts.fastForward) return offerFastForward(node);
   const s = settings();
   const seed = opts.seed ?? (Date.now() ^ Math.floor(Math.random() * 1e9));
   if (node.kind === 'drill') {
@@ -395,12 +401,13 @@ export function startNode(nodeId, opts = {}) {
   }
   if (node.kind === 'checkpoint') {
     const exam = examProfile(s.exam);
-    return openSession({ node, mode: 'checkpoint', title: node.title, exercises: buildBoss(index, nodeId, seed, { speaking: s.speaking, store: srs.load() }), hearts: exam.hearts, perItem: exam.perItem || null, pass: exam.pass, examLabel: exam.blurb });
+    return openSession({ node, mode: 'checkpoint', title: node.title, exercises: trimChoices(buildBoss(index, nodeId, seed, { speaking: s.speaking, store: srs.load() }), lessonPaceOf(s).choices), hearts: exam.hearts, perItem: exam.perItem || null, pass: exam.pass, examLabel: exam.blurb, fastForward: Boolean(opts.fastForward || state === 'fastforward') });
   }
   const log = sessionsLog.load();
   const recentAcc = recentAccuracy(log);
   const paceStreak = highScoreStreak(log);
-  const exercises = composeLesson(index, nodeId, seed, { speaking: s.speaking, store: srs.load(), recentAcc, paceStreak });
+  const pace = lessonPaceOf(s);
+  const exercises = trimChoices(composeLesson(index, nodeId, seed, { speaking: s.speaking, store: srs.load(), recentAcc, paceStreak, lessonPace: pace }), pace.choices);
   return openSession({ node, mode: 'lesson', title: node.title, exercises, mix: mixOf(exercises) });
 }
 
@@ -416,6 +423,12 @@ export function startChallenge(kind, opts = {}) {
 }
 
 /** Mots deck review: tap-only exercises keyed word:<lemma> in lpf-srs-v2. */
+export function startClassSession(opts = {}) {
+  const exercises = (opts.exercises || []).map((ex, i) => ({ ...ex, uid: ex.uid || ('classe#' + i) }));
+  if (!exercises.length) return toast('Pas de question pour ce devoir.');
+  return openSession({ node: { id: 'classe', kind: 'classe', title: opts.title || 'Devoir' }, mode: 'classe', title: opts.title || 'Devoir', exercises });
+}
+
 export function startDeck(exercises) {
   if (!exercises?.length) return;
   return openSession({ node: { id: 'deck', kind: 'deck', title: 'Mon paquet' }, mode: 'deck', title: 'Mon paquet', exercises });
@@ -673,10 +686,16 @@ function finishSession() {
   if (s.mode === 'checkpoint') {
     passed = accuracy >= passAt && (!s.hearts0 || s.hearts > 0) && s.pos >= s.queue.length;
     if (passed) {
-      const unit = COURSE.units.find(u => u.id === s.node.unitId);
-      nodesClearedByCheckpoint(unit, s.node).forEach(n => {
-        if (!p.done[n.id]) p.done[n.id] = { at: Date.now(), viaCheckpoint: n.id !== s.node.id };
-      });
+      if (s.fastForward) {
+        const applied = applyFastForward(p, index, s.node);
+        p.done = applied.progress.done;
+        p.fastForward = applied.progress.fastForward;
+      } else {
+        const unit = COURSE.units.find(u => u.id === s.node.unitId);
+        nodesClearedByCheckpoint(unit, s.node).forEach(n => {
+          if (!p.done[n.id]) p.done[n.id] = { at: Date.now(), viaCheckpoint: n.id !== s.node.id };
+        });
+      }
     }
   } else if (s.mode === 'lesson') {
     p.done[s.node.id] = { at: Date.now(), accuracy };
@@ -700,8 +719,8 @@ function finishSession() {
   s.bar.style.width = '100%';
   const minutes = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   const countdown = el('p', { class: 'lpf-countdown', id: 'lpf-countdown' });
-  const titleText = s.mode === 'checkpoint' ? (passed ? 'Checkpoint réussi ! 🏁' : (s.hearts0 && s.hearts <= 0 ? 'Plus de vies — on reprend ?' : 'Pas encore — on reprend ?'))
-    : s.mode === 'drill' ? 'Sprint terminé ⚡' : s.mode === 'hub' ? 'Série terminée ⚡' : s.mode === 'madness' ? 'Temps écoulé ! 🧩' : s.mode === 'combo' ? 'Combo Run terminé 🔥' : s.mode === 'blitz' ? 'Blitz terminé ⚡' : s.mode === 'fix' ? 'Bien corrigé ! 🔎' : s.mode === 'deck' ? 'Paquet révisé 🃏' : s.mode === 'mini' ? 'Mini-leçon terminée ✨' : 'Leçon terminée ! 🎉';
+  const titleText = s.mode === 'checkpoint' ? (passed ? (s.fastForward ? 'Fast-Forward réussi ! ⏩' : 'Checkpoint réussi ! 🏁') : (s.hearts0 && s.hearts <= 0 ? 'Plus de vies — on reprend ?' : 'Pas encore — on reprend ?'))
+    : s.mode === 'drill' ? 'Sprint terminé ⚡' : s.mode === 'hub' ? 'Série terminée ⚡' : s.mode === 'madness' ? 'Temps écoulé ! 🧩' : s.mode === 'combo' ? 'Combo Run terminé 🔥' : s.mode === 'blitz' ? 'Blitz terminé ⚡' : s.mode === 'fix' ? 'Bien corrigé ! 🔎' : s.mode === 'deck' ? 'Paquet révisé 🃏' : s.mode === 'mini' ? 'Mini-leçon terminée ✨' : s.mode === 'classe' ? 'Devoir terminé ! 📝' : 'Leçon terminée ! 🎉';
   const nextStreak = s.mode === 'lesson' ? highScoreStreak(sessionsLog.load()) : 0;
   const stats = el('div', { class: 'lpf-stats' },
     el('div', null, el('b', { text: accuracy + '%' }), el('small', { text: 'précision' })),
@@ -1146,6 +1165,18 @@ function renderMadness(card, ex, ctx) {
 }
 
 /* test hook */
-if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, startChallenge, startMini, startDeck, startHub, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load() };
+function offerFastForward(node) {
+  const close = () => overlay.remove();
+  const overlay = el('div', { class: 'lpf-modal', id: 'lpf-ff-modal', role: 'dialog', 'aria-label': 'Fast-Forward', onClick: (e) => { if (e.target === overlay) close(); } },
+    el('div', { class: 'lpf-modal-card' },
+      el('h3', { text: 'Fast-Forward · ' + node.title }),
+      el('p', { class: 'lpf-muted', text: 'Cet examen est encore verrouillé. Si vous le réussissez au seuil habituel, toutes les leçons jusqu’à ce niveau s’ouvrent. Un Boss d’unité ne saute pas un examen de bande (Examen A1 / A2). Vous pourrez toujours revoir les leçons précédentes.' }),
+      el('div', { class: 'lpf-row' },
+        el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-ff-cancel', onClick: close }, 'Annuler'),
+        el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-ff-start', onClick: () => { close(); startNode(node.id, { force: true, fastForward: true }); } }, 'Commencer l’examen'))));
+  document.body.appendChild(overlay);
+}
+
+if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, startChallenge, startMini, startDeck, startHub, startClassSession, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load(), applyFastForward };
 
 

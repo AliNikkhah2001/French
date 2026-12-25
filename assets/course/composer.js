@@ -7,6 +7,7 @@ import { makeRng } from './text.js';
 import { buildLesson, exListenPick, exPickMeaning, exPickFrench, exPicture, exBuild, SESSION_MAX } from './generator.js';
 import { mistakeQueue, reviewQueue, weakestFmt, PRODUCTION } from './srs.js';
 import { applyAdaptivePace } from './pacing.js';
+import { applyLessonPace } from './lesson-pace.js';
 
 export const STAGES = [
   { id: 'start', mix: { new: 0.6, mistakes: 0.15, review: 0.25 } },
@@ -132,7 +133,7 @@ export function braid(lists, rng) {
  * opts.store: SRS v2 store (null = no history: earlier items fill the review share).
  */
 export function composeLesson(index, nodeId, seed = Date.now(), opts = {}) {
-  const { store = null, speaking = true, now = Date.now(), recentAcc = [], paceStreak = 0 } = opts;
+  const { store = null, speaking = true, now = Date.now(), recentAcc = [], paceStreak = 0, lessonPace = null } = opts;
   const node = index.byId.get(nodeId);
   const base = buildLesson(index, nodeId, seed, { speaking });
   const rng = makeRng((seed * 7919 + 17) >>> 0);
@@ -142,7 +143,7 @@ export function composeLesson(index, nodeId, seed = Date.now(), opts = {}) {
   const here = new Set(node.items || []);
   const known = index.introduced.get(nodeId) || new Set();
   const slots = SESSION_MAX - tail.length - (speak ? 1 : 0);
-  const mix = applyAdaptivePace(mixFor(stageFor(node.unitIndex, known.size), recentAcc), paceStreak);
+  const mix = applyLessonPace(applyAdaptivePace(mixFor(stageFor(node.unitIndex, known.size), recentAcc), paceStreak), lessonPace);
   const earlierId = key => { if (!key.startsWith('item:')) return null; const id = key.slice(5); return known.has(id) && !here.has(id) && index.items.has(id) ? id : null; };
   const mistakeIds = store ? mistakeQueue(store, key => Boolean(earlierId(key))).map(earlierId) : [];
   const mistakeSet = new Set(mistakeIds);

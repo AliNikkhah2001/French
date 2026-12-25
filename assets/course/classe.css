@@ -1,0 +1,16 @@
+/* Classe / Devoirs. Colours only through existing tokens (AA light + dark). */
+.classe-home { display: grid; gap: 14px; }
+.classe-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.classe-week { display: grid; gap: 8px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--lpf-line); background: var(--lpf-card); color: var(--lpf-ink); text-align: left; cursor: pointer; width: 100%; }
+.classe-week.latest { border-color: var(--lpf-blue); box-shadow: 0 0 0 2px var(--lpf-blue-soft); }
+.classe-week h3 { margin: 0; font-size: 1.08rem; }
+.classe-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--lpf-note-bg); color: var(--lpf-note-ink); border: 1px solid var(--lpf-note-line); font-size: .75rem; font-weight: 700; }
+.classe-detail { display: grid; gap: 14px; }
+.classe-vocab { display: grid; gap: 6px; }
+.classe-vocab li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--lpf-line); }
+.classe-vocab b { font-weight: 700; }
+.classe-hw { display: grid; gap: 8px; }
+.lpf-ff { margin-top: 6px; }
+.lpf-step[data-state="fastforward"] .lpf-node { background: var(--lpf-blue); color: #fff; box-shadow: 0 5px 0 var(--lpf-blue-edge); }
+.lpf-pace-slider { width: 100%; }
+.settings-status { padding: 8px 10px; border-radius: 12px; background: var(--lpf-info-bg); color: var(--lpf-info-ink); border: 1px solid var(--lpf-info-line); }
