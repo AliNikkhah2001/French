@@ -32,6 +32,9 @@ jobs:
       - name: Test the fast-answer hub, exam difficulty, pacing and wrong-answer feedback
         run: node --test scripts/test-practice-hub.mjs
 
+      - name: Test class weeks, fast-forward, lesson pace and reminders
+        run: node --test scripts/test-class-features.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 

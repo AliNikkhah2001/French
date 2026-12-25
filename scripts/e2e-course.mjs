@@ -398,13 +398,14 @@ try {
   await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
   await page.waitForSelector('#lpf-home');
   const tabs = await page.$$eval('[data-tab]', bs => bs.map(b => b.textContent.trim()));
-  check('seven tabs: Parcours, Apprendre, Écouter, Lire, Mots, Défis, Progrès', tabs.join('|') === '🧭Parcours|🎓Apprendre|🎧Écouter|📖Lire|🔤Mots|⚡Défis|📈Progrès', tabs.join('|'));
+  check('eight tabs: Parcours, Apprendre, Écouter, Lire, Mots, Défis, Classe, Progrès', tabs.join('|') === '🧭Parcours|🎓Apprendre|🎧Écouter|📖Lire|🔤Mots|⚡Défis|🏫Classe|📈Progrès', tabs.join('|'));
   const stale = await page.evaluate(() => { const t = document.body.innerText; return ['Bibliothèque', 'Accueil', 'Bonsoir', 'Continue learning', 'Your French, in motion', 'Classe Français A1-1', 'Suite A1', 'Library', 'Lent'].filter(x => t.includes(x)); });
   check('no stale Atelier parts on screen (header, tabs, Accueil)', stale.length === 0, stale.join(','));
   await shot('v6-01-parcours');
   await page.click('#settings-button');
   await page.waitForSelector('#settings-sheet');
   check('Réglages sheet: theme, slow voice, speaking, export/import, credits', await page.locator('[data-theme-choice]').count() === 3 && await page.locator('#set-slow').count() === 1 && await page.locator('#set-speaking').count() === 1 && await page.locator('#settings-export').count() === 1 && await page.locator('#settings-import').count() === 1 && await page.locator('#settings-credits').count() === 1);
+  check('Réglages: lesson pace presets, new/review slider, notification controls', await page.locator('[data-pace="balanced"]').count() === 1 && await page.locator('#settings-new-share').count() === 1 && await page.locator('#settings-notify-enable').count() === 1 && await page.locator('#settings-notify-test').count() === 1 && await page.locator('#settings-notify-time').count() === 1);
   const slow0 = await page.evaluate(() => Boolean(JSON.parse(localStorage.getItem('lpf-course-settings') || '{}').slow));
   await page.click('#set-slow');
   check('slow voice saved to the course settings', await page.evaluate(() => Boolean(JSON.parse(localStorage.getItem('lpf-course-settings') || '{}').slow)) === !slow0);
@@ -478,7 +479,16 @@ try {
   // 7. v7: Écouter (human audio, segment player) and Lire (paragraph by paragraph)
   await tab('ecouter');
   await page.waitForSelector('[data-open-set]');
-  check('seven tabs, every label fully visible at 390 px', (await page.$$eval('[data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'parcours|apprendre|ecouter|lire|mots|defis|progres' && await page.evaluate(() => [...document.querySelectorAll('.v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 12)));
+  check('eight tabs, every label fully visible at 390 px', (await page.$$eval('[data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'parcours|apprendre|ecouter|lire|mots|defis|classe|progres' && await page.evaluate(() => [...document.querySelectorAll('.v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 12)));
+  await tab('classe');
+  await page.waitForSelector('#classe-home');
+  check('Classe lists 20 weeks and highlights the latest body/health week', await page.locator('[data-week]').count() === 20 && await page.locator('[data-week="w19"]').count() === 1);
+  await page.click('[data-week="w19"]');
+  await page.waitForSelector('#classe-week');
+  check('week 19 shows vocabulary, grammar and the Dec 24 assessment', /Vocabulaire/.test(await page.textContent('#classe-week')) && await page.locator('[data-sheet="c9"]').count() === 1);
+  await page.click('#classe-back');
+  await tab('ecouter');
+  await page.waitForSelector('[data-open-set]');
   check('Écouter: human-audio sets, Duolingo only as a link to the source (no embed)', await page.locator('[data-open-set]').count() >= 2 && await page.locator('#ecouter-duolingo a[href="https://podcast.duolingo.com/french"]').count() === 1 && await page.evaluate(() => !document.querySelector('#view-ecouter iframe') && !/libsyn/i.test(document.body.innerHTML)));
   await shot('v7-01-ecouter');
   await page.locator('[data-open-set]').first().click();

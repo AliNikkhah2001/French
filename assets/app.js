@@ -11,8 +11,11 @@ import { mountProgres, streak } from './v6/progres.js';
 import { mountEcouter } from './v7/ecouter.js';
 import { mountLire } from './v7/lire.js';
 import { setHooks, openCredits } from './v7/common.js';
+import { mountClasse } from './course/classe.js';
+import { PACE_PRESETS, lessonPaceOf, paceLabel, NEW_SHARE_MIN, NEW_SHARE_MAX } from './course/lesson-pace.js';
+import { defaultNotify, readNotify, writeNotify, permissionState, supportHint, requestNotifyPermission, sendTestNotification, startNotifyWatch, isStandalone } from './notify.js';
 
-const TABS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'progres'];
+const TABS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'classe', 'progres'];
 const THEME_KEY = 'atelier-theme';
 const ACTIVITY_KEY = 'atelier-activity-v1';
 let current = null;
@@ -62,6 +65,7 @@ function render(tab, opts = {}) {
     else if (tab === 'lire') mountLire(v, { onActivity: recordActivity });
     else if (tab === 'mots') mountMots(v).then(() => { if (opts.word) openWord(opts.word); });
     else if (tab === 'defis') mountChallenges(v, { onActivity: recordActivity });
+    else if (tab === 'classe') mountClasse(v);
     else if (tab === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
   } catch (error) {
     console.error(error);
@@ -105,6 +109,8 @@ function openSettings() {
         el('p', { class: 'v6-sub', id: 'settings-exam-note' }, examProfile(s.exam).blurb + '. Standard garde 80 % et 3 vies. Challenging monte le seuil et réduit les vies. Intensive ajoute un chrono par question.')),
       el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, 'Rythme des leçons'),
         el('p', { class: 'v6-sub', id: 'settings-pace' }, paceSummary(highScoreStreak(store.get(SESSION_KEY, []))).label)),
+      lessonPaceFields(s),
+      notifyFields(),
       el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, 'Voix'),
         toggle('set-slow', 'Voix lente', s.slow, (v) => { const n = settings(); n.slow = v; saveSettings(n); }),
         toggle('set-speaking', 'Exercices oraux (micro)', s.speaking, (v) => { const n = settings(); n.speaking = v; saveSettings(n); }),
@@ -125,6 +131,72 @@ function openSettings() {
   document.body.append(sheet);
   document.getElementById('settings-close')?.focus();
 }
+function lessonPaceFields(s) {
+  const pace = lessonPaceOf(s);
+  const preset = s.lessonPreset || 'balanced';
+  const share = pace.newShare == null ? 0.5 : pace.newShare;
+  const setPreset = (id) => {
+    const n = settings();
+    n.lessonPreset = id;
+    if (id !== 'custom') {
+      n.newShare = PACE_PRESETS[id].newShare;
+      n.choiceCount = PACE_PRESETS[id].choices;
+    }
+    saveSettings(n);
+    openSettings();
+  };
+  const slider = el('input', { type: 'range', id: 'settings-new-share', class: 'lpf-pace-slider', min: String(Math.round(NEW_SHARE_MIN * 100)), max: String(Math.round(NEW_SHARE_MAX * 100)), step: '5', value: String(Math.round(share * 100)) });
+  slider.addEventListener('change', () => {
+    const n = settings();
+    n.lessonPreset = 'custom';
+    n.newShare = Number(slider.value) / 100;
+    saveSettings(n);
+    openSettings();
+  });
+  return el('div', { class: 'v6-field', id: 'settings-lesson-pace' },
+    el('span', { class: 'v6-kicker' }, 'Difficulté et rythme des leçons'),
+    el('div', { class: 'v6-segs' },
+      el('button', { type: 'button', class: 'v6-seg' + (preset === 'gentle' ? ' on' : ''), 'data-pace': 'gentle', onClick: () => setPreset('gentle') }, 'Doux'),
+      el('button', { type: 'button', class: 'v6-seg' + (preset === 'balanced' ? ' on' : ''), 'data-pace': 'balanced', onClick: () => setPreset('balanced') }, 'Équilibré'),
+      el('button', { type: 'button', class: 'v6-seg' + (preset === 'harder' ? ' on' : ''), 'data-pace': 'harder', onClick: () => setPreset('harder') }, 'Plus dur')),
+    el('p', { class: 'v6-sub', id: 'settings-pace-label' }, paceLabel(pace)),
+    el('label', { class: 'v6-sub', for: 'settings-new-share' }, 'Nouveau vs révision : ' + Math.round(share * 100) + ' % nouveau'),
+    slider,
+    el('div', { class: 'v6-segs', id: 'settings-choices' }, [3, 4, 5].map(n => el('button', {
+      type: 'button', class: 'v6-seg' + ((s.choiceCount || pace.choices) === n ? ' on' : ''), 'data-choices': String(n),
+      onClick: () => { const cur = settings(); cur.choiceCount = n; cur.lessonPreset = cur.lessonPreset || 'custom'; saveSettings(cur); openSettings(); }
+    }, n + ' choix'))),
+    el('p', { class: 'v6-sub' }, 'Doux = plus de révision et 3 choix. Équilibré garde le mélange d’origine. Plus dur = plus de contenu nouveau et 5 choix. Un curseur personnalisé va de 20 % à 90 % de nouveau.'));
+}
+
+function notifyFields() {
+  const cfg = readNotify();
+  const state = permissionState();
+  const time = el('input', { type: 'time', id: 'settings-notify-time', value: cfg.dailyTime || '19:00' });
+  time.addEventListener('change', () => { const n = readNotify(); n.dailyTime = time.value || '19:00'; writeNotify(n); });
+  const enable = el('button', { type: 'button', class: 'v6-btn primary', id: 'settings-notify-enable', onClick: async () => {
+    const perm = await requestNotifyPermission();
+    const n = readNotify();
+    n.enabled = perm === 'granted';
+    writeNotify(n);
+    if (n.enabled) startNotifyWatch();
+    openSettings();
+  } }, cfg.enabled ? 'Rappels activés' : 'Activer les rappels');
+  return el('div', { class: 'v6-field', id: 'settings-notify' },
+    el('span', { class: 'v6-kicker' }, 'Notifications'),
+    el('p', { class: 'settings-status', id: 'settings-notify-status' }, supportHint(state) + (state === 'unsupported' && !isStandalone() ? ' Mode navigateur : installez l’app si le téléphone le demande.' : '')),
+    enable,
+    el('label', { class: 'v6-toggle', for: 'settings-notify-daily' }, el('span', null, 'Rappel d’étude quotidien'), (() => { const i = el('input', { type: 'checkbox', id: 'settings-notify-daily' }); i.checked = cfg.daily !== false; i.addEventListener('change', () => { const n = readNotify(); n.daily = i.checked; writeNotify(n); }); return i; })()),
+    el('label', { class: 'v6-sub', for: 'settings-notify-time' }, 'Heure du rappel'),
+    time,
+    el('label', { class: 'v6-toggle', for: 'settings-notify-class' }, el('span', null, 'Rappel les jours de cours (mercredi et samedi, 17:00)'), (() => { const i = el('input', { type: 'checkbox', id: 'settings-notify-class' }); i.checked = cfg.classDays !== false; i.addEventListener('change', () => { const n = readNotify(); n.classDays = i.checked; writeNotify(n); }); return i; })()),
+    el('button', { type: 'button', class: 'v6-btn', id: 'settings-notify-test', onClick: async () => {
+      const result = await sendTestNotification();
+      toast(result.ok ? 'Notification de test envoyée.' : 'Autorisez d’abord les notifications.');
+    } }, 'Envoyer une notification de test'),
+    el('button', { type: 'button', class: 'v6-btn', id: 'settings-notify-off', onClick: () => { const n = readNotify(); n.enabled = false; writeNotify(n); openSettings(); } }, 'Désactiver les rappels'));
+}
+
 function closeSettings() { document.getElementById('settings-sheet')?.remove(); }
 function exportProgress() {
   const storage = {};
@@ -141,6 +213,7 @@ document.getElementById('settings-button')?.addEventListener('click', openSettin
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
 window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (TABS.includes(t) && t !== current) show(t); });
 show(location.hash.slice(1) || 'parcours');
+startNotifyWatch();
 
 if ('speechSynthesis' in window) {
   const check = () => { const hint = document.getElementById('voice-hint'); if (hint) { hint.textContent = FRENCH_VOICE_HINT; hint.hidden = frenchVoices(speechSynthesis.getVoices()).length > 0 || !speechSynthesis.getVoices().length; } };

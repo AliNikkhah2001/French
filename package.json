@@ -12,7 +12,7 @@
     "dev": "node scripts/serve.mjs",
     "validate:course": "node scripts/validate-course.mjs",
     "validate:v7": "node scripts/v7/validate-v7.mjs && node scripts/v7/build-textdict.mjs --check",
-    "test:course": "node --test scripts/test-course.mjs scripts/test-practice-hub.mjs",
+    "test:course": "node --test scripts/test-course.mjs scripts/test-practice-hub.mjs scripts/test-class-features.mjs",
     "e2e": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-course.mjs && PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-contrast.mjs",
     "test": "node scripts/generate-cahier-lessons.mjs && python3 scripts/build-v3-lessons.py && node scripts/build-content.mjs --check"
   },

@@ -149,7 +149,9 @@ try {
     await shot('home-defis');
     // 1b. v6 tabs, dictionary entry, Réglages, Apprendre stepper
     const tabTo = async (t) => { await page.click('[data-tab="' + t + '"]'); await sleep(500); };
-    for (const t of ['defis', 'apprendre', 'ecouter', 'lire', 'mots', 'progres']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
+    for (const t of ['defis', 'apprendre', 'ecouter', 'lire', 'mots', 'classe', 'progres']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
+    await tabTo('classe');
+    if (await page.locator('[data-week="w19"]').count()) { await page.click('[data-week="w19"]'); await sleep(300); await scan('classe-week'); await page.click('#classe-back'); }
     await tabTo('defis');
     await page.click('#lpf-hub-open');
     await page.waitForSelector('#lpf-hub-setup');
