@@ -52,7 +52,7 @@ try {
   const barWidth = () => page.evaluate(() => parseFloat(document.querySelector('.lpf-fill')?.style.width || '0'));
 
   async function answer(ex, wrong) {
-    const choiceTypes = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj', 'shop', 'clock-read'];
+    const choiceTypes = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'pic-choice', 'scene', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj', 'shop', 'clock-read'];
     if (choiceTypes.includes(ex.type)) {
       const k = ex.options.findIndex(o => wrong ? !o.correct : o.correct);
       await page.click('.lpf-option[data-i="' + k + '"]');
@@ -69,7 +69,7 @@ try {
       await page.click('.lpf-check');
       return 'graded';
     }
-    if (ex.type === 'match') {
+    if (ex.type === 'match' || ex.type === 'pic-match') {
       for (const p of ex.pairs) {
         await page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]').click();
         await page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]').click();

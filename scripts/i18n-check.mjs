@@ -27,7 +27,7 @@ for (const key of frKeys) {
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) walk(path, out);
+    if (statSync(path).isDirectory()) { if (name === 'vendor') continue; walk(path, out); }
     else if (/\.(js|mjs|html)$/.test(name)) out.push(path);
   }
   return out;

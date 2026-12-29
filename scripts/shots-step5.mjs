@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+/** Step 5 screenshots at 390×844 in Chromium and WebKit, light and dark. */
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium, webkit } from 'playwright';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const out = join(root, 'docs/screenshots/step-5');
+mkdirSync(out, { recursive: true });
+const PORT = process.env.E2E_PORT || '8775';
+const BASE = 'http://localhost:' + PORT + '/French/';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const server = spawn(process.execPath, [join(root, 'scripts/serve.mjs')], { env: { ...process.env, PORT }, stdio: 'ignore' });
+
+async function answer(page, ex) {
+  if (['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'pic-choice', 'scene', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj'].includes(ex.type)) {
+    const k = ex.options.findIndex(o => o.correct);
+    await page.click('.lpf-option[data-i="' + k + '"]');
+    await page.click('.lpf-check');
+    return;
+  }
+  if (ex.type === 'match' || ex.type === 'pic-match') {
+    for (const p of ex.pairs) {
+      await page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]').click();
+      await page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]').click();
+    }
+    return;
+  }
+  if (['build', 'listen-build', 'spell'].includes(ex.type)) {
+    for (const token of ex.answer) {
+      const tiles = page.locator('.lpf-bank .lpf-tile');
+      const n = await tiles.count();
+      for (let i = 0; i < n; i += 1) { if ((await tiles.nth(i).textContent()) === token) { await tiles.nth(i).click(); break; } }
+    }
+    await page.click('.lpf-check');
+    return;
+  }
+  if (ex.type === 'speak') { await page.click('#lpf-not-now'); return; }
+  if (ex.type === 'teach') { await page.click('#lpf-teach-ok'); return; }
+  if (ex.type === 'story-read') {
+    for (let i = 0; i < (ex.lines || []).length + 1; i += 1) { if (await page.locator('#lpf-story-next').count()) await page.click('#lpf-story-next'); }
+  }
+}
+
+async function runEngine(engine, engineName) {
+  const browser = await engine.launch();
+  for (const theme of ['light', 'dark']) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: theme });
+    await context.addInitScript(theme => {
+      localStorage.setItem('lpf-test', '1');
+      localStorage.setItem('atelier-theme', theme);
+      localStorage.setItem('lpf-course-settings', JSON.stringify({ speaking: false, uiLang: 'fr' }));
+    }, theme);
+    const page = await context.newPage();
+    const shot = async name => { await page.screenshot({ path: join(out, engineName + '-' + theme + '-' + name + '.png') }); };
+    await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
+    await page.waitForSelector('#lpf-home');
+    await page.click('[data-node="u1.l1"]');
+    await page.waitForSelector('#lpf-session');
+    const seen = new Set();
+    for (let guard = 0; guard < 24; guard += 1) {
+      if (await page.locator('#lpf-done').count()) break;
+      const ex = await page.evaluate(() => window.__lpfCurrent);
+      if (!ex) break;
+      if (['pic-choice', 'picture', 'pic-match', 'scene', 'pick-meaning'].includes(ex.type) && !seen.has(ex.type)) {
+        seen.add(ex.type);
+        await shot(ex.type);
+      }
+      if (ex.type === 'pick-meaning' && !seen.has('wrong')) {
+        const k = ex.options.findIndex(o => !o.correct);
+        await page.click('.lpf-option[data-i="' + k + '"]');
+        await page.click('.lpf-check');
+        await page.waitForSelector('.lpf-sheet.ko:not([hidden])');
+        await shot('wrong');
+        seen.add('wrong');
+        await page.click('#lpf-next');
+        continue;
+      }
+      await answer(page, ex);
+      if (await page.locator('#lpf-next').count() && await page.locator('#lpf-next').isVisible().catch(() => false)) {
+        if (!seen.has('correct') && await page.locator('.lpf-sheet.ok:not([hidden])').count()) { await shot('correct'); seen.add('correct'); }
+        await page.click('#lpf-next').catch(() => {});
+      }
+      await sleep(80);
+    }
+    if (await page.locator('#lpf-done').count()) await shot('complete');
+    await page.goto(BASE + '#lire', { waitUntil: 'networkidle' });
+    await sleep(400);
+    const word = page.locator('.v7-w').first();
+    if (await word.count()) {
+      await word.click();
+      await page.waitForSelector('#v7-word-sheet');
+      await shot('word-sheet');
+      await page.click('#v7-word-close');
+    }
+    await page.click('#settings-button');
+    await sleep(300);
+    const credits = page.getByRole('button', { name: /Crédits|Credits/i });
+    if (await credits.count()) { await credits.first().click(); await sleep(300); await shot('credits'); }
+    await context.close();
+  }
+  await browser.close();
+}
+
+try {
+  for (let i = 0; i < 50; i += 1) { try { const r = await fetch(BASE); if (r.ok) break; } catch { /* not up yet */ } await sleep(150); }
+  await runEngine(chromium, 'chromium');
+  await runEngine(webkit, 'webkit');
+  console.log('screenshots written to', out);
+} finally {
+  server.kill();
+}

@@ -26,6 +26,9 @@ const TYPE_CONCEPT = {
   'pick-french': { title: 'Comment dit-on', rule: 'Tap the French that matches the English.' },
   'listen-pick': { title: 'Écouter', rule: 'Tap the French you heard.' },
   picture: { title: 'L’image', rule: 'The picture and the French word name the same thing.' },
+  'pic-choice': { title: 'L’image', rule: 'Tap the picture that matches the French word.' },
+  'pic-match': { title: 'Associer', rule: 'Each picture has one English partner.' },
+  scene: { title: 'La scène', rule: 'Choose the French sentence that matches the pictures.' },
   reply: { title: 'Répondre', rule: 'The reply uses the same vous or tu as the question.' }
 };
 
@@ -61,7 +64,7 @@ function englishOf(ex, item, answer) {
   if (ex.type === 'conj') return 'Present tense of « ' + textOf(ex.prompt?.text || 'the verb') + ' ».';
   if (ex.type === 'keypad') return 'The digits for the number, the time, the phone pair, or the price.';
   if (ex.type === 'sort') return 'Sort each card into the right group.';
-  if (ex.type === 'match') return 'Match each French item with its partner.';
+  if (ex.type === 'match' || ex.type === 'pic-match') return 'Match each French item with its partner.';
   if (ex.type === 'minimal') return 'Two close sounds. Tap the word you heard.';
   if (ex.prompt?.text && /[A-Za-z]/.test(ex.prompt.text) && norm(ex.prompt.text) !== norm(answer)) return textOf(ex.prompt.text);
   return 'The English meaning of the French in this question.';

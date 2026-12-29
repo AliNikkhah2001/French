@@ -26,7 +26,7 @@ const errors = [];
 const warnings = [];
 const err = (where, msg) => errors.push(where + ': ' + msg);
 
-const TYPES = new Set(['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'match', 'build', 'listen-build', 'gap', 'reply', 'reply-listen', 'choose', 'sort', 'spell', 'keypad', 'minimal', 'conj', 'speak', 'story-read', 'story-q', 'teach', 'fix', 'clock', 'calendar', 'madness']);
+const TYPES = new Set(['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'pic-choice', 'pic-match', 'scene', 'match', 'build', 'listen-build', 'gap', 'reply', 'reply-listen', 'choose', 'sort', 'spell', 'keypad', 'minimal', 'conj', 'speak', 'story-read', 'story-q', 'teach', 'fix', 'clock', 'calendar', 'madness']);
 const BANNED = ['unite', 'unites', 'lecon', 'lecons', 'lesson', 'lessons', 'grammaire', 'grammar', 'concept', 'concepts', 'section', 'overview', 'explication', 'tableau', 'exercice', 'exercices', 'chapitre', 'chapter'];
 const TITLES = [...COURSE.units.map(u => u.title), ...index.nodes.map(n => n.title)].map(norm).filter(t => t.length >= 12);
 const SPEAKER = /^[A-ZÀ-Ý][\p{L}-]{1,15}\s?:\s/u;

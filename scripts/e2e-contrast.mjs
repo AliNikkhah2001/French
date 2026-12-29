@@ -25,7 +25,7 @@ const SCENARIOS = [
   { name: 'light-system-dark-app', scheme: 'light', saved: 'dark', full: false },
   { name: 'dark-system-light-app', scheme: 'dark', saved: 'light', full: false }
 ];
-const TYPES = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'match', 'build', 'listen-build', 'gap', 'reply', 'reply-listen', 'choose', 'sort', 'spell', 'keypad', 'minimal', 'conj', 'speak', 'story-read', 'story-q', 'teach', 'fix', 'clock', 'calendar'];
+const TYPES = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'pic-choice', 'pic-match', 'scene', 'match', 'build', 'listen-build', 'gap', 'reply', 'reply-listen', 'choose', 'sort', 'spell', 'keypad', 'minimal', 'conj', 'speak', 'story-read', 'story-q', 'teach', 'fix', 'clock', 'calendar'];
 
 const server = spawn(process.execPath, [join(root, 'scripts/serve.mjs')], { env: { ...process.env, PORT }, stdio: 'ignore' });
 let browser;
@@ -61,14 +61,14 @@ try {
     const current = () => page.evaluate(() => window.__lpfCurrent ? JSON.parse(JSON.stringify(window.__lpfCurrent)) : null);
 
     async function answer(ex, wrong) {
-      const choiceTypes = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj', 'shop', 'clock-read'];
+      const choiceTypes = ['pick-meaning', 'pick-french', 'listen-pick', 'picture', 'pic-choice', 'scene', 'gap', 'reply', 'reply-listen', 'choose', 'story-q', 'minimal', 'conj', 'shop', 'clock-read'];
       if (choiceTypes.includes(ex.type)) { const k = ex.options.findIndex(o => wrong ? !o.correct : o.correct); await page.click('.lpf-option[data-i="' + k + '"]'); await page.click('.lpf-check'); return 'graded'; }
       if (['build', 'listen-build', 'spell'].includes(ex.type)) {
         const want = wrong ? ex.answer.slice().reverse() : ex.answer;
         for (const token of want) { const tiles = page.locator('.lpf-bank .lpf-tile'); const n = await tiles.count(); for (let i = 0; i < n; i += 1) { if ((await tiles.nth(i).textContent()) === token) { await tiles.nth(i).click(); break; } } }
         await page.click('.lpf-check'); return 'graded';
       }
-      if (ex.type === 'match') { for (const p of ex.pairs) { await page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]').click(); await page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]').click(); } return 'auto'; }
+      if (ex.type === 'match' || ex.type === 'pic-match') { for (const p of ex.pairs) { await page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]').click(); await page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]').click(); } return 'auto'; }
       if (ex.type === 'sort') { for (let i = 0; i < ex.cards.length; i += 1) await page.click('.lpf-chip[data-card="' + i + '"][data-bucket="' + ex.cards[i].b + '"]'); await page.click('.lpf-check'); return 'graded'; }
       if (ex.type === 'keypad') { for (const ch of ex.answerDigits) await page.click('.lpf-key-btn[data-key="' + ch + '"]'); await page.click('.lpf-check'); return 'graded'; }
       if (ex.type === 'speak') { await page.click('#lpf-not-now'); return 'skipped'; }

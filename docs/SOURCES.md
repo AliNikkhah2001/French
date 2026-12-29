@@ -11,4 +11,12 @@ Not copied, but useful if you want to read further under an open license:
 - Wiktionary definitions, CC BY-SA.
 - Lexique frequency data is already used only as the optional practice word bank under its own terms in `data/`.
 
+## Visual lessons (Step 5)
+
+- **Fluent Emoji** Color SVGs, MIT, bundled under `assets/media/emoji/`.
+- **flag-icons**, MIT, bundled under `assets/media/flags/` for country pictures (Fluent Emoji has no national flags).
+- **Lingua Libre** word recordings from Wikimedia Commons, stored under `assets/media/audio/` for offline playback on the word sheet.
+- **Unsplash / Pexels photos:** optional. Set `UNSPLASH_ACCESS_KEY` or `PEXELS_API_KEY` in the environment, then run `npm run build:media`. The script downloads, crops to WebP, and writes credits into `assets/media/map.json`. Without keys, the app uses the bundled emoji and flags. Never put those API keys in client code.
+- **GIFs:** not included. Add a curated, pre-downloaded GIPHY set later only if wanted, with “Powered by GIPHY” attribution.
+
 The in-app page is `#view=credits`.
