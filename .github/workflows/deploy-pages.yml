@@ -35,6 +35,9 @@ jobs:
       - name: Test class weeks, fast-forward, lesson pace and reminders
         run: node --test scripts/test-class-features.mjs
 
+      - name: Test closed-app reminder payloads and ntfy helpers
+        run: node --test scripts/test-notify.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 

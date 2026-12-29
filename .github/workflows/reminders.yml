@@ -1,0 +1,59 @@
+name: Study reminders
+
+on:
+  schedule:
+    # Class days: Wednesday and Saturday 17:00 Asia/Tehran
+    - cron: '0 17 * * 3,6'
+      timezone: Asia/Tehran
+    # Daily study reminder 19:00 Asia/Tehran
+    - cron: '0 19 * * *'
+      timezone: Asia/Tehran
+    # Evening streak-at-risk nudge 22:30 Asia/Tehran
+    - cron: '30 22 * * *'
+      timezone: Asia/Tehran
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: Reminder to send now
+        type: choice
+        options:
+          - test
+          - daily
+          - class
+          - streak
+        default: test
+
+permissions:
+  contents: read
+
+concurrency:
+  group: study-reminders
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install sender dependencies
+        run: npm ci
+
+      - name: Send ntfy and Web Push reminders
+        env:
+          KIND: ${{ github.event.inputs.kind }}
+          SCHEDULE: ${{ github.event.schedule }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+          PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
+        run: node scripts/push/send.mjs
