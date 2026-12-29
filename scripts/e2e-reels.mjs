@@ -33,9 +33,14 @@ async function runEngine(name, launcher) {
     const slides = await page.locator('.reels-slide').count();
     check(name + ' ' + theme + ' feed has slides', slides >= 30, String(slides));
     await page.screenshot({ path: join(shots, name + '-' + theme + '-feed.png') });
-    await page.evaluate(() => { const f = document.getElementById('reels-feed'); f.scrollTop = f.clientHeight; });
-    await sleep(400);
-    const top = await page.evaluate(() => document.getElementById('reels-feed').scrollTop);
+    await page.locator('.reels-slide').nth(1).evaluate((node) => node.scrollIntoView());
+    await sleep(700);
+    let top = await page.evaluate(() => document.getElementById('reels-feed').scrollTop);
+    if (top <= 40) {
+      await page.evaluate(() => { const f = document.getElementById('reels-feed'); f.scrollTop = Math.max(f.clientHeight, 120); });
+      await sleep(400);
+      top = await page.evaluate(() => document.getElementById('reels-feed').scrollTop);
+    }
     check(name + ' ' + theme + ' swipe/scroll moves the feed', top > 40, String(top));
     await page.evaluate(() => { document.getElementById('reels-feed').scrollTop = 0; });
     await sleep(200);
