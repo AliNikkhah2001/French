@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v28';
+const CACHE_NAME = 'atelier-francais-v29';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -106,6 +106,7 @@ self.addEventListener('fetch', event => {
   const networkFirst = url.pathname.includes('/content/')
     || url.pathname.includes('/data/')
     || url.pathname.endsWith('/app.js')
+    || url.pathname.endsWith('/notify.js')
     || url.pathname.includes('/assets/v6/')
     || url.pathname.includes('/assets/course/')
     || url.pathname.endsWith('/sw.js');
@@ -151,11 +152,51 @@ self.addEventListener('message', event => {
   }
 });
 
+function reminderTarget(url) {
+  try {
+    return new URL(url || './#parcours', self.registration.scope).href;
+  } catch {
+    return new URL('./#parcours', self.registration.scope).href;
+  }
+}
+
+self.addEventListener('push', event => {
+  let payload = {
+    title: 'Le Petit Français',
+    body: 'Time for a short French session. Tap to open the path.',
+    tag: 'lpf-push',
+    url: './#parcours'
+  };
+  try {
+    if (event.data) {
+      const parsed = event.data.json();
+      if (parsed && typeof parsed === 'object') payload = { ...payload, ...parsed };
+    }
+  } catch {
+    try {
+      const text = event.data && event.data.text();
+      if (text) payload.body = text;
+    } catch { /* keep the default body */ }
+  }
+  event.waitUntil(self.registration.showNotification(payload.title || 'Le Petit Français', {
+    body: payload.body || '',
+    icon: 'assets/icons/icon-192.png',
+    badge: 'assets/icons/icon-192.png',
+    tag: payload.tag || 'lpf-push',
+    data: { url: payload.url || './#parcours' }
+  }));
+});
+
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || './#parcours';
+  const url = reminderTarget(event.notification.data && event.notification.data.url);
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const client of list) { if ('focus' in client) return client.focus(); }
+    for (const client of list) {
+      if ('focus' in client) {
+        if (client.url && 'navigate' in client) client.navigate(url).catch(() => {});
+        return client.focus();
+      }
+    }
     if (self.clients.openWindow) return self.clients.openWindow(url);
   }));
 });
@@ -165,7 +206,8 @@ self.addEventListener('periodicsync', event => {
     event.waitUntil(self.registration.showNotification('Le Petit Français', {
       body: 'A short French session keeps the streak going.',
       icon: 'assets/icons/icon-192.png',
-      tag: 'lpf-periodic'
+      tag: 'lpf-periodic',
+      data: { url: './#parcours' }
     }));
   }
 });

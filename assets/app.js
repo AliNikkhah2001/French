@@ -13,7 +13,7 @@ import { mountLire } from './v7/lire.js';
 import { setHooks, openCredits } from './v7/common.js';
 import { mountClasse } from './course/classe.js';
 import { PACE_PRESETS, lessonPaceOf, paceLabel, NEW_SHARE_MIN, NEW_SHARE_MAX } from './course/lesson-pace.js';
-import { defaultNotify, readNotify, writeNotify, permissionState, supportHint, requestNotifyPermission, sendTestNotification, startNotifyWatch, isStandalone } from './notify.js';
+import { defaultNotify, readNotify, writeNotify, permissionState, supportHint, requestNotifyPermission, sendTestNotification, startNotifyWatch, isStandalone, generateNtfyTopic, isValidNtfyTopic, ntfyTopicUrl, copyText, subscribePush, currentPushSubscription, subscriptionJson, isValidVapidPublicKey, testNotificationCopy } from './notify.js';
 
 const TABS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'classe', 'progres'];
 const THEME_KEY = 'atelier-theme';
@@ -182,6 +182,19 @@ function notifyFields() {
     if (n.enabled) startNotifyWatch();
     openSettings();
   } }, cfg.enabled ? 'Rappels activés' : 'Activer les rappels');
+  const topicInput = el('input', { type: 'text', id: 'settings-ntfy-topic', class: 'v6-input', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', value: cfg.ntfyTopic || '', placeholder: 'lpf-…' });
+  const saveTopic = (value) => {
+    const topic = String(value || '').trim();
+    if (topic && !isValidNtfyTopic(topic)) { toast('Le sujet ntfy doit avoir 16 à 64 caractères (lettres, chiffres, - ou _).'); return false; }
+    const n = readNotify(); n.ntfyTopic = topic; writeNotify(n); return true;
+  };
+  topicInput.addEventListener('change', () => { if (saveTopic(topicInput.value)) openSettings(); });
+  const vapidInput = el('input', { type: 'text', id: 'settings-vapid-public', class: 'v6-input', spellcheck: 'false', autocomplete: 'off', value: cfg.vapidPublic || '', placeholder: 'Clé publique VAPID' });
+  vapidInput.addEventListener('change', () => {
+    const key = vapidInput.value.trim();
+    if (key && !isValidVapidPublicKey(key)) { toast('Cette clé VAPID publique n’est pas valide.'); return; }
+    const n = readNotify(); n.vapidPublic = key; writeNotify(n);
+  });
   return el('div', { class: 'v6-field', id: 'settings-notify' },
     el('span', { class: 'v6-kicker' }, 'Notifications'),
     el('p', { class: 'settings-status', id: 'settings-notify-status' }, supportHint(state) + (state === 'unsupported' && !isStandalone() ? ' Mode navigateur : installez l’app si le téléphone le demande.' : '')),
@@ -189,12 +202,50 @@ function notifyFields() {
     el('label', { class: 'v6-toggle', for: 'settings-notify-daily' }, el('span', null, 'Rappel d’étude quotidien'), (() => { const i = el('input', { type: 'checkbox', id: 'settings-notify-daily' }); i.checked = cfg.daily !== false; i.addEventListener('change', () => { const n = readNotify(); n.daily = i.checked; writeNotify(n); }); return i; })()),
     el('label', { class: 'v6-sub', for: 'settings-notify-time' }, 'Heure du rappel'),
     time,
+    el('p', { class: 'v6-sub' }, 'Ces réglages contrôlent les rappels tant que l’app est ouverte. L’heure du rappel fermé est 19:00 Asia/Tehran dans le workflow GitHub, sauf si vous la changez là-bas.'),
     el('label', { class: 'v6-toggle', for: 'settings-notify-class' }, el('span', null, 'Rappel les jours de cours (mercredi et samedi, 17:00)'), (() => { const i = el('input', { type: 'checkbox', id: 'settings-notify-class' }); i.checked = cfg.classDays !== false; i.addEventListener('change', () => { const n = readNotify(); n.classDays = i.checked; writeNotify(n); }); return i; })()),
     el('button', { type: 'button', class: 'v6-btn', id: 'settings-notify-test', onClick: async () => {
       const result = await sendTestNotification();
-      toast(result.ok ? 'Notification de test envoyée.' : 'Autorisez d’abord les notifications.');
+      toast(result.note || testNotificationCopy(result));
     } }, 'Envoyer une notification de test'),
-    el('button', { type: 'button', class: 'v6-btn', id: 'settings-notify-off', onClick: () => { const n = readNotify(); n.enabled = false; writeNotify(n); openSettings(); } }, 'Désactiver les rappels'));
+    el('button', { type: 'button', class: 'v6-btn', id: 'settings-notify-off', onClick: () => { const n = readNotify(); n.enabled = false; writeNotify(n); openSettings(); } }, 'Désactiver les rappels'),
+    el('span', { class: 'v6-kicker' }, 'Rappels fermés · ntfy'),
+    el('p', { class: 'v6-sub', id: 'settings-ntfy-help' }, 'Canal principal. Générez un sujet privé, abonnez-vous dans l’app ntfy, puis collez le même sujet dans le secret GitHub NTFY_TOPIC. Le sujet n’est pas publié dans le dépôt.'),
+    el('div', { class: 'v6-row' },
+      el('button', { type: 'button', class: 'v6-btn', id: 'settings-ntfy-generate', onClick: () => {
+        const n = readNotify(); n.ntfyTopic = generateNtfyTopic(); writeNotify(n); openSettings();
+      } }, 'Générer un sujet privé'),
+      el('button', { type: 'button', class: 'v6-btn', id: 'settings-ntfy-copy', onClick: async () => {
+        const topic = readNotify().ntfyTopic;
+        if (!isValidNtfyTopic(topic)) { toast('Générez ou collez d’abord un sujet privé.'); return; }
+        toast(await copyText(topic) ? 'Sujet ntfy copié.' : 'Copie impossible. Sélectionnez le sujet à la main.');
+      } }, 'Copier le sujet')),
+    el('label', { class: 'v6-sub', for: 'settings-ntfy-topic' }, 'Sujet ntfy (reste sur cet appareil)'),
+    topicInput,
+    cfg.ntfyTopic ? el('p', { class: 'v6-topic', id: 'settings-ntfy-url' }, ntfyTopicUrl(cfg.ntfyTopic)) : el('p', { class: 'v6-sub' }, 'Aucun sujet pour l’instant.'),
+    el('p', { class: 'v6-sub' }, 'iPhone : installez ntfy depuis l’App Store, touchez Subscribe, collez le sujet. Mac : ouvrez https://ntfy.sh/app dans Safari, Add to Dock, puis abonnez-vous au même sujet. Guide : docs/NOTIFICATIONS.md dans le dépôt.'),
+    el('span', { class: 'v6-kicker' }, 'Web Push (optionnel)'),
+    el('p', { class: 'v6-sub', id: 'settings-push-help' }, 'Deuxième canal pour les navigateurs qui le permettent. Collez la clé publique VAPID, abonnez cet appareil, puis copiez le JSON dans le secret PUSH_SUBSCRIPTIONS. Sur iPhone, ouvrez d’abord l’app depuis l’icône d’accueil.'),
+    el('label', { class: 'v6-sub', for: 'settings-vapid-public' }, 'Clé publique VAPID'),
+    vapidInput,
+    el('div', { class: 'v6-row' },
+      el('button', { type: 'button', class: 'v6-btn', id: 'settings-push-subscribe', onClick: async () => {
+        const key = (document.getElementById('settings-vapid-public')?.value || readNotify().vapidPublic || '').trim();
+        const n = readNotify(); n.vapidPublic = key; writeNotify(n);
+        const result = await subscribePush(key);
+        if (result.ok) toast('Cet appareil est abonné au Web Push. Copiez ensuite le JSON.');
+        else if (result.reason === 'ios-home-screen') toast('Sur iPhone, ajoutez l’app à l’écran d’accueil et ouvrez-la depuis l’icône.');
+        else if (result.reason === 'invalid-vapid') toast('Collez d’abord une clé publique VAPID valide.');
+        else toast('Abonnement Web Push impossible sur ce navigateur. Utilisez ntfy.');
+        openSettings();
+      } }, 'Abonner cet appareil'),
+      el('button', { type: 'button', class: 'v6-btn', id: 'settings-push-copy', onClick: async () => {
+        const sub = await currentPushSubscription();
+        const json = subscriptionJson(sub);
+        if (!json) { toast('Aucun abonnement Web Push sur cet appareil.'); return; }
+        toast(await copyText(json) ? 'JSON d’abonnement copié.' : 'Copie impossible. Affichez le JSON et copiez-le à la main.');
+      } }, 'Copier l’abonnement push')),
+    el('p', { class: 'v6-sub' }, 'Les étapes exactes pour l’iPhone et le Mac sont dans docs/NOTIFICATIONS.md.'));
 }
 
 function closeSettings() { document.getElementById('settings-sheet')?.remove(); }

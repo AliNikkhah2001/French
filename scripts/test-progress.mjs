@@ -107,12 +107,13 @@ test('shell: eight tabs, settings gear, no stale Atelier parts', () => {
   assert.ok(html.includes('id="settings-button"'));
   ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Accueil', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
 });
-test('service worker v28 precaches only files that exist', () => {
+test('service worker v29 precaches only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v28'"));
+  assert.ok(sw.includes("'atelier-francais-v29'"));
   assert.ok(sw.includes('assets/course/class-homework.js'));
   assert.ok(sw.includes('assets/notify.js'));
   assert.ok(sw.includes('periodicsync'));
+  assert.ok(sw.includes("addEventListener('push'"));
   const list = [...sw.match(/PRECACHE_URLS = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]).filter(u => u !== './');
   list.forEach(u => assert.ok(fs.existsSync(u), u + ' exists'));
 });
