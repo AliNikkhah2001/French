@@ -5,7 +5,6 @@
  *   KIND=test node scripts/push/send.mjs
  *   DRY_RUN=1 KIND=daily node scripts/push/send.mjs
  */
-import { sendNotification, setVapidDetails } from 'web-push';
 import { kindFromEvent, ntfyHeaders, parseSubscriptions, reminderPayload } from './payload.mjs';
 
 const NTFY_SERVER = (process.env.NTFY_SERVER || 'https://ntfy.sh').replace(/\/$/, '');
@@ -44,6 +43,7 @@ async function sendWebPush(payload) {
   if (!raw || !publicKey || !privateKey) return { skipped: true, channel: 'web-push', sent: 0 };
   const subscriptions = parseSubscriptions(raw);
   const subject = String(process.env.VAPID_SUBJECT || 'https://alinikkhah2001.github.io/French/').trim();
+  const { sendNotification, setVapidDetails } = await import('web-push');
   setVapidDetails(subject, publicKey, privateKey);
   const body = JSON.stringify({
     title: payload.title,
