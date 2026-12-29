@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v35';
+const CACHE_NAME = 'atelier-francais-v36';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -27,6 +27,12 @@ const PRECACHE_URLS = [
   'assets/data/reels.json',
   'assets/reels/reels.js',
   'assets/reels/reels.css',
+  'assets/reels/expand.js',
+  'assets/reels/tcf.js',
+  'assets/data/tcf.json',
+  'assets/reels/vtt/wp25-goodness.vtt',
+  'assets/reels/vtt/what-is-browser.vtt',
+  'assets/reels/vtt/what-is-bitcoin.vtt',
   'assets/course/course.css',
   'assets/course/engine.js',
   'assets/course/content.js',

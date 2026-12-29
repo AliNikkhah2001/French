@@ -46,6 +46,16 @@ test('the Reels tab records a finished quiz through Step 6 recordReelQuiz', () =
   assert.match(feed, /reelId: reel\.id/);
 });
 
+test('open video reels ship a local file and human-written WebVTT', () => {
+  const video = data.reels.filter(r => r.kind === 'video');
+  assert.ok(video.length >= 3);
+  for (const r of video) {
+    assert.ok(r.video.startsWith('assets/media/reels/'));
+    assert.ok(r.vtt.startsWith('assets/reels/vtt/'));
+    assert.match(r.credits[0].licence, /CC BY/);
+  }
+});
+
 test('every reel has a tap-only quiz of gist, detail and meaning', () => {
   for (const r of data.reels) {
     assert.ok(r.qs.length >= 2 && r.qs.length <= 3);

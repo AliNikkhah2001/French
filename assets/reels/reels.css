@@ -235,4 +235,11 @@ body.reels-open .v6-voice-hint { display: none; }
 }
 
 .reels-empty { padding: 24px 16px; color: var(--reels-ink); }
+.reels-k-word.on { background: var(--lpf-gold); color: var(--lpf-gold-ink); }
+.reels-series { display: flex; gap: 8px; overflow-x: auto; }
+.reels-tools { padding: 0 0 4px; }
+#view-tcf { display: grid; gap: 12px; }
+#tcf-write { min-height: 180px; resize: vertical; }
+.v6-table { width: 100%; border-collapse: collapse; }
+.v6-table th, .v6-table td { border-bottom: 1px solid var(--lpf-line); padding: 6px 8px; text-align: left; color: var(--lpf-ink); }
 #reels-open { min-width: 44px; min-height: 44px; }

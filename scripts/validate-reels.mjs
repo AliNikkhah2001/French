@@ -55,13 +55,18 @@ for (const r of data.reels || []) {
     for (const key of FORBIDDEN_YT) if (key in r) err(where, 'YouTube item must not store caption field ' + key);
     const blob = JSON.stringify(r);
     if (/"sentences"\s*:|"captions"\s*:|"transcript"\s*:/.test(blob)) err(where, 'YouTube item must not store caption payloads');
+  } else if (r.kind === 'video') {
+    if (!r.video || !fs.existsSync(path.join(ROOT, r.video))) err(where, 'missing video ' + r.video);
+    if (!r.vtt || !fs.existsSync(path.join(ROOT, r.vtt))) err(where, 'missing vtt ' + r.vtt);
+    const vtt = fs.readFileSync(path.join(ROOT, r.vtt), 'utf8');
+    if (!vtt.startsWith('WEBVTT')) err(where, 'vtt must start with WEBVTT');
   } else if (r.kind === 'audio') {
     if (!r.audio || !fs.existsSync(path.join(ROOT, r.audio))) err(where, 'missing audio ' + r.audio);
     if (!r.sentences?.length) err(where, 'audio reel needs Tatoeba sentences');
     (r.credits || []).forEach(c => {
       if (!/CC BY/.test(c.licence || '')) err(where, 'audio licence must be a reusable CC BY licence');
     });
-  } else err(where, 'kind must be youtube or audio');
+  } else err(where, 'kind must be youtube, audio or video');
 }
 
 if (errors.length) {

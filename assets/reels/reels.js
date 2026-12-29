@@ -6,6 +6,9 @@
 import { el, store, toast, loadJson } from '../v6/util.js';
 import { dicts, tappable, openWordSheet, renderQuestion, recordAnswer } from '../v7/common.js';
 import { t } from '../i18n.js';
+import { parseVtt, cueAt, wordsOf, adaptiveSort, seriesMark, seriesLoad } from './expand.js';
+import { startSpeechAttempt } from '../course/speech-session.js';
+import { speechMatch } from '../course/speech-check.js';
 
 const DATA_URL = 'assets/data/reels.json';
 const PROGRESS_KEY = 'lpf-reels-v1';
@@ -14,6 +17,10 @@ let DATA = null;
 let ytReady = null;
 let activePlayer = null;
 let activeAudio = null;
+let activeVideo = null;
+let cueTimer = null;
+const LISTEN_KEY = 'lpf-reels-listen-first';
+const ADAPT_KEY = 'lpf-reels-adaptive';
 
 export async function reelsData() {
   if (!DATA) DATA = await loadJson(DATA_URL);
@@ -57,6 +64,13 @@ function stopMedia() {
     activeAudio.removeAttribute('src');
     activeAudio.load();
     activeAudio = null;
+  }
+  if (cueTimer) { clearInterval(cueTimer); cueTimer = null; }
+  if (activeVideo) {
+    activeVideo.pause();
+    activeVideo.removeAttribute('src');
+    activeVideo.load();
+    activeVideo = null;
   }
 }
 
@@ -136,11 +150,82 @@ function glossaryRow(reel) {
 }
 
 function subtitleBlock(reel) {
-  if (reel.kind !== 'audio' || !reel.sentences?.length) {
+  if (reel.kind === 'youtube') {
     return el('p', { class: 'reels-credit' }, t('reels.youtubeCaptions'));
   }
+  if (reel.kind === 'video') {
+    return el('div', { class: 'reels-subs reels-karaoke', 'data-karaoke': reel.id, lang: 'fr' }, t('reels.subsWait'));
+  }
+  if (!reel.sentences?.length) return null;
   return el('div', { class: 'reels-subs', lang: 'fr' },
     reel.sentences.map((s) => el('p', { class: 'reels-sub-line' }, tappable(s.fr, { src: 'reel' }))));
+}
+
+function karaokeLine(text, video) {
+  return el('p', { class: 'reels-sub-line' }, wordsOf(text).map((part) => {
+    if (/^\s+$/.test(part) || !part) return part;
+    return el('button', { type: 'button', class: 'v7-w reels-k-word', 'data-w': part, onClick: (e) => {
+      e.stopPropagation();
+      try { video?.pause(); } catch { /* ignore */ }
+      openWordSheet(part.replace(/[^A-Za-zÀ-ÖØ-öø-ÿŒœÆæ'-]/g, ''), { src: 'reel' });
+    } }, part);
+  }));
+}
+
+async function mountVideo(stage, reel, slide) {
+  paintPlaceholder(stage, reel);
+  let video = null;
+  const listenFirst = Boolean(store.get(LISTEN_KEY, false));
+  let revealed = !listenFirst;
+  const playBtn = el('button', { type: 'button', class: 'v6-btn primary reels-yt-play', onClick: async () => {
+    try {
+      if (!video) {
+        video = el('video', { playsinline: true, preload: 'metadata', controls: false });
+        video.src = reel.video;
+        video.setAttribute('playsinline', '');
+        activeVideo = video;
+        stage.replaceChildren(video, playBtn);
+        video.addEventListener('timeupdate', paint);
+      }
+      if (video.paused) await video.play(); else video.pause();
+    } catch { toast(t('reels.audioFail')); }
+  } }, t('reels.play'));
+  stage.append(playBtn);
+  let cues = [];
+  try { cues = parseVtt(await (await fetch(reel.vtt)).text()); } catch { cues = []; }
+  const box = slide.querySelector('[data-karaoke]');
+  const paint = () => {
+    if (!box) return;
+    if (!revealed) {
+      box.replaceChildren(
+        el('p', { class: 'v6-sub' }, t('reels.listenFirst')),
+        el('div', { class: 'v6-row' },
+          el('button', { type: 'button', class: 'v6-btn', 'data-compris': 'yes', onClick: () => { revealed = true; paint(); } }, t('reels.comprisYes')),
+          el('button', { type: 'button', class: 'v6-btn', 'data-compris': 'no', onClick: () => { revealed = true; paint(); } }, t('reels.comprisNo')))
+      );
+      return;
+    }
+    const cue = cueAt(cues, video ? video.currentTime : 0) || cues[0];
+    if (!cue) { box.replaceChildren(el('p', { class: 'v6-sub' }, t('reels.noSubs'))); return; }
+    const line = karaokeLine(cue.text, video);
+    const words = [...line.querySelectorAll('.reels-k-word')];
+    const span = Math.max(0.2, cue.end - cue.start);
+    const idx = Math.min(words.length - 1, Math.floor(((video.currentTime - cue.start) / span) * words.length));
+    words.forEach((w, i) => w.classList.toggle('on', i === idx));
+    box.replaceChildren(line);
+  };
+  cueTimer = setInterval(paint, 250);
+  paint();
+  slide.querySelector('[data-reels-repeat]')?.addEventListener('click', async () => {
+    const cue = cueAt(cues, video ? video.currentTime : 0) || cues[0];
+    if (!cue) return;
+    video?.pause();
+    toast(t('reels.repeatHint'));
+    const result = await startSpeechAttempt({ id: 'reel-shadow' });
+    const heard = result.heard || (result.alternatives || [])[0] || '';
+    const match = speechMatch(cue.text, heard);
+    toast(match.ok ? t('reels.repeatOk') : t('reels.repeatKo'));
+  });
 }
 
 function creditLine(reel) {
@@ -226,7 +311,9 @@ async function activateSlide(slide, reel, opts) {
     paintPlaceholder(stage, reel);
     const play = el('button', { type: 'button', class: 'v6-btn primary reels-yt-play', 'data-yt-play': reel.id, onClick: () => mountYouTube(stage, reel, rateRef) }, t('reels.play'));
     stage.append(play);
-  } else mountAudio(stage, reel, rateRef, loopRef);
+  } else if (reel.kind === 'video') await mountVideo(stage, reel, slide);
+  else mountAudio(stage, reel, rateRef, loopRef);
+  if (reel.series) seriesMark(reel.series, reel.id);
   const rateBtn = slide.querySelector('[data-reels-rate]');
   const loopBtn = slide.querySelector('[data-reels-loop]');
   if (rateBtn) rateBtn.textContent = rateRef.value + '×';
@@ -253,13 +340,17 @@ function sideControls(reel) {
     box?.scrollIntoView({ block: 'nearest' });
     toast(reel.kind === 'youtube' ? t('reels.youtubeCaptions') : t('reels.ccOn'));
   } }, 'CC');
-  return el('div', { class: 'reels-side' }, ccBtn, rateBtn, loopBtn);
+  const kids = [ccBtn, rateBtn, loopBtn];
+  if (reel.kind === 'video' || reel.kind === 'audio') {
+    kids.push(el('button', { type: 'button', 'data-reels-repeat': reel.id, 'aria-label': t('reels.repeat') }, t('reels.repeatShort')));
+  }
+  return el('div', { class: 'reels-side' }, kids);
 }
 
 function paintPlaceholder(stage, reel) {
-  if (reel.kind === 'audio') {
+  if (reel.kind === 'audio' || reel.kind === 'video') {
     stage.replaceChildren(el('div', { class: 'reels-audio-bg' },
-      el('div', { class: 'reels-emoji', 'aria-hidden': 'true' }, reel.emoji || '🎧'),
+      el('div', { class: 'reels-emoji', 'aria-hidden': 'true' }, reel.kind === 'video' ? '🎬' : (reel.emoji || '🎧')),
       el('p', { class: 'reels-audio-title', lang: 'fr' }, reel.title)));
     return;
   }
@@ -276,7 +367,7 @@ function slideNode(reel, opts) {
     el('div', { class: 'reels-kicker' },
       el('span', { class: 'reels-badge' }, reel.level),
       el('span', { class: 'reels-badge' }, topicLabel(reel.topic)),
-      el('span', { class: 'v6-sub' }, reel.kind === 'youtube' ? t('reels.kindYoutube') : t('reels.kindAudio'))),
+      el('span', { class: 'v6-sub' }, reel.kind === 'youtube' ? t('reels.kindYoutube') : reel.kind === 'video' ? t('reels.kindVideo') : t('reels.kindAudio'))),
     el('h3', { class: 'reels-title', lang: 'fr' }, reel.title),
     subtitleBlock(reel),
     glossaryRow(reel),
@@ -297,7 +388,9 @@ export async function mountReels(container, opts = {}) {
     return;
   }
   const topic = store.get(TOPIC_KEY, 'all');
-  const list = data.reels.filter((r) => topic === 'all' || r.topic === topic);
+  let list = data.reels.filter((r) => topic === 'all' || r.topic === topic);
+  if (store.get(ADAPT_KEY, true)) list = adaptiveSort(list);
+  const last = seriesLoad().last;
   const chips = el('div', { class: 'reels-chips', role: 'tablist', 'aria-label': t('reels.topics') },
     ['all', ...data.topics].map((id) => el('button', {
       type: 'button',
@@ -317,7 +410,13 @@ export async function mountReels(container, opts = {}) {
         el('span', { class: 'v6-kicker' }, t('nav.reels')),
         el('h2', null, t('reels.title')),
         el('p', { class: 'v6-sub' }, t('reels.intro', { n: data.reels.length }))),
-      chips),
+      chips,
+      el('div', { class: 'v6-row reels-tools' },
+        el('button', { type: 'button', class: 'v6-btn small' + (store.get(LISTEN_KEY, false) ? ' primary' : ''), id: 'reels-listen-first', onClick: () => { store.set(LISTEN_KEY, !store.get(LISTEN_KEY, false)); mountReels(container, opts); } }, t('reels.listenFirstBtn')),
+        el('button', { type: 'button', class: 'v6-btn small' + (store.get(ADAPT_KEY, true) ? ' primary' : ''), id: 'reels-adaptive', onClick: () => { store.set(ADAPT_KEY, !store.get(ADAPT_KEY, true)); mountReels(container, opts); } }, t('reels.adaptive')),
+        el('button', { type: 'button', class: 'v6-btn small', id: 'reels-open-tcf', onClick: () => { location.hash = 'tcf'; } }, t('tcf.kicker'))),
+      last ? el('p', { class: 'v6-sub', id: 'reels-continue' }, t('reels.continue', { id: last.reelId })) : null,
+      seriesRail(data, list)),
     feed
   );
 
@@ -351,6 +450,25 @@ export async function mountReels(container, opts = {}) {
     const next = e.key === 'ArrowDown' ? Math.min(list.length - 1, idx + 1) : Math.max(0, idx - 1);
     slides[next]?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+}
+
+function seriesRail(data, list) {
+  const series = data.series || [];
+  if (!series.length) return null;
+  return el('div', { class: 'reels-series', id: 'reels-series' }, series.slice(0, 4).map((s) => {
+    const eps = data.reels.filter((r) => r.series === s.id);
+    const done = seriesLoad().done[s.id] || {};
+    const next = eps.find((r) => !done[r.id]) || eps[0];
+    return el('button', { type: 'button', class: 'v6-btn small', 'data-series': s.id, onClick: () => {
+      const slide = document.querySelector('.reels-slide[data-reel="' + next.id + '"]');
+      slide?.scrollIntoView();
+    } }, t('reels.upNext', { title: s.title, n: next?.episode || 1, total: eps.length }));
+  }));
+}
+
+export function continueWatching() {
+  const last = seriesLoad().last;
+  return last;
 }
 
 export function unmountReels() { stopMedia(); }

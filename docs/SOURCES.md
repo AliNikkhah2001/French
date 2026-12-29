@@ -26,3 +26,5 @@ The in-app page is `#view=credits`.
 - Easy French YouTube clips are embedded with the official IFrame player. The catalogue is `assets/data/reels.json`. Caption text is never copied.
 - Audio reels reuse Tatoeba human recordings from `assets/audio/tatoeba/` with the same licence rules as Écouter.
 - Open the Reels tab, or `#reels`, to use the feed.
+- Step 8 adds three Commons videos with human-written French TimedText, series progress, listen-first mode, and `#tcf` practice from the MIT TCF tracker.
+- Extra VTT files can be generated later on Kaggle: [docs/KAGGLE-VTT.md](KAGGLE-VTT.md).
