@@ -8,6 +8,8 @@ import { el, store, toast } from './v6/util.js';
 import { mountLearn, openChapter } from './v6/learn.js';
 import { mountMots, openWord } from './v6/mots.js';
 import { mountProgres, streak } from './v6/progres.js';
+import { bootEngage, completeActivity } from './engage/index.js';
+import { mountEngageHome, mountGoalSettings, queueCelebration } from './engage/ui.js';
 import { mountEcouter } from './v7/ecouter.js';
 import { mountLire } from './v7/lire.js';
 import { setHooks, openCredits } from './v7/common.js';
@@ -18,7 +20,6 @@ import { t, uiLang, setUiLang, applyChromeLang } from './i18n.js';
 
 const TABS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'classe', 'progres'];
 const THEME_KEY = 'atelier-theme';
-const ACTIVITY_KEY = 'atelier-activity-v1';
 let current = null;
 
 /* ---------- theme ---------- */
@@ -33,14 +34,13 @@ function applyTheme() {
 applyTheme();
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
-/* ---------- activity (streak) ---------- */
+/* ---------- activity (streak, XP, quests) ---------- */
 function todayKey(d = new Date()) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function recordActivity() {
-  const a = store.get(ACTIVITY_KEY, {});
-  const k = todayKey();
-  const cur = a[k];
-  a[k] = (typeof cur === 'number' ? cur : (cur && cur.count) || 0) + 1;
-  store.set(ACTIVITY_KEY, a);
+function recordActivity(kind = 'course', detail = {}) {
+  const payload = typeof kind === 'string' ? { kind, detail } : { kind: 'course', detail: kind || {} };
+  const result = completeActivity(payload);
+  queueCelebration(result);
+  return result;
 }
 
 /* ---------- tabs ---------- */
@@ -60,11 +60,12 @@ function render(tab, opts = {}) {
   try {
     if (tab === 'parcours') {
       mountCourseHome(v, { onActivity: recordActivity, streak: () => streak(), openLearn: (n) => { show('apprendre'); openChapter(n); }, onRefresh: () => { if (current === 'progres') render('progres'); } });
+      mountEngageHome(v, { openReview: () => show('mots') });
       if (opts.unit) v.querySelector('#lpf-unit-u' + opts.unit)?.scrollIntoView({ block: 'start' });
     } else if (tab === 'apprendre') mountLearn(v, { openPath: (n) => show('parcours', { unit: n }), onClose: () => { if (current === 'apprendre') mountLearn(v, {}); } });
     else if (tab === 'ecouter') mountEcouter(v, { onActivity: recordActivity });
     else if (tab === 'lire') mountLire(v, { onActivity: recordActivity });
-    else if (tab === 'mots') mountMots(v).then(() => { if (opts.word) openWord(opts.word); });
+    else if (tab === 'mots') mountMots(v, { onActivity: recordActivity }).then(() => { if (opts.word) openWord(opts.word); });
     else if (tab === 'defis') mountChallenges(v, { onActivity: recordActivity });
     else if (tab === 'classe') mountClasse(v);
     else if (tab === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
@@ -115,6 +116,7 @@ function openSettings() {
         el('p', { class: 'v6-sub', id: 'settings-pace' }, paceSummary(highScoreStreak(store.get(SESSION_KEY, []))).label)),
       lessonPaceFields(s),
       notifyFields(),
+      (() => { const box = el('div'); mountGoalSettings(box); return box; })(),
       el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, t('settings.voice')),
         toggle('set-slow', t('settings.slow'), s.slow, (v) => { const n = settings(); n.slow = v; saveSettings(n); }),
         toggle('set-speaking', t('settings.speaking'), s.speaking, (v) => { const n = settings(); n.speaking = v; saveSettings(n); }),
@@ -270,6 +272,7 @@ function refreshChrome() {
 
 /* ---------- boot ---------- */
 applyChromeLang();
+bootEngage();
 setHooks({ openMots: (w) => show('mots', { word: w }) });
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
 document.getElementById('settings-button')?.addEventListener('click', openSettings);

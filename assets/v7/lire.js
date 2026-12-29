@@ -56,7 +56,7 @@ function startReading(text, container, opts) {
   next.addEventListener('click', () => {
     if (next.dataset.end) { close(); return; }
     if (i < text.paragraphs.length - 1) { i += 1; save(); draw(); }
-    else { save(); body.replaceChildren(el('div', { class: 'lv-card center' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '📖'), el('h2', null, t('read.end')), el('p', { lang: 'fr' }, text.title), el('p', { class: 'v6-sub' }, text.credit ? t('read.credit', { credit: text.credit, licence: text.licence || '' }) : ''))); back.hidden = true; next.textContent = t('common.finish'); next.dataset.end = '1'; }
+    else { save(); body.replaceChildren(el('div', { class: 'lv-card center' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '📖'), el('h2', null, t('read.end')), el('p', { lang: 'fr' }, text.title), el('p', { class: 'v6-sub' }, text.credit ? t('read.credit', { credit: text.credit, licence: text.licence || '' }) : ''))); back.hidden = true; next.textContent = t('common.finish'); next.dataset.end = '1'; opts.onActivity?.('read', { textId: text.id, paragraphs: text.paragraphs.length }); }
   });
   function draw() {
     const p = text.paragraphs[i];

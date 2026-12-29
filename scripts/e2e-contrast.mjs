@@ -99,6 +99,7 @@ try {
     async function play(opts = {}) {
       let n = 0;
       for (let guard = 0; guard < 60; guard += 1) {
+        if (await page.locator('#engage-celebrate').count()) await page.click('#engage-cele-close').catch(() => {});
         if (await page.locator('#lpf-done').count()) break;
         const ex = await current(); if (!ex) break;
         if (ex.type === 'madness') return;
@@ -121,6 +122,11 @@ try {
       else if (await page.locator('#lpf-back').count()) await page.click('#lpf-back').catch(() => {});
       else if (await page.locator('.lpf-close').count()) await page.click('.lpf-close').catch(() => {});
       await home();
+      await sleep(400);
+      if (await page.locator('#engage-celebrate').count()) {
+        await scan('engage-celebrate');
+        await page.click('#engage-cele-close').catch(() => {});
+      }
     };
 
     // Theme actually applied?

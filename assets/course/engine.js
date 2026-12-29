@@ -721,7 +721,7 @@ function finishSession() {
   let cleared = 0;
   if (s.mode === 'blitz') { const st = srs.load(); cleared = new Set(s.queue.map(x => x.blitz).filter(k => k && st[k] && st[k].state !== 'relearning')).size; }
   if (s.mode === 'mini') { const pats = patterns.load(); if (pats[s.node.tag]) { pats[s.node.tag].cardAt = Date.now(); patterns.save(pats); } const sk = readJson(MINI_SKIP_KEY, {}); sk[s.node.tag] = Date.now(); writeJson(MINI_SKIP_KEY, sk); }
-  hooks.onActivity?.('course');
+  hooks.onActivity?.('course', { mode: s.mode, accuracy, graded, node: s.node.id, cards: s.mode === 'deck' ? graded : 0 });
   const next = passed && (s.mode === 'lesson' || s.mode === 'checkpoint') ? nextGatingAfter(p, s.node.id) : null;
   s.check.hidden = true;
   s.sheet.hidden = true;

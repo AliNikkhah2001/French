@@ -107,9 +107,11 @@ test('shell: eight tabs, settings gear, no stale Atelier parts', () => {
   assert.ok(html.includes('id="settings-button"'));
   ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Accueil', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
 });
-test('service worker v31 precaches only files that exist', () => {
+test('service worker v32 precaches only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v31'"));
+  assert.ok(sw.includes("'atelier-francais-v32'"));
+  assert.ok(sw.includes('assets/engage/index.js'));
+  assert.ok(sw.includes('assets/engage/streak.js'));
   assert.ok(sw.includes('assets/i18n.js'));
   assert.ok(sw.includes('assets/i18n/fr.json'));
   assert.ok(sw.includes('assets/i18n/en.json'));
