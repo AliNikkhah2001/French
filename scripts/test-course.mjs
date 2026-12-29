@@ -265,3 +265,76 @@ test('challenges: Boss length and hearts, Match Madness pairs', () => {
   const clearedByExamA2 = nodesClearedByCheckpoint(u36, examA2).map(n => n.id);
   assert.ok(clearedByExamA2.includes('u36.exam') && clearedByExamA2.includes('u36.cp'));
 });
+
+import { speechAccepted as speechAcceptedV2, speechMatch, wordAccepted } from '../assets/course/speech-check.js';
+import { startSpeechAttempt } from '../assets/course/speech-session.js';
+
+test('speech matcher: numbers, elision, homophones and near misses', () => {
+  assert.ok(speechAcceptedV2(['Il est dix-sept heures.'], ['il est 17 h']));
+  assert.ok(speechAcceptedV2(["C'est l'heure."], ["c'est leur"]));
+  assert.ok(speechAcceptedV2(["Qu'est-ce que c'est ?"], ["qu'est ce que c'est"]));
+  assert.ok(speechAcceptedV2(["J'habite à Téhéran."], ["j' habite a teheran"]));
+  assert.ok(speechAcceptedV2(["Je m'appelle Ali."], ['je mappelle ali']));
+  assert.ok(speechAcceptedV2(['Comment ça va ?'], ['comment sa va']));
+  assert.ok(speechAcceptedV2(["J'ai vingt-cinq ans."], ["j'ai 25 ans"]));
+  assert.ok(!speechAcceptedV2(['Comment ça va ?'], ['bonne nuit']));
+  assert.ok(!speechAcceptedV2(['Il est dix-sept heures.'], ['il est dix-huit heures']));
+  assert.ok(!speechAcceptedV2(['Il est dix-sept heures.'], ['il est 18 h']));
+  assert.ok(wordAccepted("l'heure", ['leur']));
+  assert.ok(wordAccepted('le café', ['café']));
+  assert.ok(!wordAccepted('bonjour', ['bonne nuit']));
+  const close = speechMatch('Il est dix-sept heures.', 'il est 17 h');
+  assert.ok(close.ok && close.score >= 0.75);
+});
+
+function speechRow(transcript, isFinal, alts = []) {
+  const row = [{ transcript, confidence: 0.9 }, ...alts.map(text => ({ transcript: text, confidence: 0.5 }))];
+  row.isFinal = isFinal;
+  return row;
+}
+
+function speechEvent(rows, resultIndex = 0) {
+  return { resultIndex, results: rows };
+}
+
+class FakeRecognizer {
+  constructor() { FakeRecognizer.instances.push(this); this.started = 0; }
+  start() { this.started += 1; this.onstart?.(); FakeRecognizer.onStart?.(this); }
+  stop() { this.onend?.(); }
+  abort() { this.aborted = true; this.onerror?.({ error: 'aborted' }); this.onend?.(); }
+}
+FakeRecognizer.instances = [];
+
+test('speech session waits for end, grades once, ignores late events', async () => {
+  FakeRecognizer.instances = [];
+  FakeRecognizer.onStart = (rec) => {
+    rec.onresult(speechEvent([speechRow('Bonne', false)]));
+    rec.onresult(speechEvent([speechRow('Bonne jour', false)]));
+    rec.onresult(speechEvent([speechRow('Bonne journée', false)]));
+  };
+  let settled = false;
+  const pending = startSpeechAttempt({ Rec: FakeRecognizer, timeoutMs: 1000 }).then(result => { settled = true; return result; });
+  await new Promise(r => setTimeout(r, 20));
+  assert.equal(settled, false, 'interim results must not finish the attempt');
+  const rec = FakeRecognizer.instances[0];
+  const lateResult = rec.onresult;
+  const lateEnd = rec.onend;
+  rec.onresult(speechEvent([speechRow('Bonne journée', true, ['Bonne journee'])]));
+  rec.onend?.();
+  const result = await pending;
+  assert.equal(result.status, 'ok');
+  assert.equal(result.heard, 'Bonne journée');
+  assert.ok(result.alternatives.includes('Bonne journée'));
+  lateResult?.(speechEvent([speechRow('au revoir', true)]));
+  lateEnd?.();
+  assert.equal(result.heard, 'Bonne journée');
+  assert.equal(FakeRecognizer.instances.length, 1);
+});
+
+test('speech session: permission denied is not a transcript', async () => {
+  FakeRecognizer.instances = [];
+  FakeRecognizer.onStart = (rec) => { rec.onerror({ error: 'not-allowed' }); };
+  const result = await startSpeechAttempt({ Rec: FakeRecognizer, timeoutMs: 500 });
+  assert.equal(result.status, 'denied');
+  assert.equal(result.heard, '');
+});
