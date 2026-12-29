@@ -51,10 +51,21 @@ async function runEngine(name, launcher) {
     await first.locator('[data-reel-quiz]').click();
     await page.waitForSelector('#reels-quiz-sheet .v7-q');
     await page.screenshot({ path: join(shots, name + '-' + theme + '-quiz.png') });
-    await page.locator('#reels-quiz-sheet .lv-option[data-correct]').first().click();
-    await page.waitForSelector('[data-reel-next]');
-    await page.locator('[data-reel-next]').click();
-    await page.locator('#reels-quiz-sheet .v6-icon-btn').click();
+    for (let qn = 0; qn < 4; qn += 1) {
+      const option = page.locator('#reels-quiz-sheet .lv-option[data-correct]').first();
+      if (!(await option.count())) break;
+      await option.click();
+      await page.waitForSelector('[data-reel-next]');
+      await page.locator('[data-reel-next]').click();
+    }
+    await page.waitForSelector('#reels-quiz-sheet .reels-done');
+    const activity = await page.evaluate(() => JSON.parse(localStorage.getItem('atelier-activity-v1') || '{}'));
+    const today = Object.values(activity).find((day) => day && typeof day === 'object' && Array.isArray(day.kinds) && day.kinds.includes('reel'));
+    check(name + ' ' + theme + ' finished quiz records a Reel activity', Boolean(today), JSON.stringify(activity));
+    await page.waitForSelector('#engage-celebrate', { timeout: 8000 });
+    await page.click('#engage-cele-close');
+    await page.waitForSelector('#engage-celebrate', { state: 'detached' });
+    await page.locator('#reels-quiz-sheet .v6-btn.primary').click();
     const gloss = first.locator('[data-gloss]').first();
     if (await gloss.count()) {
       await gloss.click();
