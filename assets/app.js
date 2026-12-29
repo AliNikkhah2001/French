@@ -112,7 +112,10 @@ function render(view, opts = {}) {
     else if (view === 'ecouter') mountEcouter(v, { onActivity: recordActivity });
     else if (view === 'lire') mountLire(v, { onActivity: recordActivity });
     else if (view === 'mots') mountMots(v, { onActivity: recordActivity }).then(() => { if (opts.word) openWord(opts.word); });
-    else if (view === 'defis') mountChallenges(v, { onActivity: recordActivity });
+    else if (view === 'defis') {
+      mountChallenges(v, { onActivity: recordActivity });
+      import('./mots/packs-ui.js').then((m) => m.mountPacksPanel(v, { practice: true })).catch(() => {});
+    }
     else if (view === 'classe') mountClasse(v);
     else if (view === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
     else if (view === 'reels') mountReels(v, { onActivity: recordReelActivity });

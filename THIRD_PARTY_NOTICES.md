@@ -14,6 +14,18 @@ The build uses the first 5,000 ranked rows for the learner-facing comparison. Wo
 
 The site also links to [Lexique](https://www.lexique.org/) as an independent French lexical database and pedagogical reference. Lexique data is not redistributed in this project.
 
+## wordhoard (CEFR vocabulary)
+
+A1–B2 packs in `assets/data/cefr-packs.json` are derived from [natema/wordhoard](https://github.com/natema/wordhoard) release v0.1.0.
+
+- Dataset licence: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
+- Share-alike: this derivative vocabulary file stays under CC BY-SA 4.0. Redistribution must keep attribution and the same licence.
+- Attribution: wordhoard; Wiktionary contributors via kaikki.org / wiktextract (CC BY-SA 4.0); OpenSubtitles frequency lists via hermitdave/FrequencyWords; spaCy models.
+- French CEFR labels in wordhoard are frequency-calibrated estimates, not an official CEFR list.
+- English glosses are **not** taken from wordhoard. They are copied only when the lemma already has a Wiktionary gloss in `assets/data/dict.json` (CC BY-SA).
+- Source extract used at build time: `data/wordhoard/fr-a1b2.csv`.
+- The GitHub deck `bonorca/the-only-french-deck` is not used (no licence).
+
 ## sql.js and fflate (Anki import)
 
 On-device `.apkg` import uses:

@@ -10,6 +10,7 @@ import { mastered } from '../course/srs.js';
 import { weakPoints } from '../course/errors.js';
 import { learnStats, learnData } from './learn.js';
 import { dictData, deckLoad, deckDue } from './mots.js';
+import { packsData, levelProgress, knownSet } from '../mots/packs.js';
 import { t } from '../i18n.js';
 import { currentStreak } from '../engage/index.js';
 import { mountEngageProgress } from '../engage/ui.js';
@@ -74,6 +75,11 @@ export async function mountProgres(container, opts = {}) {
       bar(cov(100), 100, 'Top 100'), bar(cov(500), 500, 'Top 500'), bar(cov(1000), 1000, 'Top 1000'),
       el('p', null, el('b', null, t('progress.deck')), t('progress.deckLine', { n: Object.keys(deck).length, due: deckDue(deck).length })),
       next.length ? el('div', null, el('span', { class: 'v6-kicker' }, t('progress.nextWords')), el('div', { class: 'v6-chips' }, next.map(w => el('button', { type: 'button', class: 'v6-chip', lang: 'fr', onClick: () => opts.openWord?.(w) }, w)))) : null);
+    try {
+      const packs = await packsData();
+      const prog = levelProgress(packs, knownSet());
+      wordCard.append(el('span', { class: 'v6-kicker' }, t('packs.kicker')), ...['A1', 'A2', 'B1', 'B2'].map((level) => el('p', { class: 'v6-sub', 'data-cefr-level': level }, t('packs.levelLine', { level, met: prog[level].met, total: prog[level].total }))));
+    } catch { /* packs optional */ }
   } catch { /* offline */ }
   const conceptCard = el('section', { class: 'v6-card', id: 'progres-concepts' }, el('span', { class: 'v6-kicker' }, t('progress.concepts')),
     bar(conceptsSeen, Object.keys(CONCEPTS).length, t('progress.conceptsSeen')),
