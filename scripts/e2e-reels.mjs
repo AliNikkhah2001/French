@@ -35,9 +35,9 @@ async function runEngine(name, launcher) {
     await page.screenshot({ path: join(shots, name + '-' + theme + '-series.png') });
     await page.click('#reels-series-page .glass-round');
     await page.waitForSelector('#reels-home');
-    await page.locator('.reels-poster[data-reel="vid-goodness"]').first().scrollIntoViewIfNeeded();
-    await page.locator('.reels-poster[data-reel="vid-goodness"]').first().click();
-    await page.waitForSelector('.reels-player[data-kind="video"]');
+    await page.locator('.reels-poster[data-reel="yt-cafe-coffee"]').first().scrollIntoViewIfNeeded();
+    await page.locator('.reels-poster[data-reel="yt-cafe-coffee"]').first().click();
+    await page.waitForSelector('.reels-player[data-kind="youtube"]');
     await page.waitForSelector('#reels-show-meaning');
     await page.waitForSelector('.reels-word-card span');
     await sleep(600);

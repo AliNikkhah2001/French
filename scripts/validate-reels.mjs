@@ -12,6 +12,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/reels.json'), 'utf8'));
+const listen = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/listen.json'), 'utf8'));
+const frenchAudio = new Map();
+for (const set of listen.sets || []) {
+  for (const seg of set.segments || []) {
+    if (seg.audio) frenchAudio.set(seg.audio, seg);
+  }
+}
 const errors = [];
 const err = (where, msg) => errors.push(where + ': ' + msg);
 const TOPICS = new Set(['cafe', 'travail', 'logement', 'voyage', 'culture', 'tcf']);
@@ -34,6 +41,8 @@ for (const r of data.reels || []) {
   if (!TOPICS.has(r.topic)) err(where, 'unknown topic ' + r.topic);
   if (!LEVELS.has(r.level)) err(where, 'unknown level ' + r.level);
   if (!r.title) err(where, 'missing title');
+  if (r.lang !== 'fr' || r.audioLang !== 'fr' || r.captionLang !== 'fr') err(where, 'reel must declare lang, audioLang and captionLang as fr');
+  if (!r.langEvidence) err(where, 'reel must record how French audio and captions were verified');
   if (!r.poster) err(where, 'missing poster');
   if (r.kind === 'youtube' && !/^https:\/\/i\.ytimg\.com\/vi\/[A-Za-z0-9_-]{11}\/hqdefault\.jpg$/.test(r.poster || '')) err(where, 'YouTube poster must be the official i.ytimg thumbnail');
   if (r.kind !== 'youtube' && r.poster && !fs.existsSync(path.join(ROOT, r.poster))) err(where, 'missing poster file ' + r.poster);
@@ -54,6 +63,7 @@ for (const r of data.reels || []) {
     if (r.level === 'A1' && !q.hint) err(where + ' ' + q.id, 'A1 question needs an English hint');
   });
   if (r.kind === 'youtube') {
+    if (r.channel !== 'Easy French') err(where, 'YouTube reel must be from the verified French-speaking channel Easy French');
     if (!/^[A-Za-z0-9_-]{11}$/.test(r.videoId || '')) err(where, 'bad videoId');
     if (!(r.start >= 0) || !(r.end > r.start)) err(where, 'start/end required');
     for (const key of FORBIDDEN_YT) if (key in r) err(where, 'YouTube item must not store caption field ' + key);
@@ -67,6 +77,14 @@ for (const r of data.reels || []) {
   } else if (r.kind === 'audio') {
     if (!r.audio || !fs.existsSync(path.join(ROOT, r.audio))) err(where, 'missing audio ' + r.audio);
     if (!r.sentences?.length) err(where, 'audio reel needs Tatoeba sentences');
+    const seg = frenchAudio.get(r.audio);
+    if (!seg || seg.lang !== 'fr') err(where, 'Tatoeba audio is not verified as French in listen.json');
+    (r.sentences || []).forEach(s => {
+      if (!s.fr) err(where, 'audio sentence needs French text');
+      if (!s.tatoeba) err(where, 'audio sentence needs a Tatoeba id');
+      const hit = (seg?.sentences || []).find(x => x.tatoeba === s.tatoeba);
+      if (hit && hit.lang && hit.lang !== 'fr') err(where, 'Tatoeba sentence ' + s.tatoeba + ' is not French');
+    });
     (r.credits || []).forEach(c => {
       if (!/CC BY/.test(c.licence || '')) err(where, 'audio licence must be a reusable CC BY licence');
     });
