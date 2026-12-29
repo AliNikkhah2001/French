@@ -37,24 +37,5 @@
       "url": "https://commons.wikimedia.org/wiki/File:Empty_classroom.jpg"
     }
   },
-  "videos": {
-    "vid-browser": {
-      "src": "assets/media/reels/posters/vid-browser.jpg",
-      "by": "Google",
-      "licence": "CC BY 3.0",
-      "url": "https://commons.wikimedia.org/wiki/File:What_is_a_browser-.webm"
-    },
-    "vid-bitcoin": {
-      "src": "assets/media/reels/posters/vid-bitcoin.jpg",
-      "by": "WeUseCoins",
-      "licence": "CC BY 3.0",
-      "url": "https://commons.wikimedia.org/wiki/File:What_is_Bitcoin%3F.webm"
-    },
-    "vid-goodness": {
-      "src": "assets/media/reels/posters/vid-goodness.jpg",
-      "by": "Wikimedia Foundation",
-      "licence": "CC BY-SA 4.0",
-      "url": "https://commons.wikimedia.org/wiki/File:WP25Goodness.webm"
-    }
-  }
+  "videos": {}
 }

@@ -46,9 +46,17 @@ test('the Reels tab records a finished quiz through Step 6 recordReelQuiz', () =
   assert.match(feed, /reelId: reel\.id/);
 });
 
-test('open video reels ship a local file and human-written WebVTT', () => {
+test('every reel declares French audio and French captions', () => {
+  for (const r of data.reels) {
+    assert.equal(r.lang, 'fr');
+    assert.equal(r.audioLang, 'fr');
+    assert.equal(r.captionLang, 'fr');
+  }
+  assert.equal(data.reels.some(r => ['vid-goodness', 'vid-browser', 'vid-bitcoin'].includes(r.id)), false);
+});
+
+test('open video reels, if any, ship a local file and human-written WebVTT', () => {
   const video = data.reels.filter(r => r.kind === 'video');
-  assert.ok(video.length >= 3);
   for (const r of video) {
     assert.ok(r.video.startsWith('assets/media/reels/'));
     assert.ok(r.vtt.startsWith('assets/reels/vtt/'));

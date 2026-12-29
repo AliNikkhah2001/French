@@ -24,9 +24,9 @@ async function runEngine(name, launcher) {
     await page.goto(BASE + '#reels', { waitUntil: 'networkidle' });
     await page.waitForSelector('#reels-series');
     await page.screenshot({ path: join(shots, name + '-' + theme + '-series.png') });
-    check(name + ' ' + theme + ' has an open video reel', await page.locator('.reels-poster[data-kind="video"]').count() >= 3);
-    await page.locator('.reels-poster[data-kind="video"]').first().click();
-    await page.waitForSelector('.reels-player[data-kind="video"]');
+    check(name + ' ' + theme + ' has French YouTube reels and no English Commons clips', await page.locator('.reels-poster[data-kind="youtube"]').count() >= 10 && await page.locator('.reels-poster[data-reel="vid-bitcoin"]').count() === 0);
+    await page.locator('.reels-poster[data-kind="youtube"]').first().click();
+    await page.waitForSelector('.reels-player[data-kind="youtube"]');
     await sleep(600);
     await page.screenshot({ path: join(shots, name + '-' + theme + '-video.png') });
     await page.goto(BASE + '#tcf', { waitUntil: 'networkidle' });
