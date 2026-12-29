@@ -7,6 +7,7 @@ import { t } from '../i18n.js';
 import { noteNewWords } from '../engage/index.js';
 import { mountImportPanel } from '../mots/import-ui.js';
 import { isRtlText } from '../mots/cards.js';
+import { mountPacksPanel } from '../mots/packs-ui.js';
 
 const DECK_KEY = 'lpf-deck-v1';
 const SRS_KEY = 'lpf-srs-v2';
@@ -61,7 +62,7 @@ export function search(q, dict = D) {
   words.filter(w => fold(w).startsWith(f)).sort((a, b) => (dict.words[a].r || 9999) - (dict.words[b].r || 9999)).forEach(w => add(w, 'début'));
   if (f.length >= 3) words.filter(w => fold(dict.words[w].en || '').split(/[^a-z']+/).includes(f) || fold(dict.words[w].en || '').startsWith(f)).forEach(w => add(w, 'anglais'));
   Object.entries(deckLoad()).forEach(([key, entry]) => {
-    if (!entry || entry.src !== 'import') return;
+    if (!entry || (entry.src !== 'import' && entry.src !== 'pack')) return;
     if (fold(key).includes(f) || fold(entry.front || '').includes(f) || fold(entry.back || '').includes(f)) {
       if (!out.has(key)) out.set(key, 'import');
     }
@@ -105,6 +106,7 @@ export async function mountMots(container, opts = {}) {
     recent.length ? el('section', { class: 'v6-card' }, el('span', { class: 'v6-kicker' }, t('words.inDeck')), el('div', { class: 'v6-chips' }, recent.map(w => el('button', { type: 'button', class: 'v6-chip', lang: 'fr', onClick: () => openWord(w) }, deck[w]?.front || w)))) : null
   ].filter(Boolean));
   mountImportPanel(container, { dict: D, onChange: () => mountMots(container, opts) });
+  await mountPacksPanel(container);
 }
 
 export async function openWord(w) {
@@ -113,12 +115,12 @@ export async function openWord(w) {
   const imported = deckLoad()[w];
   const box = root?.querySelector('#mots-entry');
   if (!box) return;
-  if (!e && imported) {
+  if (!e && imported && (imported.src === 'import' || imported.src === 'pack')) {
     const shown = imported.front || w;
     const rtl = imported.rtl || isRtlText(imported.back);
     box.replaceChildren(el('article', { class: 'v6-card v6-entry', 'data-word': w },
       el('div', { class: 'v6-entry-top' },
-        el('div', null, el('h3', { lang: 'fr' }, shown), el('p', { class: 'v6-sub' }, t('words.importedFrom', { deck: imported.deck || '', level: imported.level || '' }))),
+        el('div', null, el('h3', { lang: 'fr' }, shown), el('p', { class: 'v6-sub' }, imported.src === 'pack' ? t('packs.level.' + (imported.level || 'A1')) : t('words.importedFrom', { deck: imported.deck || '', level: imported.level || '' }))),
         el('div', { class: 'v6-row' }, speakBtn(shown), speakBtn(shown, { slow: true }))),
       el('p', { class: 'v6-gloss mots-back', lang: rtl ? 'fa' : 'en', dir: rtl ? 'rtl' : 'ltr' }, imported.back || t('words.glossMissing')),
       speakPractice(shown)));

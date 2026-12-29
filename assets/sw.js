@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v41';
+const CACHE_NAME = 'atelier-francais-v42';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -17,6 +17,9 @@ const PRECACHE_URLS = [
   'assets/mots/cards.js',
   'assets/mots/apkg.js',
   'assets/mots/import-ui.js',
+  'assets/mots/packs.js',
+  'assets/mots/packs-ui.js',
+  'assets/data/cefr-packs.json',
   'assets/vendor/sqljs/sql-wasm.js',
   'assets/vendor/sqljs/sql-wasm.wasm',
   'assets/vendor/fflate/browser.js',

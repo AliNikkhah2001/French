@@ -50,6 +50,9 @@ jobs:
       - name: Test on-device Anki and CSV import
         run: npm ci && node scripts/test-anki-import.mjs
 
+      - name: Build and test open CEFR vocabulary packs
+        run: node scripts/build-cefr-packs.mjs && node scripts/test-cefr-packs.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 

@@ -17,6 +17,8 @@
     "test:course": "node --test scripts/test-course.mjs scripts/test-practice-hub.mjs scripts/test-class-features.mjs scripts/test-notify.mjs scripts/test-i18n.mjs scripts/test-media.mjs && node scripts/test-engage.mjs",
     "test:engage": "node scripts/test-engage.mjs",
     "test:anki": "node scripts/test-anki-import.mjs",
+    "build:cefr": "node scripts/build-cefr-packs.mjs",
+    "test:cefr": "node scripts/test-cefr-packs.mjs",
     "build:media": "node scripts/build-media.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
     "e2e": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-course.mjs && PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-contrast.mjs",
