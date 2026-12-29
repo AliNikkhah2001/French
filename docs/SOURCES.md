@@ -27,4 +27,5 @@ The in-app page is `#view=credits`.
 - Audio reels reuse Tatoeba human recordings from `assets/audio/tatoeba/` with the same licence rules as Écouter.
 - Open the Reels tab, or `#reels`, to use the feed.
 - Step 8 adds three Commons videos with human-written French TimedText, series progress, listen-first mode, and `#tcf` practice from the MIT TCF tracker.
+- Poster art: YouTube clips use the official `https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg` thumbnail only. Audio-reel posters are Wikimedia Commons photos, credited in `assets/data/reels-posters.json`. Open-video posters are frames from the bundled Commons files.
 - Extra VTT files can be generated later on Kaggle: [docs/KAGGLE-VTT.md](KAGGLE-VTT.md).

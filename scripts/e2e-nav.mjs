@@ -79,8 +79,8 @@ try {
   await page.click('#settings-close');
 
   await page.click('#tabbar [data-tab="reels"]');
-  await page.waitForSelector('#reels-feed');
-  check('Reels tab opens the vertical feed', await page.locator('.reels-slide').count() >= 30);
+  await page.waitForSelector('#reels-home');
+  check('Reels tab opens the poster home', await page.locator('.reels-poster').count() >= 30);
 
   await page.click('#tabbar [data-tab="accueil"]');
   await page.waitForSelector('[data-learn="1"]');

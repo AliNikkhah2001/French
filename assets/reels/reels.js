@@ -4,7 +4,7 @@
  * Word taps reuse the v7 word sheet. Quiz answers are tap-only.
  */
 import { el, store, toast, loadJson } from '../v6/util.js';
-import { dicts, tappable, openWordSheet, renderQuestion, recordAnswer } from '../v7/common.js';
+import { dicts, lookup, tappable, openWordSheet, renderQuestion, recordAnswer } from '../v7/common.js';
 import { t } from '../i18n.js';
 import { parseVtt, cueAt, wordsOf, adaptiveSort, seriesMark, seriesLoad } from './expand.js';
 import { startSpeechAttempt } from '../course/speech-session.js';
@@ -79,7 +79,11 @@ async function mountYouTube(host, reel, rateRef) {
   try {
     const YT = await loadYouTubeApi();
     const node = el('div', { id: 'yt-' + reel.id });
-    host.replaceChildren(node);
+    const poster = posterSrc(reel);
+    host.replaceChildren(...[
+      poster ? el('img', { class: 'reels-hero-img', src: poster, alt: '' }) : null,
+      node
+    ].filter(Boolean));
     await new Promise((resolve) => {
       activePlayer = new YT.Player(node.id, {
         videoId: reel.videoId,
@@ -121,20 +125,19 @@ async function mountYouTube(host, reel, rateRef) {
 
 function mountAudio(host, reel, rateRef, loopRef) {
   paintPlaceholder(host, reel);
-  const playBtn = el('button', { type: 'button', class: 'v6-btn primary reels-yt-play', id: 'reels-audio-play', onClick: async () => {
+  const toggle = async () => {
     try {
       if (!activeAudio) {
         activeAudio = new Audio(reel.audio);
         activeAudio.preload = 'none';
         activeAudio.playbackRate = rateRef.value;
         activeAudio.loop = loopRef.value;
-        activeAudio.addEventListener('ended', () => { if (!loopRef.value) playBtn.textContent = t('reels.play'); });
       }
-      if (activeAudio.paused) { await activeAudio.play(); playBtn.textContent = t('reels.pause'); }
-      else { activeAudio.pause(); playBtn.textContent = t('reels.play'); }
+      if (activeAudio.paused) await activeAudio.play();
+      else activeAudio.pause();
     } catch { toast(t('reels.audioFail')); }
-  } }, t('reels.play'));
-  host.querySelector('.reels-audio-bg')?.append(playBtn);
+  };
+  host.addEventListener('click', toggle);
 }
 
 function glossaryRow(reel) {
@@ -157,8 +160,8 @@ function subtitleBlock(reel) {
     return el('div', { class: 'reels-subs reels-karaoke', 'data-karaoke': reel.id, lang: 'fr' }, t('reels.subsWait'));
   }
   if (!reel.sentences?.length) return null;
-  return el('div', { class: 'reels-subs', lang: 'fr' },
-    reel.sentences.map((s) => el('p', { class: 'reels-sub-line' }, tappable(s.fr, { src: 'reel' }))));
+  return el('div', { class: 'reels-subs', lang: 'fr', 'data-sentences': reel.id },
+    el('p', { class: 'reels-sub-line' }, tappable(reel.sentences[0].fr, { src: 'reel' })));
 }
 
 function karaokeLine(text, video) {
@@ -173,59 +176,29 @@ function karaokeLine(text, video) {
 }
 
 async function mountVideo(stage, reel, slide) {
-  paintPlaceholder(stage, reel);
-  let video = null;
-  const listenFirst = Boolean(store.get(LISTEN_KEY, false));
-  let revealed = !listenFirst;
-  const playBtn = el('button', { type: 'button', class: 'v6-btn primary reels-yt-play', onClick: async () => {
-    try {
-      if (!video) {
-        video = el('video', { playsinline: true, preload: 'metadata', controls: false });
-        video.src = reel.video;
-        video.setAttribute('playsinline', '');
-        activeVideo = video;
-        stage.replaceChildren(video, playBtn);
-        video.addEventListener('timeupdate', paint);
-      }
-      if (video.paused) await video.play(); else video.pause();
-    } catch { toast(t('reels.audioFail')); }
-  } }, t('reels.play'));
-  stage.append(playBtn);
+  const poster = posterSrc(reel);
+  stage.replaceChildren(el('button', {
+    type: 'button',
+    class: 'reels-video-hit',
+    'aria-label': t('reels.play'),
+    onClick: async () => {
+      const video = el('video', { playsinline: true, preload: 'metadata', controls: false, poster });
+      video.src = reel.video;
+      video.setAttribute('playsinline', '');
+      activeVideo = video;
+      stage.replaceChildren(video);
+      video.playbackRate = store.get('lpf-reels-rate', 1);
+      video.addEventListener('click', async () => {
+        try { if (video.paused) await video.play(); else video.pause(); }
+        catch { toast(t('reels.audioFail')); }
+      });
+      try { await video.play(); } catch { toast(t('reels.audioFail')); }
+    }
+  }, poster ? el('img', { src: poster, alt: '' }) : null));
   let cues = [];
   try { cues = parseVtt(await (await fetch(reel.vtt)).text()); } catch { cues = []; }
-  const box = slide.querySelector('[data-karaoke]');
-  const paint = () => {
-    if (!box) return;
-    if (!revealed) {
-      box.replaceChildren(
-        el('p', { class: 'v6-sub' }, t('reels.listenFirst')),
-        el('div', { class: 'v6-row' },
-          el('button', { type: 'button', class: 'v6-btn', 'data-compris': 'yes', onClick: () => { revealed = true; paint(); } }, t('reels.comprisYes')),
-          el('button', { type: 'button', class: 'v6-btn', 'data-compris': 'no', onClick: () => { revealed = true; paint(); } }, t('reels.comprisNo')))
-      );
-      return;
-    }
-    const cue = cueAt(cues, video ? video.currentTime : 0) || cues[0];
-    if (!cue) { box.replaceChildren(el('p', { class: 'v6-sub' }, t('reels.noSubs'))); return; }
-    const line = karaokeLine(cue.text, video);
-    const words = [...line.querySelectorAll('.reels-k-word')];
-    const span = Math.max(0.2, cue.end - cue.start);
-    const idx = Math.min(words.length - 1, Math.floor(((video.currentTime - cue.start) / span) * words.length));
-    words.forEach((w, i) => w.classList.toggle('on', i === idx));
-    box.replaceChildren(line);
-  };
-  cueTimer = setInterval(paint, 250);
-  paint();
-  slide.querySelector('[data-reels-repeat]')?.addEventListener('click', async () => {
-    const cue = cueAt(cues, video ? video.currentTime : 0) || cues[0];
-    if (!cue) return;
-    video?.pause();
-    toast(t('reels.repeatHint'));
-    const result = await startSpeechAttempt({ id: 'reel-shadow' });
-    const heard = result.heard || (result.alternatives || [])[0] || '';
-    const match = speechMatch(cue.text, heard);
-    toast(match.ok ? t('reels.repeatOk') : t('reels.repeatKo'));
-  });
+  slide._cues = cues;
+  slide.dispatchEvent(new Event('reels-cues'));
 }
 
 function creditLine(reel) {
@@ -309,8 +282,11 @@ async function activateSlide(slide, reel, opts) {
   const loopRef = { value: Boolean(store.get('lpf-reels-loop', false)) };
   if (reel.kind === 'youtube') {
     paintPlaceholder(stage, reel);
-    const play = el('button', { type: 'button', class: 'v6-btn primary reels-yt-play', 'data-yt-play': reel.id, onClick: () => mountYouTube(stage, reel, rateRef) }, t('reels.play'));
-    stage.append(play);
+    if (slide.classList.contains('reels-player')) await mountYouTube(stage, reel, rateRef);
+    else {
+      const play = el('button', { type: 'button', class: 'v6-btn primary reels-yt-play', 'data-yt-play': reel.id, onClick: () => mountYouTube(stage, reel, rateRef) }, t('reels.play'));
+      stage.append(play);
+    }
   } else if (reel.kind === 'video') await mountVideo(stage, reel, slide);
   else mountAudio(stage, reel, rateRef, loopRef);
   if (reel.series) seriesMark(reel.series, reel.id);
@@ -320,61 +296,423 @@ async function activateSlide(slide, reel, opts) {
   if (loopBtn) loopBtn.setAttribute('aria-pressed', String(loopRef.value));
 }
 
+function currentWord(reel) {
+  const on = document.querySelector('.reels-player .reels-k-word.on, .reels-player .v7-w');
+  if (on) return (on.dataset.w || on.textContent || '').replace(/[^A-Za-zÀ-ÖØ-öø-ÿŒœÆæ'-]/g, '');
+  const g = (reel.glossary || [])[0];
+  return g ? (g.fr || '').split(/\s+/).filter(Boolean).slice(-1)[0] : '';
+}
+
 function sideControls(reel) {
-  const rateBtn = el('button', { type: 'button', 'data-reels-rate': reel.id, 'aria-label': t('reels.speed'), onClick: () => {
+  const rateBtn = el('button', { type: 'button', class: 'glass-round', 'data-reels-rate': reel.id, 'aria-label': t('reels.speed'), onClick: () => {
     const cur = store.get('lpf-reels-rate', 1);
     const next = cur === 1 ? 0.75 : cur === 0.75 ? 1.25 : 1;
     store.set('lpf-reels-rate', next);
     rateBtn.textContent = next + '×';
     try { activePlayer?.setPlaybackRate?.(next); } catch { /* ignore */ }
     if (activeAudio) activeAudio.playbackRate = next;
+    if (activeVideo) activeVideo.playbackRate = next;
   } }, (store.get('lpf-reels-rate', 1)) + '×');
-  const loopBtn = el('button', { type: 'button', 'data-reels-loop': reel.id, 'aria-label': t('reels.loop'), 'aria-pressed': String(Boolean(store.get('lpf-reels-loop', false))), onClick: () => {
+  const loopBtn = el('button', { type: 'button', class: 'glass-round', 'data-reels-loop': reel.id, 'aria-label': t('reels.loop'), 'aria-pressed': String(Boolean(store.get('lpf-reels-loop', false))), onClick: () => {
     const next = !store.get('lpf-reels-loop', false);
     store.set('lpf-reels-loop', next);
     loopBtn.setAttribute('aria-pressed', String(next));
     if (activeAudio) activeAudio.loop = next;
+    if (activeVideo) activeVideo.loop = next;
   } }, '↻');
-  const ccBtn = el('button', { type: 'button', 'data-reels-cc': reel.id, 'aria-label': t('reels.cc'), onClick: () => {
-    const box = document.querySelector('.reels-slide[data-reel="' + reel.id + '"] .reels-subs, .reels-slide[data-reel="' + reel.id + '"] .reels-credit');
-    box?.scrollIntoView({ block: 'nearest' });
-    toast(reel.kind === 'youtube' ? t('reels.youtubeCaptions') : t('reels.ccOn'));
+  const ccBtn = el('button', { type: 'button', class: 'glass-round', 'data-reels-cc': reel.id, 'aria-label': t('reels.cc'), 'aria-pressed': 'true', onClick: () => {
+    const box = document.querySelector('.reels-player .reels-subs');
+    if (reel.kind === 'youtube') { toast(t('reels.youtubeCaptions')); return; }
+    const on = ccBtn.getAttribute('aria-pressed') !== 'true';
+    ccBtn.setAttribute('aria-pressed', String(on));
+    if (box) box.hidden = !on;
   } }, 'CC');
-  const kids = [ccBtn, rateBtn, loopBtn];
+  const saveBtn = el('button', { type: 'button', class: 'glass-round', 'data-reels-save': reel.id, 'aria-label': t('reels.saveWord'), onClick: () => {
+    const word = currentWord(reel);
+    if (word) openWordSheet(word, { src: 'reel' });
+  } }, '＋');
+  const glossBtn = el('button', { type: 'button', class: 'glass-round', 'data-reels-translate': reel.id, 'aria-label': t('reels.translate'), onClick: () => {
+    const box = document.querySelector('.reels-player .reels-translate');
+    if (box) box.hidden = !box.hidden;
+  } }, 'EN');
+  const kids = [ccBtn, rateBtn, loopBtn, saveBtn, glossBtn];
   if (reel.kind === 'video' || reel.kind === 'audio') {
-    kids.push(el('button', { type: 'button', 'data-reels-repeat': reel.id, 'aria-label': t('reels.repeat') }, t('reels.repeatShort')));
+    kids.push(el('button', { type: 'button', class: 'glass-round', 'data-reels-repeat': reel.id, 'aria-label': t('reels.repeat') }, t('reels.repeatShort')));
   }
   return el('div', { class: 'reels-side' }, kids);
 }
 
+function posterSrc(reel) {
+  if (reel.poster) return reel.poster;
+  if (reel.kind === 'youtube' && reel.videoId) return 'https://i.ytimg.com/vi/' + reel.videoId + '/hqdefault.jpg';
+  return '';
+}
+
+function heroSrc(reel) {
+  if (reel?.kind === 'youtube' && reel.topic) return 'assets/media/reels/posters/' + reel.topic + '.jpg';
+  return posterSrc(reel);
+}
+
 function paintPlaceholder(stage, reel) {
-  if (reel.kind === 'audio' || reel.kind === 'video') {
-    stage.replaceChildren(el('div', { class: 'reels-audio-bg' },
-      el('div', { class: 'reels-emoji', 'aria-hidden': 'true' }, reel.kind === 'video' ? '🎬' : (reel.emoji || '🎧')),
-      el('p', { class: 'reels-audio-title', lang: 'fr' }, reel.title)));
-    return;
-  }
+  const src = posterSrc(reel);
   stage.replaceChildren(el('div', { class: 'reels-audio-bg' },
-    el('img', { src: 'https://i.ytimg.com/vi/' + reel.videoId + '/hqdefault.jpg', alt: '', width: '480', height: '360' }),
+    src ? el('img', { src, alt: '', width: '480', height: '720' }) : null,
     el('p', { class: 'reels-audio-title', lang: 'fr' }, reel.title)));
 }
 
-function slideNode(reel, opts) {
-  const slide = el('article', { class: 'reels-slide', 'data-reel': reel.id, 'data-kind': reel.kind, 'data-topic': reel.topic });
+function seriesEpisodes(data, seriesId) {
+  return data.reels.filter((r) => r.series === seriesId).sort((a, b) => (a.episode || 0) - (b.episode || 0));
+}
+
+function nextEpisode(data, series) {
+  const eps = seriesEpisodes(data, series.id);
+  const done = seriesLoad().done[series.id] || {};
+  return eps.find((r) => !done[r.id]) || eps[0];
+}
+
+function upNextLine(data, series) {
+  const eps = seriesEpisodes(data, series.id);
+  const next = nextEpisode(data, series);
+  return t('reels.upNextLine', { n: next?.episode || 1, total: eps.length || 1 });
+}
+
+function posterButton(reel, onOpen) {
+  return el('button', {
+    type: 'button',
+    class: 'reels-poster',
+    'data-reel': reel.id,
+    'data-kind': reel.kind,
+    'data-topic': reel.topic,
+    'aria-label': reel.title,
+    onClick: () => onOpen(reel)
+  },
+    el('img', { src: posterSrc(reel), alt: '', width: '240', height: '320' }),
+    el('span', { class: 'reels-poster-shade' },
+      el('span', { class: 'reels-poster-title', lang: 'fr' }, reel.title)));
+}
+
+function rail(title, reels, onOpen, onMore) {
+  if (!reels.length) return null;
+  return el('section', { class: 'reels-rail-wrap' },
+    el('button', { type: 'button', class: 'reels-rail-title', onClick: onMore || (() => {}) }, title + ' ›'),
+    el('div', { class: 'reels-rail' }, reels.map((reel) => posterButton(reel, onOpen))));
+}
+
+function lookupWord(word) {
+  const clean = String(word || '').replace(/[^A-Za-zÀ-ÖØ-öø-ÿŒœÆæ'-]/g, '');
+  if (!clean) return null;
+  return lookup(clean) || lookup(clean.split(/[-'’]/)[0]) || null;
+}
+
+function lemmaLine(word, label) {
+  const hit = lookupWord(word);
+  const raw = label || word;
+  if (!hit) return { shown: raw, meta: '', en: '' };
+  const e = hit.e || {};
+  const noun = e.p === 'nom' && e.g;
+  const shown = noun
+    ? ((/^[aeiouyhâéèêîôœ]/i.test(hit.lemma) ? 'l’' : e.g === 'f' ? 'la ' : 'le ') + hit.lemma)
+    : raw;
+  const meta = noun
+    ? ((e.g === 'f' ? 'une ' : 'un ') + hit.lemma + ' (' + e.g + ')')
+    : (hit.lemma && hit.lemma.toLowerCase() !== String(word).toLowerCase() ? hit.lemma : '');
+  return { shown, meta, en: e.en || '' };
+}
+
+function marksTarget(token, target) {
+  const a = String(token || '').toLowerCase().replace(/[^a-zà-öø-ÿœæ'-]/gi, '');
+  const b = String(target || '').toLowerCase().replace(/[^a-zà-öø-ÿœæ'-]/gi, '');
+  if (!a || !b) return false;
+  return a === b || b.split(/[-'’]/).includes(a) || a.includes(b) || b.includes(a);
+}
+
+function icon(kind) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'reels-ico');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('fill', 'none');
+  path.setAttribute('stroke', 'currentColor');
+  path.setAttribute('stroke-width', '1.8');
+  path.setAttribute('stroke-linecap', 'round');
+  path.setAttribute('stroke-linejoin', 'round');
+  const d = {
+    person: 'M12 12a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM5.5 19.2c.8-3 3.3-4.6 6.5-4.6s5.7 1.6 6.5 4.6',
+    back: 'M14.5 5.5 8 12l6.5 6.5',
+    share: 'M12 4v10M8.5 7.5 12 4l3.5 3.5M6 13.5V19h12v-5.5'
+  }[kind];
+  path.setAttribute('d', d || '');
+  svg.append(path);
+  return svg;
+}
+
+function seriesMeta(series, reel) {
+  return [series?.place, topicLabel(series?.topic || reel?.topic), reel?.level].filter(Boolean).join(' · ');
+}
+
+function hostLine(series, reel) {
+  return [series?.host || reel?.channel || reel?.voice, series?.place].filter(Boolean).join(' · ');
+}
+
+function practiceWords(reel) {
+  return (reel.glossary || []).map((g) => {
+    const raw = (g.fr || '').replace(/^(un|une|le|la|les|des|l’|l')\s+/i, '').trim();
+    return { fr: raw || g.fr, en: g.en || '', label: g.fr };
+  }).filter((w) => w.fr);
+}
+
+function saveLemma(word) {
+  const hit = lookup(word);
+  const lemma = hit ? hit.lemma : word;
+  const deck = store.get('lpf-deck-v1', {});
+  if (!deck[lemma]) {
+    deck[lemma] = { at: Date.now(), src: 'reel' };
+    store.set('lpf-deck-v1', deck);
+  }
+  return lemma;
+}
+
+function durationLabel(reel) {
+  if (reel.kind === 'youtube' && reel.end > reel.start) {
+    const s = Math.round(reel.end - reel.start);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  if (reel.dur) {
+    const s = Math.round(reel.dur);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  return reel.level || '';
+}
+
+function playerNode(reel, data, opts, onBack) {
+  const slide = el('article', { class: 'reels-slide reels-player', 'data-reel': reel.id, 'data-kind': reel.kind, 'data-topic': reel.topic });
   const stage = el('div', { class: 'reels-stage' });
   paintPlaceholder(stage, reel);
-  const meta = el('div', { class: 'reels-meta' },
-    el('div', { class: 'reels-kicker' },
-      el('span', { class: 'reels-badge' }, reel.level),
-      el('span', { class: 'reels-badge' }, topicLabel(reel.topic)),
-      el('span', { class: 'v6-sub' }, reel.kind === 'youtube' ? t('reels.kindYoutube') : reel.kind === 'video' ? t('reels.kindVideo') : t('reels.kindAudio'))),
-    el('h3', { class: 'reels-title', lang: 'fr' }, reel.title),
-    subtitleBlock(reel),
-    glossaryRow(reel),
-    creditLine(reel),
-    quizBlock(reel, slide, opts));
-  slide.append(stage, sideControls(reel), meta);
+  const words = practiceWords(reel);
+  const segs = el('div', { class: 'reels-segs', 'aria-hidden': 'true' }, words.map(() => el('i')));
+  const card = el('div', { class: 'reels-word-card glass', id: 'reels-word-card' });
+  const subs = subtitleBlock(reel);
+  const actions = el('div', { class: 'reels-practice-actions', id: 'reels-practice-actions' });
+  let index = 0;
+  let revealed = false;
+  let right = 0;
+  const deckBefore = new Set(deckWords());
+
+  const paintSegs = () => {
+    [...segs.children].forEach((node, i) => node.classList.toggle('on', i <= index));
+  };
+  const paintWord = () => {
+    const item = words[index];
+    if (!item) { paintQuiz(); return; }
+    const info = lemmaLine(item.fr, item.label);
+    card.replaceChildren(...[
+      el('strong', { lang: 'fr' }, info.shown),
+      info.meta ? el('span', null, '[' + info.meta + ']') : null,
+      revealed ? el('em', { lang: 'en' }, item.en || info.en || (reel.sentences || []).find((s) => s.fr.toLowerCase().includes(item.fr.toLowerCase()))?.en || t('sheet.glossMissing')) : null
+    ].filter(Boolean));
+    const paintLine = (text) => {
+      if (!subs || !text) return;
+      subs.hidden = false;
+      subs.className = 'reels-subs';
+      subs.replaceChildren(el('p', { class: 'reels-sub-line' }, tappable(text, { src: 'reel' })));
+      subs.querySelectorAll('.v7-w').forEach((btn) => btn.classList.toggle('target', marksTarget(btn.dataset.w, item.fr)));
+    };
+    if (reel.kind === 'youtube') paintLine(item.label || item.fr);
+    else if (reel.sentences?.length) {
+      const line = reel.sentences.find((s) => s.fr.toLowerCase().includes(item.fr.toLowerCase())) || reel.sentences[0];
+      paintLine(line.fr);
+    } else if (slide._cues?.length) {
+      const cue = slide._cues.find((c) => c.text.toLowerCase().includes(item.fr.toLowerCase())) || slide._cues[0];
+      paintLine(cue.text);
+    } else paintLine(item.label || item.fr);
+    actions.replaceChildren();
+    if (!revealed) {
+      actions.append(el('button', { type: 'button', class: 'reels-meaning', id: 'reels-show-meaning', onClick: () => { revealed = true; paintWord(); } }, t('reels.showMeaning')));
+    } else {
+      actions.append(
+        el('button', { type: 'button', class: 'reels-notyet glass', id: 'reels-not-yet', onClick: () => grade(false) }, t('reels.notYet')),
+        el('button', { type: 'button', class: 'reels-gotit', id: 'reels-got-it', onClick: () => grade(true) }, t('reels.gotIt'))
+      );
+    }
+    paintSegs();
+  };
+  const grade = (ok) => {
+    const item = words[index];
+    recordAnswer('reel:' + reel.id + ':' + item.fr, ok, 'meaning');
+    if (ok) {
+      right += 1;
+      saveLemma(item.fr);
+    }
+    index += 1;
+    revealed = false;
+    paintWord();
+  };
+  const paintQuiz = () => {
+    const qs = reel.qs || [];
+    let qi = 0;
+    let qRight = right;
+    const showQ = () => {
+      if (qi >= qs.length) {
+        const savedWords = deckWords().filter((w) => !deckBefore.has(w));
+        markDone(reel, qRight, words.length + qs.length, opts, savedWords);
+        card.replaceChildren(el('strong', null, t('reels.quizDone', { n: qRight, total: words.length + qs.length })));
+        actions.replaceChildren(el('button', { type: 'button', class: 'reels-meaning', onClick: onBack }, t('common.finish')));
+        return;
+      }
+      const q = qs[qi];
+      card.replaceChildren(renderQuestion(q, (ok) => {
+        recordAnswer('reel:' + reel.id + ':' + q.id, ok, q.type);
+        if (ok) qRight += 1;
+        qi += 1;
+        actions.replaceChildren(el('button', { type: 'button', class: 'reels-meaning', 'data-reel-next': reel.id, onClick: showQ }, qi >= qs.length ? t('common.finish') : t('common.next')));
+      }));
+      actions.replaceChildren();
+    };
+    showQ();
+  };
+  slide.append(
+    segs,
+    el('button', { type: 'button', class: 'glass-round reels-close', 'aria-label': t('common.close'), onClick: onBack }, '✕'),
+    stage,
+    card,
+    el('div', { class: 'reels-caption' }, subs),
+    actions
+  );
+  slide.dataset.practice = '1';
+  slide.addEventListener('reels-cues', () => { if (!words[index] || revealed) return; paintWord(); });
+  queueMicrotask(paintWord);
   return slide;
+}
+
+function showPlayer(container, data, reel, opts, back) {
+  stopMedia();
+  document.body.classList.add('reels-player-open');
+  document.body.classList.remove('reels-browse', 'reels-series-open');
+  const slide = playerNode(reel, data, opts, () => {
+    stopMedia();
+    document.body.classList.remove('reels-player-open');
+    back();
+  });
+  container.replaceChildren(slide);
+  activateSlide(slide, reel, opts);
+}
+
+function shareSeries(series) {
+  return async () => {
+    const url = location.href;
+    try { if (navigator.share) await navigator.share({ title: series.title, url }); else { await navigator.clipboard.writeText(url); toast(t('reels.shared')); } } catch { /* share cancelled */ }
+  };
+}
+
+function showSeries(container, data, series, opts) {
+  stopMedia();
+  document.body.classList.add('reels-browse', 'reels-series-open');
+  document.body.classList.remove('reels-player-open');
+  const eps = seriesEpisodes(data, series.id);
+  const next = nextEpisode(data, series);
+  const open = (reel) => showPlayer(container, data, reel, opts, () => showSeries(container, data, series, opts));
+  const similar = (data.series || []).filter((s) => s.id !== series.id).flatMap((s) => seriesEpisodes(data, s.id).slice(0, 1)).slice(0, 6);
+  const tags = [...new Set([topicLabel(series.topic), series.place, ...eps.map((reel) => reel.level), ...eps.slice(0, 4).flatMap((reel) => (reel.glossary || []).slice(0, 1).map((g) => g.fr))].filter(Boolean))];
+  const play = () => open(next || eps[0]);
+  container.replaceChildren(el('div', { class: 'reels-home reels-series-page', id: 'reels-series-page', 'data-series': series.id },
+    el('div', { class: 'reels-series-hero' },
+      el('img', { class: 'reels-hero-img', src: heroSrc(next || eps[0]), alt: '' }),
+      el('div', { class: 'reels-topbar' },
+        el('button', { type: 'button', class: 'glass-round', 'aria-label': t('reels.back'), onClick: () => mountReels(container, opts) }, icon('back')),
+        el('button', { type: 'button', class: 'glass-round', 'aria-label': t('reels.more'), onClick: () => toast(series.title) }, '…')),
+      el('div', { class: 'reels-hero-copy reels-series-copy' },
+        el('h2', { lang: 'fr' }, series.title),
+        el('p', { class: 'reels-meta-line' }, hostLine(series, next || eps[0])),
+        el('p', { class: 'reels-desc' }, t('reels.seriesDesc', { title: series.title, n: eps.length })),
+        el('div', { class: 'reels-hero-actions' },
+          el('button', { type: 'button', class: 'ui-play', id: 'reels-lecture', onClick: play }, '▶ ' + t('reels.playSeries')),
+          el('button', { type: 'button', class: 'glass-round', 'aria-label': t('reels.share'), onClick: shareSeries(series) }, icon('share'))))),
+    el('div', { class: 'reels-sticky glass', hidden: true },
+      el('button', { type: 'button', class: 'ui-play', onClick: play }, '▶ ' + t('reels.playSeries')),
+      el('button', { type: 'button', class: 'glass-round', 'aria-label': t('reels.share'), onClick: shareSeries(series) }, icon('share'))),
+    el('section', { class: 'reels-rail-wrap' },
+      el('h3', null, t('reels.episodes')),
+      el('div', { class: 'reels-rail reels-episode-rail' }, eps.map((reel) => el('button', {
+        type: 'button', class: 'reels-episode-card', 'data-reel': reel.id, onClick: () => open(reel)
+      },
+        el('img', { src: posterSrc(reel), alt: '' }),
+        el('span', { class: 'reels-ep-kicker' }, t('reels.episodeN', { n: reel.episode || 1 })),
+        el('b', { lang: 'fr' }, reel.title),
+        el('small', null, durationLabel(reel)))))),
+    rail(t('reels.moreLike'), similar, (reel) => {
+      const other = (data.series || []).find((s) => s.id === reel.series);
+      if (other) showSeries(container, data, other, opts);
+      else open(reel);
+    }),
+    el('section', { class: 'reels-about' },
+      el('h3', null, t('reels.about')),
+      el('div', { class: 'reels-tags' }, tags.map((tag) => el('span', { class: 'reels-tag' }, tag)))),
+    series.place ? el('div', { class: 'reels-filmed' }, el('span', null, t('reels.filmedIn')), el('b', null, series.place + ' ›')) : null));
+  const page = container.querySelector('#reels-series-page');
+  const sticky = page?.querySelector('.reels-sticky');
+  page?.addEventListener('scroll', () => { if (sticky) sticky.hidden = page.scrollTop < 240; });
+}
+
+function showHome(container, data, opts) {
+  stopMedia();
+  document.body.classList.add('reels-browse');
+  document.body.classList.remove('reels-player-open', 'reels-series-open');
+  const topic = store.get(TOPIC_KEY, 'all');
+  let list = data.reels.filter((r) => topic === 'all' || r.topic === topic);
+  if (store.get(ADAPT_KEY, true)) list = adaptiveSort(list);
+  const series = (data.series || []).filter((s) => topic === 'all' || s.topic === topic);
+  const featured = series.find((s) => s.id === 'serie-cafe') || series[0] || { id: '', title: t('reels.title'), topic: 'culture' };
+  const heroReel = featured.id ? nextEpisode(data, featured) : list[0];
+  const open = (reel) => showPlayer(container, data, reel, opts, () => showHome(container, data, opts));
+  const recent = [...data.reels].slice(-8).reverse();
+  const picks = data.reels.filter((r) => r.kind === 'youtube' || r.kind === 'video').slice(0, 8);
+
+  const heroes = [...series].sort((a, b) => (a.id === 'serie-cafe' ? -1 : b.id === 'serie-cafe' ? 1 : 0)).slice(0, 5);
+  let heroIndex = 0;
+  const heroHost = el('div', { class: 'reels-hero-carousel', id: 'reels-hero' });
+  const paintHero = () => {
+    const s = heroes[heroIndex] || featured;
+    const reel = s.id ? nextEpisode(data, s) : heroReel;
+    heroHost.replaceChildren(el('article', { class: 'reels-hero' },
+      el('img', { class: 'reels-hero-img', src: heroSrc(reel), alt: '' }),
+      el('div', { class: 'reels-topbar' },
+        el('img', { class: 'reels-logo', src: 'assets/logo.svg', alt: '', width: '36', height: '36' }),
+        el('button', { type: 'button', class: 'glass-round', id: 'reels-profile', 'aria-label': t('app.settings'), onClick: () => document.getElementById('settings-button')?.click() }, icon('person'))),
+      el('div', { class: 'reels-hero-copy' },
+        el('p', { class: 'reels-upnext glass' }, s.id ? upNextLine(data, s) : t('reels.title')),
+        el('h2', { lang: 'fr' }, s.title || reel.title),
+        el('p', { class: 'reels-meta-line' }, seriesMeta(s, reel)),
+        el('button', { type: 'button', class: 'ui-play', id: 'reels-lecture', onClick: () => open(reel) }, '▶ ' + t('reels.lecture')),
+        el('div', { class: 'reels-dots' }, heroes.map((_, i) => el('button', { type: 'button', class: i === heroIndex ? 'on' : '', 'aria-label': t('reels.heroN', { n: i + 1 }), onClick: () => { heroIndex = i; paintHero(); } }))))));
+  };
+  paintHero();
+  const selections = series.filter((s) => seriesEpisodes(data, s.id).length >= 3);
+  const home = el('div', { class: 'reels-home', id: 'reels-home' },
+    heroHost,
+    rail(t('reels.railRecent'), recent, open),
+    rail(t('reels.railPicks'), picks, open),
+    el('section', { class: 'reels-rail-wrap' },
+      el('h3', { class: 'reels-rail-title' }, t('reels.railSelection')),
+      el('div', { class: 'reels-rail reels-feature-rail' }, selections.map((s) => {
+        const eps = seriesEpisodes(data, s.id);
+        const reel = eps[0];
+        return el('button', { type: 'button', class: 'reels-feature', 'data-series': s.id, onClick: () => showSeries(container, data, s, opts) },
+          el('img', { src: heroSrc(reel), alt: '' }),
+          el('span', { class: 'reels-feature-copy' },
+            el('span', { class: 'reels-upnext glass' }, t('reels.episodesN', { n: eps.length })),
+            el('strong', { lang: 'fr' }, s.title),
+            el('small', null, seriesMeta(s, reel))));
+      }))),
+    ...series.map((s) => {
+      const eps = seriesEpisodes(data, s.id);
+      return el('section', { class: 'reels-rail-wrap', id: s.id === series[0]?.id ? 'reels-series' : null },
+        el('button', { type: 'button', class: 'reels-rail-title', 'data-series': s.id, onClick: () => showSeries(container, data, s, opts) }, s.title + ' ›'),
+        el('div', { class: 'reels-rail' }, eps.map((reel) => posterButton(reel, open))));
+    }),
+    el('div', { class: 'reels-feed', id: 'reels-feed', hidden: true }, list.map((reel) => posterButton(reel, open)))
+  );
+  container.replaceChildren(home);
 }
 
 export async function mountReels(container, opts = {}) {
@@ -387,83 +725,7 @@ export async function mountReels(container, opts = {}) {
     container.replaceChildren(el('p', { class: 'v6-sub' }, t('reels.loadFail')));
     return;
   }
-  const topic = store.get(TOPIC_KEY, 'all');
-  let list = data.reels.filter((r) => topic === 'all' || r.topic === topic);
-  if (store.get(ADAPT_KEY, true)) list = adaptiveSort(list);
-  const last = seriesLoad().last;
-  const chips = el('div', { class: 'reels-chips', role: 'tablist', 'aria-label': t('reels.topics') },
-    ['all', ...data.topics].map((id) => el('button', {
-      type: 'button',
-      class: 'reels-chip glass-chip' + (topic === id ? ' on' : ''),
-      'data-topic': id,
-      'aria-pressed': String(topic === id),
-      onClick: () => { store.set(TOPIC_KEY, id); mountReels(container, opts); }
-    }, id === 'all' ? t('reels.topicAll') : topicLabel(id))));
-
-  const feed = el('div', { class: 'reels-feed', id: 'reels-feed', tabindex: '0', 'aria-label': t('reels.feed') });
-  if (!list.length) feed.append(el('p', { class: 'reels-empty' }, t('reels.empty')));
-  list.forEach((reel) => feed.append(slideNode(reel, opts)));
-
-  container.replaceChildren(
-    el('div', { class: 'reels-toolbar' },
-      el('header', { class: 'v6-head' },
-        el('span', { class: 'v6-kicker' }, t('nav.reels')),
-        el('h2', null, t('reels.title')),
-        el('p', { class: 'v6-sub' }, t('reels.intro', { n: data.reels.length }))),
-      chips,
-      el('div', { class: 'v6-row reels-tools' },
-        el('button', { type: 'button', class: 'v6-btn small' + (store.get(LISTEN_KEY, false) ? ' primary' : ''), id: 'reels-listen-first', onClick: () => { store.set(LISTEN_KEY, !store.get(LISTEN_KEY, false)); mountReels(container, opts); } }, t('reels.listenFirstBtn')),
-        el('button', { type: 'button', class: 'v6-btn small' + (store.get(ADAPT_KEY, true) ? ' primary' : ''), id: 'reels-adaptive', onClick: () => { store.set(ADAPT_KEY, !store.get(ADAPT_KEY, true)); mountReels(container, opts); } }, t('reels.adaptive')),
-        el('button', { type: 'button', class: 'v6-btn small', id: 'reels-open-tcf', onClick: () => { location.hash = 'tcf'; } }, t('tcf.kicker'))),
-      last ? el('p', { class: 'v6-sub', id: 'reels-continue' }, t('reels.continue', { id: last.reelId })) : null,
-      seriesRail(data, list)),
-    feed
-  );
-
-  const slides = [...feed.querySelectorAll('.reels-slide')];
-  const byId = new Map(list.map((r) => [r.id, r]));
-  let currentId = null;
-  const io = new IntersectionObserver((entries) => {
-    const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!vis) return;
-    const id = vis.target.dataset.reel;
-    if (id === currentId) return;
-    currentId = id;
-    const reel = byId.get(id);
-    if (reel) activateSlide(vis.target, reel, opts);
-  }, { root: feed, threshold: 0.65 });
-  slides.forEach((s) => io.observe(s));
-  if (slides[0]) activateSlide(slides[0], list[0], opts);
-
-  feed.addEventListener('scroll', () => {
-    const mid = feed.scrollTop + feed.clientHeight / 2;
-    const hit = slides.find((s) => mid >= s.offsetTop && mid < s.offsetTop + s.offsetHeight);
-    if (!hit || hit.dataset.reel === currentId) return;
-    currentId = hit.dataset.reel;
-    const reel = byId.get(currentId);
-    if (reel) activateSlide(hit, reel, opts);
-  }, { passive: true });
-  feed.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    e.preventDefault();
-    const idx = Math.max(0, list.findIndex((r) => r.id === currentId));
-    const next = e.key === 'ArrowDown' ? Math.min(list.length - 1, idx + 1) : Math.max(0, idx - 1);
-    slides[next]?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  });
-}
-
-function seriesRail(data, list) {
-  const series = data.series || [];
-  if (!series.length) return null;
-  return el('div', { class: 'reels-series', id: 'reels-series' }, series.slice(0, 4).map((s) => {
-    const eps = data.reels.filter((r) => r.series === s.id);
-    const done = seriesLoad().done[s.id] || {};
-    const next = eps.find((r) => !done[r.id]) || eps[0];
-    return el('button', { type: 'button', class: 'v6-btn small', 'data-series': s.id, onClick: () => {
-      const slide = document.querySelector('.reels-slide[data-reel="' + next.id + '"]');
-      slide?.scrollIntoView();
-    } }, t('reels.upNext', { title: s.title, n: next?.episode || 1, total: eps.length }));
-  }));
+  showHome(container, data, opts);
 }
 
 export function continueWatching() {
@@ -471,4 +733,7 @@ export function continueWatching() {
   return last;
 }
 
-export function unmountReels() { stopMedia(); }
+export function unmountReels() {
+  stopMedia();
+  document.body.classList.remove('reels-browse', 'reels-player-open', 'reels-series-open');
+}

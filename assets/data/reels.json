@@ -124,7 +124,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-cafe",
-      "episode": 1
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/MBK7K1Xw3Lc/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=MBK7K1Xw3Lc"
+      }
     },
     {
       "id": "yt-cafe-interview",
@@ -221,7 +227,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-cafe",
-      "episode": 2
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/PjcbR7TxxF8/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=PjcbR7TxxF8"
+      }
     },
     {
       "id": "yt-cafe-terrace",
@@ -318,7 +330,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-cafe",
-      "episode": 3
+      "episode": 3,
+      "poster": "https://i.ytimg.com/vi/v2whO4U3S34/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=v2whO4U3S34"
+      }
     },
     {
       "id": "yt-cafe-food",
@@ -415,7 +433,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-cafe",
-      "episode": 4
+      "episode": 4,
+      "poster": "https://i.ytimg.com/vi/n8ToxrNbOAI/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=n8ToxrNbOAI"
+      }
     },
     {
       "id": "yt-travail-dreams",
@@ -512,7 +536,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-travail",
-      "episode": 1
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/T_vJquJ-2LM/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=T_vJquJ-2LM"
+      }
     },
     {
       "id": "yt-travail-jobs",
@@ -609,7 +639,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-travail",
-      "episode": 2
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/IxHvEOgIkGg/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=IxHvEOgIkGg"
+      }
     },
     {
       "id": "yt-travail-interview",
@@ -706,7 +742,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-travail",
-      "episode": 3
+      "episode": 3,
+      "poster": "https://i.ytimg.com/vi/cxl-necIvrA/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=cxl-necIvrA"
+      }
     },
     {
       "id": "yt-logement-11",
@@ -803,7 +845,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-logement",
-      "episode": 1
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/aADdGa75fbw/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=aADdGa75fbw"
+      }
     },
     {
       "id": "yt-logement-17",
@@ -900,7 +948,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-logement",
-      "episode": 2
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/vKyMMWExyks/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=vKyMMWExyks"
+      }
     },
     {
       "id": "yt-voyage-dream",
@@ -997,7 +1051,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-voyage",
-      "episode": 1
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/fJlGBC7OviQ/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=fJlGBC7OviQ"
+      }
     },
     {
       "id": "yt-culture-mistakes",
@@ -1094,7 +1154,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-culture",
-      "episode": 1
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/nDCVXdenDII/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=nDCVXdenDII"
+      }
     },
     {
       "id": "yt-culture-season",
@@ -1191,7 +1257,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-culture",
-      "episode": 2
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/uHufTcchpW0/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=uHufTcchpW0"
+      }
     },
     {
       "id": "yt-culture-protest",
@@ -1288,7 +1360,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-culture",
-      "episode": 3
+      "episode": 3,
+      "poster": "https://i.ytimg.com/vi/kSOeK-1fppY/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=kSOeK-1fppY"
+      }
     },
     {
       "id": "yt-culture-friend",
@@ -1385,7 +1463,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-culture",
-      "episode": 4
+      "episode": 4,
+      "poster": "https://i.ytimg.com/vi/og9R-J6bduk/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=og9R-J6bduk"
+      }
     },
     {
       "id": "yt-tcf-names",
@@ -1482,7 +1566,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-tcf",
-      "episode": 1
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/PPj7Z1y3oVU/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=PPj7Z1y3oVU"
+      }
     },
     {
       "id": "yt-tcf-questions",
@@ -1579,7 +1669,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-tcf",
-      "episode": 2
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/695ludBa7sc/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=695ludBa7sc"
+      }
     },
     {
       "id": "yt-tcf-doing",
@@ -1676,7 +1772,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-tcf",
-      "episode": 3
+      "episode": 3,
+      "poster": "https://i.ytimg.com/vi/5r1yJ3BKkFA/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=5r1yJ3BKkFA"
+      }
     },
     {
       "id": "yt-tcf-likes",
@@ -1773,7 +1875,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-tcf",
-      "episode": 4
+      "episode": 4,
+      "poster": "https://i.ytimg.com/vi/GP7NNcgK8H4/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=GP7NNcgK8H4"
+      }
     },
     {
       "id": "yt-tcf-beginners",
@@ -1870,7 +1978,13 @@
       ],
       "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
       "series": "serie-tcf",
-      "episode": 5
+      "episode": 5,
+      "poster": "https://i.ytimg.com/vi/LXR7Z8oG7w8/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=LXR7Z8oG7w8"
+      }
     },
     {
       "id": "au-tat-a1-2-08",
@@ -1979,7 +2093,13 @@
       "via": "Tatoeba #2429982, #1684549, #5063646",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-cafe",
-      "episode": 5
+      "episode": 5,
+      "poster": "assets/media/reels/posters/cafe.jpg",
+      "posterCredit": {
+        "by": "Arnaud 25",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore.jpg"
+      }
     },
     {
       "id": "au-tat-a1-3-01",
@@ -2105,7 +2225,13 @@
       "via": "Tatoeba #2109545, #1973304, #4678633, #6463069",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-cafe",
-      "episode": 6
+      "episode": 6,
+      "poster": "assets/media/reels/posters/cafe.jpg",
+      "posterCredit": {
+        "by": "Arnaud 25",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore.jpg"
+      }
     },
     {
       "id": "au-tat-a1-3-08",
@@ -2214,7 +2340,13 @@
       "via": "Tatoeba #6465509, #1112217, #1076641",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-cafe",
-      "episode": 7
+      "episode": 7,
+      "poster": "assets/media/reels/posters/cafe.jpg",
+      "posterCredit": {
+        "by": "Arnaud 25",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a2-3-01",
@@ -2335,7 +2467,13 @@
       "via": "Tatoeba #1720049, #6134189, #431620",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-cafe",
-      "episode": 8
+      "episode": 8,
+      "poster": "assets/media/reels/posters/cafe.jpg",
+      "posterCredit": {
+        "by": "Arnaud 25",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a2-4-02",
@@ -2456,7 +2594,13 @@
       "via": "Tatoeba #3138115, #973716, #6668616",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-cafe",
-      "episode": 9
+      "episode": 9,
+      "poster": "assets/media/reels/posters/cafe.jpg",
+      "posterCredit": {
+        "by": "Arnaud 25",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a2-2-01",
@@ -2577,7 +2721,13 @@
       "via": "Tatoeba #5535121, #5594130, #5369741",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-cafe",
-      "episode": 10
+      "episode": 10,
+      "poster": "assets/media/reels/posters/cafe.jpg",
+      "posterCredit": {
+        "by": "Arnaud 25",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore.jpg"
+      }
     },
     {
       "id": "au-tat-a1-1-02",
@@ -2686,7 +2836,13 @@
       "via": "Tatoeba #4592082, #3669707, #6734465",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-travail",
-      "episode": 4
+      "episode": 4,
+      "poster": "assets/media/reels/posters/travail.jpg",
+      "posterCredit": {
+        "by": "DeskDriver",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Office.jpg"
+      }
     },
     {
       "id": "au-tat-a1-3-07",
@@ -2795,7 +2951,13 @@
       "via": "Tatoeba #1313560, #4655475, #4679059",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-travail",
-      "episode": 5
+      "episode": 5,
+      "poster": "assets/media/reels/posters/travail.jpg",
+      "posterCredit": {
+        "by": "DeskDriver",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Office.jpg"
+      }
     },
     {
       "id": "au-tat-a1-4-06",
@@ -2909,7 +3071,13 @@
       "via": "Tatoeba #1407088, #1973431, #3273231, #5063548",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-travail",
-      "episode": 6
+      "episode": 6,
+      "poster": "assets/media/reels/posters/travail.jpg",
+      "posterCredit": {
+        "by": "DeskDriver",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Office.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a2-1-02",
@@ -3030,7 +3198,13 @@
       "via": "Tatoeba #135972, #882394, #6307944",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-travail",
-      "episode": 7
+      "episode": 7,
+      "poster": "assets/media/reels/posters/travail.jpg",
+      "posterCredit": {
+        "by": "DeskDriver",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Office.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a2-1-07",
@@ -3151,7 +3325,13 @@
       "via": "Tatoeba #5835116, #477936, #5708077",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-travail",
-      "episode": 8
+      "episode": 8,
+      "poster": "assets/media/reels/posters/travail.jpg",
+      "posterCredit": {
+        "by": "DeskDriver",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Office.jpg"
+      }
     },
     {
       "id": "au-tat-a1-2-01",
@@ -3268,7 +3448,13 @@
       "via": "Tatoeba #5999284, #1293486, #1250768",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-logement",
-      "episode": 3
+      "episode": 3,
+      "poster": "assets/media/reels/posters/logement.jpg",
+      "posterCredit": {
+        "by": "30DAYSINVR",
+        "licence": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:30daysinVR2018_Turin_apartment_studio.jpg"
+      }
     },
     {
       "id": "au-tat-a1-4-07",
@@ -3390,7 +3576,13 @@
       "via": "Tatoeba #4992878, #1973460, #1111977, #4729359",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-logement",
-      "episode": 4
+      "episode": 4,
+      "poster": "assets/media/reels/posters/logement.jpg",
+      "posterCredit": {
+        "by": "30DAYSINVR",
+        "licence": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:30daysinVR2018_Turin_apartment_studio.jpg"
+      }
     },
     {
       "id": "au-tat-a2-2-05",
@@ -3511,7 +3703,13 @@
       "via": "Tatoeba #6455924, #5707603, #6572573",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-logement",
-      "episode": 5
+      "episode": 5,
+      "poster": "assets/media/reels/posters/logement.jpg",
+      "posterCredit": {
+        "by": "30DAYSINVR",
+        "licence": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:30daysinVR2018_Turin_apartment_studio.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a1-4-07",
@@ -3632,7 +3830,13 @@
       "via": "Tatoeba #751125, #10403, #710398",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-logement",
-      "episode": 6
+      "episode": 6,
+      "poster": "assets/media/reels/posters/logement.jpg",
+      "posterCredit": {
+        "by": "30DAYSINVR",
+        "licence": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:30daysinVR2018_Turin_apartment_studio.jpg"
+      }
     },
     {
       "id": "au-tat-a2-3-01",
@@ -3758,7 +3962,13 @@
       "via": "Tatoeba #6166982, #6367970, #2382860, #4604682",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-voyage",
-      "episode": 2
+      "episode": 2,
+      "poster": "assets/media/reels/posters/voyage.jpg",
+      "posterCredit": {
+        "by": "Wikimedia Commons contributor",
+        "licence": "CC BY-SA 2.0 FR",
+        "url": "https://commons.wikimedia.org/wiki/File:Gare_de_Lyon.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a2-1-03",
@@ -3879,7 +4089,13 @@
       "via": "Tatoeba #138905, #2334351, #2577083",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-voyage",
-      "episode": 3
+      "episode": 3,
+      "poster": "assets/media/reels/posters/voyage.jpg",
+      "posterCredit": {
+        "by": "Wikimedia Commons contributor",
+        "licence": "CC BY-SA 2.0 FR",
+        "url": "https://commons.wikimedia.org/wiki/File:Gare_de_Lyon.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a1-5-05",
@@ -4000,7 +4216,13 @@
       "via": "Tatoeba #3470468, #6247, #15592",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-voyage",
-      "episode": 4
+      "episode": 4,
+      "poster": "assets/media/reels/posters/voyage.jpg",
+      "posterCredit": {
+        "by": "Wikimedia Commons contributor",
+        "licence": "CC BY-SA 2.0 FR",
+        "url": "https://commons.wikimedia.org/wiki/File:Gare_de_Lyon.jpg"
+      }
     },
     {
       "id": "au-tat-a1-1-01",
@@ -4121,7 +4343,13 @@
       "via": "Tatoeba #6463150, #2046021, #2403197",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-culture",
-      "episode": 5
+      "episode": 5,
+      "poster": "assets/media/reels/posters/culture.jpg",
+      "posterCredit": {
+        "by": "Gustave Caillebotte",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a1-5-07",
@@ -4242,7 +4470,13 @@
       "via": "Tatoeba #131666, #14725, #4096610",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-culture",
-      "episode": 6
+      "episode": 6,
+      "poster": "assets/media/reels/posters/culture.jpg",
+      "posterCredit": {
+        "by": "Gustave Caillebotte",
+        "licence": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg"
+      }
     },
     {
       "id": "au-tat-nc-a2-2-06",
@@ -4363,7 +4597,13 @@
       "via": "Tatoeba #1049690, #2168617, #6275766",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-tcf",
-      "episode": 6
+      "episode": 6,
+      "poster": "assets/media/reels/posters/tcf.jpg",
+      "posterCredit": {
+        "by": "Onderwijsgek",
+        "licence": "CC BY-SA 3.0 NL",
+        "url": "https://commons.wikimedia.org/wiki/File:Empty_classroom.jpg"
+      }
     },
     {
       "id": "au-tat-a2-2-04",
@@ -4484,7 +4724,13 @@
       "via": "Tatoeba #5665639, #393406, #1848567",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-tcf",
-      "episode": 7
+      "episode": 7,
+      "poster": "assets/media/reels/posters/tcf.jpg",
+      "posterCredit": {
+        "by": "Onderwijsgek",
+        "licence": "CC BY-SA 3.0 NL",
+        "url": "https://commons.wikimedia.org/wiki/File:Empty_classroom.jpg"
+      }
     },
     {
       "id": "au-tat-a1-1-03",
@@ -4605,7 +4851,13 @@
       "via": "Tatoeba #487334, #5829928, #133648",
       "sentenceLicence": "CC BY 2.0 FR",
       "series": "serie-tcf",
-      "episode": 8
+      "episode": 8,
+      "poster": "assets/media/reels/posters/tcf.jpg",
+      "posterCredit": {
+        "by": "Onderwijsgek",
+        "licence": "CC BY-SA 3.0 NL",
+        "url": "https://commons.wikimedia.org/wiki/File:Empty_classroom.jpg"
+      }
     },
     {
       "id": "vid-goodness",
@@ -4697,7 +4949,13 @@
           "licence": "CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:WP25Goodness.webm"
         }
-      ]
+      ],
+      "poster": "assets/media/reels/posters/vid-goodness.jpg",
+      "posterCredit": {
+        "by": "Wikimedia Foundation",
+        "licence": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:WP25Goodness.webm"
+      }
     },
     {
       "id": "vid-browser",
@@ -4789,7 +5047,13 @@
           "licence": "CC BY 3.0",
           "url": "https://commons.wikimedia.org/wiki/File:What_is_a_browser-.webm"
         }
-      ]
+      ],
+      "poster": "assets/media/reels/posters/vid-browser.jpg",
+      "posterCredit": {
+        "by": "Google",
+        "licence": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:What_is_a_browser-.webm"
+      }
     },
     {
       "id": "vid-bitcoin",
@@ -4881,7 +5145,13 @@
           "licence": "CC BY 3.0",
           "url": "https://commons.wikimedia.org/wiki/File:What_is_Bitcoin%3F.webm"
         }
-      ]
+      ],
+      "poster": "assets/media/reels/posters/vid-bitcoin.jpg",
+      "posterCredit": {
+        "by": "WeUseCoins",
+        "licence": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:What_is_Bitcoin%3F.webm"
+      }
     }
   ],
   "counts": {
@@ -4902,37 +5172,48 @@
     {
       "id": "wiki-voix",
       "title": "Voix ouvertes",
-      "topic": "culture"
+      "topic": "culture",
+      "host": "Wikimedia Commons"
     },
     {
       "id": "serie-cafe",
       "title": "Au café",
-      "topic": "cafe"
+      "topic": "cafe",
+      "host": "Easy French",
+      "place": "Paris"
     },
     {
       "id": "serie-travail",
       "title": "Au travail",
-      "topic": "travail"
+      "topic": "travail",
+      "host": "Easy French"
     },
     {
       "id": "serie-logement",
       "title": "Logement",
-      "topic": "logement"
+      "topic": "logement",
+      "host": "Easy French",
+      "place": "Turin"
     },
     {
       "id": "serie-voyage",
       "title": "Voyage",
-      "topic": "voyage"
+      "topic": "voyage",
+      "host": "Easy French",
+      "place": "Paris"
     },
     {
       "id": "serie-culture",
       "title": "Culture",
-      "topic": "culture"
+      "topic": "culture",
+      "host": "Easy French",
+      "place": "Paris"
     },
     {
       "id": "serie-tcf",
       "title": "TCF",
-      "topic": "tcf"
+      "topic": "tcf",
+      "host": "Easy French"
     }
   ]
 }

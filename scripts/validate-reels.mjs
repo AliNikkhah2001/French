@@ -34,6 +34,10 @@ for (const r of data.reels || []) {
   if (!TOPICS.has(r.topic)) err(where, 'unknown topic ' + r.topic);
   if (!LEVELS.has(r.level)) err(where, 'unknown level ' + r.level);
   if (!r.title) err(where, 'missing title');
+  if (!r.poster) err(where, 'missing poster');
+  if (r.kind === 'youtube' && !/^https:\/\/i\.ytimg\.com\/vi\/[A-Za-z0-9_-]{11}\/hqdefault\.jpg$/.test(r.poster || '')) err(where, 'YouTube poster must be the official i.ytimg thumbnail');
+  if (r.kind !== 'youtube' && r.poster && !fs.existsSync(path.join(ROOT, r.poster))) err(where, 'missing poster file ' + r.poster);
+  if (!r.posterCredit?.by || !r.posterCredit?.url || !r.posterCredit?.licence) err(where, 'poster credit needs by, url and licence');
   if (!r.credits?.length) err(where, 'missing credits');
   (r.credits || []).forEach(c => {
     if (!c.by || !c.url) err(where, 'credit needs by and url');
