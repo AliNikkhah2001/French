@@ -247,6 +247,8 @@ try {
         await page.waitForSelector('#lpf-session');
         await play({ max: 4, shotTypes: [] });
         await page.click('.lpf-close').catch(() => {}); await home();
+        await sleep(400);
+        if (await page.locator('#engage-celebrate').count()) await page.click('#engage-cele-close').catch(() => {});
       }
       const missing = TYPES.filter(t => !seenTypes.has(t));
       if (missing.length) console.log('note [' + tag + '] question types not rendered in this run (covered in other screens or not generated): ' + missing.join(','));

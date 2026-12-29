@@ -224,6 +224,7 @@ try {
   check('drill answers feed the SRS', srsCount > 5, srsCount + ' keys');
   await shot('10-drill-done');
   await page.click('#lpf-back');
+  await home();
 
   // 4. Checkpoint test-out for unit 1
   await page.click('[data-node="u1.cp"]');
