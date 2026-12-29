@@ -62,6 +62,23 @@ for (const r of data.reels || []) {
     if (!(q.answer >= 0 && q.answer < (q.options || []).length)) err(where + ' ' + q.id, 'answer index out of range');
     if (r.level === 'A1' && !q.hint) err(where + ' ' + q.id, 'A1 question needs an English hint');
   });
+  if (r.pending) {
+    if (r.subs !== 'pending') err(where, 'pending reel must set subs to pending');
+  } else if (r.kind === 'youtube') {
+    if (r.subs !== 'youtube') err(where, 'YouTube reel must declare subs youtube');
+    if (!Array.isArray(r.cues) || !r.cues.length) err(where, 'YouTube reel needs timed glossary cues');
+    (r.cues || []).forEach((cue) => {
+      if (!cue.fr) err(where, 'cue needs fr');
+      if (String(cue.fr).trim().split(/\s+/).length > 4) err(where, 'YouTube cue must stay a short glossary cue');
+      if (!(cue.start >= r.start && cue.end <= r.end + 0.05 && cue.end > cue.start)) err(where, 'cue falls outside the clip');
+    });
+  } else if (r.kind === 'audio') {
+    if (r.subs !== 'own') err(where, 'audio reel must declare its own synced track');
+    if (!Array.isArray(r.track) || !r.track.length) err(where, 'audio reel needs a synced track');
+    (r.track || []).forEach((cue) => {
+      if (!(cue.start >= 0 && cue.end <= (r.dur || 0) + 0.05 && cue.end > cue.start)) err(where, 'track cue falls outside the clip');
+    });
+  }
   if (r.kind === 'youtube') {
     const allowed = new Set(['Easy French', 'innerFrench', 'Alice Ayel', 'alice ayel', 'Français avec Pierre', 'Le français des affaires', 'Le français des affaires / CCI Paris Île-de-France']);
     if (!allowed.has(r.channel)) err(where, 'YouTube reel must be from a verified French-speaking channel');
@@ -72,9 +89,13 @@ for (const r of data.reels || []) {
     if (/"sentences"\s*:|"captions"\s*:|"transcript"\s*:/.test(blob)) err(where, 'YouTube item must not store caption payloads');
   } else if (r.kind === 'video') {
     if (!r.video || !fs.existsSync(path.join(ROOT, r.video))) err(where, 'missing video ' + r.video);
-    if (!r.vtt || !fs.existsSync(path.join(ROOT, r.vtt))) err(where, 'missing vtt ' + r.vtt);
-    const vtt = fs.readFileSync(path.join(ROOT, r.vtt), 'utf8');
-    if (!vtt.startsWith('WEBVTT')) err(where, 'vtt must start with WEBVTT');
+    if (r.pending) {
+      /* transcript comes later from the Kaggle notebook */
+    } else {
+      if (!r.vtt || !fs.existsSync(path.join(ROOT, r.vtt))) err(where, 'missing vtt ' + r.vtt);
+      const vtt = fs.readFileSync(path.join(ROOT, r.vtt), 'utf8');
+      if (!vtt.startsWith('WEBVTT')) err(where, 'vtt must start with WEBVTT');
+    }
   } else if (r.kind === 'audio') {
     if (!r.audio || !fs.existsSync(path.join(ROOT, r.audio))) err(where, 'missing audio ' + r.audio);
     if (!r.sentences?.length) err(where, 'audio reel needs Tatoeba sentences');

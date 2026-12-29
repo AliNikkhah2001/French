@@ -7,6 +7,10 @@ import { el, store, toast, loadJson } from '../v6/util.js';
 import { dicts, lookup, tappable, openWordSheet, renderQuestion, recordAnswer } from '../v7/common.js';
 import { t } from '../i18n.js';
 import { parseVtt, cueAt, wordsOf, adaptiveSort, seriesMark, seriesLoad } from './expand.js';
+import {
+  pickPracticeWords, spokenFromReel, indexCefr, knownLemmas, finishedUnitLemmas,
+  buildQuestions, cueAtTime
+} from './practice.js';
 import { startSpeechAttempt } from '../course/speech-session.js';
 import { speechMatch } from '../course/speech-check.js';
 
@@ -14,6 +18,8 @@ const DATA_URL = 'assets/data/reels.json';
 const PROGRESS_KEY = 'lpf-reels-v1';
 const TOPIC_KEY = 'lpf-reels-topic';
 let DATA = null;
+let CEFR = new Map();
+let UNITS = { units: [], lemmas: {} };
 let ytReady = null;
 let activePlayer = null;
 let activeAudio = null;
@@ -154,7 +160,14 @@ function glossaryRow(reel) {
 
 function subtitleBlock(reel) {
   if (reel.kind === 'youtube') {
-    return el('p', { class: 'reels-credit' }, t('reels.youtubeCaptions'));
+    return el('div', { class: 'reels-subs', lang: 'fr' },
+      el('p', { class: 'reels-sub-kind' }, t('reels.subsYoutube')),
+      el('p', { class: 'reels-credit' }, t('reels.youtubeCaptions')));
+  }
+  if (reel.kind === 'audio' && reel.track?.length) {
+    return el('div', { class: 'reels-subs', lang: 'fr', 'data-sentences': reel.id },
+      el('p', { class: 'reels-sub-kind' }, t('reels.subsOwn')),
+      el('p', { class: 'reels-sub-line' }, tappable(reel.track[0].fr, { src: 'reel' })));
   }
   if (reel.kind === 'video') {
     return el('div', { class: 'reels-subs reels-karaoke', 'data-karaoke': reel.id, lang: 'fr' }, t('reels.subsWait'));
@@ -459,11 +472,67 @@ function hostLine(series, reel) {
   return [series?.host || reel?.channel || reel?.voice, series?.place].filter(Boolean).join(' · ');
 }
 
+function learnerKnown() {
+  return knownLemmas({
+    deck: store.get('lpf-deck-v1', {}),
+    srs: store.get('lpf-srs-v2', {}),
+    finished: finishedUnitLemmas(UNITS, store.get('lpf-course-v4', { done: {} }))
+  });
+}
+
 function practiceWords(reel) {
+  const picked = pickPracticeWords(spokenFromReel(reel), { reel, cefr: CEFR, known: learnerKnown() });
+  if (picked.length) {
+    return picked.map((w) => ({
+      fr: w.fr,
+      lemma: w.lemma,
+      en: w.en || '',
+      label: w.sentence || w.fr,
+      sentence: w.sentence || '',
+      start: w.start,
+      end: w.end
+    }));
+  }
   return (reel.glossary || []).map((g) => {
     const raw = (g.fr || '').replace(/^(un|une|le|la|les|des|l’|l')\s+/i, '').trim();
-    return { fr: raw || g.fr, en: g.en || '', label: g.fr };
+    return { fr: raw || g.fr, en: g.en || '', label: g.fr, sentence: '' };
   }).filter((w) => w.fr);
+}
+
+function mediaTime(reel) {
+  try {
+    if (reel.kind === 'youtube' && activePlayer?.getCurrentTime) return activePlayer.getCurrentTime() || 0;
+  } catch { /* player gone */ }
+  if (activeAudio) return activeAudio.currentTime || 0;
+  if (activeVideo) return activeVideo.currentTime || 0;
+  return reel.kind === 'youtube' ? (reel.start || 0) : 0;
+}
+
+function paintSyncedSubs(subs, reel, item) {
+  if (!subs) return;
+  const time = mediaTime(reel);
+  subs.hidden = false;
+  subs.className = 'reels-subs';
+  if (reel.kind === 'audio' && reel.track?.length) {
+    const cue = (item?.sentence && reel.track.find((c) => c.fr === item.sentence))
+      || cueAtTime(reel.track, time)
+      || reel.track[0];
+    subs.replaceChildren(
+      el('p', { class: 'reels-sub-kind' }, t('reels.subsOwn')),
+      el('p', { class: 'reels-sub-line' }, tappable(cue.fr, { src: 'reel' }))
+    );
+  } else if (reel.kind === 'youtube') {
+    const cue = (item?.fr && { fr: item.sentence || item.fr }) || cueAtTime(reel.cues, time);
+    subs.replaceChildren(
+      el('p', { class: 'reels-sub-kind' }, t('reels.subsYoutube')),
+      cue ? el('p', { class: 'reels-sub-line' }, tappable(cue.fr, { src: 'reel' })) : el('p', { class: 'reels-credit' }, t('reels.youtubeCaptions'))
+    );
+  } else if (item?.sentence) {
+    subs.replaceChildren(el('p', { class: 'reels-sub-line' }, tappable(item.sentence, { src: 'reel' })));
+  }
+  if (item?.fr) {
+    subs.querySelectorAll('.v7-w').forEach((btn) => btn.classList.toggle('target', marksTarget(btn.dataset.w, item.fr)));
+  }
 }
 
 function saveLemma(word) {
@@ -510,27 +579,13 @@ function playerNode(reel, data, opts, onBack) {
     const item = words[index];
     if (!item) { paintQuiz(); return; }
     card.classList.remove('is-quiz');
-    const info = lemmaLine(item.fr, item.label);
+    const info = lemmaLine(item.lemma || item.fr, item.fr);
     card.replaceChildren(...[
       el('strong', { lang: 'fr' }, info.shown),
       info.meta ? el('span', null, '[' + info.meta + ']') : null,
-      revealed ? el('em', { lang: 'en' }, item.en || info.en || (reel.sentences || []).find((s) => s.fr.toLowerCase().includes(item.fr.toLowerCase()))?.en || t('sheet.glossMissing')) : null
+      revealed ? el('em', { lang: 'en' }, item.en || info.en || t('sheet.glossMissing')) : null
     ].filter(Boolean));
-    const paintLine = (text) => {
-      if (!subs || !text) return;
-      subs.hidden = false;
-      subs.className = 'reels-subs';
-      subs.replaceChildren(el('p', { class: 'reels-sub-line' }, tappable(text, { src: 'reel' })));
-      subs.querySelectorAll('.v7-w').forEach((btn) => btn.classList.toggle('target', marksTarget(btn.dataset.w, item.fr)));
-    };
-    if (reel.kind === 'youtube') paintLine(item.label || item.fr);
-    else if (reel.sentences?.length) {
-      const line = reel.sentences.find((s) => s.fr.toLowerCase().includes(item.fr.toLowerCase())) || reel.sentences[0];
-      paintLine(line.fr);
-    } else if (slide._cues?.length) {
-      const cue = slide._cues.find((c) => c.text.toLowerCase().includes(item.fr.toLowerCase())) || slide._cues[0];
-      paintLine(cue.text);
-    } else paintLine(item.label || item.fr);
+    paintSyncedSubs(subs, reel, item);
     actions.replaceChildren();
     if (!revealed) {
       actions.append(el('button', { type: 'button', class: 'reels-meaning', id: 'reels-show-meaning', onClick: () => { revealed = true; paintWord(); } }, t('reels.showMeaning')));
@@ -542,25 +597,32 @@ function playerNode(reel, data, opts, onBack) {
     }
     paintSegs();
   };
+  const missed = [];
   const grade = (ok) => {
     const item = words[index];
     recordAnswer('reel:' + reel.id + ':' + item.fr, ok, 'meaning');
     if (ok) {
       right += 1;
-      saveLemma(item.fr);
-    }
+      saveLemma(item.lemma || item.fr);
+    } else missed.push(item.lemma || item.fr);
     index += 1;
     revealed = false;
     paintWord();
   };
   const paintQuiz = () => {
-    const qs = reel.qs || [];
+    const prior = progress().missed?.[reel.id] || [];
+    const review = [...new Set([...missed, ...prior])];
+    const qs = buildQuestions(reel, words, { allRight: review.length === 0 && words.length > 0, missed: review });
     let qi = 0;
     let qRight = right;
     const showQ = () => {
       card.classList.add('is-quiz');
       if (qi >= qs.length) {
         const savedWords = deckWords().filter((w) => !deckBefore.has(w));
+        const p = progress();
+        p.missed = p.missed || {};
+        p.missed[reel.id] = missed;
+        saveProgress(p);
         markDone(reel, qRight, words.length + qs.length, opts, savedWords);
         card.replaceChildren(el('strong', null, t('reels.quizDone', { n: qRight, total: words.length + qs.length })));
         actions.replaceChildren(el('button', { type: 'button', class: 'reels-meaning', onClick: onBack }, t('common.finish')));
@@ -593,6 +655,11 @@ function playerNode(reel, data, opts, onBack) {
   );
   slide.dataset.practice = '1';
   slide.addEventListener('reels-cues', () => { if (!words[index] || revealed) return; paintWord(); });
+  if (cueTimer) clearInterval(cueTimer);
+  cueTimer = setInterval(() => {
+    if (!slide.isConnected || card.classList.contains('is-quiz')) return;
+    paintSyncedSubs(subs, reel, words[index]);
+  }, 250);
   queueMicrotask(paintWord);
   return slide;
 }
@@ -733,6 +800,8 @@ export async function mountReels(container, opts = {}) {
   try {
     data = await reelsData();
     await dicts();
+    try { CEFR = indexCefr(await loadJson('assets/data/cefr-packs.json')); } catch { CEFR = new Map(); }
+    try { UNITS = await loadJson('assets/data/unit-lemmas.json'); } catch { UNITS = { units: [], lemmas: {} }; }
   } catch {
     container.replaceChildren(el('p', { class: 'v6-sub' }, t('reels.loadFail')));
     return;
