@@ -14,13 +14,14 @@ import { mountEcouter } from './v7/ecouter.js';
 import { mountLire } from './v7/lire.js';
 import { setHooks, openCredits } from './v7/common.js';
 import { mountReels, unmountReels } from './reels/reels.js';
+import { mountTcf, unmountTcf } from './reels/tcf.js';
 import { mountClasse } from './course/classe.js';
 import { PACE_PRESETS, lessonPaceOf, paceLabel, NEW_SHARE_MIN, NEW_SHARE_MAX } from './course/lesson-pace.js';
 import { defaultNotify, readNotify, writeNotify, permissionState, supportHint, requestNotifyPermission, sendTestNotification, startNotifyWatch, isStandalone, generateNtfyTopic, isValidNtfyTopic, ntfyTopicUrl, copyText, subscribePush, currentPushSubscription, subscriptionJson, isValidVapidPublicKey, testNotificationCopy } from './notify.js';
 import { t, uiLang, setUiLang, applyChromeLang } from './i18n.js';
 
 const TABS = ['accueil', 'pratique', 'reels', 'mots', 'moi'];
-const VIEWS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'classe', 'progres', 'reels'];
+const VIEWS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'classe', 'progres', 'reels', 'tcf'];
 const ROUTES = {
   accueil: { tab: 'accueil', view: 'parcours' },
   parcours: { tab: 'accueil', view: 'parcours' },
@@ -30,6 +31,7 @@ const ROUTES = {
   ecouter: { tab: 'pratique', view: 'ecouter', seg: 'ecouter' },
   lire: { tab: 'pratique', view: 'lire', seg: 'lire' },
   reels: { tab: 'reels', view: 'reels' },
+  tcf: { tab: 'reels', view: 'tcf' },
   mots: { tab: 'mots', view: 'mots' },
   moi: { tab: 'moi', view: 'progres', seg: 'progres' },
   progres: { tab: 'moi', view: 'progres', seg: 'progres' },
@@ -90,6 +92,7 @@ function show(name, opts = {}) {
   current = route.view;
   currentRoute = ROUTES[name] ? name : 'accueil';
   if (route.view !== 'reels') unmountReels();
+  if (route.view !== 'tcf') unmountTcf();
   document.body.classList.toggle('reels-open', route.view === 'reels');
   const hash = '#' + currentRoute;
   if (location.hash !== hash) history.replaceState(null, '', hash);
@@ -113,6 +116,7 @@ function render(view, opts = {}) {
     else if (view === 'classe') mountClasse(v);
     else if (view === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
     else if (view === 'reels') mountReels(v, { onActivity: recordReelActivity });
+    else if (view === 'tcf') mountTcf(v);
   } catch (error) {
     console.error(error);
     v.replaceChildren(el('p', { class: 'v6-sub' }, t('app.pageError')));
