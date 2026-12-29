@@ -1,6 +1,8 @@
 /** Mots — dictionary (Lexique 3.83 + Wiktionary, CC BY-SA 4.0) and the auto-filled flashcard deck (lpf-srs-v2, word:* keys). */
 import { el, md, plain, say, speakBtn, store, loadJson, shuffle, fold, toast } from './util.js';
 import { settings, startDeck } from '../course/engine.js';
+import { bestSpeechMatch, wordAccepted } from '../course/speech-check.js';
+import { abortActiveSpeech, recognitionClass, startSpeechAttempt } from '../course/speech-session.js';
 
 const DECK_KEY = 'lpf-deck-v1';
 const SRS_KEY = 'lpf-srs-v2';
@@ -112,23 +114,37 @@ export async function openWord(w) {
 
 function speakPractice(word) {
   const out = el('p', { class: 'v6-sub', role: 'status', 'aria-live': 'polite' });
-  const Rec = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+  const Rec = recognitionClass();
   const wrap = el('section', { class: 'v6-speak', id: 'mots-speak' }, el('span', { class: 'v6-kicker' }, '🎙️ À vous de le dire'));
   const selfCheck = () => wrap.append(el('div', { class: 'v6-row' },
     el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = 'Bravo ! Répétez-le encore une fois demain.'; } }, '✓ Je l’ai dit'),
     el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = 'D’accord, plus tard.'; } }, 'Pas maintenant')));
   if (Rec && settings().speaking) {
+    let listening = false;
+    const talk = el('button', { type: 'button', class: 'v6-btn small', onClick: () => {
+      if (listening) return;
+      listening = true;
+      out.textContent = 'J’écoute…';
+      startSpeechAttempt({ Rec, maxAlternatives: 5 }).then(result => {
+        listening = false;
+        if (result.status === 'aborted') return;
+        if (result.status !== 'ok') {
+          out.textContent = (result.status === 'denied' ? 'Le micro est bloqué. ' : 'Je n’ai pas pu vous entendre. ') + 'Dites-le à voix haute et vérifiez vous-même. Ce n’est pas une erreur.';
+          return;
+        }
+        const heardList = result.alternatives.length ? result.alternatives : [result.heard];
+        const ok = wordAccepted(word, heardList);
+        const match = bestSpeechMatch([word], heardList);
+        const pct = Math.round((match?.score || 0) * 100);
+        out.textContent = ok
+          ? '✓ Bien dit ! J’ai entendu « ' + result.heard + ' » · ' + pct + ' %'
+          : 'J’ai entendu « ' + result.heard + ' » · ' + pct + ' %. Réessayez, ou passez.';
+      });
+    } }, '🎙️ Parler');
     wrap.append(el('div', { class: 'v6-row' },
-      el('button', { type: 'button', class: 'v6-btn small', onClick: () => {
-        try {
-          const r = new Rec(); r.lang = 'fr-FR'; r.maxAlternatives = 3;
-          out.textContent = 'J’écoute…';
-          r.onresult = (ev) => { const alts = [...ev.results[0]].map(a => a.transcript); const ok = alts.some(a => fold(a).includes(fold(word.replace(/^(le |la |l’)/, '')))); out.textContent = ok ? '✓ Bien dit !' : 'J’ai entendu « ' + alts[0] + ' ». Réessayez, ou passez.'; };
-          r.onerror = () => { out.textContent = 'Le micro ne répond pas. Dites-le à voix haute et vérifiez vous-même.'; };
-          r.start();
-        } catch { out.textContent = 'Le micro n’est pas disponible ici.'; }
-      } }, '🎙️ Parler'),
-      el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = 'D’accord, plus tard.'; } }, 'Pas maintenant')));
+      talk,
+      el('button', { type: 'button', class: 'v6-btn small', onClick: () => { abortActiveSpeech(); out.textContent = 'D’accord, plus tard.'; } }, 'Pas maintenant'),
+      el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = 'Bravo ! Répétez-le encore une fois demain.'; } }, '✓ Je l’ai dit')));
   } else {
     wrap.append(el('p', { class: 'v6-sub' }, 'Écoutez, puis dites-le à voix haute.'));
     selfCheck();

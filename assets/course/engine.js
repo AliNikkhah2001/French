@@ -12,7 +12,9 @@ import { HUB_CATEGORIES, hubPlan, AGGREGATE_SECONDS, PER_QUESTION_SECONDS, DEFAU
 import { CONCEPTS, FIXES, SEED_21_2, tagsOf } from './concepts.js';
 import { recordAttempt, remediationTags, weakPoints, recentAccuracy, store as errStore, appendCapped, LOG_KEY, PATTERN_KEY, SESSION_KEY } from './errors.js';
 import { MONTHS, WEEKDAYS, daysInMonth, weekdayIndex } from './fr-time.js';
-import { norm, normKeepAccents, sameTokens, speechAccepted, makeRng } from './text.js';
+import { norm, normKeepAccents, sameTokens, makeRng } from './text.js';
+import { bestSpeechMatch } from './speech-check.js';
+import { abortActiveSpeech, micDebugEnabled, recognitionClass, startSpeechAttempt } from './speech-session.js';
 import { review as srsReview, storage as srsStorage, dueKeys, mastered, mistakeQueue } from './srs.js';
 import { speakFrench, FRENCH_VOICE_HINT } from '../speech.js';
 
@@ -520,6 +522,7 @@ export function closeSession(silent) {
   if (session.timer) clearInterval(session.timer);
   if (session.itemTimer) clearInterval(session.itemTimer);
   if (session.autoTimer) clearInterval(session.autoTimer);
+  abortActiveSpeech();
   session.overlay?.remove();
   session = null;
   document.documentElement.classList.remove('lpf-open');
@@ -538,6 +541,7 @@ function updateBar() {
 
 function showExercise() {
   const s = session;
+  abortActiveSpeech();
   updateBar();
   if (s.pos >= s.queue.length || s.timeUp || (s.hearts0 && s.hearts <= 0)) { finishSession(); return; }
   const ex = s.queue[s.pos];
@@ -664,7 +668,7 @@ function showFeedback(ex, result) {
     wrong,
     !wrong && (!ok || ex.type === 'pick-french' || ex.type === 'build' || ex.type === 'gap') && answer ? el('div', { class: 'lpf-sheet-answer' },
       el('span', { text: ok ? '' : 'Bonne réponse : ' }), el('b', { lang: 'fr', text: ex.answerFr }), speakerButton(answer), speakerButton(answer, true)) : null,
-    result.heard ? el('div', { class: 'lpf-why', text: 'Entendu : « ' + result.heard + ' »' }) : null,
+    result.heard ? el('div', { class: 'lpf-why', text: 'J’ai entendu : « ' + result.heard + ' »' + (result.score != null ? ' · proximité ' + Math.round(result.score * 100) + ' %' : '') }) : null,
     el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-next', onClick: () => { sheet.hidden = true; showExercise(); } }, 'Continuer')].filter(Boolean));
   sheet.hidden = false;
   if (answer && !result.skipped && (!ok || !['listen-pick', 'listen-build', 'keypad', 'minimal', 'reply-listen'].includes(ex.type))) say(answer);
@@ -962,20 +966,60 @@ function renderKeypad(card, ex, ctx) {
   paint();
 }
 
-function recognitionClass() {
-  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function speechReason(result) {
+  if (result.status === 'denied') return 'Le micro est bloqué. Autorisez-le dans les réglages du navigateur, puis réessayez.';
+  if (result.status === 'unsupported') return 'La reconnaissance vocale n’est pas disponible ici.';
+  if (result.status === 'timeout') return 'Je n’ai rien entendu à temps.';
+  if (result.error === 'no-speech' || result.status === 'empty') return 'Je n’ai pas entendu de parole.';
+  if (result.status === 'error') return 'Le micro ne répond pas.';
+  return '';
+}
+
+function heardPanel(match) {
+  if (!match) return null;
+  const pct = Math.round((match.score || 0) * 100);
+  const words = el('p', { class: 'lpf-heard', lang: 'fr', id: 'lpf-speak-heard' });
+  (match.words || []).forEach((row, i) => {
+    if (i) words.appendChild(document.createTextNode(' '));
+    words.appendChild(el('span', { class: row.hit ? 'hit' : 'miss', text: row.word }));
+  });
+  return el('div', { class: 'lpf-heard-box', id: 'lpf-speak-match' },
+    el('p', { class: 'lpf-muted', text: 'J’ai entendu : « ' + (match.heard || '…') + ' »' }),
+    words.childNodes.length ? words : null,
+    el('div', { class: 'lpf-speech-meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': 'Proximité ' + pct + ' %' },
+      el('span', { style: { width: pct + '%' } })),
+    el('p', { class: 'lpf-muted lpf-small', text: 'Proximité : ' + pct + ' %' }));
 }
 
 function renderSpeak(card, ex, ctx) {
   ctx.hideCheck();
   const status = el('p', { class: 'lpf-muted', id: 'lpf-speak-status' });
+  const heardBox = el('div', { id: 'lpf-speak-heard-box' });
   const actions = el('div', { class: 'lpf-speak-actions' });
-  const notNow = el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-not-now', onClick: () => ctx.finish({ skipped: true }) }, 'Pas maintenant');
+  const debug = micDebugEnabled() ? el('pre', { class: 'lpf-mic-debug', id: 'lpf-mic-debug', 'aria-live': 'polite' }) : null;
+  const refreshDebug = () => {
+    if (!debug) return;
+    debug.textContent = (window.__lpfMicDebug || []).slice(-12).map(row => JSON.stringify(row)).join('\n');
+  };
+  if (debug) {
+    window.__lpfMicDebug = window.__lpfMicDebug || [];
+    if (!window.__lpfMicDebugBound) {
+      window.__lpfMicDebugBound = true;
+      window.addEventListener('lpf-mic-debug', (ev) => {
+        window.__lpfMicDebug.push(ev.detail);
+        const box = document.getElementById('lpf-mic-debug');
+        if (box) box.textContent = window.__lpfMicDebug.slice(-12).map(row => JSON.stringify(row)).join('\n');
+      });
+    }
+  }
+  const notNow = el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-not-now', onClick: () => { abortActiveSpeech(); ctx.finish({ skipped: true }); } }, 'Pas maintenant');
+  const selfYes = el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-self-yes', onClick: () => { abortActiveSpeech(); ctx.finish({ correct: true, given: 'auto-évaluation' }); } }, 'Je l’ai dit ✓');
   const selfCheck = (reason) => {
-    status.textContent = (reason ? reason + ' ' : '') + 'Dites la phrase à voix haute, écoutez le modèle, puis jugez vous-même.';
+    abortActiveSpeech();
+    status.textContent = (reason ? reason + ' ' : '') + 'Dites la phrase à voix haute, écoutez le modèle, puis jugez vous-même. Ce n’est pas compté comme une erreur.';
     actions.replaceChildren(
       el('button', { class: 'lpf-btn', type: 'button', onClick: () => say(ex.prompt.fr) }, '🔊 Modèle'),
-      el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-self-yes', onClick: () => ctx.finish({ correct: true, given: 'auto-évaluation' }) }, 'Je l’ai dit ✓'),
+      selfYes,
       el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-self-no', onClick: () => ctx.finish({ skipped: true }) }, 'Pas encore'),
       notNow);
   };
@@ -983,31 +1027,52 @@ function renderSpeak(card, ex, ctx) {
   if (!Rec) { selfCheck('La reconnaissance vocale n’est pas disponible ici.'); }
   else {
     const mic = el('button', { class: 'lpf-mic', type: 'button', id: 'lpf-mic', 'aria-label': 'Parler' }, '🎤');
+    const retry = el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-speak-retry', onClick: () => mic.click() }, 'Réessayer');
     let tries = 0;
+    let listening = false;
+    const paintIdle = (message) => {
+      mic.classList.remove('live');
+      status.textContent = message;
+    };
+    const afterFail = (match) => {
+      heardBox.replaceChildren(...[heardPanel(match)].filter(Boolean));
+      const left = 3 - tries;
+      status.textContent = 'Pas tout à fait. Encore ' + left + ' essai' + (left > 1 ? 's' : '') + ', ou dites que vous l’avez dit.';
+      actions.replaceChildren(mic, retry, selfYes, notNow);
+    };
     mic.addEventListener('click', () => {
-      let rec;
-      try { rec = new Rec(); } catch { selfCheck('Le micro ne répond pas.'); return; }
-      rec.lang = 'fr-FR'; rec.interimResults = false; rec.maxAlternatives = 5; rec.continuous = false;
-      mic.classList.add('live'); status.textContent = 'Je vous écoute…';
-      let got = false;
-      rec.onresult = (event) => {
-        got = true;
-        const heard = [];
-        for (let i = 0; i < event.results.length; i += 1) for (let j = 0; j < event.results[i].length; j += 1) heard.push(event.results[i][j].transcript);
-        const ok = speechAccepted([ex.prompt.fr], heard);
+      if (listening) return;
+      listening = true;
+      mic.classList.add('live');
+      status.textContent = 'Je vous écoute…';
+      heardBox.replaceChildren();
+      const attempt = startSpeechAttempt({
+        Rec,
+        onPartial: (heard) => { if (heard) status.textContent = 'J’entends : « ' + heard + ' »'; }
+      });
+      attempt.then(result => {
+        listening = false;
+        mic.classList.remove('live');
+        if (result.status === 'aborted') return;
+        if (result.status !== 'ok') {
+          selfCheck(speechReason(result) || 'Je n’ai pas pu vous entendre.');
+          actions.prepend(retry);
+          return;
+        }
+        const heardList = result.alternatives.length ? result.alternatives : [result.heard];
+        const match = bestSpeechMatch([ex.prompt.fr, ex.answerFr].filter(Boolean), heardList) || { ok: false, score: 0, heard: result.heard, words: [] };
         tries += 1;
-        if (ok) ctx.finish({ correct: true, heard: heard[0] });
-        else if (tries >= 2) ctx.finish({ correct: false, heard: heard[0] || '' });
-        else status.textContent = 'J’ai entendu « ' + (heard[0] || '…') + ' ». Encore une fois ?';
-      };
-      rec.onerror = () => { mic.classList.remove('live'); if (!got) selfCheck('Je n’ai pas pu vous entendre.'); };
-      rec.onend = () => { mic.classList.remove('live'); };
-      try { rec.start(); } catch { selfCheck('Le micro ne répond pas.'); }
+        if (match.ok) ctx.finish({ correct: true, heard: match.heard || result.heard, score: match.score, given: result.heard });
+        else if (tries >= 3) ctx.finish({ correct: false, heard: match.heard || result.heard, score: match.score, given: result.heard });
+        else afterFail(match);
+      });
     });
     actions.append(mic, notNow);
     status.textContent = 'Touchez le micro et dites la phrase.';
+    paintIdle('Touchez le micro et dites la phrase.');
   }
-  card.append(status, actions);
+  card.append(status, heardBox, actions);
+  if (debug) { card.append(debug); refreshDebug(); }
 }
 
 function renderStory(card, ex, ctx) {
