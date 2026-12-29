@@ -10,7 +10,8 @@ import {
 import {
   kindFromEvent, reminderPayload, parseSubscriptions, ntfyHeaders, SCHEDULE_KIND
 } from './push/payload.mjs';
-import { generateVAPIDKeys } from 'web-push';
+
+const SAMPLE_VAPID_PUBLIC = 'BCfEdQGQmCjPjHZpDuszX7GIPURjn9BFkRp7Z21qPukM4O1GFiFzaQtx0uZ_ndYdevsmPzyKWjxlyeWtAUqdzOk';
 
 test('existing in-app reminder rules still fire for daily time and class days', () => {
   const cfg = { ...defaultNotify(), enabled: true, daily: true, dailyTime: '19:00', classDays: true };
@@ -85,9 +86,8 @@ test('ntfy headers carry title and click URL, and a token only when provided', (
 });
 
 test('VAPID public keys must decode to 65 bytes', () => {
-  const keys = generateVAPIDKeys();
-  assert.equal(isValidVapidPublicKey(keys.publicKey), true);
-  assert.equal(urlBase64ToUint8Array(keys.publicKey).length, 65);
+  assert.equal(isValidVapidPublicKey(SAMPLE_VAPID_PUBLIC), true);
+  assert.equal(urlBase64ToUint8Array(SAMPLE_VAPID_PUBLIC).length, 65);
   assert.equal(isValidVapidPublicKey('too-short'), false);
 });
 
