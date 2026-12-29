@@ -5,6 +5,8 @@ import { el, store, toast, fold, shuffle, speakBtn, loadJson } from '../v6/util.
 import { dictData, deckLoad } from '../v6/mots.js';
 import { review } from '../course/srs.js';
 import { t } from '../i18n.js';
+import { loadMedia } from '../media/media.js';
+import { linguaButton, linguaEntry } from '../media/lingua.js';
 
 const DECK_KEY = 'lpf-deck-v1';
 const SRS_KEY = 'lpf-srs-v2';
@@ -82,6 +84,7 @@ function countTap(lemma, src) {
 export function closeWordSheet() { document.getElementById('v7-word-sheet')?.remove(); }
 export async function openWordSheet(word, ctx = {}) {
   await dicts();
+  await loadMedia();
   closeWordSheet();
   const hit = lookup(word);
   const src = ctx.src || 'ecoute';
@@ -95,10 +98,10 @@ export async function openWordSheet(word, ctx = {}) {
     const addBtn = el('button', { type: 'button', class: 'v6-btn small' + (inDeck || !canDeck ? '' : ' primary'), id: 'v7-add', disabled: inDeck || !canDeck, onClick: () => { addToDeck(hit.lemma, src); addBtn.textContent = t('words.inDeckDone'); addBtn.disabled = true; addBtn.classList.remove('primary'); } }, inDeck ? t('words.inDeckDone') : canDeck ? t('sheet.add') : t('sheet.out'));
     body.append(
       el('p', { class: 'v6-sub' }, norm(word) !== hit.lemma ? t('sheet.form', { word }) : '', [e.p, e.g === 'f' ? t('words.fem') : e.g === 'm' ? t('words.masc') : ''].filter(Boolean).join(' · ')),
-      el('h3', { lang: 'fr', class: 'v7-word-head' }, shown, ' ', speakBtn(shown, { small: true })),
+      el('h3', { lang: 'fr', class: 'v7-word-head' }, shown, ' ', speakBtn(shown, { small: true }), linguaEntry(hit.lemma) || linguaEntry(word) ? linguaButton(linguaEntry(hit.lemma) ? hit.lemma : word, t('sheet.humanAudio', { word: hit.lemma })) : null),
       e.ipa ? el('p', { class: 'v6-ipa' }, el('span', { lang: 'fr-Latn-fonipa' }, '/' + e.ipa + '/')) : null,
       el('p', { class: 'v6-gloss', lang: 'en' }, e.en || t('sheet.glossMissing')),
-      e.en ? null : wiktBox(hit.lemma),
+      e.en ? '' : wiktBox(hit.lemma),
       el('p', { class: 'v6-sub' }, hit.src === 'mots' ? t('sheet.dictMots') : t('sheet.dictText')),
       el('div', { class: 'v6-row' }, addBtn, D.words[hit.lemma] && hooks.openMots ? el('button', { type: 'button', class: 'v6-btn small', onClick: () => { closeWordSheet(); hooks.openMots(hit.lemma); } }, t('sheet.openWords')) : null, yg));
   } else {
@@ -312,7 +315,7 @@ export function takePendingOpen(tab) {
 
 /* ---------- credits ---------- */
 export async function openCredits() {
-  const [L, R] = await Promise.all([loadJson('assets/data/listen.json').catch(() => ({ sets: [] })), loadJson('assets/data/read.json').catch(() => ({ texts: [] }))]);
+  const [L, R, M] = await Promise.all([loadJson('assets/data/listen.json').catch(() => ({ sets: [] })), loadJson('assets/data/read.json').catch(() => ({ texts: [] })), loadJson('assets/media/map.json').catch(() => ({ credits: [] }))]);
   const people = new Map();
   L.sets.forEach(s => s.segments.forEach(g => (g.credits || []).forEach(c => { const k = c.by + '|' + c.licence; const p = people.get(k) || { ...c, n: 0 }; p.n += 1; people.set(k, p); })));
   closeCredits();
@@ -323,6 +326,8 @@ export async function openCredits() {
       el('section', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, t('credits.listenSources')), el('ul', { class: 'v7-credit-list' }, (L.sources || []).map(s => el('li', null, el('b', null, s.name), ' — ', s.licence, ' · ', el('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.urlLabel || s.url), s.note ? el('span', { class: 'v6-sub' }, ' ' + s.note) : null)))),
       el('section', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, t('credits.listenVoices', { n: people.size })), el('ul', { class: 'v7-credit-list' }, [...people.values()].sort((a, b) => b.n - a.n).map(p => el('li', null, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer' }, p.by), ' — ', p.licence, ' · ', t(p.n > 1 ? 'credits.clips' : 'credits.clip', { n: p.n }), p.via ? ' · ' + p.via : '')))),
       el('section', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, t('credits.readTexts')), el('ul', { class: 'v7-credit-list' }, R.texts.map(item => el('li', null, el('b', { lang: 'fr' }, item.title), ' — ', item.credit, ' · ', item.licence, item.url ? [' · ', el('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer' }, t('credits.source'))] : null)))),
+      el('section', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, t('credits.visual')), el('ul', { class: 'v7-credit-list' }, [...new Map((M.credits || []).filter(c => !String(c.id || '').startsWith('lingua-')).map(c => [c.id, c])).values()].map(c => el('li', null, el('b', null, c.title), ' — ', c.by, ' · ', c.licence, c.url ? [' · ', el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, t('credits.source'))] : null)))),
+      el('p', { class: 'v6-sub' }, t('credits.lingua', { n: Object.keys(M.lingua || {}).length })),
       el('p', { class: 'v6-sub' }, t('credits.changes'))));
   document.body.append(sheet);
   document.getElementById('v7-credits-close')?.focus();

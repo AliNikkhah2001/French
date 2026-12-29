@@ -41,6 +41,9 @@ jobs:
       - name: Check interface language dictionaries and keys
         run: node scripts/i18n-check.mjs && node --test scripts/test-i18n.mjs
 
+      - name: Check visual lesson media coverage and credits
+        run: node --test scripts/test-media.mjs
+
       - name: Test streak, freeze, goals, quests and levels
         run: node scripts/test-engage.mjs
 

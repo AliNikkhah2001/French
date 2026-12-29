@@ -21,6 +21,33 @@ The PDF reader uses [PDF.js](https://mozilla.github.io/pdf.js/), Copyright © 20
 - Vendored: `assets/vendor/pdfjs/pdf.min.js` and `assets/vendor/pdfjs/pdf.worker.min.js` from `pdfjs-dist@3.11.174` (legacy build).
 - License: [Apache License 2.0](https://github.com/mozilla/pdf.js/blob/master/LICENSE)
 
+## Fluent Emoji
+
+Lesson picture cards use Color SVGs from [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), Copyright © Microsoft Corporation.
+
+- Vendored: `assets/media/emoji/*.svg`
+- License: [MIT](https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE)
+
+## flag-icons
+
+Country pictures use SVGs from [flag-icons](https://github.com/lipis/flag-icons), Copyright © 2013 Panayiotis Lipiridis. Fluent Emoji does not include national flags.
+
+- Vendored: `assets/media/flags/*.svg`
+- License: MIT
+
+## Lingua Libre
+
+Human word recordings on the word sheet come from [Lingua Libre](https://lingualibre.org) via Wikimedia Commons. Each clip keeps the licence chosen by its speaker (CC BY-SA 4.0, CC BY 4.0 or CC0). Per-file credits are in `assets/media/map.json`.
+
+## Lottie
+
+- [lottie-web](https://github.com/airbnb/lottie-web) player, MIT, vendored as `assets/vendor/lottie/lottie_light.min.js`. The correct / wrong / streak animations in `assets/media/lottie/` were drawn for this app.
+- Lesson-complete confetti uses the Step 6 celebration overlay (`assets/engage/celebrate.js`).
+
+## Unsplash and Pexels (optional photos)
+
+`scripts/build-media.mjs` can download lesson photos at build time when `UNSPLASH_ACCESS_KEY` or `PEXELS_API_KEY` is set. Photos are resized to WebP and credited in the app. This build ships Fluent Emoji and flag-icons only, because those keys were not available. Do not hotlink the APIs from the client.
+
 ## Twemoji (croissant)
 
 The app logo uses the croissant emoji artwork from [Twemoji](https://twemoji.twitter.com/), Copyright © 2020 Twitter, Inc.

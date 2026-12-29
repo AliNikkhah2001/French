@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v33';
+const CACHE_NAME = 'atelier-francais-v34';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -73,6 +73,17 @@ const PRECACHE_URLS = [
   'assets/course/class-homework-c9.js',
   'assets/course/fastforward.js',
   'assets/course/lesson-pace.js',
+  'assets/media/visual.css',
+  'assets/media/media.js',
+  'assets/media/visual-gen.js',
+  'assets/media/item-pics.js',
+  'assets/media/feedback.js',
+  'assets/media/lingua.js',
+  'assets/media/map.json',
+  'assets/media/lottie/correct.json',
+  'assets/media/lottie/wrong.json',
+  'assets/media/lottie/streak.json',
+  'assets/vendor/lottie/lottie_light.min.js',
   'assets/notify.js',
   'assets/manifest.webmanifest',
   'assets/icons/icon.svg',
@@ -85,6 +96,11 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(PRECACHE_URLS.map(url => new URL(url, self.location).href));
+    try {
+      const map = await fetch(new URL('assets/media/map.json', self.location)).then(r => r.json());
+      const extra = (map.precache || []).map(url => new URL(url, self.location).href);
+      await cache.addAll(extra);
+    } catch { /* media pack is optional at install if a file is missing */ }
     await self.skipWaiting();
   })());
 });

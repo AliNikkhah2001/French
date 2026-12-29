@@ -18,6 +18,8 @@ import { abortActiveSpeech, micDebugEnabled, recognitionClass, startSpeechAttemp
 import { review as srsReview, storage as srsStorage, dueKeys, mastered, mistakeQueue } from './srs.js';
 import { speakFrench, frenchVoiceHint } from '../speech.js';
 import { t } from '../i18n.js';
+import { loadMedia, picNode } from '../media/media.js';
+import { playMark, shakeWrong, playStreak } from '../media/feedback.js';
 
 export const index = buildIndex(COURSE);
 const PROGRESS_KEY = 'lpf-course-v4';
@@ -686,6 +688,9 @@ function showFeedback(ex, result) {
   const sheet = s.sheet;
   const parts = !ok && !result.skipped ? wrongAnswerParts(ex, id => index.items.get(id)) : null;
   sheet.className = 'lpf-sheet ' + (ok ? 'ok' : 'ko');
+  const mark = el('div', { class: 'media-mark', 'aria-hidden': 'true' });
+  playMark(ok ? 'correct' : 'wrong', mark);
+  if (!ok) { shakeWrong(s.stage); s.stage.querySelector('.lpf-card')?.classList.add('ko-glow'); }
   const wrong = parts ? el('div', { class: 'lpf-fb', id: 'lpf-wrong-feedback' },
     fbRow('lpf-fb-en', t('session.english'), parts.en, 'en'),
     fbRow('lpf-fb-concept', t('session.concept'), parts.conceptTitle + ' — ' + parts.conceptRule),
@@ -694,6 +699,7 @@ function showFeedback(ex, result) {
       el('p', null, el('b', { lang: 'fr', text: parts.answer }), answer ? speakerButton(answer) : null, answer ? speakerButton(answer, true) : null)),
     fbRow('lpf-fb-why', t('session.why'), parts.why)) : null;
   sheet.replaceChildren(...[
+    mark,
     el('div', { class: 'lpf-sheet-title', text: title }),
     wrong,
     !wrong && (!ok || ex.type === 'pick-french' || ex.type === 'build' || ex.type === 'gap') && answer ? el('div', { class: 'lpf-sheet-answer' },
@@ -763,7 +769,10 @@ function finishSession() {
   const buttons = el('div', { class: 'lpf-done-actions' });
   let slipped = Object.entries(s.wrongTags).filter(([t]) => CONCEPTS[t] && reached(index, CONCEPTS[t].after, s.node.id)).sort((a, b) => b[1] - a[1]).slice(0, 3);
   if (s.mode === 'checkpoint' && !slipped.length) { const unitIds = new Set((COURSE.units.find(u => u.id === s.node.unitId)?.nodes || []).map(n => n.id)); slipped = Object.entries(CONCEPTS).filter(([, c]) => c.after && unitIds.has(c.after)).slice(0, 3).map(([t]) => [t, 0]); }
+  const streakHost = el('div', { class: 'media-mark', id: 'lpf-streak-mark', 'aria-hidden': 'true' });
+  if (passed && nextStreak >= 2) playStreak(streakHost);
   s.stage.replaceChildren(el('div', { class: 'lpf-done', id: 'lpf-done' },
+    streakHost,
     el('div', { class: 'lpf-done-emoji', text: passed ? '🥐' : '🌱' }),
     el('h2', { text: titleText }),
     s.mode === 'checkpoint' && !passed ? el('p', { class: 'lpf-muted', text: t('session.needPass', { pass: passAt, acc: accuracy }) }) : null,
@@ -808,7 +817,11 @@ function promptBlock(ex) {
     block.appendChild(chat);
     if (pr.listen) setTimeout(() => say(pr.ctx[pr.ctx.length - 1].fr), 250);
   }
-  if (pr.pic) block.appendChild(el('div', { class: 'lpf-pic', 'aria-hidden': 'true', text: pr.pic }));
+  if (pr.pics?.length) {
+    const scene = el('div', { class: 'lpf-pic media-pic scene', role: 'img', 'aria-label': t('visual.sceneAria') });
+    pr.pics.forEach(p => scene.appendChild(picNode(p.pic, { itemId: p.itemId, small: true, credit: false })));
+    block.appendChild(scene);
+  } else if (pr.pic) block.appendChild(picNode(pr.pic, { itemId: pr.itemId, alt: '' }));
   if (pr.audio && !pr.fr) {
     const big = el('button', { class: 'lpf-audio-big', type: 'button', 'aria-label': t('common.listen'), onClick: () => say(pr.spellAudio || pr.audio) }, '🔊');
     block.appendChild(el('div', { class: 'lpf-audio-row' }, big, el('button', { class: 'lpf-speak slow', type: 'button', 'aria-label': t('common.listenSlow'), onClick: () => say(pr.spellAudio || pr.audio, true) }, '🐢')));
@@ -828,6 +841,9 @@ function renderExercise(card, ex, ctx) {
     case 'gap': return renderGap(card, ex, ctx);
     case 'build': case 'listen-build': case 'spell': return renderTiles(card, ex, ctx);
     case 'match': return renderMatch(card, ex, ctx);
+    case 'pic-choice': return renderPicChoice(card, ex, ctx);
+    case 'pic-match': return renderPicMatch(card, ex, ctx);
+    case 'scene': return renderChoices(card, ex, ctx);
     case 'sort': return renderSort(card, ex, ctx);
     case 'keypad': return renderKeypad(card, ex, ctx);
     case 'speak': return renderSpeak(card, ex, ctx);
@@ -862,6 +878,58 @@ function renderChoices(card, ex, ctx, onPick) {
     list.appendChild(b);
   });
   card.appendChild(list);
+}
+
+function renderPicChoice(card, ex, ctx) {
+  const list = el('div', { class: 'lpf-pic-grid' });
+  let chosen = null;
+  ex.options.forEach((option, i) => {
+    const b = el('button', { class: 'lpf-option lpf-pic-choice', type: 'button', 'data-i': String(i), 'aria-label': option.text, lang: 'fr' },
+      picNode(option.pic, { itemId: option.itemId, small: true, credit: false, alt: option.text }));
+    b.addEventListener('click', () => {
+      list.querySelectorAll('.lpf-option').forEach(x => x.classList.remove('picked'));
+      b.classList.add('picked');
+      chosen = option;
+      if (option.audio) say(option.audio);
+      ctx.ready(() => ({ correct: chosen.correct, given: chosen.text }));
+    });
+    list.appendChild(b);
+  });
+  card.appendChild(list);
+}
+
+function renderPicMatch(card, ex, ctx) {
+  ctx.hideCheck();
+  const left = ex.pairs.map(p => ({ ...p }));
+  const rightOrder = makeRng(Date.now()).shuffle(ex.pairs.map(p => ({ ...p })));
+  const grid = el('div', { class: 'lpf-match' });
+  const colL = el('div', { class: 'lpf-col' }); const colR = el('div', { class: 'lpf-col' });
+  let selL = null; let selR = null; let mistakes = 0; let done = 0;
+  const tryPair = () => {
+    if (!selL || !selR) return;
+    if (selL.p.id === selR.p.id) {
+      [selL.b, selR.b].forEach(b => { b.classList.remove('picked'); b.classList.add('matched'); b.disabled = true; });
+      done += 1;
+      if (done === left.length) setTimeout(() => ctx.finish({ correct: mistakes <= 1, given: t('session.matchErrors', { n: mistakes }) }), 300);
+    } else {
+      mistakes += 1;
+      [selL.b, selR.b].forEach(b => { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong', 'picked'), 450); });
+    }
+    selL = null; selR = null;
+  };
+  left.forEach(p => {
+    const b = el('button', { class: 'lpf-option', type: 'button', lang: 'fr', 'data-pair': p.id, 'aria-label': p.left },
+      picNode(p.pic, { itemId: p.itemId, small: true, credit: false, alt: p.left }));
+    b.addEventListener('click', () => { colL.querySelectorAll('.picked').forEach(x => x.classList.remove('picked')); b.classList.add('picked'); selL = { p, b }; say(p.audio); tryPair(); });
+    colL.appendChild(b);
+  });
+  rightOrder.forEach(p => {
+    const b = el('button', { class: 'lpf-option', type: 'button', 'data-pair': p.id, text: p.right });
+    b.addEventListener('click', () => { colR.querySelectorAll('.picked').forEach(x => x.classList.remove('picked')); b.classList.add('picked'); selR = { p, b }; tryPair(); });
+    colR.appendChild(b);
+  });
+  grid.append(colL, colR);
+  card.appendChild(grid);
 }
 
 function renderGap(card, ex, ctx) {
@@ -1272,6 +1340,9 @@ function offerFastForward(node) {
   document.body.appendChild(overlay);
 }
 
-if (typeof window !== 'undefined') window.__lpf = { index, startNode, startDaily, startChallenge, startMini, startDeck, startHub, startClassSession, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load(), applyFastForward };
+if (typeof window !== 'undefined') {
+  loadMedia();
+  window.__lpf = { index, startNode, startDaily, startChallenge, startMini, startDeck, startHub, startClassSession, loadProgress, nodeState, frontierNode, srsLoad: () => srs.load(), patternsLoad: () => patterns.load(), applyFastForward };
+}
 
 

@@ -110,11 +110,12 @@ test('shell: five tabs, settings gear, no stale Atelier parts', () => {
   assert.ok(html.includes('assets/ui/glass.css'));
   ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
 });
-test('service worker v33 precaches design tokens, engagement files, and only files that exist', () => {
+test('service worker v34 precaches design tokens, engagement files, and only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v33'"));
+  assert.ok(sw.includes("'atelier-francais-v34'"));
   assert.ok(sw.includes('assets/engage/index.js'));
   assert.ok(sw.includes('assets/engage/streak.js'));
+  assert.ok(sw.includes('assets/media/map.json'));
   assert.ok(sw.includes('assets/i18n.js'));
   assert.ok(sw.includes('assets/i18n/fr.json'));
   assert.ok(sw.includes('assets/i18n/en.json'));

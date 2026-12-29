@@ -3,6 +3,8 @@ import { norm, tokensOf, makeRng } from './text.js';
 import { numberToFrench, phoneToFrench, formatPhone, priceToFrench, formatPrice, priceDigits } from './fr-numbers.js';
 import { conjugate, subjectFor } from './conjugation.js';
 import { timeInformal, timeOfficial, itIs, clockText, hText, dateToFrench, MONTHS, WEEKDAYS, weekdayIndex, daysInMonth } from './fr-time.js';
+import { picOf } from '../media/item-pics.js';
+import { applyVisualLesson } from '../media/visual-gen.js';
 
 export const CAL_YEAR = 2027;
 export const MINUTE_STEPS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
@@ -93,13 +95,13 @@ function opt(text, correct, extra = {}) { return { text, correct: Boolean(correc
 export function exPickMeaning(index, nodeId, item, rng) {
   const ds = pickDistractors(index, nodeId, item, rng);
   if (ds.length < 2) return null;
-  return { type: 'pick-meaning', fmt: 'see', itemIds: [item.id], prompt: { fr: item.fr, audio: item.say || item.fr, pic: item.pic, label: 'Que veut dire…' }, options: rng.shuffle([opt(item.en, true), ...ds.map(d => opt(d.en, false))]), answerText: item.en, answerFr: item.fr, why: item.why };
+  return { type: 'pick-meaning', fmt: 'see', itemIds: [item.id], prompt: { fr: item.fr, audio: item.say || item.fr, pic: picOf(item), itemId: item.id, label: 'Que veut dire…' }, options: rng.shuffle([opt(item.en, true), ...ds.map(d => opt(d.en, false))]), answerText: item.en, answerFr: item.fr, why: item.why };
 }
 
 export function exPickFrench(index, nodeId, item, rng) {
   const ds = pickDistractors(index, nodeId, item, rng);
   if (ds.length < 2) return null;
-  return { type: 'pick-french', fmt: 'produce', itemIds: [item.id], prompt: { text: item.en, pic: item.pic, label: 'Comment dit-on…' }, options: rng.shuffle([opt(item.fr, true, { audio: item.say || item.fr }), ...ds.map(d => opt(d.fr, false, { audio: d.say || d.fr }))]), answerFr: item.fr, why: item.why };
+  return { type: 'pick-french', fmt: 'produce', itemIds: [item.id], prompt: { text: item.en, pic: picOf(item), itemId: item.id, label: 'Comment dit-on…' }, options: rng.shuffle([opt(item.fr, true, { audio: item.say || item.fr }), ...ds.map(d => opt(d.fr, false, { audio: d.say || d.fr }))]), answerFr: item.fr, why: item.why };
 }
 
 export function exListenPick(index, nodeId, item, rng) {
@@ -109,10 +111,10 @@ export function exListenPick(index, nodeId, item, rng) {
 }
 
 export function exPicture(index, nodeId, item, rng) {
-  if (!item.pic) return exPickMeaning(index, nodeId, item, rng);
-  const ds = pickDistractors(index, nodeId, item, rng).filter(d => d.pic);
+  if (!picOf(item)) return exPickMeaning(index, nodeId, item, rng);
+  const ds = pickDistractors(index, nodeId, item, rng).filter(d => picOf(d));
   if (ds.length < 2) return exPickMeaning(index, nodeId, item, rng);
-  return { type: 'picture', fmt: 'see', itemIds: [item.id], prompt: { pic: item.pic, label: 'Quel mot correspond à l’image ?' }, options: rng.shuffle([opt(item.fr, true, { audio: item.say || item.fr }), ...ds.map(d => opt(d.fr, false, { audio: d.say || d.fr }))]), answerFr: item.fr, why: item.why };
+  return { type: 'picture', fmt: 'see', itemIds: [item.id], prompt: { pic: picOf(item), itemId: item.id, label: 'Quel mot correspond à l’image ?' }, options: rng.shuffle([opt(item.fr, true, { audio: item.say || item.fr }), ...ds.map(d => opt(d.fr, false, { audio: d.say || d.fr }))]), answerFr: item.fr, why: item.why };
 }
 
 export function exMatch(items, rng, side = 'en') {
@@ -293,7 +295,7 @@ export function variantOf(ex, index, nodeId, rng) {
   const item = ex.itemIds?.length === 1 ? index.items.get(ex.itemIds[0]) : null;
   let next = null;
   if (item) {
-    if (ex.type === 'pick-meaning' || ex.type === 'picture') next = exListenPick(index, nodeId, item, rng);
+    if (ex.type === 'pick-meaning' || ex.type === 'picture' || ex.type === 'pic-choice' || ex.type === 'scene') next = exListenPick(index, nodeId, item, rng);
     else if (ex.type === 'listen-pick') next = exPickFrench(index, nodeId, item, rng);
     else if (ex.type === 'pick-french') next = exPickMeaning(index, nodeId, item, rng);
   }
@@ -317,7 +319,7 @@ export function variantOf(ex, index, nodeId, rng) {
     if (its.length) next = exListenPick(index, nodeId, rng.pick(its), rng);
     else if (ids.length && ids[0].startsWith('num:')) next = exNumberWord(Number(rng.pick(ids).slice(4)), numbersKnown(index, nodeId), rng);
   }
-  if (!next && ['choose', 'minimal', 'reply-listen', 'story-q', 'pick-meaning', 'picture', 'listen-pick', 'pick-french'].includes(ex.type) && ex.answerFr && tokensOf(ex.answerFr).length >= 2) {
+  if (!next && ['choose', 'minimal', 'reply-listen', 'story-q', 'pick-meaning', 'picture', 'pic-choice', 'scene', 'listen-pick', 'pick-french'].includes(ex.type) && ex.answerFr && tokensOf(ex.answerFr).length >= 2) {
     const full = ex.answerFr; const toks = tokensOf(full);
     next = { type: 'listen-build', fmt: 'listen', itemIds: ex.itemIds || [], prompt: { audio: full, label: 'Écoutez et reconstruisez' }, tiles: rng.shuffle(toks), answer: toks, accept: [toks], answerFr: full, why: ex.why };
   }
@@ -346,7 +348,7 @@ export function buildLesson(index, nodeId, seed = Date.now(), opts = {}) {
 
   // A: first meeting, with sound or picture
   items.forEach((item, i) => {
-    const ex = (item.pic && i % 2 === 0) ? exPicture(index, nodeId, item, rng) : (i % 3 === 2 ? exListenPick(index, nodeId, item, rng) : exPickMeaning(index, nodeId, item, rng));
+    const ex = (picOf(item) && i % 2 === 0) ? exPicture(index, nodeId, item, rng) : (i % 3 === 2 ? exListenPick(index, nodeId, item, rng) : exPickMeaning(index, nodeId, item, rng));
     if (ex) intro.push(ex);
   });
   // B: matching
@@ -421,7 +423,7 @@ export function buildLesson(index, nodeId, seed = Date.now(), opts = {}) {
     out.push({ type: 'story-read', fmt: 'story', itemIds: [], prompt: { label: lesson.story.title }, lines: lesson.story.lines });
     lesson.story.qs.forEach(q => out.push({ type: 'story-q', fmt: 'story', itemIds: q.uses || [], prompt: { ctx: lesson.story.lines.filter((_, i) => (q.lines || []).includes(i)), fr: q.q, label: 'Compréhension' }, options: rng.shuffle([opt(q.ans, true), ...q.opts.map(o => opt(o, false))]), answerFr: q.ans }));
   }
-  return out.map((ex, i) => ({ ...ex, uid: nodeId + '#' + i, nodeId }));
+  return applyVisualLesson(out, index, nodeId, items, rng).map((ex, i) => ({ ...ex, uid: nodeId + '#' + i, nodeId }));
 }
 
 /* ---------------- Checkpoints ---------------- */

@@ -8,6 +8,7 @@ import { buildLesson, exListenPick, exPickMeaning, exPickFrench, exPicture, exBu
 import { mistakeQueue, reviewQueue, weakestFmt, PRODUCTION } from './srs.js';
 import { applyAdaptivePace } from './pacing.js';
 import { applyLessonPace } from './lesson-pace.js';
+import { picOf } from '../media/item-pics.js';
 
 export const STAGES = [
   { id: 'start', mix: { new: 0.6, mistakes: 0.15, review: 0.25 } },
@@ -64,7 +65,7 @@ export function memoryExercise(index, nodeId, item, rec, rng, pool) {
     return exPickFrench(index, nodeId, item, rng) || exPickMeaning(index, nodeId, item, rng);
   }
   if (want === 'listen') return exListenPick(index, nodeId, item, rng) || exPickMeaning(index, nodeId, item, rng);
-  return (item.pic ? exPicture(index, nodeId, item, rng) : null) || exPickMeaning(index, nodeId, item, rng);
+  return (picOf(item) ? exPicture(index, nodeId, item, rng) : null) || exPickMeaning(index, nodeId, item, rng);
 }
 
 function fmtCount(list, id) { return new Set(list.filter(e => (e.itemIds || []).includes(id)).map(e => e.fmt || e.type)).size; }
@@ -80,6 +81,7 @@ export function trimCore(core, n, newIds) {
     if (i < newIds.size) continue;
     if (skill(ex) && kept.filter(skill).length <= minSkill) continue;
     if ((ex.type === 'clock' || ex.type === 'calendar') && kept.filter(e => e.type === ex.type).length <= 1) continue;
+    if ((ex.type === 'scene' || ex.type === 'pic-choice' || ex.type === 'pic-match') && kept.filter(e => e.type === ex.type).length <= 1) continue;
     const rest = kept.filter((_, k) => k !== i);
     const coverageOk = (ex.itemIds || []).filter(id => newIds.has(id)).every(id => fmtCount(rest, id) >= 2 && rest.filter(e => (e.itemIds || []).includes(id)).length >= 2);
     const listenOk = rest.some(e => e.fmt === 'listen');
