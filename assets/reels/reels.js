@@ -505,6 +505,7 @@ function playerNode(reel, data, opts, onBack) {
   const paintWord = () => {
     const item = words[index];
     if (!item) { paintQuiz(); return; }
+    card.classList.remove('is-quiz');
     const info = lemmaLine(item.fr, item.label);
     card.replaceChildren(...[
       el('strong', { lang: 'fr' }, info.shown),
@@ -553,6 +554,7 @@ function playerNode(reel, data, opts, onBack) {
     let qi = 0;
     let qRight = right;
     const showQ = () => {
+      card.classList.add('is-quiz');
       if (qi >= qs.length) {
         const savedWords = deckWords().filter((w) => !deckBefore.has(w));
         markDone(reel, qRight, words.length + qs.length, opts, savedWords);
@@ -567,6 +569,12 @@ function playerNode(reel, data, opts, onBack) {
         qi += 1;
         actions.replaceChildren(el('button', { type: 'button', class: 'reels-meaning', 'data-reel-next': reel.id, onClick: showQ }, qi >= qs.length ? t('common.finish') : t('common.next')));
       }));
+      card.querySelectorAll('.lv-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          card.querySelectorAll('.lv-option').forEach((other) => other.classList.remove('sel'));
+          btn.classList.add('sel');
+        });
+      });
       actions.replaceChildren();
     };
     showQ();

@@ -5,6 +5,7 @@ import { mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright';
+import { contrastScan } from './contrast-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shots = process.argv[2] || join(root, 'docs/screenshots/reels-redesign');
@@ -52,10 +53,32 @@ async function runEngine(name, launcher) {
         await page.click('#reels-got-it');
       } else break;
     }
+    await page.waitForSelector('.reels-word-card.is-quiz .v7-q');
+    const quizContrast = await contrastScan(page, '.reels-word-card');
+    check(name + ' ' + theme + ' quiz card text meets WCAG AA', quizContrast.fails.length === 0, quizContrast.fails.slice(0, 3).map((f) => f.sel + ' ' + f.ratio).join('; '));
+    const quizPaint = await page.evaluate(() => {
+      const q = document.querySelector('.reels-word-card .v7-q');
+      const stem = document.querySelector('.reels-word-card .v7-stem');
+      const option = document.querySelector('.reels-word-card .lv-option');
+      const cs = (el) => el ? getComputedStyle(el) : null;
+      return {
+        qBg: cs(q)?.backgroundColor || '',
+        stem: cs(stem)?.color || '',
+        option: cs(option)?.color || '',
+        highlights: [...document.querySelectorAll('.reels-word-card .v6-kicker, .reels-word-card .v7-stem, .reels-word-card .v7-hint')].some((el) => {
+          const bg = getComputedStyle(el).backgroundColor;
+          return bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
+        })
+      };
+    });
+    check(name + ' ' + theme + ' quiz card is dark with light text and no highlight boxes', /rgba?\(/.test(quizPaint.qBg) && quizPaint.qBg !== 'rgb(255, 253, 248)' && quizPaint.stem === 'rgb(255, 255, 255)' && quizPaint.option === 'rgb(255, 255, 255)' && !quizPaint.highlights, JSON.stringify(quizPaint));
+    await page.screenshot({ path: join(shots, name + '-' + theme + '-quiz.png') });
     for (let qn = 0; qn < 4; qn += 1) {
       const option = page.locator('.reels-word-card .lv-option[data-correct]').first();
       if (!(await option.count())) break;
       await option.click();
+      const graded = await contrastScan(page, '.reels-word-card');
+      check(name + ' ' + theme + ' quiz feedback ' + (qn + 1) + ' meets WCAG AA', graded.fails.length === 0, graded.fails.slice(0, 2).map((f) => f.sel + ' ' + f.ratio).join('; '));
       const next = page.locator('[data-reel-next]');
       if (await next.count()) await next.click();
     }
@@ -69,6 +92,32 @@ async function runEngine(name, launcher) {
     await context.close();
     await browser.close();
   }
+  const browser = await launcher.launch();
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light', serviceWorkers: 'block' });
+  await context.addInitScript(() => { try { localStorage.setItem('lpf-test', '1'); localStorage.setItem('atelier-theme', 'light'); localStorage.setItem('atelier-ui-lang', 'fr'); } catch { /* ignore */ } });
+  const page = await context.newPage();
+  const session = await context.newCDPSession(page).catch(() => null);
+  if (session) await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+  else await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(BASE + '#reels', { waitUntil: 'networkidle' });
+  await page.click('#reels-lecture');
+  await page.waitForSelector('#reels-show-meaning');
+  for (let i = 0; i < 10; i += 1) {
+    if (await page.locator('.reels-word-card.is-quiz .v7-q').count()) break;
+    if (await page.locator('#reels-got-it').count()) await page.click('#reels-got-it');
+    else if (await page.locator('#reels-show-meaning').count()) {
+      await page.click('#reels-show-meaning');
+      await page.click('#reels-got-it');
+    } else break;
+  }
+  await page.waitForSelector('.reels-word-card.is-quiz .v7-q');
+  const reduced = await contrastScan(page, '.reels-word-card');
+  const reducedBg = await page.evaluate(() => getComputedStyle(document.querySelector('.reels-word-card')).backgroundColor);
+  check(name + ' reduced transparency quiz card meets WCAG AA', reduced.fails.length === 0, reduced.fails.slice(0, 3).map((f) => f.sel + ' ' + f.ratio).join('; '));
+  if (session) check(name + ' reduced transparency quiz card is solid dark', reducedBg === 'rgb(28, 28, 30)', reducedBg);
+  await page.screenshot({ path: join(shots, name + '-reduced-quiz.png') });
+  await context.close();
+  await browser.close();
 }
 
 try {
