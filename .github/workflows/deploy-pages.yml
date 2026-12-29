@@ -53,6 +53,9 @@ jobs:
       - name: Build and test open CEFR vocabulary packs
         run: node scripts/build-cefr-packs.mjs && node scripts/test-cefr-packs.mjs
 
+      - name: Build and test TEF / NCLC exam track
+        run: node scripts/build-exam-sets.mjs && node scripts/test-exam-nclc.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 

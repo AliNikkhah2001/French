@@ -25,6 +25,10 @@ The in-app page is `#view=credits`.
 
 A1–B2 packs come from [natema/wordhoard](https://github.com/natema/wordhoard) v0.1.0, CC BY-SA 4.0. The build script `scripts/build-cefr-packs.mjs` orders words by frequency and groups them into original topic packs. The derivative file `assets/data/cefr-packs.json` stays under CC BY-SA 4.0 (share-alike). English glosses are added only from the existing Wiktionary dictionary. `the-only-french-deck` is not used.
 
+## TEF Canada / NCLC 7 (Step 11)
+
+Objectif NCLC 7 uses the IRCC score table from Ali’s study report, including TEF writing and speaking 310–348 for NCLC 7. Timed reading and listening sets are built from existing licensed Écouter and Lire content. TCF speaking and writing reuse the MIT TCF tracker prompts; TEF-style tasks are original. Official samples stay as links: Le français des affaires, France Éducation international, TV5MONDE, RFI and Mocko.
+
 ## Anki import (Step 9)
 
 Mots can import an Anki `.apkg` or a CSV/TSV on the device, using sql.js (MIT) and fflate (MIT). Imported cards stay in local storage. They are not uploaded or committed.

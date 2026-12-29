@@ -54,6 +54,12 @@ html.lv-open, html.lpf-open { overflow: hidden; }
 .cefr-progress { display: grid; gap: 4px; }
 .cefr-pack-level { display: grid; gap: 8px; }
 .cefr-pack-row { justify-content: space-between; align-items: flex-start; }
+.v6-table { width: 100%; border-collapse: collapse; font-size: .82rem; display: block; overflow-x: auto; }
+.v6-table th, .v6-table td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--lpf-line); color: var(--lpf-ink); white-space: nowrap; }
+.v6-table.exam-bands { display: table; overflow: visible; font-size: .74rem; }
+.v6-table.exam-bands th, .v6-table.exam-bands td { white-space: normal; padding: 7px 3px; }
+.exam-target td { font-weight: 700; }
+#exam-write { width: 100%; min-height: 140px; }
 .v6-say { min-width: 44px; min-height: 40px; border-radius: 12px; border: 1px solid var(--lpf-line); background: var(--lpf-blue-soft); color: var(--lpf-blue-ink); cursor: pointer; font-size: 1rem; }
 .v6-say.small { min-width: 34px; min-height: 32px; margin-left: 6px; font-size: .85rem; border-radius: 10px; vertical-align: middle; }
 .v6-blank { display: inline-block; min-width: 2.2em; border-bottom: 2px solid var(--lpf-blue-ink); color: transparent; }

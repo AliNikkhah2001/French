@@ -1,0 +1,772 @@
+{
+  "version": 1,
+  "note": "Timed practice built only from the app’s licensed listening and reading. Official sample papers stay on the publishers’ sites.",
+  "listen": [
+    {
+      "id": "listen-story-chaperon-1",
+      "skill": "listening",
+      "title": "Chapitre 1 · Le loup dans le bois",
+      "level": "B1",
+      "seconds": 480,
+      "source": "LibriVox · voix humaine (Ezwa)",
+      "items": [
+        {
+          "id": "story-chaperon-1-01",
+          "audio": "assets/audio/story/story-chaperon-1-01.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+            "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+            "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi."
+          ],
+          "answer": 0,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-1-02",
+          "audio": "assets/audio/story/story-chaperon-1-02.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+            "Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+            "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra."
+          ],
+          "answer": 1,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-1-03",
+          "audio": "assets/audio/story/story-chaperon-1-03.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+            "Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé.",
+            "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore."
+          ],
+          "answer": 0,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-1-04",
+          "audio": "assets/audio/story/story-chaperon-1-04.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea.",
+            "Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village.",
+            "— Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra."
+          ],
+          "answer": 1,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-1-05",
+          "audio": "assets/audio/story/story-chaperon-1-05.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt.",
+            "c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village.",
+            "— Le petit Chaperon rouge tira la chevillette, et la porte s’ouvrit."
+          ],
+          "answer": 0,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-1-06",
+          "audio": "assets/audio/story/story-chaperon-1-06.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit : Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie.",
+            "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+            "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi."
+          ],
+          "answer": 0,
+          "credit": "Ezwa (LibriVox)"
+        }
+      ]
+    },
+    {
+      "id": "listen-story-chaperon-2",
+      "skill": "listening",
+      "title": "Chapitre 2 · Chez la mère-grand",
+      "level": "B1",
+      "seconds": 480,
+      "source": "LibriVox · voix humaine (Ezwa)",
+      "items": [
+        {
+          "id": "story-chaperon-2-01",
+          "audio": "assets/audio/story/story-chaperon-2-01.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "— Elle lui dit : Ma mère-grand, que vous avez de grands bras !",
+            "Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ;",
+            "c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village."
+          ],
+          "answer": 1,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-2-02",
+          "audio": "assets/audio/story/story-chaperon-2-02.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+            "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+            "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore."
+          ],
+          "answer": 1,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-2-03",
+          "audio": "assets/audio/story/story-chaperon-2-03.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra.",
+            "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+            "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade."
+          ],
+          "answer": 0,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-2-04",
+          "audio": "assets/audio/story/story-chaperon-2-04.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade.",
+            "Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+            "Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé."
+          ],
+          "answer": 2,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-2-05",
+          "audio": "assets/audio/story/story-chaperon-2-05.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+            "Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc.",
+            "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore."
+          ],
+          "answer": 1,
+          "credit": "Ezwa (LibriVox)"
+        },
+        {
+          "id": "story-chaperon-2-06",
+          "audio": "assets/audio/story/story-chaperon-2-06.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé.",
+            "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.",
+            "— Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit : C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie."
+          ],
+          "answer": 2,
+          "credit": "Ezwa (LibriVox)"
+        }
+      ]
+    },
+    {
+      "id": "listen-tat-a1-1",
+      "skill": "listening",
+      "title": "Phrases du quotidien (A1 · 1)",
+      "level": "A1",
+      "seconds": 480,
+      "source": "Tatoeba · voix humaine",
+      "items": [
+        {
+          "id": "tat-a1-1-01",
+          "audio": "assets/audio/tatoeba/tat-a1-1-01.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Parlez-vous tous français ?",
+            "Est-ce que vous parlez tous français ?",
+            "Vous parlez le français, n'est-ce pas ?"
+          ],
+          "answer": 1,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-1-02",
+          "audio": "assets/audio/tatoeba/tat-a1-1-02.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Je suis en train de conduire.",
+            "Suis-je en train de mourir ?",
+            "Je suis en train de travailler."
+          ],
+          "answer": 2,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-1-03",
+          "audio": "assets/audio/tatoeba/tat-a1-1-03.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Nous étudions le français.",
+            "Nous avons étudié le français.",
+            "J'ai étudié le français."
+          ],
+          "answer": 1,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-1-04",
+          "audio": "assets/audio/tatoeba/tat-a1-1-04.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "J'apprends le français à l'école.",
+            "J'ai appris le français à l'école.",
+            "Je veux apprendre le français."
+          ],
+          "answer": 2,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-1-05",
+          "audio": "assets/audio/tatoeba/tat-a1-1-05.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Vous parlez le français, n'est-ce pas ?",
+            "Ne parlez-vous pas français ?",
+            "Vous ne parlez pas français ?"
+          ],
+          "answer": 2,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-1-06",
+          "audio": "assets/audio/tatoeba/tat-a1-1-06.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Aimez-vous le vin français ?",
+            "Aimes-tu le vin français ?",
+            "Aimez-vous les vins français ?"
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        }
+      ]
+    },
+    {
+      "id": "listen-tat-a1-2",
+      "skill": "listening",
+      "title": "À la maison (A1 · 2)",
+      "level": "A1",
+      "seconds": 480,
+      "source": "Tatoeba · voix humaine",
+      "items": [
+        {
+          "id": "tat-a1-2-01",
+          "audio": "assets/audio/tatoeba/tat-a1-2-01.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Êtes-vous à la maison ?",
+            "Je sais que vous êtes né à Boston.",
+            "Es-tu à la maison ?"
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-2-02",
+          "audio": "assets/audio/tatoeba/tat-a1-2-02.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Est-ce que c'est vous ?",
+            "Est-ce que vous parlez tous français ?",
+            "Je sais que vous êtes né à Boston."
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-2-03",
+          "audio": "assets/audio/tatoeba/tat-a1-2-03.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Regarde autour de toi.",
+            "Regardez autour de vous.",
+            "Dépêche-toi d'aller chez toi !"
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-2-04",
+          "audio": "assets/audio/tatoeba/tat-a1-2-04.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "J'ai besoin de temps.",
+            "J'ai besoin de vous.",
+            "J'ai besoin de colle."
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-2-05",
+          "audio": "assets/audio/tatoeba/tat-a1-2-05.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Arrivez-vous à voir ?",
+            "Arrives-tu à voir ?",
+            "Arrivez-vous à lire le français ?"
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-2-06",
+          "audio": "assets/audio/tatoeba/tat-a1-2-06.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Je me suis senti en sécurité.",
+            "Je suis en sécurité.",
+            "Je me sens en sécurité."
+          ],
+          "answer": 1,
+          "credit": "vlecomte"
+        }
+      ]
+    },
+    {
+      "id": "listen-tat-a1-3",
+      "skill": "listening",
+      "title": "Les gens et les choses (A1 · 3)",
+      "level": "A1",
+      "seconds": 480,
+      "source": "Tatoeba · voix humaine",
+      "items": [
+        {
+          "id": "tat-a1-3-01",
+          "audio": "assets/audio/tatoeba/tat-a1-3-01.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Nous avons discuté.",
+            "Nous avons appris le français.",
+            "Nous avons survécu."
+          ],
+          "answer": 2,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-3-02",
+          "audio": "assets/audio/tatoeba/tat-a1-3-02.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Je suis en train de conduire.",
+            "Je me suis senti en sécurité.",
+            "Je suis en service."
+          ],
+          "answer": 2,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-3-03",
+          "audio": "assets/audio/tatoeba/tat-a1-3-03.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Je vais me marier en octobre.",
+            "Je dois me cacher.",
+            "Je me cache."
+          ],
+          "answer": 1,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-3-04",
+          "audio": "assets/audio/tatoeba/tat-a1-3-04.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Vous êtes de retour.",
+            "Vous êtes dingues !",
+            "Vous êtes dingue !"
+          ],
+          "answer": 2,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-3-05",
+          "audio": "assets/audio/tatoeba/tat-a1-3-05.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Je peux attendre.",
+            "Je peux y arriver.",
+            "Je m'y trouvais."
+          ],
+          "answer": 1,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-3-06",
+          "audio": "assets/audio/tatoeba/tat-a1-3-06.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Lance une pièce !",
+            "Prenez une carte.",
+            "Attendez une seconde !"
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        }
+      ]
+    },
+    {
+      "id": "listen-tat-a1-4",
+      "skill": "listening",
+      "title": "Petites conversations (A1 · 4)",
+      "level": "A1",
+      "seconds": 480,
+      "source": "Tatoeba · voix humaine",
+      "items": [
+        {
+          "id": "tat-a1-4-01",
+          "audio": "assets/audio/tatoeba/tat-a1-4-01.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Je vous ai sauvé.",
+            "Je vous ai sauvés.",
+            "Je vous ai sauvées."
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-4-02",
+          "audio": "assets/audio/tatoeba/tat-a1-4-02.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Es-tu chez nous ?",
+            "Êtes-vous chez nous ?",
+            "Es-tu chez moi ?"
+          ],
+          "answer": 0,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-4-03",
+          "audio": "assets/audio/tatoeba/tat-a1-4-03.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Tu es gentil.",
+            "Soyez gentille !",
+            "Tu es gentille."
+          ],
+          "answer": 1,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-4-04",
+          "audio": "assets/audio/tatoeba/tat-a1-4-04.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "C'est exact.",
+            "C'est important.",
+            "C'était bon ?"
+          ],
+          "answer": 1,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-4-05",
+          "audio": "assets/audio/tatoeba/tat-a1-4-05.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Je sais que tu es né à Boston.",
+            "Vous êtes de retour.",
+            "Tu es de retour."
+          ],
+          "answer": 2,
+          "credit": "vlecomte"
+        },
+        {
+          "id": "tat-a1-4-06",
+          "audio": "assets/audio/tatoeba/tat-a1-4-06.mp3",
+          "stem": "Quelle phrase avez-vous entendue ?",
+          "options": [
+            "Laissez-le tomber !",
+            "Laisse tomber.",
+            "Laissez tomber !"
+          ],
+          "answer": 2,
+          "credit": "vlecomte"
+        }
+      ]
+    }
+  ],
+  "read": [
+    {
+      "id": "read-chaperon-1",
+      "skill": "reading",
+      "title": "Chapitre 1 · Le loup dans le bois",
+      "level": "A1–A2",
+      "seconds": 600,
+      "source": "Adaptation pour l’app d’après Charles Perrault (1697)",
+      "items": [
+        {
+          "id": "chaperon-p1-q1",
+          "text": "Il était une fois une petite fille. Elle habite dans un village, près d’une grande forêt. Sa grand-mère lui donne un joli chaperon rouge. Alors tout le monde l’appelle le Petit Chaperon rouge.",
+          "stem": "Où habite la petite fille ?",
+          "options": [
+            "Dans un village, près d’une forêt",
+            "Dans une grande ville",
+            "Dans la forêt, chez sa grand-mère"
+          ],
+          "answer": 0,
+          "credit": "Adaptation pour l’app d’après Charles Perrault (1697)"
+        },
+        {
+          "id": "chaperon-p2-q2",
+          "text": "Un jour, sa mère dit : « Ta grand-mère est malade. Va chez elle avec cette galette et un petit pot de beurre. Ne parle pas aux inconnus ! » La petite fille part tout de suite. Elle est contente.",
+          "stem": "Qu’est-ce que la petite fille apporte ?",
+          "options": [
+            "Une galette et du beurre",
+            "Du lait et des pommes",
+            "Des fleurs et du pain"
+          ],
+          "answer": 0,
+          "credit": "Adaptation pour l’app d’après Charles Perrault (1697)"
+        },
+        {
+          "id": "chaperon-p3-q2",
+          "text": "Pour aller chez sa grand-mère, elle traverse la forêt. Dans la forêt, elle rencontre le loup. Le loup a très faim, mais des hommes travaillent près de là. Alors il ne mange pas la petite fille tout de suite.",
+          "stem": "Pourquoi le loup ne mange pas la fille tout de suite ?",
+          "options": [
+            "La fille court très vite",
+            "Des hommes travaillent près de là",
+            "Il n’a pas faim"
+          ],
+          "answer": 1,
+          "credit": "Adaptation pour l’app d’après Charles Perrault (1697)"
+        },
+        {
+          "id": "chaperon-p4-q1",
+          "text": "« Où vas-tu ? » demande le loup. La petite fille ne sait pas que c’est dangereux de parler à un loup. Elle répond : « Je vais chez ma grand-mère. Elle habite dans la première maison après le moulin. »",
+          "stem": "Qu’est-ce que la fille dit au loup ?",
+          "options": [
+            "Où habite sa grand-mère",
+            "Qu’elle a peur de lui",
+            "Son nom et son âge"
+          ],
+          "answer": 0,
+          "credit": "Adaptation pour l’app d’après Charles Perrault (1697)"
+        },
+        {
+          "id": "chaperon-p5-q2",
+          "text": "Le loup dit : « Moi aussi, je vais voir ta grand-mère. Je prends ce chemin-ci, et toi, tu prends ce chemin-là. On va voir qui arrive le premier ! » Le loup court très vite par le chemin le plus court. La petite fille prend le chemin le plus long. Elle cueille des fleurs et elle joue.",
+          "stem": "Quel chemin prend la petite fille ?",
+          "options": [
+            "Le chemin le plus court",
+            "Le chemin le plus long",
+            "Le même chemin que le loup"
+          ],
+          "answer": 1,
+          "credit": "Adaptation pour l’app d’après Charles Perrault (1697)"
+        }
+      ]
+    },
+    {
+      "id": "read-cigale",
+      "skill": "reading",
+      "title": "La Cigale et la Fourmi",
+      "level": "A1–A2",
+      "seconds": 600,
+      "source": "Adaptation pour l’app d’après Jean de La Fontaine (1668)",
+      "items": [
+        {
+          "id": "cigale-p1-q1",
+          "text": "Tout l’été, la cigale chante. Il fait chaud et elle est heureuse. Elle ne travaille pas. Elle ne pense pas à l’hiver.",
+          "stem": "Que fait la cigale en été ?",
+          "options": [
+            "Elle travaille",
+            "Elle dort",
+            "Elle chante"
+          ],
+          "answer": 2,
+          "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668)"
+        },
+        {
+          "id": "cigale-p2-q1",
+          "text": "La fourmi, sa voisine, travaille tous les jours. Elle cherche à manger et elle garde tout dans sa maison, pour l’hiver.",
+          "stem": "Pourquoi la fourmi garde à manger ?",
+          "options": [
+            "Pour la cigale",
+            "Pour l’hiver",
+            "Pour une fête"
+          ],
+          "answer": 1,
+          "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668)"
+        },
+        {
+          "id": "cigale-p4-q1",
+          "text": "Elle va chez la fourmi et elle demande : « Tu peux me donner un peu à manger, s’il te plaît ? Je te rends tout l’été prochain, c’est promis ! » Mais la fourmi n’aime pas prêter.",
+          "stem": "Que demande la cigale ?",
+          "options": [
+            "Un peu à manger",
+            "Une maison",
+            "Du travail"
+          ],
+          "answer": 0,
+          "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668)"
+        },
+        {
+          "id": "cigale-p5-q1",
+          "text": "« Qu’est-ce que tu fais quand il fait chaud ? » demande la fourmi. « Je chante, jour et nuit ! » répond la cigale. « Tu chantes ? Très bien ! Alors maintenant, danse ! »",
+          "stem": "Que veut dire la fourmi ?",
+          "options": [
+            "Elle aime beaucoup la musique",
+            "Elle veut danser avec la cigale",
+            "Elle ne va pas aider la cigale"
+          ],
+          "answer": 2,
+          "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668)"
+        }
+      ]
+    },
+    {
+      "id": "read-corbeau",
+      "skill": "reading",
+      "title": "Le Corbeau et le Renard",
+      "level": "A2",
+      "seconds": 600,
+      "source": "Adaptation pour l’app d’après Jean de La Fontaine (1668) ; la morale est citée telle quelle",
+      "items": [
+        {
+          "id": "corbeau-p1-q1",
+          "text": "Un corbeau est sur un arbre. Dans son bec, il a un fromage. En bas, un renard sent l’odeur du fromage. Il a faim.",
+          "stem": "Où est le corbeau ?",
+          "options": [
+            "Sur un arbre",
+            "Dans une maison",
+            "Sous un arbre"
+          ],
+          "answer": 0,
+          "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668) ; la morale est citée telle quelle"
+        },
+        {
+          "id": "corbeau-p2-q2",
+          "text": "Le renard dit au corbeau : « Bonjour, Monsieur du Corbeau ! Que vous êtes joli ! Que vous êtes beau ! Si votre voix est aussi belle que vos plumes, vous êtes le roi des oiseaux de cette forêt ! »",
+          "stem": "Pourquoi le renard parle comme ça ?",
+          "options": [
+            "Il veut chanter avec lui",
+            "Il veut le fromage",
+            "Il aime les oiseaux"
+          ],
+          "answer": 1,
+          "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668) ; la morale est citée telle quelle"
+        },
+        {
+          "id": "corbeau-p4-q1",
+          "text": "Le renard dit : « Mon bon monsieur, apprenez que tout flatteur vit aux dépens de celui qui l’écoute. Cette leçon vaut bien un fromage ! » Le corbeau a honte. Il dit, un peu tard, qu’on ne va plus le tromper.",
+          "stem": "Quelle est la leçon de la fable ?",
+          "options": [
+            "Les corbeaux chantent mal",
+            "Attention aux compliments de ceux qui veulent quelque chose",
+            "Il faut toujours partager son fromage"
+          ],
+          "answer": 1,
+          "credit": "Adaptation pour l’app d’après Jean de La Fontaine (1668) ; la morale est citée telle quelle"
+        }
+      ]
+    },
+    {
+      "id": "read-eiffel",
+      "skill": "reading",
+      "title": "La tour Eiffel",
+      "level": "A2",
+      "seconds": 600,
+      "source": "Adapté de l’article « Tour Eiffel » de Vikidia (contributeurs de Vikidia, révision 2566903)",
+      "items": [
+        {
+          "id": "eiffel-p1-q1",
+          "text": "La tour Eiffel est une tour en fer. Elle est à Paris, en France, sur le Champ de Mars. Elle porte le nom de son créateur, l’ingénieur Gustave Eiffel.",
+          "stem": "En quoi est la tour Eiffel ?",
+          "options": [
+            "En bois",
+            "En fer",
+            "En pierre"
+          ],
+          "answer": 1,
+          "credit": "Adapté de l’article « Tour Eiffel » de Vikidia (contributeurs de Vikidia, révision 2566903)"
+        },
+        {
+          "id": "eiffel-p2-q2",
+          "text": "La tour ouvre le 31 mars 1889, pendant l’Exposition universelle de Paris. Avec les antennes en haut, elle mesure 330 mètres.",
+          "stem": "Quand la tour ouvre-t-elle ?",
+          "options": [
+            "En 1989, pour une fête",
+            "En 1889, pendant l’Exposition universelle",
+            "En 1683, après une guerre"
+          ],
+          "answer": 1,
+          "credit": "Adapté de l’article « Tour Eiffel » de Vikidia (contributeurs de Vikidia, révision 2566903)"
+        },
+        {
+          "id": "eiffel-p3-q2",
+          "text": "Au départ, on doit détruire la tour après l’Exposition. Gustave Eiffel sait qu’elle est en danger. Alors il l’utilise pour des expériences scientifiques, par exemple en météorologie, pour la sauver.",
+          "stem": "Pourquoi Gustave Eiffel fait-il des expériences dans la tour ?",
+          "options": [
+            "Pour faire venir les touristes",
+            "Pour sauver la tour",
+            "Pour gagner beaucoup d’argent"
+          ],
+          "answer": 1,
+          "credit": "Adapté de l’article « Tour Eiffel » de Vikidia (contributeurs de Vikidia, révision 2566903)"
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "tef-ee-a",
+      "exam": "tef",
+      "skill": "writing",
+      "task": "A",
+      "seconds": 1500,
+      "prompt": "Vous écrivez à un ami pour raconter un changement récent dans votre ville et expliquer ce que vous en pensez."
+    },
+    {
+      "id": "tef-ee-b",
+      "exam": "tef",
+      "skill": "writing",
+      "task": "B",
+      "seconds": 2100,
+      "prompt": "Certaines personnes pensent que les cours en ligne remplacent mal la classe. Donnez votre avis avec deux arguments."
+    },
+    {
+      "id": "tcf-ee-1",
+      "exam": "tcf",
+      "skill": "writing",
+      "task": "1",
+      "seconds": 900,
+      "prompt": "Vous laissez un message à votre propriétaire : le chauffage ne marche plus depuis deux jours."
+    }
+  ],
+  "speaking": [
+    {
+      "id": "tef-eo-a",
+      "exam": "tef",
+      "skill": "speaking",
+      "task": "A",
+      "seconds": 300,
+      "prompt": "Vous téléphonez à une école de langues. Posez des questions sur les horaires, le prix et le niveau."
+    },
+    {
+      "id": "tef-eo-b",
+      "exam": "tef",
+      "skill": "speaking",
+      "task": "B",
+      "seconds": 600,
+      "prompt": "Un ami hésite à s’inscrire à un cours du soir. Présentez le cours et convainquez-le."
+    },
+    {
+      "id": "tcf-eo-2",
+      "exam": "tcf",
+      "skill": "speaking",
+      "task": "2",
+      "seconds": 300,
+      "prompt": "Vous demandez des renseignements sur un logement : quartier, loyer, transports et date de visite."
+    }
+  ]
+}
