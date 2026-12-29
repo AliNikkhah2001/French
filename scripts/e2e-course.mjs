@@ -38,7 +38,8 @@ try {
   page.on('console', m => { if (m.type() === 'error' && !/favicon|speech|net::ERR|Failed to load resource/i.test(m.text())) errors.push('console: ' + m.text()); });
   const shot = async (name) => { await page.screenshot({ path: join(shots, name + '.png') }); };
   const current = () => page.evaluate(() => window.__lpfCurrent ? JSON.parse(JSON.stringify(window.__lpfCurrent)) : null);
-  const home = () => page.waitForFunction(() => !document.querySelector('#lpf-session') && !document.querySelector('#lv-stepper'), null, { timeout: 15000 });
+  const dismissCele = async () => { if (await page.locator('#engage-celebrate').count()) await page.click('#engage-cele-close').catch(() => {}); };
+  const home = async () => { await page.waitForFunction(() => !document.querySelector('#lpf-session') && !document.querySelector('#lv-stepper'), null, { timeout: 15000 }); await page.waitForTimeout(1000); await dismissCele(); };
   const tab = async (t) => { await openTab(page, t, sleep); };
 
   async function answerV7(scope, wrong) {
@@ -127,6 +128,7 @@ try {
   async function playSession(opts = {}) {
     const stats = { answered: 0, widths: [], types: new Set(), wrongDone: false, sawFeedbackOk: false, sawFeedbackKo: false, sawSpeak: false, requeued: false, steps: 0 };
     for (let guard = 0; guard < 80; guard += 1) {
+      if (await page.locator('#engage-celebrate').count()) await dismissCele();
       if (await page.locator('#lpf-done').count()) break;
       const ex = await current();
       if (!ex) break;
@@ -564,6 +566,42 @@ try {
   await page.click('#v7-credits-close');
   const sw = await page.evaluate(async () => { if (!('serviceWorker' in navigator)) return 'none'; const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 8000))]); return reg ? 'ready' : 'timeout'; });
   check('service worker registers (PWA)', sw === 'ready', sw);
+  const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  await fresh.addInitScript(() => { try { localStorage.setItem('lpf-test', '1'); localStorage.setItem('lpf-note-v4', '1'); } catch { /* ignore */ } });
+  const listenPage = await fresh.newPage();
+  await listenPage.goto(BASE + '#ecouter', { waitUntil: 'networkidle' });
+  await listenPage.waitForSelector('[data-open-set="tat-a1-1"]');
+  const streakBefore = await listenPage.evaluate(() => window.__lpfEngage.snapshot().streak);
+  await listenPage.click('[data-open-set="tat-a1-1"]');
+  await listenPage.waitForSelector('.v7-seg');
+  await listenPage.click('[data-speed="2"]');
+  for (let n = 0; n < 12; n += 1) {
+    if (/Terminer|Finish/.test(await listenPage.textContent('#lv-next') || '')) break;
+    await listenPage.click('#v7-play');
+    await listenPage.waitForFunction(() => /Pause automatique|Auto-pause/.test(document.querySelector('#v7-status')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
+    for (const q of await listenPage.locator('.v7-seg .v7-q').all()) {
+      const qt = await q.getAttribute('data-qtype');
+      if (['choose', 'heard', 'meaning', 'reply', 'gist', 'tfng'].includes(qt)) await q.locator('.lv-option[data-correct]').first().click();
+      else if (qt === 'gap') await q.locator('.v6-chip[data-correct]').first().click();
+      else if (qt === 'order') { const c = await q.locator('.v7-piece').count(); for (let i = 0; i < c; i++) await q.locator('.v7-piece[data-piece="' + i + '"]').click(); }
+      else if (qt === 'match') { const c = await q.locator('.v7-col').first().locator('.v7-m').count(); for (let i = 0; i < c; i++) { await q.locator('.v7-col').nth(0).locator('[data-pair="' + i + '"]').click(); await q.locator('.v7-col').nth(1).locator('[data-pair="' + i + '"]').click(); } }
+    }
+    await listenPage.click('#lv-next');
+    await sleep(200);
+  }
+  if (/Terminer|Finish/.test(await listenPage.textContent('#lv-next') || '')) await listenPage.click('#lv-next');
+  await listenPage.waitForSelector('[data-open-set="tat-a1-1"]');
+  await listenPage.waitForSelector('#engage-celebrate', { timeout: 5000 }).catch(() => {});
+  check('celebration screen after a finished listening set', await listenPage.locator('#engage-celebrate').count() === 1);
+  await listenPage.screenshot({ path: join(shots, 'step6-celebration.png') });
+  if (await listenPage.locator('#engage-cele-close').count()) await listenPage.click('#engage-cele-close');
+  const streakAfter = await listenPage.evaluate(() => window.__lpfEngage.snapshot().streak);
+  check('one Écouter set raises the streak', streakBefore === 0 && streakAfter >= 1, streakBefore + ' → ' + streakAfter);
+  await openTab(listenPage, 'progres', sleep);
+  await listenPage.waitForSelector('#engage-calendar');
+  check('streak calendar is on Progrès', await listenPage.locator('#engage-cal-grid .engage-cal-day').count() === 42);
+  await listenPage.screenshot({ path: join(shots, 'step6-calendar.png') });
+  await fresh.close();
   const manifest = await page.evaluate(() => document.querySelector('link[rel="manifest"]')?.getAttribute('href'));
   check('web manifest linked', Boolean(manifest), manifest);
   console.log('404s: ' + [...new Set(notFound)].join(' , '));

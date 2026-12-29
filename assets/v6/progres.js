@@ -11,15 +11,11 @@ import { weakPoints } from '../course/errors.js';
 import { learnStats, learnData } from './learn.js';
 import { dictData, deckLoad, deckDue } from './mots.js';
 import { t } from '../i18n.js';
+import { currentStreak } from '../engage/index.js';
+import { mountEngageProgress } from '../engage/ui.js';
 
 export function streak(activity = store.get('atelier-activity-v1', {}), today = new Date()) {
-  const key = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const has = (d) => { const v = activity[key(d)]; return typeof v === 'number' ? v > 0 : Boolean(v && (v.count || Object.keys(v).length)); };
-  const d = new Date(today);
-  if (!has(d)) d.setDate(d.getDate() - 1);
-  let n = 0;
-  while (has(d) && n < 3650) { n++; d.setDate(d.getDate() - 1); }
-  return n;
+  return currentStreak(activity, today);
 }
 
 const bar = (value, total, label) => el('div', { class: 'v6-stat-bar' },
@@ -57,6 +53,7 @@ export async function mountProgres(container, opts = {}) {
       bar(itemsMastered, totalItems, t('progress.mastered')))
   ];
   container.replaceChildren(...sections, el('p', { class: 'v6-sub', id: 'progres-loading' }, t('progress.loading')));
+  mountEngageProgress(container);
   let learnCard = null, wordCard = null;
   try {
     const L = await learnData();
