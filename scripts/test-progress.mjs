@@ -112,7 +112,7 @@ test('shell: five tabs, settings gear, no stale Atelier parts', () => {
 });
 test('service worker v39 precaches design tokens, engagement files, visual media, reels, Anki import, and only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v39'"));
+  assert.ok(sw.includes("'atelier-francais-v40'"));
   assert.ok(sw.includes('assets/mots/import-ui.js'));
   assert.ok(sw.includes('assets/vendor/sqljs/sql-wasm.wasm'));
   assert.ok(sw.includes('assets/data/reels-posters.json'));

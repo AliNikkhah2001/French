@@ -329,17 +329,91 @@ body.reels-browse #tabbar .v6-tab.active { color: #fff; background: rgba(255, 25
 .reels-word-card strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
 .reels-word-card span { color: rgba(255,255,255,.72); font-size: .86rem; }
 .reels-word-card em { flex-basis: 100%; margin-top: 4px; font-style: normal; color: #fff; font-size: 1rem; }
-.reels-word-card .v7-q, .reels-word-card .v7-stem, .reels-word-card .v7-hint { color: #fff; }
-.reels-word-card .v7-q { flex-basis: 100%; }
-.reels-word-card .lv-option, .reels-word-card .v6-btn {
+.reels-word-card.is-quiz {
+  left: 14px;
+  right: 14px;
+  max-width: none;
+  max-height: calc(100dvh - 148px);
+  overflow: auto;
+  display: block;
+  padding: 16px 16px 14px;
+  background: rgba(12, 14, 18, .82);
+  color: #fff;
+}
+.reels-word-card .v7-q,
+.reels-word-card .v7-stem,
+.reels-word-card .v7-hint,
+.reels-word-card .v7-statement,
+.reels-word-card .v6-kicker,
+.reels-word-card .lv-feedback,
+.reels-word-card .lv-feedback p,
+.reels-word-card .lv-feedback b {
+  color: #fff;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.reels-word-card .v7-q {
+  flex-basis: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.reels-word-card .v6-kicker {
+  color: #fff;
+  font-size: .74rem;
+  letter-spacing: .06em;
+}
+.reels-word-card .v7-stem { color: #fff; font-size: 1.12rem; }
+.reels-word-card .v7-hint { color: #f4f7fb; font-style: italic; }
+.reels-word-card .lv-option,
+.reels-word-card .lv-option:disabled,
+.reels-word-card .v6-btn {
   width: 100%;
   margin-top: 6px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
   border-radius: 999px;
-  background: rgba(255,255,255,.12);
+  background: rgba(255, 255, 255, .14);
   color: #fff;
-  min-height: 42px;
+  min-height: 48px;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
 }
+.reels-word-card .lv-option.sel,
+.reels-word-card .lv-option.sel:disabled {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+}
+.reels-word-card .lv-option.right,
+.reels-word-card .lv-option.right:disabled {
+  background: #1f7a45;
+  color: #fff;
+  border-color: #1f7a45;
+}
+.reels-word-card .lv-option.wrong,
+.reels-word-card .lv-option.wrong:disabled {
+  background: #b3261e;
+  color: #fff;
+  border-color: #b3261e;
+}
+.reels-word-card .lv-feedback {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+.reels-word-card .lv-feedback.ok { background: rgba(31, 122, 69, .88); color: #fff; }
+.reels-word-card .lv-feedback.ko { background: rgba(179, 38, 30, .9); color: #fff; }
+.reels-word-card .lpf-fb,
+.reels-word-card .lpf-fb-row,
+.reels-word-card .lpf-fb-k { color: #fff; background: transparent; }
 .reels-caption {
   position: absolute;
   z-index: 5;
@@ -390,15 +464,32 @@ body.reels-browse #tabbar .v6-tab.active { color: #fff; background: rgba(255, 25
   --ui-glass-ink: #fff;
   color: #fff;
 }
+.reels-player .reels-word-card.glass {
+  --ui-glass: rgba(12, 14, 18, .78);
+  background: rgba(12, 14, 18, .78);
+  color: #fff;
+}
 .reels-series-page .reels-sticky[hidden] { display: none; }
 .reels-quiz-sheet { display: none; }
 
 @media (prefers-reduced-transparency: reduce) {
-  .reels-upnext, .reels-word-card, .reels-notyet, .reels-sticky, .reels-hero .glass-round, .reels-player .glass-round {
+  .reels-upnext, .reels-word-card, .reels-word-card.is-quiz, .reels-player .reels-word-card.glass, .reels-notyet, .reels-sticky, .reels-hero .glass-round, .reels-player .glass-round {
     background: #1c1c1e;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+  .reels-word-card .lv-option,
+  .reels-word-card .lv-option:disabled {
+    background: #2c2c2e;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .reels-word-card .lv-option.sel,
+  .reels-word-card .lv-option.sel:disabled { background: #fff; color: #111; }
+  .reels-word-card .lv-option.right,
+  .reels-word-card .lv-option.right:disabled { background: #1f7a45; color: #fff; }
+  .reels-word-card .lv-option.wrong,
+  .reels-word-card .lv-option.wrong:disabled { background: #b3261e; color: #fff; }
   .reels-k-word.target, .reels-subs .v7-w.target { background: #1c1c1e; backdrop-filter: none; }
   body.reels-browse #tabbar { background: #1c1c1e; }
 }
