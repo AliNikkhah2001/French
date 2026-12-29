@@ -1,6 +1,9 @@
 /** French speech: never fall back to an English voice. */
 
+import { t } from './i18n.js';
+
 export const FRENCH_VOICE_HINT = 'Aucune voix française. Sur iPhone ou Mac : Réglages → Accessibilité → Contenu énoncé → Voix → Français, puis ajoutez Thomas, Amélie ou Audrey. Sur Android ou Chrome : installez « Google français ».';
+export function frenchVoiceHint() { return t('speech.noVoice'); }
 
 const PREFERRED = ['thomas', 'amélie', 'amelie', 'audrey', 'google français', 'google francais', 'thomas (enhanced)', 'amelie (enhanced)'];
 
@@ -32,7 +35,7 @@ export function speakFrench(text, { rate = 0.9, voices } = {}) {
   if (typeof window === 'undefined' || !window.speechSynthesis) return { ok: false, reason: 'unsupported' };
   const list = voices || window.speechSynthesis.getVoices();
   const voice = pickFrenchVoice(list);
-  if (!voice) return { ok: false, reason: 'no-french-voice', hint: FRENCH_VOICE_HINT };
+  if (!voice) return { ok: false, reason: 'no-french-voice', hint: frenchVoiceHint() };
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(trimmed);
   utterance.lang = voice.lang || 'fr-FR';

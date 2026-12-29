@@ -38,6 +38,9 @@ jobs:
       - name: Test closed-app reminder payloads and ntfy helpers
         run: node --test scripts/test-notify.mjs
 
+      - name: Check interface language dictionaries and keys
+        run: node scripts/i18n-check.mjs && node --test scripts/test-i18n.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 

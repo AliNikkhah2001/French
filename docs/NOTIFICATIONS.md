@@ -12,7 +12,7 @@ Times below are **Asia/Tehran**:
 | Daily study | Every day, 19:00 |
 | Evening streak nudge | Every day, 22:30 |
 
-The evening nudge is generic. The workflow cannot read progress stored on the phone. GitHub may start a scheduled run a few minutes late.
+The evening nudge is generic. The workflow cannot read progress stored on the phone, and it cannot read the in-app interface language either. Reminder text defaults to French. Set the repository variable `UI_LANG` to `en` if you want the GitHub workflow to send English reminder text. GitHub may start a scheduled run a few minutes late.
 
 The workflow file is `.github/workflows/reminders.yml`. Scheduled runs start only after that file is on `main`.
 

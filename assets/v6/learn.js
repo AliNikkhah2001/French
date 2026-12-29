@@ -4,6 +4,7 @@ import { el, md, plain, say, speakBtn, store, loadJson, shuffle, hasLetters } fr
 import { CONCEPTS } from '../course/concepts.js';
 import { COURSE } from '../course/content.js';
 import { MONTHS, WEEKDAYS, timeInformal, itIs, daysInMonth, weekdayIndex } from '../course/fr-time.js';
+import { t } from '../i18n.js';
 
 const KEY = 'lpf-learn-v1';
 const state = () => ({ pos: {}, done: {}, ...store.get(KEY, {}) });
@@ -20,34 +21,34 @@ export function learnStats() {
 
 export async function mountLearn(container, opts = {}) {
   hooks = opts;
-  container.replaceChildren(el('p', { class: 'v6-sub' }, 'Chargement…'));
+  container.replaceChildren(el('p', { class: 'v6-sub' }, t('common.loading')));
   let d;
-  try { d = await learnData(); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, 'Le guide n’a pas pu être chargé. Réessayez en ligne.')); return; }
+  try { d = await learnData(); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, t('learn.loadFail'))); return; }
   const s = state();
   const list = el('div', { class: 'v6-list', id: 'learn-chapters' });
   d.chapters.forEach(ch => {
     const p = s.pos[ch.n];
     const done = s.done[ch.n];
     const total = p?.total || null;
-    const label = done ? 'Revoir' : p ? 'Reprendre' : 'Commencer';
+    const label = done ? t('common.review') : p ? t('common.resume') : t('common.start');
     list.append(el('article', { class: 'v6-card v6-chapter', 'data-chapter': String(ch.n) },
       el('div', { class: 'v6-chapter-top' },
         el('span', { class: 'v6-emoji', 'aria-hidden': 'true' }, ch.emoji),
         el('div', null,
-          el('span', { class: 'v6-kicker' }, 'Chapitre ' + ch.n + (ch.n <= COURSE.units.length ? ' · Unité ' + ch.n + ' du parcours' : '')),
-          el('h3', null, ch.title),
+          el('span', { class: 'v6-kicker' }, ch.n <= COURSE.units.length ? t('learn.chapterUnit', { n: ch.n }) : t('learn.chapter', { n: ch.n })),
+          el('h3', { lang: 'fr' }, ch.title),
           el('p', { class: 'v6-sub' }, ch.guide.map(g => g.replace(/^Unité (\d+) — /, '§$1 ')).join(' · ')))),
       el('div', { class: 'v6-chapter-foot' },
-        el('div', { class: 'v6-meter', role: 'img', 'aria-label': done ? 'terminé' : p ? 'étape ' + (p.i + 1) + ' sur ' + total : 'pas commencé' },
+        el('div', { class: 'v6-meter', role: 'img', 'aria-label': done ? t('learn.doneAria') : p ? t('learn.stepAria', { n: p.i + 1, total }) : t('learn.notStarted') },
           el('span', { style: 'width:' + (done ? 100 : p && total ? Math.round(100 * p.i / total) : 0) + '%' })),
-        el('small', { class: 'v6-sub' }, done ? 'Terminé ✓' : p ? (p.i + 1) + ' / ' + total : ch.parts.length + ' parties'),
+        el('small', { class: 'v6-sub' }, done ? t('learn.done') : p ? (p.i + 1) + ' / ' + total : t('learn.parts', { n: ch.parts.length })),
         el('button', { type: 'button', class: 'v6-btn' + (done ? '' : ' primary'), 'data-open-chapter': String(ch.n), onClick: () => openChapter(ch.n) }, label))));
   });
   container.replaceChildren(
     el('header', { class: 'v6-head' },
-      el('span', { class: 'v6-kicker' }, 'Apprendre'),
-      el('h2', null, 'Le guide, pas à pas'),
-      el('p', { class: 'v6-sub' }, 'Le guide A1, puis l’A2, dans le même ordre que le parcours. Une notion, puis une à trois questions. Pas de note : juste la réponse et le pourquoi.')),
+      el('span', { class: 'v6-kicker' }, t('nav.learn')),
+      el('h2', null, t('learn.title')),
+      el('p', { class: 'v6-sub' }, t('learn.intro'))),
     list);
 }
 
@@ -135,16 +136,16 @@ function renderBlock(b) {
   }
   if (b.t === 'tip') {
     const icon = b.k === 'tip' ? '⚠️' : b.k === 'flag' ? '🔎' : '💡';
-    return el('aside', { class: 'lv-tip ' + b.k }, el('b', null, icon + ' ' + (b.title || (b.k === 'tip' ? 'Point difficile' : 'À savoir'))), ...renderBlocks(b.body || []));
+    return el('aside', { class: 'lv-tip ' + b.k }, el('b', null, icon + ' ' + (b.title || (b.k === 'tip' ? t('learn.hardPoint') : t('learn.know')))), ...renderBlocks(b.body || []));
   }
   if (b.t === 'dlg') {
     const playAll = () => { let i = 0; const next = () => { if (i >= b.lines.length) return; const r = say(b.lines[i++].fr); if (r && r.utterance) r.utterance.onend = () => setTimeout(next, 250); }; next(); };
     return el('div', { class: 'lv-dlg' },
-      el('button', { type: 'button', class: 'v6-btn small', onClick: playAll }, '▶ Écouter le dialogue'),
+      el('button', { type: 'button', class: 'v6-btn small', onClick: playAll }, t('learn.playDlg')),
       b.lines.map(l => el('div', { class: 'lv-bubble' + (/^Ali$/i.test(l.s) ? ' me' : '') }, el('small', null, l.s), el('span', { lang: 'fr' }, md(l.fr)), speakBtn(l.fr, { small: true }))));
   }
-  if (b.t === 'img') return el('figure', { class: 'lv-fig' }, el('img', { src: b.src, alt: plain(b.cap) || 'Schéma du guide', loading: 'lazy', decoding: 'async' }), b.cap ? el('figcaption', null, md(b.cap)) : null);
-  if (b.t === 'icons') return el('div', { class: 'lv-icons' }, el('b', { class: 'v6-kicker' }, b.title), el('div', { class: 'lv-icon-grid' }, b.cells.map(c => el('button', { type: 'button', class: 'lv-icon', onClick: () => say(c.cap), 'aria-label': 'Écouter : ' + plain(c.cap) }, el('img', { src: c.src, alt: '', loading: 'lazy' }), el('span', { lang: 'fr' }, plain(c.cap))))));
+  if (b.t === 'img') return el('figure', { class: 'lv-fig' }, el('img', { src: b.src, alt: plain(b.cap) || t('learn.diagram'), loading: 'lazy', decoding: 'async' }), b.cap ? el('figcaption', null, md(b.cap)) : null);
+  if (b.t === 'icons') return el('div', { class: 'lv-icons' }, el('b', { class: 'v6-kicker' }, b.title), el('div', { class: 'lv-icon-grid' }, b.cells.map(c => el('button', { type: 'button', class: 'lv-icon', onClick: () => say(c.cap), 'aria-label': t('common.listenAria', { text: plain(c.cap) }) }, el('img', { src: c.src, alt: '', loading: 'lazy' }), el('span', { lang: 'fr' }, plain(c.cap))))));
   return null;
 }
 
@@ -161,11 +162,11 @@ export async function openChapter(n) {
   const bar = el('span', { class: 'lv-fill' });
   const counter = el('span', { class: 'lv-counter' });
   const body = el('main', { class: 'lv-body', tabindex: '-1' });
-  const back = el('button', { type: 'button', class: 'v6-btn', id: 'lv-back', onClick: () => go(i - 1) }, '← Retour');
-  const next = el('button', { type: 'button', class: 'v6-btn primary', id: 'lv-next', onClick: () => go(i + 1) }, 'Continuer');
-  const overlay = el('div', { class: 'lv-stepper', id: 'lv-stepper', role: 'dialog', 'aria-label': 'Chapitre ' + ch.n + ' : ' + ch.title },
+  const back = el('button', { type: 'button', class: 'v6-btn', id: 'lv-back', onClick: () => go(i - 1) }, t('common.back'));
+  const next = el('button', { type: 'button', class: 'v6-btn primary', id: 'lv-next', onClick: () => go(i + 1) }, t('common.continue'));
+  const overlay = el('div', { class: 'lv-stepper', id: 'lv-stepper', role: 'dialog', 'aria-label': t('learn.chapterAria', { n: ch.n, title: ch.title }) },
     el('header', { class: 'lv-top' },
-      el('button', { type: 'button', class: 'lv-close', 'aria-label': 'Fermer', onClick: () => closeStepper() }, '✕'),
+      el('button', { type: 'button', class: 'lv-close', 'aria-label': t('common.close'), onClick: () => closeStepper() }, '✕'),
       el('div', { class: 'lv-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(steps.length) }, bar),
       counter),
     body,
@@ -190,9 +191,9 @@ export async function openChapter(n) {
     bar.parentElement.setAttribute('aria-valuenow', String(i + 1));
     counter.textContent = (i + 1) + ' / ' + steps.length;
     back.disabled = i === 0;
-    next.textContent = step.kind === 'q' ? 'Passer' : step.kind === 'end' ? 'Terminer' : 'Continuer';
+    next.textContent = step.kind === 'q' ? t('common.skip') : step.kind === 'end' ? t('common.finish') : t('common.continue');
     next.classList.toggle('primary', step.kind !== 'q');
-    const answered = () => { next.textContent = 'Continuer'; next.classList.add('primary'); };
+    const answered = () => { next.textContent = t('common.continue'); next.classList.add('primary'); };
     body.replaceChildren(renderStep(ch, step, answered, { next: () => go(i + 1) }));
     body.scrollTop = 0;
   }
@@ -208,7 +209,7 @@ export function closeStepper() {
 
 function stepHead(ch, step, extra) {
   return el('div', { class: 'lv-head' },
-    el('span', { class: 'v6-kicker' }, 'Chapitre ' + ch.n + (step.part ? ' · ' + step.part.id : '') + (extra ? ' · ' + extra : '')),
+    el('span', { class: 'v6-kicker' }, t('learn.chapter', { n: ch.n }) + (step.part ? ' · ' + step.part.id : '') + (extra ? ' · ' + extra : '')),
     step.part ? el('h2', null, step.part.title + (step.of > 1 ? ' (' + (step.k + 1) + '/' + step.of + ')' : '')) : null);
 }
 
@@ -217,7 +218,7 @@ function renderStep(ch, step, answered, nav) {
   if (step.kind === 'concept') {
     const c = CONCEPTS[step.tag];
     return el('article', { class: 'lv-card', 'data-step': 'concept' },
-      el('div', { class: 'lv-head' }, el('span', { class: 'v6-kicker' }, 'Notion clé · ' + c.guide), el('h2', null, '📘 ' + c.title)),
+      el('div', { class: 'lv-head' }, el('span', { class: 'v6-kicker' }, t('learn.keyPoint', { guide: c.guide })), el('h2', { lang: 'fr' }, '📘 ' + c.title)),
       el('p', { class: 'lv-p', lang: 'en' }, c.en),
       el('p', { class: 'lv-rule' }, c.rule),
       c.rows?.length ? el('div', { class: 'lv-rows' }, c.rows.map(([bad, good]) => el('div', { class: 'lv-row' },
@@ -227,13 +228,13 @@ function renderStep(ch, step, answered, nav) {
   }
   if (step.kind === 'clock') return clockCard(ch, step);
   if (step.kind === 'calendar') return calendarCard(ch, step);
-  if (step.kind === 'review-intro') return el('article', { class: 'lv-card center', 'data-step': 'review' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '🔁'), el('h2', null, 'Encore un peu de pratique'), el('p', { class: 'v6-sub' }, step.n + ' questions de plus du guide pour ce chapitre. Passez-les si vous voulez.'));
+  if (step.kind === 'review-intro') return el('article', { class: 'lv-card center', 'data-step': 'review' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '🔁'), el('h2', null, t('learn.morePractice')), el('p', { class: 'v6-sub' }, t('learn.moreHelp', { n: step.n })));
   if (step.kind === 'end') {
     const st = state();
-    return el('article', { class: 'lv-card center', 'data-step': 'end' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '🎉'), el('h2', null, 'Chapitre ' + ch.n + ' terminé'), el('p', { class: 'v6-sub' }, ch.title + ' — bravo. Le parcours vous fait maintenant pratiquer ces notions.'),
+    return el('article', { class: 'lv-card center', 'data-step': 'end' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '🎉'), el('h2', null, t('learn.chapterDone', { n: ch.n })), el('p', { class: 'v6-sub' }, t('learn.chapterDoneHelp', { title: ch.title })),
       el('div', { class: 'v6-row' },
-        ch.n <= COURSE.units.length && hooks.openPath ? el('button', { type: 'button', class: 'v6-btn primary', onClick: () => { closeStepper(); hooks.openPath(ch.n); } }, 'Aller au parcours') : null,
-        el('button', { type: 'button', class: 'v6-btn', onClick: () => { closeStepper(); openChapter(ch.n + 1); } }, 'Chapitre suivant ▸')), st ? null : null);
+        ch.n <= COURSE.units.length && hooks.openPath ? el('button', { type: 'button', class: 'v6-btn primary', onClick: () => { closeStepper(); hooks.openPath(ch.n); } }, t('learn.goPath')) : null,
+        el('button', { type: 'button', class: 'v6-btn', onClick: () => { closeStepper(); openChapter(ch.n + 1); } }, t('learn.nextChapter'))), st ? null : null);
   }
   return questionCard(ch, step, answered);
 }
@@ -241,13 +242,14 @@ function renderStep(ch, step, answered, nav) {
 function feedback(ok, step, extra) {
   const q = step.q || {};
   const spoken = /___/.test(q.q || '') ? plain(q.q).replace('…', q.a || '') : (q.a || '');
-  const nodes = [el('b', null, ok ? '✓ Exact !' : '✗ Pas tout à fait.')];
+  const nodes = [el('b', null, ok ? t('learn.exact') : t('learn.notQuite'))];
   if (!ok) {
     nodes.push(el('div', { class: 'lpf-fb', id: 'lpf-wrong-feedback' },
-      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-en' }, el('span', { class: 'lpf-fb-k' }, 'English'), el('p', { lang: 'en' }, q.en || 'Meaning of the French in this question.')),
-      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-concept' }, el('span', { class: 'lpf-fb-k' }, 'Concept'), el('p', null, q.instr || 'The rule for this step.')),
-      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-answer' }, el('span', { class: 'lpf-fb-k' }, 'Correct answer'), el('p', null, el('b', { lang: 'fr' }, q.a || ''), hasLetters(q.a) ? speakBtn(spoken, { small: true }) : null)),
-      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-why' }, el('span', { class: 'lpf-fb-k' }, 'Why'), el('p', { class: 'lv-why' }, q.why ? md(q.why) : 'Use the form that matches the English.'))));
+      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-en' }, el('span', { class: 'lpf-fb-k' }, t('session.english')), el('p', { lang: 'en' }, q.en || t('learn.meaningFallback'))),
+      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-concept' }, el('span', { class: 'lpf-fb-k' }, t('session.concept')), el('p', null, q.instr || t('learn.ruleFallback'))),
+      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-answer' }, el('span', { class: 'lpf-fb-k' }, t('session.correctAnswer')), el('p', null, el('b', { lang: 'fr' }, q.a || ''), hasLetters(q.a) ? speakBtn(spoken, { small: true }) : null)),
+      el('div', { class: 'lpf-fb-row', id: 'lpf-fb-why' }, el('span', { class: 'lpf-fb-k' }, t('session.why')), el('p', { class: 'lv-why' }, q.why ? md(q.why) : t('learn.whyFallback')))));
+
   } else if (q.a && hasLetters(q.a)) nodes.push(el('p', null, el('span', { lang: 'fr' }, plain(spoken)), speakBtn(spoken, { small: true })));
   if (ok && q.why) nodes.push(el('p', { class: 'lv-why' }, el('span', { 'aria-hidden': 'true' }, '💡 '), md(q.why)));
   if (extra) nodes.push(extra);
@@ -257,7 +259,7 @@ function feedback(ok, step, extra) {
 function questionCard(ch, step, answered) {
   const q = step.q;
   const card = el('article', { class: 'lv-card', 'data-step': 'q', 'data-qtype': q.type });
-  card.append(el('div', { class: 'lv-head' }, el('span', { class: 'v6-kicker' }, (step.concept ? 'Notion · ' + q.instr : (q.ex || 'Question') + (q.instr ? ' · ' + q.instr : '')) + (step.review ? ' · révision' : '')), el('h2', { class: 'lv-q', lang: 'fr' }, md(q.q))));
+  card.append(el('div', { class: 'lv-head' }, el('span', { class: 'v6-kicker' }, (step.concept ? t('learn.concept', { instr: q.instr }) : (q.ex || t('learn.question')) + (q.instr ? ' · ' + q.instr : '')) + (step.review ? t('learn.reviewTag') : '')), el('h2', { class: 'lv-q', lang: 'fr' }, md(q.q))));
   if (q.en) card.append(el('p', { class: 'v6-sub', lang: 'en' }, q.en));
   const fb = el('div', { class: 'lv-fb-slot' });
   if (q.type === 'choice') {
@@ -272,17 +274,17 @@ function questionCard(ch, step, answered) {
     } }, o)));
     card.append(box);
   } else if (q.type === 'reveal') {
-    card.append(el('button', { type: 'button', class: 'v6-btn primary', id: 'lv-reveal', onClick: (e) => { e.currentTarget.remove(); fb.replaceChildren(el('div', { class: 'lv-feedback info', role: 'status' }, el('b', null, 'Réponse'), el('p', { lang: 'fr' }, q.a, hasLetters(q.a) ? speakBtn(q.a, { small: true }) : null), q.why ? el('p', { class: 'lv-why' }, q.why) : null)); answered(); } }, 'Voir la réponse'));
+    card.append(el('button', { type: 'button', class: 'v6-btn primary', id: 'lv-reveal', onClick: (e) => { e.currentTarget.remove(); fb.replaceChildren(el('div', { class: 'lv-feedback info', role: 'status' }, el('b', null, t('learn.answer')), el('p', { lang: 'fr' }, q.a, hasLetters(q.a) ? speakBtn(q.a, { small: true }) : null), q.why ? el('p', { class: 'lv-why' }, q.why) : null)); answered(); } }, t('learn.showAnswer')));
   } else if (q.type === 'order') {
     const pool = el('div', { class: 'lv-options tiles' });
-    const line = el('div', { class: 'lv-order-line', 'aria-label': 'Votre ordre' });
+    const line = el('div', { class: 'lv-order-line', 'aria-label': t('learn.yourOrder') });
     const picked = [];
     const reset = () => { picked.length = 0; line.replaceChildren(); pool.querySelectorAll('button').forEach(b => { b.disabled = false; }); fb.replaceChildren(); };
     shuffle(q.pieces).forEach(p => pool.append(el('button', { type: 'button', class: 'lv-option', lang: 'fr', onClick: (e) => {
       e.currentTarget.disabled = true; picked.push(p); line.append(el('span', { class: 'lv-chip' }, p));
       if (picked.length === q.pieces.length) {
         const ok = picked.every((x, k) => x === q.pieces[k]);
-        fb.replaceChildren(feedback(ok, { q: { a: q.pieces.join(' → '), why: '' } }, ok ? null : el('button', { type: 'button', class: 'v6-btn small', onClick: reset }, 'Recommencer')));
+        fb.replaceChildren(feedback(ok, { q: { a: q.pieces.join(' → '), why: '' } }, ok ? null : el('button', { type: 'button', class: 'v6-btn small', onClick: reset }, t('learn.retry'))));
         answered();
       }
     } }, p)));
@@ -312,11 +314,11 @@ function clockCard(ch, step) {
     const h = 1 + Math.floor(Math.random() * 12), m = MIN[Math.floor(Math.random() * MIN.length)];
     const text = itIs(timeInformal(h, m));
     card.replaceChildren(
-      el('div', { class: 'lv-head' }, el('span', { class: 'v6-kicker' }, 'Chapitre ' + ch.n + ' · horloge'), el('h2', null, '🕐 Quelle heure est-il ?')),
+      el('div', { class: 'lv-head' }, el('span', { class: 'v6-kicker' }, t('learn.clockKicker', { n: ch.n })), el('h2', { lang: 'fr' }, '🕐 Quelle heure est-il ?')),
       el('div', { class: 'lv-clock-wrap' }, clockSvg(h, m)),
       el('p', { class: 'lv-big-fr', lang: 'fr' }, text, speakBtn(text, { small: true })),
-      el('p', { class: 'v6-sub' }, 'Regardez la petite aiguille (heures) et la grande (minutes). Après la demie, on dit « moins » avec l’heure suivante.'),
-      el('button', { type: 'button', class: 'v6-btn', id: 'lv-clock-again', onClick: paint }, '↻ Une autre heure'));
+      el('p', { class: 'v6-sub' }, t('learn.clockHelp')),
+      el('button', { type: 'button', class: 'v6-btn', id: 'lv-clock-again', onClick: paint }, t('learn.clockAgain')));
   };
   paint();
   return card;
@@ -332,7 +334,7 @@ function calendarCard(ch, step) {
     Array.from({ length: first }, () => el('span', { class: 'lv-cal-x', 'aria-hidden': 'true' })),
     Array.from({ length: n }, (_, k) => el('button', { type: 'button', class: 'lv-cal-d' + (k + 1 === today ? ' today' : ''), onClick: () => { const t = 'C’est ' + dateText(k + 1) + '.'; out.textContent = t; say(t); } }, String(k + 1))));
   return el('article', { class: 'lv-card', 'data-step': 'calendar' },
-    el('div', { class: 'lv-head' }, el('span', { class: 'v6-kicker' }, 'Chapitre ' + ch.n + ' · calendrier'), el('h2', null, '📅 ' + MONTHS[mo] + ' ' + y)),
+    el('div', { class: 'lv-head' }, el('span', { class: 'v6-kicker' }, t('learn.calKicker', { n: ch.n })), el('h2', { lang: 'fr' }, '📅 ' + MONTHS[mo] + ' ' + y)),
     grid, out,
-    el('p', { class: 'v6-sub' }, 'Touchez un jour : on dit « le » + jour + date + mois. Le premier jour du mois : « le 1er ».'));
+    el('p', { class: 'v6-sub' }, t('learn.calHelp')));
 }

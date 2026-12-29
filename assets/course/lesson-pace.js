@@ -2,6 +2,7 @@
  * Lesson difficulty and new-vs-review pace. Stored on lpf-course-settings.
  * Missing keys keep the historical composer mix (backwards compatible).
  */
+import { t } from '../i18n.js';
 export const PACE_PRESETS = {
   gentle: { id: 'gentle', label: 'Gentle / More Review', newShare: 0.28, choices: 3, reviewBoost: 0.08 },
   balanced: { id: 'balanced', label: 'Balanced (Default)', newShare: null, choices: 4, reviewBoost: 0 },
@@ -58,7 +59,7 @@ export function trimChoices(exercises, count = 4) {
 }
 
 export function paceLabel(pace) {
-  if (!pace || pace.newShare == null) return 'Balanced: the usual mix of new material and review.';
+  if (!pace || pace.newShare == null) return t('pace.balanced');
   const neu = Math.round(pace.newShare * 100);
-  return neu + '% new · ' + (100 - neu) + '% review and mistakes · ' + pace.choices + ' choices';
+  return t('pace.custom', { neu, rev: 100 - neu, choices: pace.choices });
 }

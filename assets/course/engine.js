@@ -16,7 +16,8 @@ import { norm, normKeepAccents, sameTokens, makeRng } from './text.js';
 import { bestSpeechMatch } from './speech-check.js';
 import { abortActiveSpeech, micDebugEnabled, recognitionClass, startSpeechAttempt } from './speech-session.js';
 import { review as srsReview, storage as srsStorage, dueKeys, mastered, mistakeQueue } from './srs.js';
-import { speakFrench, FRENCH_VOICE_HINT } from '../speech.js';
+import { speakFrench, frenchVoiceHint } from '../speech.js';
+import { t } from '../i18n.js';
 
 export const index = buildIndex(COURSE);
 const PROGRESS_KEY = 'lpf-course-v4';
@@ -63,7 +64,7 @@ export function loadProgress() {
   return { done: p.done || {}, drills: p.drills || {}, xp: p.xp || 0, lessonsFinished: p.lessonsFinished || 0, fastForward: p.fastForward || {} };
 }
 function saveProgress(p) { writeJson(PROGRESS_KEY, p); }
-export function settings() { return { speaking: true, slow: false, ...readJson(SETTINGS_KEY, {}) }; }
+export function settings() { return { speaking: true, slow: false, uiLang: 'fr', ...readJson(SETTINGS_KEY, {}) }; }
 export function saveSettings(s) { writeJson(SETTINGS_KEY, s); }
 
 function say(text, slowOverride) {
@@ -73,7 +74,7 @@ function say(text, slowOverride) {
   const result = speakFrench(clean, { rate: (slowOverride ?? s.slow) ? 0.68 : 0.92 });
   if (!result.ok && result.reason === 'no-french-voice' && !voiceWarned) {
     voiceWarned = true;
-    toast(FRENCH_VOICE_HINT);
+    toast(frenchVoiceHint());
   }
 }
 
@@ -84,7 +85,7 @@ function toast(message) {
 }
 
 function speakerButton(text, slow) {
-  return el('button', { class: 'lpf-speak' + (slow ? ' slow' : ''), type: 'button', 'aria-label': slow ? 'Écouter lentement' : 'Écouter', onClick: (e) => { e.stopPropagation(); say(text, slow); } }, slow ? '🐢' : '🔊');
+  return el('button', { class: 'lpf-speak' + (slow ? ' slow' : ''), type: 'button', 'aria-label': t(slow ? 'common.listenSlow' : 'common.listen'), onClick: (e) => { e.stopPropagation(); say(text, slow); } }, slow ? '🐢' : '🔊');
 }
 
 const GATING = new Set(['lesson', 'story', 'checkpoint']);
@@ -180,7 +181,7 @@ export function mountCourseHome(container, options = {}) {
   try { seedOwnSlips(); } catch { /* storage unavailable */ }
   const existing = container.querySelector('#lpf-home');
   if (existing) existing.remove();
-  const root = el('section', { id: 'lpf-home', class: 'lpf-home', 'aria-label': 'Parcours' });
+  const root = el('section', { id: 'lpf-home', class: 'lpf-home', 'aria-label': t('view.path') });
   container.prepend(root);
   renderHome(root);
   return root;
@@ -200,8 +201,8 @@ function renderHome(root) {
   root.replaceChildren();
   if (!localStorage.getItem(NOTE_KEY)) {
     root.appendChild(el('div', { class: 'lpf-note', role: 'note' },
-      el('div', null, el('b', { text: 'Nouveau parcours ✨ ' }), 'Le cours a été reconstruit : des leçons bien plus riches, des sprints de vitesse et des checkpoints. Le parcours repart du début ; votre streak et vos réglages sont gardés.'),
-      el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { localStorage.setItem(NOTE_KEY, '1'); refreshHome(); } }, 'Compris')));
+      el('div', null, el('b', { text: t('path.noteTitle') }), t('path.noteBody')),
+      el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { localStorage.setItem(NOTE_KEY, '1'); refreshHome(); } }, t('common.gotIt'))));
   }
   const front = frontierNode(p);
   const unit = front ? COURSE.units.find(u => u.id === front.unitId) : COURSE.units[COURSE.units.length - 1];
@@ -211,15 +212,15 @@ function renderHome(root) {
   root.appendChild(el('div', { class: 'lpf-hero' },
     el('div', { class: 'lpf-hero-top' },
       el('div', null,
-        el('span', { class: 'lpf-kicker', text: 'Votre parcours' }),
-        el('h2', { text: front ? front.title : 'Unités 1–' + COURSE.units.length + ' terminées 🎉' }),
-        el('p', { class: 'lpf-muted', text: unit.emoji + ' ' + unit.title + ' · ' + up.done + '/' + up.total })),
+        el('span', { class: 'lpf-kicker', text: t('path.kicker') }),
+        el('h2', { lang: front ? 'fr' : null, text: front ? front.title : t('path.finished', { n: COURSE.units.length }) }),
+        el('p', { class: 'lpf-muted', lang: 'fr', text: unit.emoji + ' ' + unit.title + ' · ' + up.done + '/' + up.total })),
       el('div', { class: 'lpf-facts' },
-        streak !== null ? el('div', null, el('b', { text: String(streak) }), el('small', { text: '🔥 jours' })) : null,
+        streak !== null ? el('div', null, el('b', { text: String(streak) }), el('small', { text: t('path.days') })) : null,
         el('div', null, el('b', { text: String(p.xp) }), el('small', { text: 'XP' })),
-        el('div', null, el('b', { text: String(due) }), el('small', { text: 'à revoir' })))),
+        el('div', null, el('b', { text: String(due) }), el('small', { text: t('path.due') })))),
     el('div', { class: 'lpf-hero-actions' },
-      front ? el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-continue', onClick: () => startNode(front.id) }, 'Continuer ▸') : null)));
+      front ? el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-continue', onClick: () => startNode(front.id) }, t('path.continue')) : null)));
 
   renderMini(root, p);
 
@@ -228,32 +229,32 @@ function renderHome(root) {
     const unitEl = el('section', { class: 'lpf-unit', id: 'lpf-unit-' + u.id },
       el('header', { class: 'lpf-unit-head' },
         el('div', null,
-          el('span', { class: 'lpf-kicker', text: 'Unité ' + (ui + 1) + ' · ' + prog.done + '/' + prog.total }),
-          el('h3', { text: u.emoji + ' ' + u.title }),
-          el('p', { class: 'lpf-muted', text: u.can }),
+          el('span', { class: 'lpf-kicker', text: t('path.unit', { n: ui + 1, done: prog.done, total: prog.total }) }),
+          el('h3', { lang: 'fr', text: u.emoji + ' ' + u.title }),
+          el('p', { class: 'lpf-muted', lang: 'fr', text: u.can }),
           el('small', { class: 'lpf-muted', text: u.classRef })),
-        el('button', { class: 'lpf-btn small', type: 'button', 'data-learn': String(ui + 1), onClick: () => (hooks.openLearn ? hooks.openLearn(ui + 1) : openGuide(u)) }, '📖 Apprendre')));
+        el('button', { class: 'lpf-btn small', type: 'button', 'data-learn': String(ui + 1), onClick: () => (hooks.openLearn ? hooks.openLearn(ui + 1) : openGuide(u)) }, t('path.learn'))));
     const list = el('ol', { class: 'lpf-path' });
     u.nodes.forEach((node, ni) => {
       const state = nodeState(p, node);
       const icon = state === 'done' ? (node.kind === 'drill' ? '⚡' : '✓') : state === 'locked' ? '🔒' : state === 'fastforward' ? '⏩' : node.kind === 'checkpoint' ? '🏁' : node.kind === 'drill' ? '⚡' : node.kind === 'story' ? '📖' : '★';
       const exam = examProfile(s.exam);
       const sub = node.bandExam
-        ? ('Examen ' + node.bandExam + ' · ' + exam.blurb)
+        ? t('path.exam', { band: node.bandExam, blurb: exam.blurb })
         : node.kind === 'checkpoint'
           ? exam.blurb
-          : node.kind === 'drill' ? 'Sprint de vitesse · 60 s' : node.topic;
+          : node.kind === 'drill' ? t('path.sprint') : node.topic;
       const li = el('li', { class: 'lpf-step off' + (ni % 4), 'data-state': state, 'data-kind': node.kind },
         el('button', { class: 'lpf-node', type: 'button', 'data-node': node.id, disabled: state === 'locked', 'aria-label': node.title + ' — ' + state, onClick: () => state === 'fastforward' ? offerFastForward(node) : startNode(node.id) },
           el('span', { class: 'lpf-dot', text: icon })),
-        el('div', { class: 'lpf-step-label' }, el('b', { text: node.title }), el('small', { text: state === 'fastforward' ? 'Fast-Forward · examen de placement' : sub }),
+        el('div', { class: 'lpf-step-label' }, el('b', { lang: 'fr', text: node.title }), el('small', { text: state === 'fastforward' ? t('path.fastForward') : sub }),
           state === 'fastforward' ? el('button', { class: 'lpf-btn small lpf-ff', type: 'button', 'data-ff': node.id, onClick: () => offerFastForward(node) }, 'Fast-Forward') : null));
       list.appendChild(li);
     });
     unitEl.appendChild(list);
     root.appendChild(unitEl);
   });
-  root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Les unités B1 (37 et après) arrivent dans les prochaines phases.' }));
+  root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: t('path.b1Soon') }));
 }
 
 function renderMini(root, p) {
@@ -261,10 +262,14 @@ function renderMini(root, p) {
   if (mini) {
     const c = CONCEPTS[mini];
     root.appendChild(el('div', { class: 'lpf-mini-banner', id: 'lpf-mini-banner' },
-      el('div', null, el('span', { class: 'lpf-kicker', text: 'Mini-leçon · 5 min' }), el('b', { text: c.title }), el('small', { class: 'lpf-muted', text: 'Ce point revient souvent dans vos erreurs. Une fiche, puis quelques questions.' })),
+      el('div', null, el('span', { class: 'lpf-kicker', text: t('path.miniKicker') }), el('b', { lang: 'fr', text: c.title }), el('small', { class: 'lpf-muted', text: t('path.miniBody') })),
       el('div', { class: 'lpf-row' },
-        el('button', { class: 'lpf-btn primary small', type: 'button', id: 'lpf-mini', onClick: () => startMini(mini) }, 'Commencer'),
-        el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { const s = readJson(MINI_SKIP_KEY, {}); s[mini] = Date.now(); writeJson(MINI_SKIP_KEY, s); refreshHome(); } }, 'Plus tard'))));
+        el('button', { class: 'lpf-btn primary small', type: 'button', id: 'lpf-mini', onClick: () => startMini(mini) }, t('common.start')),
+        el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { const s = readJson(MINI_SKIP_KEY, {}); s[mini] = Date.now(); writeJson(MINI_SKIP_KEY, s); refreshHome(); } }, t('common.later')))));
+
+
+
+
   }
 }
 
@@ -273,7 +278,7 @@ let defisContainer = null;
 export function mountChallenges(container, options = {}) {
   if (options && Object.keys(options).length) hooks = { ...hooks, ...options };
   defisContainer = container;
-  const root = el('section', { id: 'lpf-defis', class: 'lpf-home', 'aria-label': 'Défis' });
+  const root = el('section', { id: 'lpf-defis', class: 'lpf-home', 'aria-label': t('view.challenges') });
   container.replaceChildren(root);
   renderChallenges(root, loadProgress());
   return root;
@@ -298,21 +303,21 @@ function openHubSetup() {
   const cats = el('div', { class: 'lpf-hub-grid', id: 'lpf-hub-cats' }, HUB_CATEGORIES.map(c => el('button', {
     type: 'button', class: 'lpf-hub-cat' + (c.id === state.category ? ' on' : ''), 'data-hub-cat': c.id,
     onClick: () => { state.category = c.id; paint(); }
-  }, el('span', { text: c.emoji + ' ' + c.fr }), el('small', { text: c.en }))));
+  }, el('span', { text: c.emoji + ' ' + t('hub.' + c.id) }))));
   root.replaceChildren(el('section', { class: 'lpf-hub', id: 'lpf-hub-setup' },
-    el('span', { class: 'lpf-kicker', text: 'Réponses rapides' }),
-    el('b', { text: 'Choisissez un thème et un chrono' }),
-    el('p', { class: 'lpf-muted', text: 'Tout se tape. Pas de saisie libre. L’horloge, le calendrier et le shopping sont à l’écran.' }),
+    el('span', { class: 'lpf-kicker', text: t('challenges.hubKicker') }),
+    el('b', { text: t('challenges.hubPick') }),
+    el('p', { class: 'lpf-muted', text: t('challenges.hubTap') }),
     cats,
-    el('span', { class: 'lpf-kicker', text: 'Toute la série' }),
-    el('p', { class: 'lpf-muted', text: 'Autant de questions que possible avant la fin du temps. 60 secondes par défaut.' }),
+    el('span', { class: 'lpf-kicker', text: t('challenges.hubAll') }),
+    el('p', { class: 'lpf-muted', text: t('challenges.hubAllHelp') }),
     chipRow('aggregate', AGGREGATE_SECONDS, state, paint),
-    el('span', { class: 'lpf-kicker', text: 'Par question' }),
-    el('p', { class: 'lpf-muted', text: '5, 10 ou 15 secondes pour chaque question.' }),
+    el('span', { class: 'lpf-kicker', text: t('challenges.hubEach') }),
+    el('p', { class: 'lpf-muted', text: t('challenges.hubEachHelp') }),
     chipRow('per', PER_QUESTION_SECONDS, state, paint),
     el('div', { class: 'lpf-row' },
-      el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-hub-back', onClick: () => renderChallenges(root, loadProgress()) }, 'Retour'),
-      el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-hub-start', onClick: () => startHub({ category: state.category, timer: state.timer, seconds: state.seconds }) }, 'C’est parti'))));
+      el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-hub-back', onClick: () => renderChallenges(root, loadProgress()) }, t('common.backShort')),
+      el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-hub-start', onClick: () => startHub({ category: state.category, timer: state.timer, seconds: state.seconds }) }, t('challenges.hubGo')))));
 }
 
 export function startHub(opts = {}) {
@@ -323,12 +328,12 @@ export function startHub(opts = {}) {
     seed: opts.seed ?? (Date.now() ^ Math.floor(Math.random() * 1e9)),
     count: opts.count
   });
-  if (!plan.exercises.length) return toast('Pas de question pour ce thème.');
+  if (!plan.exercises.length) return toast(t('challenges.hubEmpty'));
   const cat = HUB_CATEGORIES.find(c => c.id === plan.category);
   return openSession({
-    node: { id: 'hub:' + plan.category, kind: 'hub', title: 'Réponses rapides' },
+    node: { id: 'hub:' + plan.category, kind: 'hub', title: t('challenges.hubKicker') },
     mode: 'hub',
-    title: cat ? 'Réponses rapides · ' + cat.fr : 'Réponses rapides',
+    title: cat ? t('challenges.hubKicker') + ' · ' + t('hub.' + cat.id) : t('challenges.hubKicker'),
     exercises: plan.exercises,
     seconds: plan.seconds || null,
     perItem: plan.perItem || null
@@ -338,33 +343,33 @@ export function startHub(opts = {}) {
 function renderChallenges(root, p) {
   root.replaceChildren();
   root.appendChild(el('section', { class: 'lpf-hub', id: 'lpf-hub' },
-    el('span', { class: 'lpf-kicker', text: 'Réponses rapides' }),
-    el('b', { text: 'Un grand bac de questions, au toucher seulement' }),
-    el('p', { class: 'lpf-muted', text: 'Couleurs, genre, verbes, grammaire, horloge, calendrier, nombres (plus de mille rien que pour 1–20), vêtements, shopping, corps, lieux, métiers, météo, comparaisons, nourriture, famille, animaux, pays et objets. Un thème, tout mélanger, ou une situation mixte.' }),
-    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-hub-open', onClick: () => openHubSetup() }, 'Choisir un thème')));
+    el('span', { class: 'lpf-kicker', text: t('challenges.hubKicker') }),
+    el('b', { text: t('challenges.hubTitle') }),
+    el('p', { class: 'lpf-muted', text: t('challenges.hubBody') }),
+    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-hub-open', onClick: () => openHubSetup() }, t('challenges.hubOpen'))));
   const domains = unlockedDomains(p);
   root.appendChild(el('div', { class: 'lpf-ch-daily' },
-    el('div', null, el('span', { class: 'lpf-kicker', text: 'Sprint du jour' }), el('b', { text: '⚡ 90 secondes, tout ce que vous savez' }), el('small', { class: 'lpf-muted', text: domains.length ? 'Les points à revoir passent en premier.' : 'Se débloque avec la première leçon de l’unité 1.' })),
-    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-daily', disabled: !domains.length, onClick: () => startDaily() }, 'Lancer')));
+    el('div', null, el('span', { class: 'lpf-kicker', text: t('challenges.dailyKicker') }), el('b', { text: t('challenges.dailyTitle') }), el('small', { class: 'lpf-muted', text: domains.length ? t('challenges.dailyReady') : t('challenges.dailyLocked') })),
+    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-daily', disabled: !domains.length, onClick: () => startDaily() }, t('challenges.dailyGo'))));
   const q = queueSize(p);
   const b = bests();
   const cards = [];
-  if (p.done[MODES.madness.unlockAt]) cards.push(['madness', '🧩', 'Match Madness', '90 s · record ' + (b.madness || 0)]);
-  if (unitComplete(p, MODES.combo.unlockUnit)) cards.push(['combo', '🔥', 'Combo Run', '3 vies · record ' + (b.combo || 0)]);
-  if (p.done[MODES.fix.unlockAt]) cards.push(['fix', '🔎', 'Corrige l’erreur', '8 phrases']);
-  cards.push(['blitz', '⚡', 'Mistake Blitz', q >= MODES.blitz.minQueue ? q + ' erreurs à revoir' : 'Dès 5 erreurs (' + q + ')']);
-  root.appendChild(el('section', { class: 'lpf-challenges', 'aria-label': 'Défis' },
-    el('span', { class: 'lpf-kicker', text: 'Défis' }),
+  if (p.done[MODES.madness.unlockAt]) cards.push(['madness', '🧩', 'Match Madness', t('challenges.record', { n: 90, best: b.madness || 0 })]);
+  if (unitComplete(p, MODES.combo.unlockUnit)) cards.push(['combo', '🔥', 'Combo Run', t('challenges.comboSub', { best: b.combo || 0 })]);
+  if (p.done[MODES.fix.unlockAt]) cards.push(['fix', '🔎', t('challenges.fixTitle'), t('challenges.fixSub')]);
+  cards.push(['blitz', '⚡', 'Mistake Blitz', q >= MODES.blitz.minQueue ? t('challenges.blitzReady', { n: q }) : t('challenges.blitzWait', { n: q })]);
+  root.appendChild(el('section', { class: 'lpf-challenges', 'aria-label': t('view.challenges') },
+    el('span', { class: 'lpf-kicker', text: t('nav.challenges') }),
     el('div', { class: 'lpf-ch-grid' }, cards.map(([id, icon, title, sub]) => el('button', { class: 'lpf-ch', type: 'button', id: 'lpf-ch-' + id, disabled: id === 'blitz' && q < MODES.blitz.minQueue, onClick: () => startChallenge(id) },
       el('span', { class: 'lpf-ch-icon', text: icon }), el('b', { text: title }), el('small', { text: sub }))))));
   const weak = weakPoints(patterns.load()).filter(w => CONCEPTS[w.tag]).slice(0, 4);
   if (weak.length) {
     root.appendChild(el('section', { class: 'lpf-weak', id: 'lpf-weak' },
-      el('span', { class: 'lpf-kicker', text: 'Mes points faibles' }),
+      el('span', { class: 'lpf-kicker', text: t('challenges.weak') }),
       el('ul', null, weak.map(w => el('li', null,
-        el('span', null, el('b', { text: CONCEPTS[w.tag].title }), el('small', { class: 'lpf-muted', text: ' · ' + Math.round(100 * w.rate) + ' % d’erreurs · ' + CONCEPTS[w.tag].guide + (w.confusions.length ? ' · « ' + w.confusions[0].code + ' » ×' + w.confusions[0].n : '') })),
-        el('button', { class: 'lpf-btn small', type: 'button', onClick: () => startMini(w.tag) }, 'Fiche'))))));
-  } else root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: 'Mes points faibles : rien pour l’instant. Ils apparaissent ici quand une notion glisse plusieurs fois.' }));
+        el('span', null, el('b', { lang: 'fr', text: CONCEPTS[w.tag].title }), el('small', { class: 'lpf-muted', text: t('challenges.weakRate', { n: Math.round(100 * w.rate), guide: CONCEPTS[w.tag].guide }) + (w.confusions.length ? ' · « ' + w.confusions[0].code + ' » ×' + w.confusions[0].n : '') })),
+        el('button', { class: 'lpf-btn small', type: 'button', onClick: () => startMini(w.tag) }, t('challenges.card')) )))));
+  } else root.appendChild(el('p', { class: 'lpf-muted lpf-small', text: t('challenges.weakEmpty') }));
 }
 
 function toggle(label, value, onChange) {
@@ -376,13 +381,13 @@ function toggle(label, value, onChange) {
 
 function openGuide(unit) {
   const close = () => overlay.remove();
-  const overlay = el('div', { class: 'lpf-modal', role: 'dialog', 'aria-label': 'Guide de l’unité', onClick: (e) => { if (e.target === overlay) close(); } },
+  const overlay = el('div', { class: 'lpf-modal', role: 'dialog', 'aria-label': t('path.guideAria'), onClick: (e) => { if (e.target === overlay) close(); } },
     el('div', { class: 'lpf-modal-card' },
-      el('h3', { text: unit.emoji + ' ' + unit.title }),
-      el('ul', null, unit.guide.notes.map(n => el('li', { text: n }))),
+      el('h3', { lang: 'fr', text: unit.emoji + ' ' + unit.title }),
+      el('ul', null, unit.guide.notes.map(n => el('li', { lang: 'fr', text: n }))),
       el('p', { class: 'lpf-muted lpf-small', text: unit.guide.edito }),
       el('p', { class: 'lpf-muted lpf-small', text: unit.classRef }),
-      el('button', { class: 'lpf-btn primary', type: 'button', onClick: close }, 'Fermer')));
+      el('button', { class: 'lpf-btn primary', type: 'button', onClick: close }, t('common.close'))));
   document.body.appendChild(overlay);
 }
 
@@ -418,22 +423,22 @@ export function startChallenge(kind, opts = {}) {
   const upto = opts.upto || uptoNode(p);
   const seed = opts.seed ?? (Date.now() ^ Math.floor(Math.random() * 1e9));
   const node = { id: 'challenge:' + kind, kind: 'challenge', title: MODES[kind].title };
-  if (kind === 'madness') return openSession({ node, mode: 'madness', title: node.title, exercises: [{ type: 'madness', fmt: 'match', itemIds: [], uid: 'madness#0', prompt: { label: 'Associez vite les paires' }, pairs: madnessPairs(index, upto, seed) }], seconds: MODES.madness.seconds });
-  if (kind === 'blitz') { const list = blitzSet(index, upto, srs.load(), seed); if (!list.length) return toast('Pas d’erreurs à revoir. Bravo !'); return openSession({ node, mode: 'blitz', title: node.title, exercises: list, perItem: MODES.blitz.perItem }); }
+  if (kind === 'madness') return openSession({ node, mode: 'madness', title: node.title, exercises: [{ type: 'madness', fmt: 'match', itemIds: [], uid: 'madness#0', prompt: { label: t('challenges.madnessPrompt') }, pairs: madnessPairs(index, upto, seed) }], seconds: MODES.madness.seconds });
+  if (kind === 'blitz') { const list = blitzSet(index, upto, srs.load(), seed); if (!list.length) return toast(t('challenges.blitzEmpty')); return openSession({ node, mode: 'blitz', title: node.title, exercises: list, perItem: MODES.blitz.perItem }); }
   if (kind === 'combo') return openSession({ node, mode: 'combo', title: node.title, exercises: comboSet(index, upto, seed), hearts: MODES.combo.hearts });
-  if (kind === 'fix') { const list = fixSet(index, upto, seed); if (!list.length) return; return openSession({ node, mode: 'fix', title: node.title, exercises: list }); }
+  if (kind === 'fix') { const list = fixSet(index, upto, seed); if (!list.length) return; return openSession({ node, mode: 'fix', title: t('challenges.fixTitle'), exercises: list }); }
 }
 
 /** Mots deck review: tap-only exercises keyed word:<lemma> in lpf-srs-v2. */
 export function startClassSession(opts = {}) {
   const exercises = (opts.exercises || []).map((ex, i) => ({ ...ex, uid: ex.uid || ('classe#' + i) }));
-  if (!exercises.length) return toast('Pas de question pour ce devoir.');
-  return openSession({ node: { id: 'classe', kind: 'classe', title: opts.title || 'Devoir' }, mode: 'classe', title: opts.title || 'Devoir', exercises });
+  if (!exercises.length) return toast(t('challenges.classEmpty'));
+  return openSession({ node: { id: 'classe', kind: 'classe', title: opts.title || t('challenges.homework') }, mode: 'classe', title: opts.title || t('challenges.homework'), exercises });
 }
 
 export function startDeck(exercises) {
   if (!exercises?.length) return;
-  return openSession({ node: { id: 'deck', kind: 'deck', title: 'Mon paquet' }, mode: 'deck', title: 'Mon paquet', exercises });
+  return openSession({ node: { id: 'deck', kind: 'deck', title: t('challenges.deck') }, mode: 'deck', title: t('challenges.deck'), exercises });
 }
 
 export function startMini(tag, opts = {}) {
@@ -442,7 +447,7 @@ export function startMini(tag, opts = {}) {
   const seed = opts.seed ?? Date.now();
   const c = CONCEPTS[tag];
   if (!c) return;
-  return openSession({ node: { id: 'mini:' + tag, kind: 'mini', title: 'Mini-leçon : ' + c.title, tag }, mode: 'mini', title: 'Mini-leçon', exercises: miniLesson(index, tag, upto, seed) });
+  return openSession({ node: { id: 'mini:' + tag, kind: 'mini', title: t('challenges.miniTitle', { title: c.title }), tag }, mode: 'mini', title: t('challenges.mini'), exercises: miniLesson(index, tag, upto, seed) });
 }
 
 function prioritise(list) {
@@ -462,7 +467,7 @@ export function startDaily(seed) {
   let all = [];
   domains.forEach((d, k) => { all = all.concat(buildDrill(index, d.id, upto, (seed ?? Date.now()) + k, 24)); });
   const exercises = prioritise(rng.shuffle(all));
-  openSession({ node: { id: 'daily', kind: 'drill', title: 'Sprint du jour' }, mode: 'drill', title: 'Sprint du jour', exercises, seconds: 90 });
+  openSession({ node: { id: 'daily', kind: 'drill', title: t('challenges.dailyKicker') }, mode: 'drill', title: t('challenges.dailyKicker'), exercises, seconds: 90 });
 }
 
 /* ---------------- session runner ---------------- */
@@ -482,17 +487,17 @@ function openSession(cfg) {
   document.documentElement.classList.add('lpf-open');
   const bar = el('div', { class: 'lpf-fill' });
   const counter = el('span', { class: 'lpf-counter' });
-  const heartsEl = el('span', { class: 'lpf-hearts', id: 'lpf-hearts', 'aria-label': 'Vies', hidden: !cfg.hearts });
+  const heartsEl = el('span', { class: 'lpf-hearts', id: 'lpf-hearts', 'aria-label': t('session.lives'), hidden: !cfg.hearts });
   const comboEl = el('span', { class: 'lpf-combo', id: 'lpf-combo', hidden: cfg.mode !== 'combo' && cfg.mode !== 'madness' });
   const itemBar = el('div', { class: 'lpf-itembar', hidden: !cfg.perItem }, el('div', { class: 'lpf-itemfill' }));
   const stage = el('main', { class: 'lpf-stage' });
-  const check = el('button', { class: 'lpf-btn primary lpf-check', type: 'button', disabled: true, onClick: () => doCheck() }, 'Vérifier');
+  const check = el('button', { class: 'lpf-btn primary lpf-check', type: 'button', disabled: true, onClick: () => doCheck() }, t('common.check'));
   const foot = el('footer', { class: 'lpf-foot' }, check);
   const sheet = el('div', { class: 'lpf-sheet', hidden: true, role: 'status', 'aria-live': 'polite' });
   const examLine = cfg.examLabel ? el('p', { class: 'lpf-exam-level', id: 'lpf-exam-level', text: cfg.examLabel }) : null;
   const overlay = el('div', { class: 'lpf-session', id: 'lpf-session', 'data-mode': cfg.mode, role: 'dialog', 'aria-label': cfg.title },
     el('header', { class: 'lpf-top' },
-      el('button', { class: 'lpf-close', type: 'button', 'aria-label': 'Quitter', onClick: () => { closeSession(); } }, '✕'),
+      el('button', { class: 'lpf-close', type: 'button', 'aria-label': t('session.quit'), onClick: () => { closeSession(); } }, '✕'),
       el('div', { class: 'lpf-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100' }, bar),
       heartsEl, comboEl, counter),
     examLine, itemBar, stage, foot, sheet);
@@ -639,7 +644,7 @@ function noteTags(ex, ok, code) {
   s.cardShown = tag;
 }
 
-const PRAISE = ['Bravo !', 'Excellent !', 'Parfait !', 'Super !', 'Très bien !'];
+const praise = () => [t('session.praise1'), t('session.praise2'), t('session.praise3'), t('session.praise4'), t('session.praise5')];
 
 function fbRow(id, kicker, body, lang) {
   return el('div', { class: 'lpf-fb-row', id },
@@ -651,25 +656,25 @@ function showFeedback(ex, result) {
   const s = session;
   updateBar();
   const ok = result.correct;
-  const title = result.skipped ? 'D’accord, on continue.' : ok ? PRAISE[s.answered % PRAISE.length] : (result.timeout ? 'Temps écoulé.' : result.almost ? 'Presque ! Attention aux accents.' : 'Pas tout à fait.');
+  const title = result.skipped ? t('session.skipped') : ok ? praise()[s.answered % 5] : (result.timeout ? t('session.timeout') : result.almost ? t('session.almost') : t('session.wrong'));
   const answer = speakable(ex);
   const sheet = s.sheet;
   const parts = !ok && !result.skipped ? wrongAnswerParts(ex, id => index.items.get(id)) : null;
   sheet.className = 'lpf-sheet ' + (ok ? 'ok' : 'ko');
   const wrong = parts ? el('div', { class: 'lpf-fb', id: 'lpf-wrong-feedback' },
-    fbRow('lpf-fb-en', 'English', parts.en, 'en'),
-    fbRow('lpf-fb-concept', 'Concept', parts.conceptTitle + ' — ' + parts.conceptRule),
+    fbRow('lpf-fb-en', t('session.english'), parts.en, 'en'),
+    fbRow('lpf-fb-concept', t('session.concept'), parts.conceptTitle + ' — ' + parts.conceptRule),
     el('div', { class: 'lpf-fb-row', id: 'lpf-fb-answer' },
-      el('span', { class: 'lpf-fb-k', text: 'Correct answer' }),
+      el('span', { class: 'lpf-fb-k', text: t('session.correctAnswer') }),
       el('p', null, el('b', { lang: 'fr', text: parts.answer }), answer ? speakerButton(answer) : null, answer ? speakerButton(answer, true) : null)),
-    fbRow('lpf-fb-why', 'Why', parts.why)) : null;
+    fbRow('lpf-fb-why', t('session.why'), parts.why)) : null;
   sheet.replaceChildren(...[
     el('div', { class: 'lpf-sheet-title', text: title }),
     wrong,
     !wrong && (!ok || ex.type === 'pick-french' || ex.type === 'build' || ex.type === 'gap') && answer ? el('div', { class: 'lpf-sheet-answer' },
-      el('span', { text: ok ? '' : 'Bonne réponse : ' }), el('b', { lang: 'fr', text: ex.answerFr }), speakerButton(answer), speakerButton(answer, true)) : null,
-    result.heard ? el('div', { class: 'lpf-why', text: 'J’ai entendu : « ' + result.heard + ' »' + (result.score != null ? ' · proximité ' + Math.round(result.score * 100) + ' %' : '') }) : null,
-    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-next', onClick: () => { sheet.hidden = true; showExercise(); } }, 'Continuer')].filter(Boolean));
+      el('span', { text: ok ? '' : t('session.goodAnswer') }), el('b', { lang: 'fr', text: ex.answerFr }), speakerButton(answer), speakerButton(answer, true)) : null,
+    result.heard ? el('div', { class: 'lpf-why', text: result.score != null ? t('session.heardScore', { text: result.heard, n: Math.round(result.score * 100) }) : t('session.heard', { text: result.heard }) }) : null,
+    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-next', onClick: () => { sheet.hidden = true; showExercise(); } }, t('common.continue'))].filter(Boolean));
   sheet.hidden = false;
   if (answer && !result.skipped && (!ok || !['listen-pick', 'listen-build', 'keypad', 'minimal', 'reply-listen'].includes(ex.type))) say(answer);
   if (['drill', 'blitz', 'combo', 'hub'].includes(s.mode) && ok) setTimeout(() => { if (session === s && !sheet.hidden) { sheet.hidden = true; showExercise(); } }, 650);
@@ -723,12 +728,12 @@ function finishSession() {
   s.bar.style.width = '100%';
   const minutes = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   const countdown = el('p', { class: 'lpf-countdown', id: 'lpf-countdown' });
-  const titleText = s.mode === 'checkpoint' ? (passed ? (s.fastForward ? 'Fast-Forward réussi ! ⏩' : 'Checkpoint réussi ! 🏁') : (s.hearts0 && s.hearts <= 0 ? 'Plus de vies — on reprend ?' : 'Pas encore — on reprend ?'))
-    : s.mode === 'drill' ? 'Sprint terminé ⚡' : s.mode === 'hub' ? 'Série terminée ⚡' : s.mode === 'madness' ? 'Temps écoulé ! 🧩' : s.mode === 'combo' ? 'Combo Run terminé 🔥' : s.mode === 'blitz' ? 'Blitz terminé ⚡' : s.mode === 'fix' ? 'Bien corrigé ! 🔎' : s.mode === 'deck' ? 'Paquet révisé 🃏' : s.mode === 'mini' ? 'Mini-leçon terminée ✨' : s.mode === 'classe' ? 'Devoir terminé ! 📝' : 'Leçon terminée ! 🎉';
+  const titleText = s.mode === 'checkpoint' ? (passed ? (s.fastForward ? t('session.ffPass') : t('session.cpPass')) : (s.hearts0 && s.hearts <= 0 ? t('session.noLives') : t('session.notYet')))
+    : s.mode === 'drill' ? t('session.drillDone') : s.mode === 'hub' ? t('session.hubDone') : s.mode === 'madness' ? t('session.madnessDone') : s.mode === 'combo' ? t('session.comboDone') : s.mode === 'blitz' ? t('session.blitzDone') : s.mode === 'fix' ? t('session.fixDone') : s.mode === 'deck' ? t('session.deckDone') : s.mode === 'mini' ? t('session.miniDone') : s.mode === 'classe' ? t('session.classDone') : t('session.lessonDone');
   const nextStreak = s.mode === 'lesson' ? highScoreStreak(sessionsLog.load()) : 0;
   const stats = el('div', { class: 'lpf-stats' },
-    el('div', null, el('b', { text: accuracy + '%' }), el('small', { text: 'précision' })),
-    el('div', null, el('b', { id: scored ? 'lpf-score' : null, text: scored ? String(s.score) : s.mode === 'blitz' ? String(cleared) : (s.mode === 'drill' || s.mode === 'hub') ? String(s.correct) : minutes }), el('small', { text: scored ? 'score · record ' + best : s.mode === 'blitz' ? 'sorties de la file' : (s.mode === 'drill' || s.mode === 'hub') ? 'bonnes réponses' : 'temps' })),
+    el('div', null, el('b', { text: accuracy + '%' }), el('small', { text: t('session.accuracy') })),
+    el('div', null, el('b', { id: scored ? 'lpf-score' : null, text: scored ? String(s.score) : s.mode === 'blitz' ? String(cleared) : (s.mode === 'drill' || s.mode === 'hub') ? String(s.correct) : minutes }), el('small', { text: scored ? t('session.scoreBest', { best }) : s.mode === 'blitz' ? t('session.cleared') : (s.mode === 'drill' || s.mode === 'hub') ? t('session.right') : t('session.time') })),
     el('div', null, el('b', { text: passed ? '+' + xp : '0' }), el('small', { text: 'XP' })));
   const buttons = el('div', { class: 'lpf-done-actions' });
   let slipped = Object.entries(s.wrongTags).filter(([t]) => CONCEPTS[t] && reached(index, CONCEPTS[t].after, s.node.id)).sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -736,10 +741,10 @@ function finishSession() {
   s.stage.replaceChildren(el('div', { class: 'lpf-done', id: 'lpf-done' },
     el('div', { class: 'lpf-done-emoji', text: passed ? '🥐' : '🌱' }),
     el('h2', { text: titleText }),
-    s.mode === 'checkpoint' && !passed ? el('p', { class: 'lpf-muted', text: 'Il faut ' + passAt + ' %. Vous avez ' + accuracy + ' %. Les leçons de l’unité sont toujours là.' }) : null,
+    s.mode === 'checkpoint' && !passed ? el('p', { class: 'lpf-muted', text: t('session.needPass', { pass: passAt, acc: accuracy }) }) : null,
     s.mode === 'lesson' ? el('p', { class: 'lpf-muted', id: 'lpf-pace', text: paceSummary(nextStreak).label }) : null,
-    s.mode === 'lesson' && s.node.items?.length ? el('p', { class: 'lpf-muted', text: s.node.items.length + ' nouvelles expressions dans votre mémoire.' + (s.mix ? ' Révision : ' + s.mix.mistake + ' erreurs, ' + s.mix.review + ' anciens mots.' : '') }) : null,
-    s.mode === 'checkpoint' && !passed && slipped.length ? el('div', { class: 'lpf-slipped', id: 'lpf-slipped' }, el('p', { class: 'lpf-muted', text: 'Les points qui ont glissé :' }),
+    s.mode === 'lesson' && s.node.items?.length ? el('p', { class: 'lpf-muted', text: t('session.newItems', { n: s.node.items.length }) + (s.mix ? t('session.reviewMix', { mistakes: s.mix.mistake, review: s.mix.review }) : '') }) : null,
+    s.mode === 'checkpoint' && !passed && slipped.length ? el('div', { class: 'lpf-slipped', id: 'lpf-slipped' }, el('p', { class: 'lpf-muted', text: t('session.slipped') }),
       ...slipped.map(([t]) => el('button', { class: 'lpf-btn small', type: 'button', onClick: () => { closeSession(true); startMini(t); } }, '📘 ' + CONCEPTS[t].title))) : null,
     stats, countdown, buttons));
   s.foot.hidden = true;
@@ -747,17 +752,17 @@ function finishSession() {
   if (next) {
     let left = 3;
     const startNext = () => { clearInterval(s.autoTimer); const id = next.id; closeSession(true); startNode(id); };
-    countdown.textContent = 'Prochaine étape : ' + next.title + ' — dans ' + left + '…';
+    countdown.textContent = t('session.nextIn', { title: next.title, n: left });
     s.autoTimer = setInterval(() => {
       left -= 1;
       if (left <= 0) startNext();
-      else countdown.textContent = 'Prochaine étape : ' + next.title + ' — dans ' + left + '…';
+      else countdown.textContent = t('session.nextIn', { title: next.title, n: left });
     }, 1000);
     buttons.append(
-      el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-go-next', onClick: startNext }, 'Continuer maintenant'),
-      el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-stay', onClick: () => { clearInterval(s.autoTimer); countdown.textContent = 'D’accord, on reste ici.'; goHome(); } }, 'Rester ici'));
+      el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-go-next', onClick: startNext }, t('session.continueNow')),
+      el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-stay', onClick: () => { clearInterval(s.autoTimer); countdown.textContent = t('session.stayOk'); goHome(); } }, t('session.stay')));
   } else {
-    buttons.append(el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-back', onClick: goHome }, s.mode === 'hub' ? 'Retour aux défis' : 'Retour au parcours'));
+    buttons.append(el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-back', onClick: goHome }, s.mode === 'hub' ? t('session.backChallenges') : t('session.backPath')));
   }
   if (s.mode === 'lesson' && queueSize(p) >= MODES.blitz.minQueue) buttons.append(el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-offer-blitz', onClick: () => { clearInterval(s.autoTimer); closeSession(true); startChallenge('blitz'); } }, '⚡ Mistake Blitz'));
 }
@@ -780,8 +785,8 @@ function promptBlock(ex) {
   }
   if (pr.pic) block.appendChild(el('div', { class: 'lpf-pic', 'aria-hidden': 'true', text: pr.pic }));
   if (pr.audio && !pr.fr) {
-    const big = el('button', { class: 'lpf-audio-big', type: 'button', 'aria-label': 'Écouter', onClick: () => say(pr.spellAudio || pr.audio) }, '🔊');
-    block.appendChild(el('div', { class: 'lpf-audio-row' }, big, el('button', { class: 'lpf-speak slow', type: 'button', 'aria-label': 'Écouter lentement', onClick: () => say(pr.spellAudio || pr.audio, true) }, '🐢')));
+    const big = el('button', { class: 'lpf-audio-big', type: 'button', 'aria-label': t('common.listen'), onClick: () => say(pr.spellAudio || pr.audio) }, '🔊');
+    block.appendChild(el('div', { class: 'lpf-audio-row' }, big, el('button', { class: 'lpf-speak slow', type: 'button', 'aria-label': t('common.listenSlow'), onClick: () => say(pr.spellAudio || pr.audio, true) }, '🐢')));
     setTimeout(() => say(pr.spellAudio || pr.audio), 250);
   }
   if (pr.fr && ex.type !== 'gap') {
@@ -844,7 +849,7 @@ function renderGap(card, ex, ctx) {
 }
 
 function renderTiles(card, ex, ctx) {
-  const answerZone = el('div', { class: 'lpf-answer' + (ex.type === 'spell' ? ' letters' : ''), 'aria-label': 'Votre réponse' });
+  const answerZone = el('div', { class: 'lpf-answer' + (ex.type === 'spell' ? ' letters' : ''), 'aria-label': t('session.yourAnswer') });
   const bank = el('div', { class: 'lpf-bank' + (ex.type === 'spell' ? ' letters' : '') });
   const picked = [];
   const update = () => ctx.ready(picked.length ? () => grade() : null);
@@ -887,7 +892,7 @@ function renderMatch(card, ex, ctx) {
     if (selL.p.id === selR.p.id) {
       [selL.b, selR.b].forEach(b => { b.classList.remove('picked'); b.classList.add('matched'); b.disabled = true; });
       done += 1;
-      if (done === left.length) setTimeout(() => ctx.finish({ correct: mistakes <= 1, given: mistakes + ' erreurs' }), 300);
+      if (done === left.length) setTimeout(() => ctx.finish({ correct: mistakes <= 1, given: t('session.matchErrors', { n: mistakes }) }), 300);
     } else {
       mistakes += 1;
       [selL.b, selR.b].forEach(b => { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong', 'picked'), 450); });
@@ -967,11 +972,11 @@ function renderKeypad(card, ex, ctx) {
 }
 
 function speechReason(result) {
-  if (result.status === 'denied') return 'Le micro est bloqué. Autorisez-le dans les réglages du navigateur, puis réessayez.';
-  if (result.status === 'unsupported') return 'La reconnaissance vocale n’est pas disponible ici.';
-  if (result.status === 'timeout') return 'Je n’ai rien entendu à temps.';
-  if (result.error === 'no-speech' || result.status === 'empty') return 'Je n’ai pas entendu de parole.';
-  if (result.status === 'error') return 'Le micro ne répond pas.';
+  if (result.status === 'denied') return t('speech.denied');
+  if (result.status === 'unsupported') return t('speech.unsupported');
+  if (result.status === 'timeout') return t('speech.timeout');
+  if (result.error === 'no-speech' || result.status === 'empty') return t('speech.empty');
+  if (result.status === 'error') return t('speech.error');
   return '';
 }
 
@@ -984,11 +989,11 @@ function heardPanel(match) {
     words.appendChild(el('span', { class: row.hit ? 'hit' : 'miss', text: row.word }));
   });
   return el('div', { class: 'lpf-heard-box', id: 'lpf-speak-match' },
-    el('p', { class: 'lpf-muted', text: 'J’ai entendu : « ' + (match.heard || '…') + ' »' }),
+    el('p', { class: 'lpf-muted', text: t('speech.heard', { text: match.heard || '…' }) }),
     words.childNodes.length ? words : null,
-    el('div', { class: 'lpf-speech-meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': 'Proximité ' + pct + ' %' },
+    el('div', { class: 'lpf-speech-meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': t('speech.closeAria', { n: pct }) },
       el('span', { style: { width: pct + '%' } })),
-    el('p', { class: 'lpf-muted lpf-small', text: 'Proximité : ' + pct + ' %' }));
+    el('p', { class: 'lpf-muted lpf-small', text: t('speech.close', { n: pct }) }));
 }
 
 function renderSpeak(card, ex, ctx) {
@@ -1012,22 +1017,22 @@ function renderSpeak(card, ex, ctx) {
       });
     }
   }
-  const notNow = el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-not-now', onClick: () => { abortActiveSpeech(); ctx.finish({ skipped: true }); } }, 'Pas maintenant');
-  const selfYes = el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-self-yes', onClick: () => { abortActiveSpeech(); ctx.finish({ correct: true, given: 'auto-évaluation' }); } }, 'Je l’ai dit ✓');
+  const notNow = el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-not-now', onClick: () => { abortActiveSpeech(); ctx.finish({ skipped: true }); } }, t('session.skipSpeak'));
+  const selfYes = el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-self-yes', onClick: () => { abortActiveSpeech(); ctx.finish({ correct: true, given: 'auto-évaluation' }); } }, t('speech.selfYes'));
   const selfCheck = (reason) => {
     abortActiveSpeech();
-    status.textContent = (reason ? reason + ' ' : '') + 'Dites la phrase à voix haute, écoutez le modèle, puis jugez vous-même. Ce n’est pas compté comme une erreur.';
+    status.textContent = (reason ? reason + ' ' : '') + t('speech.selfCheck');
     actions.replaceChildren(
-      el('button', { class: 'lpf-btn', type: 'button', onClick: () => say(ex.prompt.fr) }, '🔊 Modèle'),
+      el('button', { class: 'lpf-btn', type: 'button', onClick: () => say(ex.prompt.fr) }, t('speech.model')),
       selfYes,
-      el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-self-no', onClick: () => ctx.finish({ skipped: true }) }, 'Pas encore'),
+      el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-self-no', onClick: () => ctx.finish({ skipped: true }) }, t('speech.notYet')),
       notNow);
   };
   const Rec = recognitionClass();
-  if (!Rec) { selfCheck('La reconnaissance vocale n’est pas disponible ici.'); }
+  if (!Rec) { selfCheck(t('speech.unsupported')); }
   else {
-    const mic = el('button', { class: 'lpf-mic', type: 'button', id: 'lpf-mic', 'aria-label': 'Parler' }, '🎤');
-    const retry = el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-speak-retry', onClick: () => mic.click() }, 'Réessayer');
+    const mic = el('button', { class: 'lpf-mic', type: 'button', id: 'lpf-mic', 'aria-label': t('speech.speak') }, '🎤');
+    const retry = el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-speak-retry', onClick: () => mic.click() }, t('speech.retry'));
     let tries = 0;
     let listening = false;
     const paintIdle = (message) => {
@@ -1037,25 +1042,25 @@ function renderSpeak(card, ex, ctx) {
     const afterFail = (match) => {
       heardBox.replaceChildren(...[heardPanel(match)].filter(Boolean));
       const left = 3 - tries;
-      status.textContent = 'Pas tout à fait. Encore ' + left + ' essai' + (left > 1 ? 's' : '') + ', ou dites que vous l’avez dit.';
+      status.textContent = t(left > 1 ? 'speech.tryLeftMany' : 'speech.tryLeft', { n: left });
       actions.replaceChildren(mic, retry, selfYes, notNow);
     };
     mic.addEventListener('click', () => {
       if (listening) return;
       listening = true;
       mic.classList.add('live');
-      status.textContent = 'Je vous écoute…';
+      status.textContent = t('speech.listening');
       heardBox.replaceChildren();
       const attempt = startSpeechAttempt({
         Rec,
-        onPartial: (heard) => { if (heard) status.textContent = 'J’entends : « ' + heard + ' »'; }
+        onPartial: (heard) => { if (heard) status.textContent = t('speech.hearing', { text: heard }); }
       });
       attempt.then(result => {
         listening = false;
         mic.classList.remove('live');
         if (result.status === 'aborted') return;
         if (result.status !== 'ok') {
-          selfCheck(speechReason(result) || 'Je n’ai pas pu vous entendre.');
+          selfCheck(speechReason(result) || t('speech.couldNotHear'));
           actions.prepend(retry);
           return;
         }
@@ -1068,8 +1073,8 @@ function renderSpeak(card, ex, ctx) {
       });
     });
     actions.append(mic, notNow);
-    status.textContent = 'Touchez le micro et dites la phrase.';
-    paintIdle('Touchez le micro et dites la phrase.');
+    status.textContent = t('speech.tapMic');
+    paintIdle(t('speech.tapMic'));
   }
   card.append(status, heardBox, actions);
   if (debug) { card.append(debug); refreshDebug(); }
@@ -1079,7 +1084,7 @@ function renderStory(card, ex, ctx) {
   ctx.hideCheck();
   const list = el('div', { class: 'lpf-story' });
   let shown = 0;
-  const next = el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-story-next' }, 'Suivant');
+  const next = el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-story-next' }, t('common.next'));
   const showLine = () => {
     const line = ex.lines[shown];
     const en = el('div', { class: 'lpf-story-en', hidden: true, text: line.en });
@@ -1087,11 +1092,11 @@ function renderStory(card, ex, ctx) {
       el('small', { text: line.s }), el('span', { lang: 'fr', text: line.fr }), speakerButton(line.fr), en));
     say(line.fr);
     shown += 1;
-    if (shown >= ex.lines.length) next.textContent = 'Aux questions ▸';
+    if (shown >= ex.lines.length) next.textContent = t('session.toQuestions');
     list.lastChild.scrollIntoView?.({ block: 'nearest' });
   };
   next.addEventListener('click', () => { if (shown >= ex.lines.length) ctx.finish({ neutral: true }); else showLine(); });
-  card.append(el('p', { class: 'lpf-muted lpf-small', text: 'Touchez une bulle pour voir la traduction.' }), list, next);
+  card.append(el('p', { class: 'lpf-muted lpf-small', text: t('session.storyHint') }), list, next);
   showLine();
 }
 
@@ -1104,8 +1109,8 @@ function renderTeach(card, ex, ctx) {
     c.rule ? el('p', { class: 'lpf-teach-rule', lang: 'fr', text: c.rule }) : null,
     c.rows?.length ? el('div', { class: 'lpf-teach-rows' }, c.rows.map(([bad, good]) => el('div', { class: 'lpf-teach-row' }, el('s', { class: 'bad', lang: 'fr', text: '✗ ' + bad }), el('b', { class: 'good', lang: 'fr', text: '✓ ' + good })))) : null,
     el('div', { class: 'lpf-teach-ex' }, (c.examples || []).map(x => el('div', { class: 'lpf-teach-line' }, el('span', { lang: 'fr', text: x.fr }), speakerButton(x.fr), el('small', { class: 'lpf-muted', text: x.en })))),
-    el('p', { class: 'lpf-muted lpf-small', text: 'Dans votre guide : ' + c.guide }),
-    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-teach-ok', onClick: () => ctx.finish({ neutral: true }) }, 'Compris ▸'));
+    el('p', { class: 'lpf-muted lpf-small', text: t('session.guideRef', { guide: c.guide }) }),
+    el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-teach-ok', onClick: () => ctx.finish({ neutral: true }) }, t('session.understood')));
   if (c.examples?.[0]) setTimeout(() => say(c.examples[0].fr), 300);
 }
 
@@ -1125,7 +1130,7 @@ function renderFix(card, ex, ctx) {
     b.addEventListener('click', () => { chips.querySelectorAll('.lpf-chip').forEach(x => x.classList.remove('picked')); b.classList.add('picked'); chip = cText; ready(); });
     chips.appendChild(b);
   });
-  card.append(el('p', { class: 'lpf-muted lpf-small', text: '1. Touchez le mot faux. 2. Choisissez la correction.' }), line, chips);
+  card.append(el('p', { class: 'lpf-muted lpf-small', text: t('session.fixHint') }), line, chips);
 }
 
 function clockFace(h, m) {
@@ -1146,8 +1151,8 @@ function renderClock(card, ex, ctx) {
   let h = null; let m = null;
   const faceBox = el('div', { class: 'lpf-clock' });
   const paint = () => { faceBox.replaceChildren(clockFace(h, m)); ctx.ready(h !== null && m !== null ? () => ({ correct: h === ex.answerH && m === ex.answerM, given: h + ':' + String(m).padStart(2, '0') }) : null); };
-  const hours = el('div', { class: 'lpf-clock-row hours' }, el('small', { class: 'lpf-muted', text: 'Heure' }));
-  const mins = el('div', { class: 'lpf-clock-row mins' }, el('small', { class: 'lpf-muted', text: 'Minutes' }));
+  const hours = el('div', { class: 'lpf-clock-row hours' }, el('small', { class: 'lpf-muted', text: t('session.hour') }));
+  const mins = el('div', { class: 'lpf-clock-row mins' }, el('small', { class: 'lpf-muted', text: t('session.minutes') }));
   for (let k = 1; k <= 12; k += 1) hours.appendChild(el('button', { class: 'lpf-chip', type: 'button', 'data-h': String(k), text: String(k), onClick: (ev) => { hours.querySelectorAll('.lpf-chip').forEach(x => x.classList.remove('picked')); ev.currentTarget.classList.add('picked'); h = k; paint(); } }));
   for (let k = 0; k < 60; k += 5) mins.appendChild(el('button', { class: 'lpf-chip', type: 'button', 'data-m': String(k), text: ':' + String(k).padStart(2, '0'), onClick: (ev) => { mins.querySelectorAll('.lpf-chip').forEach(x => x.classList.remove('picked')); ev.currentTarget.classList.add('picked'); m = k; paint(); } }));
   card.append(faceBox, hours, mins);
@@ -1226,7 +1231,7 @@ function renderMadness(card, ex, ctx) {
   };
   slotsL.forEach(b => b.addEventListener('click', () => { if (b.hidden || b.classList.contains('matched')) return; slotsL.forEach(x => x.classList.remove('picked')); b.classList.add('picked'); selL = b; say(b._p.audio); tryPair(); }));
   slotsR.forEach(b => b.addEventListener('click', () => { if (b.hidden || b.classList.contains('matched')) return; slotsR.forEach(x => x.classList.remove('picked')); b.classList.add('picked'); selR = b; tryPair(); }));
-  card.append(el('p', { class: 'lpf-muted lpf-small', text: '×2 après 5 paires d’affilée, ×3 après 10. Une erreur coûte 2 s.' }), board);
+  card.append(el('p', { class: 'lpf-muted lpf-small', text: t('session.madnessHelp') }), board);
 }
 
 /* test hook */
@@ -1234,11 +1239,11 @@ function offerFastForward(node) {
   const close = () => overlay.remove();
   const overlay = el('div', { class: 'lpf-modal', id: 'lpf-ff-modal', role: 'dialog', 'aria-label': 'Fast-Forward', onClick: (e) => { if (e.target === overlay) close(); } },
     el('div', { class: 'lpf-modal-card' },
-      el('h3', { text: 'Fast-Forward · ' + node.title }),
-      el('p', { class: 'lpf-muted', text: 'Cet examen est encore verrouillé. Si vous le réussissez au seuil habituel, toutes les leçons jusqu’à ce niveau s’ouvrent. Un Boss d’unité ne saute pas un examen de bande (Examen A1 / A2). Vous pourrez toujours revoir les leçons précédentes.' }),
+      el('h3', { text: t('session.ffTitle', { title: node.title }) }),
+      el('p', { class: 'lpf-muted', text: t('session.ffBody') }),
       el('div', { class: 'lpf-row' },
-        el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-ff-cancel', onClick: close }, 'Annuler'),
-        el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-ff-start', onClick: () => { close(); startNode(node.id, { force: true, fastForward: true }); } }, 'Commencer l’examen'))));
+        el('button', { class: 'lpf-btn', type: 'button', id: 'lpf-ff-cancel', onClick: close }, t('common.cancel')),
+        el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-ff-start', onClick: () => { close(); startNode(node.id, { force: true, fastForward: true }); } }, t('session.ffStart')))));
   document.body.appendChild(overlay);
 }
 

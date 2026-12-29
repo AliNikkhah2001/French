@@ -1,6 +1,7 @@
 /** v6 shared helpers: DOM, safe inline markdown, speech, storage. */
 import { speakFrench } from '../speech.js';
 import { settings } from '../course/engine.js';
+import { t } from '../i18n.js';
 
 export function el(tag, attrs, ...kids) {
   const node = document.createElement(tag);
@@ -27,7 +28,7 @@ export function md(text) {
     if (m.index > last) frag.append(s.slice(last, m.index));
     if (m[1] !== undefined) frag.append(el('b', null, m[1]));
     else if (m[2] !== undefined) frag.append(el('i', null, m[2]));
-    else frag.append(el('span', { class: 'v6-blank', 'aria-label': 'blanc' }, '＿＿'));
+    else frag.append(el('span', { class: 'v6-blank', 'aria-label': t('common.blank') }, '＿＿'));
     last = re.lastIndex;
   }
   if (last < s.length) frag.append(s.slice(last));
@@ -50,7 +51,7 @@ export function say(text, slow) {
   return r;
 }
 export function speakBtn(text, opts = {}) {
-  return el('button', { type: 'button', class: 'v6-say' + (opts.small ? ' small' : ''), 'aria-label': (opts.slow ? 'Écouter lentement : ' : 'Écouter : ') + plain(text), onClick: (e) => { e.stopPropagation(); say(text, opts.slow); } }, opts.slow ? '🐢' : '🔊');
+  return el('button', { type: 'button', class: 'v6-say' + (opts.small ? ' small' : ''), 'aria-label': t(opts.slow ? 'common.listenSlowAria' : 'common.listenAria', { text: plain(text) }), onClick: (e) => { e.stopPropagation(); say(text, opts.slow); } }, opts.slow ? '🐢' : '🔊');
 }
 
 export const store = {

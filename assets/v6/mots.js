@@ -3,6 +3,7 @@ import { el, md, plain, say, speakBtn, store, loadJson, shuffle, fold, toast } f
 import { settings, startDeck } from '../course/engine.js';
 import { bestSpeechMatch, wordAccepted } from '../course/speech-check.js';
 import { abortActiveSpeech, recognitionClass, startSpeechAttempt } from '../course/speech-session.js';
+import { t } from '../i18n.js';
 
 const DECK_KEY = 'lpf-deck-v1';
 const SRS_KEY = 'lpf-srs-v2';
@@ -43,7 +44,7 @@ export function deckDue(deck = deckLoad(), now = Date.now()) {
 }
 
 const art = (w, e) => e.p !== 'nom' || !e.g ? w : (/^[aeiouyhâéèêîôœ]/i.test(w) ? 'l’' : e.g === 'f' ? 'la ' : 'le ') + w;
-const genderLabel = (e) => e.g === 'f' ? 'féminin' : e.g === 'm' ? 'masculin' : '';
+const genderLabel = (e) => e.g === 'f' ? t('words.fem') : e.g === 'm' ? t('words.masc') : '';
 
 export function search(q, dict = D) {
   const f = fold(q);
@@ -61,16 +62,16 @@ export function search(q, dict = D) {
 
 export async function mountMots(container) {
   root = container;
-  container.replaceChildren(el('p', { class: 'v6-sub' }, 'Chargement du dictionnaire…'));
-  try { await dictData(); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, 'Le dictionnaire n’a pas pu être chargé.')); return; }
+  container.replaceChildren(el('p', { class: 'v6-sub' }, t('words.loading')));
+  try { await dictData(); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, t('words.loadFail'))); return; }
   const deck = syncDeck();
   const due = deckDue(deck);
-  const input = el('input', { type: 'search', id: 'mots-search', class: 'v6-input', placeholder: 'Chercher un mot (français ou anglais)…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Chercher un mot' });
+  const input = el('input', { type: 'search', id: 'mots-search', class: 'v6-input', placeholder: t('words.searchPh'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': t('words.searchAria') });
   const results = el('div', { class: 'v6-results', id: 'mots-results', 'aria-live': 'polite' });
   const entry = el('div', { id: 'mots-entry' });
   const showResults = () => {
     const list = search(input.value);
-    results.replaceChildren(...(input.value.trim() && !list.length ? [el('p', { class: 'v6-sub' }, 'Pas trouvé. Essayez la forme de base (ex. « aller » pour « vais »).')] : list.map(w => {
+    results.replaceChildren(...(input.value.trim() && !list.length ? [el('p', { class: 'v6-sub' }, t('words.notFound'))] : list.map(w => {
       const e = D.words[w];
       return el('button', { type: 'button', class: 'v6-result', 'data-word': w, onClick: () => openWord(w) },
         el('b', { lang: 'fr' }, art(w, e)), el('small', { class: 'v6-sub' }, ' · ' + e.p + (e.en ? ' · ' : '')), e.en ? el('span', { lang: 'en' }, e.en) : null);
@@ -79,13 +80,13 @@ export async function mountMots(container) {
   input.addEventListener('input', showResults);
   const recent = Object.entries(deck).sort((a, b) => b[1].at - a[1].at).slice(0, 14).map(([w]) => w);
   container.replaceChildren(
-    el('header', { class: 'v6-head' }, el('span', { class: 'v6-kicker' }, 'Mots'), el('h2', null, 'Dictionnaire et paquet')),
+    el('header', { class: 'v6-head' }, el('span', { class: 'v6-kicker' }, t('nav.words')), el('h2', null, t('words.title'))),
     el('section', { class: 'v6-card v6-deck', id: 'mots-deck' },
-      el('div', null, el('b', null, '🃏 Mon paquet'), el('p', { class: 'v6-sub' }, Object.keys(deck).length + ' mots · ' + due.length + ' à revoir. Les mots de vos leçons s’ajoutent tout seuls.')),
-      el('button', { type: 'button', class: 'v6-btn primary', id: 'mots-review', disabled: Object.keys(deck).length < 4, onClick: () => reviewDeck() }, due.length ? 'Réviser (' + Math.min(due.length, 12) + ')' : 'Réviser')),
+      el('div', null, el('b', null, t('words.deck')), el('p', { class: 'v6-sub' }, t('words.deckHelp', { n: Object.keys(deck).length, due: due.length }))),
+      el('button', { type: 'button', class: 'v6-btn primary', id: 'mots-review', disabled: Object.keys(deck).length < 4, onClick: () => reviewDeck() }, due.length ? t('words.reviewN', { n: Math.min(due.length, 12) }) : t('words.review'))),
     el('label', { class: 'v6-search' }, el('span', { 'aria-hidden': 'true' }, '⌕'), input),
     results, entry,
-    recent.length ? el('section', { class: 'v6-card' }, el('span', { class: 'v6-kicker' }, 'Dans le paquet'), el('div', { class: 'v6-chips' }, recent.map(w => el('button', { type: 'button', class: 'v6-chip', lang: 'fr', onClick: () => openWord(w) }, w)))) : null);
+    recent.length ? el('section', { class: 'v6-card' }, el('span', { class: 'v6-kicker' }, t('words.inDeck')), el('div', { class: 'v6-chips' }, recent.map(w => el('button', { type: 'button', class: 'v6-chip', lang: 'fr', onClick: () => openWord(w) }, w)))) : null);
 }
 
 export async function openWord(w) {
@@ -96,17 +97,17 @@ export async function openWord(w) {
   const deck = deckLoad();
   const inDeck = Boolean(deck[w]);
   const shown = art(w, e);
-  const addBtn = el('button', { type: 'button', class: 'v6-btn' + (inDeck ? '' : ' primary'), id: 'mots-add', disabled: inDeck, onClick: () => { const d = deckLoad(); d[w] = { at: Date.now(), src: 'moi' }; deckSave(d); addBtn.textContent = '✓ Dans le paquet'; addBtn.disabled = true; addBtn.classList.remove('primary'); toast('« ' + w + ' » ajouté au paquet.'); } }, inDeck ? '✓ Dans le paquet' : '＋ Ajouter au paquet');
+  const addBtn = el('button', { type: 'button', class: 'v6-btn' + (inDeck ? '' : ' primary'), id: 'mots-add', disabled: inDeck, onClick: () => { const d = deckLoad(); d[w] = { at: Date.now(), src: 'moi' }; deckSave(d); addBtn.textContent = t('words.inDeckDone'); addBtn.disabled = true; addBtn.classList.remove('primary'); toast(t('words.added', { word: w })); } }, inDeck ? t('words.inDeckDone') : t('words.add'));
   box.replaceChildren(el('article', { class: 'v6-card v6-entry', 'data-word': w },
     el('div', { class: 'v6-entry-top' },
       el('div', null,
         el('h3', { lang: 'fr' }, shown),
-        el('p', { class: 'v6-sub' }, [e.p, genderLabel(e)].filter(Boolean).join(' · ') + (e.r ? ' · n° ' + e.r + ' des mots fréquents' : ''))),
+        el('p', { class: 'v6-sub' }, [e.p, genderLabel(e)].filter(Boolean).join(' · ') + (e.r ? t('words.rank', { n: e.r }) : ''))),
       el('div', { class: 'v6-row' }, speakBtn(shown), speakBtn(shown, { slow: true }))),
-    el('p', { class: 'v6-ipa' }, e.ipa ? el('span', { lang: 'fr-Latn-fonipa' }, '/' + e.ipa + '/') : el('span', { class: 'v6-sub' }, 'Prononciation (API) : manquante dans le Wiktionnaire')),
-    el('p', { class: 'v6-gloss', lang: 'en' }, e.en || 'Traduction manquante', el('small', { class: 'v6-sub' }, e.en ? (e.es === 'c' ? ' · du cours' : ' · Wiktionary') : '')),
-    e.ex?.length ? el('section', null, el('span', { class: 'v6-kicker' }, 'Exemples A1 (du cours)'), el('ul', { class: 'lv-list' }, e.ex.map(([fr, en]) => el('li', null, el('span', { lang: 'fr' }, fr), el('span', { class: 'gloss', lang: 'en' }, ' — ' + en), speakBtn(fr, { small: true }))))) : el('p', { class: 'v6-sub' }, 'Pas encore d’exemple dans le cours.'),
-    e.syn?.length ? el('section', null, el('span', { class: 'v6-kicker' }, 'Synonymes (Wiktionnaire)'), el('div', { class: 'v6-chips' }, e.syn.map(s => D.words[s] ? el('button', { type: 'button', class: 'v6-chip', lang: 'fr', onClick: () => openWord(s) }, s) : el('span', { class: 'v6-chip static', lang: 'fr' }, s)))) : null,
+    el('p', { class: 'v6-ipa' }, e.ipa ? el('span', { lang: 'fr-Latn-fonipa' }, '/' + e.ipa + '/') : el('span', { class: 'v6-sub' }, t('words.ipaMissing'))),
+    el('p', { class: 'v6-gloss', lang: 'en' }, e.en || t('words.glossMissing'), el('small', { class: 'v6-sub' }, e.en ? (e.es === 'c' ? t('words.fromCourse') : ' · Wiktionary') : '')),
+    e.ex?.length ? el('section', null, el('span', { class: 'v6-kicker' }, t('words.examples')), el('ul', { class: 'lv-list' }, e.ex.map(([fr, en]) => el('li', null, el('span', { lang: 'fr' }, fr), el('span', { class: 'gloss', lang: 'en' }, ' — ' + en), speakBtn(fr, { small: true }))))) : el('p', { class: 'v6-sub' }, t('words.noExample')),
+    e.syn?.length ? el('section', null, el('span', { class: 'v6-kicker' }, t('words.synonyms')), el('div', { class: 'v6-chips' }, e.syn.map(s => D.words[s] ? el('button', { type: 'button', class: 'v6-chip', lang: 'fr', onClick: () => openWord(s) }, s) : el('span', { class: 'v6-chip static', lang: 'fr' }, s)))) : null,
     speakPractice(shown),
     el('div', { class: 'v6-row' }, addBtn)));
   box.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
@@ -115,21 +116,21 @@ export async function openWord(w) {
 function speakPractice(word) {
   const out = el('p', { class: 'v6-sub', role: 'status', 'aria-live': 'polite' });
   const Rec = recognitionClass();
-  const wrap = el('section', { class: 'v6-speak', id: 'mots-speak' }, el('span', { class: 'v6-kicker' }, '🎙️ À vous de le dire'));
+  const wrap = el('section', { class: 'v6-speak', id: 'mots-speak' }, el('span', { class: 'v6-kicker' }, t('words.speakKicker')));
   const selfCheck = () => wrap.append(el('div', { class: 'v6-row' },
-    el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = 'Bravo ! Répétez-le encore une fois demain.'; } }, '✓ Je l’ai dit'),
-    el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = 'D’accord, plus tard.'; } }, 'Pas maintenant')));
+    el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = t('words.saidOk'); } }, t('words.iSaid')),
+    el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = t('words.saidLater'); } }, t('session.skipSpeak'))));
   if (Rec && settings().speaking) {
     let listening = false;
     const talk = el('button', { type: 'button', class: 'v6-btn small', onClick: () => {
       if (listening) return;
       listening = true;
-      out.textContent = 'J’écoute…';
+      out.textContent = t('words.listening');
       startSpeechAttempt({ Rec, maxAlternatives: 5 }).then(result => {
         listening = false;
         if (result.status === 'aborted') return;
         if (result.status !== 'ok') {
-          out.textContent = (result.status === 'denied' ? 'Le micro est bloqué. ' : 'Je n’ai pas pu vous entendre. ') + 'Dites-le à voix haute et vérifiez vous-même. Ce n’est pas une erreur.';
+          out.textContent = (result.status === 'denied' ? t('words.micBlocked') : t('words.hearFail')) + t('words.selfHint');
           return;
         }
         const heardList = result.alternatives.length ? result.alternatives : [result.heard];
@@ -137,16 +138,16 @@ function speakPractice(word) {
         const match = bestSpeechMatch([word], heardList);
         const pct = Math.round((match?.score || 0) * 100);
         out.textContent = ok
-          ? '✓ Bien dit ! J’ai entendu « ' + result.heard + ' » · ' + pct + ' %'
-          : 'J’ai entendu « ' + result.heard + ' » · ' + pct + ' %. Réessayez, ou passez.';
+          ? t('words.wellSaid', { text: result.heard, n: pct })
+          : t('words.heardRetry', { text: result.heard, n: pct });
       });
-    } }, '🎙️ Parler');
+    } }, t('words.speakBtn'));
     wrap.append(el('div', { class: 'v6-row' },
       talk,
-      el('button', { type: 'button', class: 'v6-btn small', onClick: () => { abortActiveSpeech(); out.textContent = 'D’accord, plus tard.'; } }, 'Pas maintenant'),
-      el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = 'Bravo ! Répétez-le encore une fois demain.'; } }, '✓ Je l’ai dit')));
+      el('button', { type: 'button', class: 'v6-btn small', onClick: () => { abortActiveSpeech(); out.textContent = t('words.saidLater'); } }, t('session.skipSpeak')),
+      el('button', { type: 'button', class: 'v6-btn small', onClick: () => { out.textContent = t('words.saidOk'); } }, t('words.iSaid'))));
   } else {
-    wrap.append(el('p', { class: 'v6-sub' }, 'Écoutez, puis dites-le à voix haute.'));
+    wrap.append(el('p', { class: 'v6-sub' }, t('words.listenThenSay')));
     selfCheck();
   }
   wrap.append(out);
@@ -183,6 +184,6 @@ export async function reviewDeck() {
   await dictData();
   const deck = syncDeck();
   const list = deckExercises(D, deck);
-  if (list.length < 1) { toast('Ajoutez quelques mots au paquet d’abord.'); return; }
+  if (list.length < 1) { toast(t('words.needDeck')); return; }
   startDeck(list);
 }
