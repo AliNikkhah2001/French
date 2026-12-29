@@ -72,8 +72,10 @@ try {
     }
     if (ex.type === 'match' || ex.type === 'pic-match') {
       for (const p of ex.pairs) {
-        await page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]').click();
-        await page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]').click();
+        const left = page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]');
+        const right = page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]');
+        if (await left.isEnabled()) await left.click();
+        if (await right.isEnabled()) await right.click();
       }
       return 'auto';
     }

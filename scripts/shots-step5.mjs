@@ -23,8 +23,10 @@ async function answer(page, ex) {
   }
   if (ex.type === 'match' || ex.type === 'pic-match') {
     for (const p of ex.pairs) {
-      await page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]').click();
-      await page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]').click();
+      const left = page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]');
+      const right = page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]');
+      if (await left.isEnabled()) await left.click();
+      if (await right.isEnabled()) await right.click();
     }
     return;
   }
@@ -86,15 +88,25 @@ async function runEngine(engine, engineName) {
       await sleep(80);
     }
     if (await page.locator('#lpf-done').count()) await shot('complete');
-    await page.goto(BASE + '#mots', { waitUntil: 'networkidle' });
-    await page.waitForSelector('#mots-search');
-    await page.fill('#mots-search', 'bonjour');
+    await page.goto(BASE + '#lire', { waitUntil: 'networkidle' });
+    await page.waitForSelector('[data-open-text]');
+    await page.locator('[data-open-text]').first().click();
     await sleep(400);
-    const hit = page.locator('#mots-results [data-word]').first();
-    if (await hit.count()) {
-      await hit.click();
-      await sleep(300);
+    for (let i = 0; i < 16 && !(await page.locator('.v7-w').count()); i += 1) {
+      for (const q of await page.locator('.v7-q').all()) {
+        const t = await q.getAttribute('data-qtype');
+        if (['choose', 'heard', 'meaning', 'reply', 'gist', 'tfng'].includes(t)) await q.locator('.lv-option[data-correct]').first().click().catch(() => {});
+        else if (t === 'gap') await q.locator('.v6-chip[data-correct]').first().click().catch(() => {});
+      }
+      if (await page.locator('#lv-next:not([disabled])').count()) await page.click('#lv-next').catch(() => {});
+      await sleep(200);
+    }
+    const word = page.locator('.v7-w').first();
+    if (await word.count()) {
+      await word.click();
+      await page.waitForSelector('#v7-word-sheet');
       await shot('word-sheet');
+      await page.click('#v7-word-close');
     }
     await page.click('#settings-button');
     await page.waitForSelector('#settings-sheet');

@@ -69,7 +69,7 @@ try {
         for (const token of want) { const tiles = page.locator('.lpf-bank .lpf-tile'); const n = await tiles.count(); for (let i = 0; i < n; i += 1) { if ((await tiles.nth(i).textContent()) === token) { await tiles.nth(i).click(); break; } } }
         await page.click('.lpf-check'); return 'graded';
       }
-      if (ex.type === 'match' || ex.type === 'pic-match') { for (const p of ex.pairs) { await page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]').click(); await page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]').click(); } return 'auto'; }
+      if (ex.type === 'match' || ex.type === 'pic-match') { for (const p of ex.pairs) { const left = page.locator('.lpf-col').nth(0).locator('[data-pair="' + p.id + '"]'); const right = page.locator('.lpf-col').nth(1).locator('[data-pair="' + p.id + '"]'); if (await left.isEnabled()) await left.click(); if (await right.isEnabled()) await right.click(); } return 'auto'; }
       if (ex.type === 'sort') { for (let i = 0; i < ex.cards.length; i += 1) await page.click('.lpf-chip[data-card="' + i + '"][data-bucket="' + ex.cards[i].b + '"]'); await page.click('.lpf-check'); return 'graded'; }
       if (ex.type === 'keypad') { for (const ch of ex.answerDigits) await page.click('.lpf-key-btn[data-key="' + ch + '"]'); await page.click('.lpf-check'); return 'graded'; }
       if (ex.type === 'speak') { await page.click('#lpf-not-now'); return 'skipped'; }
