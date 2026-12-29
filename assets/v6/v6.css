@@ -27,7 +27,7 @@ html.lv-open, html.lpf-open { overflow: hidden; }
 .v6-view[hidden] { display: none; }
 
 .v6-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr);
-  background: var(--lpf-card); border-top: 1px solid var(--lpf-line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  background: var(--lpf-card); border-top: 1px solid var(--lpf-line); padding-bottom: 0; }
 .v6-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: var(--v6-tab-h);
   border: 0; background: transparent; color: var(--lpf-sub); font-size: .74rem; font-weight: 600; cursor: pointer; }
 .v6-tab span:first-child { font-size: 1.25rem; line-height: 1; }

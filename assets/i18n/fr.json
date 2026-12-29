@@ -527,5 +527,22 @@
   "hub.countries": "Pays",
   "hub.objects": "Objets",
   "hub.words": "Mots du quotidien",
-  "hub.verbs": "Verbes fréquents"
+  "hub.verbs": "Verbes fréquents",
+  "nav.home": "Accueil",
+  "nav.practice": "Pratique",
+  "nav.reels": "Reels",
+  "nav.me": "Moi",
+  "view.home": "Accueil",
+  "view.practice": "Pratique",
+  "view.reels": "Reels",
+  "view.me": "Moi",
+  "path.upNext": "À suivre",
+  "path.play": "Jouer",
+  "path.goal": "Objectif du jour",
+  "path.goalTodo": "Une activité suffit pour aujourd’hui",
+  "path.goalDone": "Objectif avancé",
+  "path.rail": "Unités",
+  "reels.kicker": "Reels",
+  "reels.title": "Les Reels arrivent bientôt",
+  "reels.body": "Le fil vertical, les extraits et les quiz seront ajoutés à l’étape suivante. En attendant, continuez avec Pratique."
 }
