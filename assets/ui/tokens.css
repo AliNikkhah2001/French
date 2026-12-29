@@ -1,0 +1,45 @@
+/* Design tokens for the Liquid Glass shell. Content colours stay AA in light and dark. */
+:root {
+  --ui-bg: #f3f5f8;
+  --ui-bg-elev: #ffffff;
+  --ui-ink: #12161c;
+  --ui-sub: #4b5563;
+  --ui-line: rgba(18, 22, 28, .12);
+  --ui-hero: #111827;
+  --ui-on-hero: #ffffff;
+  --ui-play: #ffffff;
+  --ui-play-ink: #111827;
+  --ui-radius: 22px;
+  --ui-radius-sm: 14px;
+  --ui-space: 16px;
+  --ui-tab-h: 64px;
+  --ui-glass: rgba(255, 255, 255, .62);
+  --ui-glass-strong: rgba(255, 255, 255, .78);
+  --ui-glass-line: rgba(255, 255, 255, .72);
+  --ui-glass-ink: #12161c;
+  --ui-specular: rgba(255, 255, 255, .85);
+  --ui-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+  --cream: var(--ui-bg);
+  --paper: var(--ui-bg-elev);
+  --ink: var(--ui-ink);
+}
+html[data-theme="dark"] {
+  --ui-bg: #07090c;
+  --ui-bg-elev: #12161c;
+  --ui-ink: #f4f7fb;
+  --ui-sub: #b7c0cb;
+  --ui-line: rgba(244, 247, 251, .12);
+  --ui-hero: #05070a;
+  --ui-on-hero: #ffffff;
+  --ui-play: #ffffff;
+  --ui-play-ink: #0b0d10;
+  --ui-glass: rgba(22, 26, 34, .55);
+  --ui-glass-strong: rgba(28, 33, 42, .72);
+  --ui-glass-line: rgba(255, 255, 255, .18);
+  --ui-glass-ink: #f4f7fb;
+  --ui-specular: rgba(255, 255, 255, .38);
+  --ui-shadow: 0 12px 36px rgba(0, 0, 0, .45);
+  --cream: var(--ui-bg);
+  --paper: var(--ui-bg-elev);
+  --ink: var(--ui-ink);
+}

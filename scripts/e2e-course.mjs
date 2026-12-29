@@ -11,6 +11,7 @@ import { mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { openTab } from './e2e-tabs.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shots = process.argv[2] || join(root, 'shots');
@@ -38,7 +39,7 @@ try {
   const shot = async (name) => { await page.screenshot({ path: join(shots, name + '.png') }); };
   const current = () => page.evaluate(() => window.__lpfCurrent ? JSON.parse(JSON.stringify(window.__lpfCurrent)) : null);
   const home = () => page.waitForFunction(() => !document.querySelector('#lpf-session') && !document.querySelector('#lv-stepper'), null, { timeout: 15000 });
-  const tab = async (t) => { await page.click('[data-tab="' + t + '"]'); await page.waitForFunction(t => !document.getElementById('view-' + t).hidden, t); await sleep(300); };
+  const tab = async (t) => { await openTab(page, t, sleep); };
 
   async function answerV7(scope, wrong) {
     for (const q of await page.locator(scope + ' .v7-q').all()) {
@@ -397,10 +398,10 @@ try {
   // 6. v6 shell: tabs, Réglages, Apprendre, Mots, Progrès
   await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
   await page.waitForSelector('#lpf-home');
-  const tabs = await page.$$eval('[data-tab]', bs => bs.map(b => b.textContent.trim()));
-  check('eight tabs: Parcours, Apprendre, Écouter, Lire, Mots, Défis, Classe, Progrès', tabs.join('|') === '🧭Parcours|🎓Apprendre|🎧Écouter|📖Lire|🔤Mots|⚡Défis|🏫Classe|📈Progrès', tabs.join('|'));
-  const stale = await page.evaluate(() => { const t = document.body.innerText; return ['Bibliothèque', 'Accueil', 'Bonsoir', 'Continue learning', 'Your French, in motion', 'Classe Français A1-1', 'Suite A1', 'Library', 'Lent'].filter(x => t.includes(x)); });
-  check('no stale Atelier parts on screen (header, tabs, Accueil)', stale.length === 0, stale.join(','));
+  const tabs = await page.$$eval('#tabbar [data-tab] span:last-child', bs => bs.map(b => b.textContent.trim()));
+  check('five tabs: Accueil, Pratique, Reels, Mots, Moi', tabs.join('|') === 'Accueil|Pratique|Reels|Mots|Moi', tabs.join('|'));
+  const stale = await page.evaluate(() => { const t = document.body.innerText; return ['Bibliothèque', 'Bonsoir', 'Continue learning', 'Your French, in motion', 'Classe Français A1-1', 'Suite A1', 'Library', 'Lent'].filter(x => t.includes(x)); });
+  check('no stale Atelier parts on screen (header, tabs)', stale.length === 0, stale.join(','));
   await shot('v6-01-parcours');
   await page.click('#settings-button');
   await page.waitForSelector('#settings-sheet');
@@ -479,7 +480,7 @@ try {
   // 7. v7: Écouter (human audio, segment player) and Lire (paragraph by paragraph)
   await tab('ecouter');
   await page.waitForSelector('[data-open-set]');
-  check('eight tabs, every label fully visible at 390 px', (await page.$$eval('[data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'parcours|apprendre|ecouter|lire|mots|defis|classe|progres' && await page.evaluate(() => [...document.querySelectorAll('.v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 12)));
+  check('five tabs, every label fully visible at 390 px', (await page.$$eval('#tabbar [data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'accueil|pratique|reels|mots|moi' && await page.evaluate(() => [...document.querySelectorAll('#tabbar .v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 12)));
   await tab('classe');
   await page.waitForSelector('#classe-home');
   check('Classe lists 20 weeks and highlights the latest body/health week', await page.locator('[data-week]').count() === 20 && await page.locator('[data-week="w19"]').count() === 1);
