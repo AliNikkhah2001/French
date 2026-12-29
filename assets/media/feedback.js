@@ -1,4 +1,5 @@
-/** Animated lesson feedback: Lottie marks, confetti, shake. Honours reduced motion. */
+/** Animated lesson feedback: Lottie marks and a wrong-answer shake. Honours reduced motion.
+ * Lesson-complete confetti comes from the Step 6 celebration overlay. */
 const reduceMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let lottieReady = null;
@@ -15,18 +16,6 @@ function loadLottie() {
     });
   }
   return lottieReady;
-}
-
-function loadConfetti() {
-  if (typeof window === 'undefined') return Promise.resolve(null);
-  if (window.confetti) return Promise.resolve(window.confetti);
-  return new Promise(resolve => {
-    const s = document.createElement('script');
-    s.src = 'assets/vendor/confetti/confetti.browser.js';
-    s.onload = () => resolve(window.confetti || null);
-    s.onerror = () => resolve(null);
-    document.head.appendChild(s);
-  });
 }
 
 export async function playMark(kind, host) {
@@ -49,13 +38,6 @@ export function shakeWrong(node) {
   node.classList.remove('media-shake');
   void node.offsetWidth;
   node.classList.add('media-shake');
-}
-
-export async function celebrateLesson() {
-  if (reduceMotion()) return;
-  const confetti = await loadConfetti();
-  if (!confetti) return;
-  confetti({ particleCount: 90, spread: 68, origin: { y: 0.7 }, disableForReducedMotion: true });
 }
 
 export async function playStreak(host) {

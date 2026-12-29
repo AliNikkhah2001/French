@@ -19,7 +19,7 @@ import { review as srsReview, storage as srsStorage, dueKeys, mastered, mistakeQ
 import { speakFrench, frenchVoiceHint } from '../speech.js';
 import { t } from '../i18n.js';
 import { loadMedia, picNode } from '../media/media.js';
-import { playMark, shakeWrong, celebrateLesson, playStreak } from '../media/feedback.js';
+import { playMark, shakeWrong, playStreak } from '../media/feedback.js';
 
 export const index = buildIndex(COURSE);
 const PROGRESS_KEY = 'lpf-course-v4';
@@ -752,7 +752,7 @@ function finishSession() {
   let cleared = 0;
   if (s.mode === 'blitz') { const st = srs.load(); cleared = new Set(s.queue.map(x => x.blitz).filter(k => k && st[k] && st[k].state !== 'relearning')).size; }
   if (s.mode === 'mini') { const pats = patterns.load(); if (pats[s.node.tag]) { pats[s.node.tag].cardAt = Date.now(); patterns.save(pats); } const sk = readJson(MINI_SKIP_KEY, {}); sk[s.node.tag] = Date.now(); writeJson(MINI_SKIP_KEY, sk); }
-  hooks.onActivity?.('course');
+  hooks.onActivity?.('course', { mode: s.mode, accuracy, graded, node: s.node.id, cards: s.mode === 'deck' ? graded : 0 });
   const next = passed && (s.mode === 'lesson' || s.mode === 'checkpoint') ? nextGatingAfter(p, s.node.id) : null;
   s.check.hidden = true;
   s.sheet.hidden = true;
@@ -769,7 +769,6 @@ function finishSession() {
   const buttons = el('div', { class: 'lpf-done-actions' });
   let slipped = Object.entries(s.wrongTags).filter(([t]) => CONCEPTS[t] && reached(index, CONCEPTS[t].after, s.node.id)).sort((a, b) => b[1] - a[1]).slice(0, 3);
   if (s.mode === 'checkpoint' && !slipped.length) { const unitIds = new Set((COURSE.units.find(u => u.id === s.node.unitId)?.nodes || []).map(n => n.id)); slipped = Object.entries(CONCEPTS).filter(([, c]) => c.after && unitIds.has(c.after)).slice(0, 3).map(([t]) => [t, 0]); }
-  if (passed) celebrateLesson();
   const streakHost = el('div', { class: 'media-mark', id: 'lpf-streak-mark', 'aria-hidden': 'true' });
   if (passed && nextStreak >= 2) playStreak(streakHost);
   s.stage.replaceChildren(el('div', { class: 'lpf-done', id: 'lpf-done' },

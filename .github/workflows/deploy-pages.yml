@@ -44,6 +44,9 @@ jobs:
       - name: Check visual lesson media coverage and credits
         run: node --test scripts/test-media.mjs
 
+      - name: Test streak, freeze, goals, quests and levels
+        run: node scripts/test-engage.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 

@@ -4,6 +4,7 @@ import { settings, startDeck } from '../course/engine.js';
 import { bestSpeechMatch, wordAccepted } from '../course/speech-check.js';
 import { abortActiveSpeech, recognitionClass, startSpeechAttempt } from '../course/speech-session.js';
 import { t } from '../i18n.js';
+import { noteNewWords } from '../engage/index.js';
 
 const DECK_KEY = 'lpf-deck-v1';
 const SRS_KEY = 'lpf-srs-v2';
@@ -60,7 +61,7 @@ export function search(q, dict = D) {
   return [...out.keys()].slice(0, 30);
 }
 
-export async function mountMots(container) {
+export async function mountMots(container, opts = {}) {
   root = container;
   container.replaceChildren(el('p', { class: 'v6-sub' }, t('words.loading')));
   try { await dictData(); } catch { container.replaceChildren(el('p', { class: 'v6-sub' }, t('words.loadFail'))); return; }
@@ -97,7 +98,7 @@ export async function openWord(w) {
   const deck = deckLoad();
   const inDeck = Boolean(deck[w]);
   const shown = art(w, e);
-  const addBtn = el('button', { type: 'button', class: 'v6-btn' + (inDeck ? '' : ' primary'), id: 'mots-add', disabled: inDeck, onClick: () => { const d = deckLoad(); d[w] = { at: Date.now(), src: 'moi' }; deckSave(d); addBtn.textContent = t('words.inDeckDone'); addBtn.disabled = true; addBtn.classList.remove('primary'); toast(t('words.added', { word: w })); } }, inDeck ? t('words.inDeckDone') : t('words.add'));
+  const addBtn = el('button', { type: 'button', class: 'v6-btn' + (inDeck ? '' : ' primary'), id: 'mots-add', disabled: inDeck, onClick: () => { const d = deckLoad(); d[w] = { at: Date.now(), src: 'moi' }; deckSave(d); noteNewWords(1); addBtn.textContent = t('words.inDeckDone'); addBtn.disabled = true; addBtn.classList.remove('primary'); toast(t('words.added', { word: w })); } }, inDeck ? t('words.inDeckDone') : t('words.add'));
   box.replaceChildren(el('article', { class: 'v6-card v6-entry', 'data-word': w },
     el('div', { class: 'v6-entry-top' },
       el('div', null,

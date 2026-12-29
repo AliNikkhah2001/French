@@ -9,5818 +9,5818 @@
   },
   "items": {
     "u1.bonjour": {
-      "emoji": "👋",
+      "emoji": "\ud83d\udc4b",
       "src": "assets/media/emoji/1f44b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.bonsoir": {
-      "emoji": "🌙",
+      "emoji": "\ud83c\udf19",
       "src": "assets/media/emoji/1f319.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.salut": {
-      "emoji": "🙌",
+      "emoji": "\ud83d\ude4c",
       "src": "assets/media/emoji/1f64c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.coucou": {
-      "emoji": "🤗",
+      "emoji": "\ud83e\udd17",
       "src": "assets/media/emoji/1f917.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.aurevoir": {
-      "emoji": "🚪",
+      "emoji": "\ud83d\udeaa",
       "src": "assets/media/emoji/1f6aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.abientot": {
-      "emoji": "👋",
+      "emoji": "\ud83d\udc4b",
       "src": "assets/media/emoji/1f44b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.aplus": {
-      "emoji": "✌️",
+      "emoji": "\u270c\ufe0f",
       "src": "assets/media/emoji/270c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.ademain": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.bonnejournee": {
-      "emoji": "☀️",
+      "emoji": "\u2600\ufe0f",
       "src": "assets/media/emoji/2600.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.bonnesoiree": {
-      "emoji": "🌆",
+      "emoji": "\ud83c\udf06",
       "src": "assets/media/emoji/1f306.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.cava": {
-      "emoji": "🙂",
+      "emoji": "\ud83d\ude42",
       "src": "assets/media/emoji/1f642.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.commentcava": {
-      "emoji": "🙂",
+      "emoji": "\ud83d\ude42",
       "src": "assets/media/emoji/1f642.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.commentallezvous": {
-      "emoji": "🤝",
+      "emoji": "\ud83e\udd1d",
       "src": "assets/media/emoji/1f91d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.jevaisbien": {
-      "emoji": "🙂",
+      "emoji": "\ud83d\ude42",
       "src": "assets/media/emoji/1f642.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.tresbien": {
-      "emoji": "😄",
+      "emoji": "\ud83d\ude04",
       "src": "assets/media/emoji/1f604.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.pasmal": {
-      "emoji": "👌",
+      "emoji": "\ud83d\udc4c",
       "src": "assets/media/emoji/1f44c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.canevapas": {
-      "emoji": "🙁",
+      "emoji": "\ud83d\ude41",
       "src": "assets/media/emoji/1f641.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.ettoi": {
-      "emoji": "👉",
+      "emoji": "\ud83d\udc49",
       "src": "assets/media/emoji/1f449.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.etvous": {
-      "emoji": "👉",
+      "emoji": "\ud83d\udc49",
       "src": "assets/media/emoji/1f449.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.merci": {
-      "emoji": "🙏",
+      "emoji": "\ud83d\ude4f",
       "src": "assets/media/emoji/1f64f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.derien": {
-      "emoji": "🤗",
+      "emoji": "\ud83e\udd17",
       "src": "assets/media/emoji/1f917.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.jemappelle": {
-      "emoji": "🪪",
+      "emoji": "\ud83e\udeaa",
       "src": "assets/media/emoji/1faaa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.tutappelles": {
-      "emoji": "🪪",
+      "emoji": "\ud83e\udeaa",
       "src": "assets/media/emoji/1faaa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.vousappelez": {
-      "emoji": "🪪",
+      "emoji": "\ud83e\udeaa",
       "src": "assets/media/emoji/1faaa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.moicest": {
-      "emoji": "🙋",
+      "emoji": "\ud83d\ude4b",
       "src": "assets/media/emoji/1f64b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.ilsappelle": {
-      "emoji": "👨",
+      "emoji": "\ud83d\udc68",
       "src": "assets/media/emoji/1f468.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.ellesappelle": {
-      "emoji": "👩",
+      "emoji": "\ud83d\udc69",
       "src": "assets/media/emoji/1f469.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.enchante": {
-      "emoji": "🤝",
+      "emoji": "\ud83e\udd1d",
       "src": "assets/media/emoji/1f91d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.enchantee": {
-      "emoji": "🤝",
+      "emoji": "\ud83e\udd1d",
       "src": "assets/media/emoji/1f91d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.madame": {
-      "emoji": "👩",
+      "emoji": "\ud83d\udc69",
       "src": "assets/media/emoji/1f469.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.monsieur": {
-      "emoji": "👨",
+      "emoji": "\ud83d\udc68",
       "src": "assets/media/emoji/1f468.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.epeler": {
-      "emoji": "🔤",
+      "emoji": "\ud83d\udd24",
       "src": "assets/media/emoji/1f524.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.pardon": {
-      "emoji": "👂",
+      "emoji": "\ud83d\udc42",
       "src": "assets/media/emoji/1f442.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.prenom": {
-      "emoji": "🪪",
+      "emoji": "\ud83e\udeaa",
       "src": "assets/media/emoji/1faaa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.nom": {
-      "emoji": "📛",
+      "emoji": "\ud83d\udcdb",
       "src": "assets/media/emoji/1f4db.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.ville": {
-      "emoji": "🏙️",
+      "emoji": "\ud83c\udfd9\ufe0f",
       "src": "assets/media/emoji/1f3d9.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.aigu": {
-      "emoji": "↗️",
+      "emoji": "\u2197\ufe0f",
       "src": "assets/media/emoji/2197.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.grave": {
-      "emoji": "↘️",
+      "emoji": "\u2198\ufe0f",
       "src": "assets/media/emoji/2198.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.cedille": {
-      "emoji": "🔤",
+      "emoji": "\ud83d\udd24",
       "src": "assets/media/emoji/1f524.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.votrenom": {
-      "emoji": "📝",
+      "emoji": "\ud83d\udcdd",
       "src": "assets/media/emoji/1f4dd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.parfait": {
-      "emoji": "✅",
+      "emoji": "\u2705",
       "src": "assets/media/emoji/2705.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.svp": {
-      "emoji": "🙏",
+      "emoji": "\ud83d\ude4f",
       "src": "assets/media/emoji/1f64f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.stp": {
-      "emoji": "🤝",
+      "emoji": "\ud83e\udd1d",
       "src": "assets/media/emoji/1f91d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.comprendspas": {
-      "emoji": "🤔",
+      "emoji": "\ud83e\udd14",
       "src": "assets/media/emoji/1f914.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.repeter": {
-      "emoji": "🔁",
+      "emoji": "\ud83d\udd01",
       "src": "assets/media/emoji/1f501.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.commentdit": {
-      "emoji": "💬",
+      "emoji": "\ud83d\udcac",
       "src": "assets/media/emoji/1f4ac.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.camera": {
-      "emoji": "📷",
+      "emoji": "\ud83d\udcf7",
       "src": "assets/media/emoji/1f4f7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.retard": {
-      "emoji": "⏰",
+      "emoji": "\u23f0",
       "src": "assets/media/emoji/23f0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.cours": {
-      "emoji": "🏫",
+      "emoji": "\ud83c\udfeb",
       "src": "assets/media/emoji/1f3eb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.ouetesvous": {
-      "emoji": "📍",
+      "emoji": "\ud83d\udccd",
       "src": "assets/media/emoji/1f4cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.mercibeaucoup": {
-      "emoji": "💐",
+      "emoji": "\ud83d\udc90",
       "src": "assets/media/emoji/1f490.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.atous": {
-      "emoji": "👋",
+      "emoji": "\ud83d\udc4b",
       "src": "assets/media/emoji/1f44b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.oncommence": {
-      "emoji": "▶️",
+      "emoji": "\u25b6\ufe0f",
       "src": "assets/media/emoji/25b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.pause": {
-      "emoji": "☕",
+      "emoji": "\u2615",
       "src": "assets/media/emoji/2615.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u1.atoutalheure": {
-      "emoji": "👋",
+      "emoji": "\ud83d\udc4b",
       "src": "assets/media/emoji/1f44b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.jhabite": {
-      "emoji": "🏠",
+      "emoji": "\ud83c\udfe0",
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.tuhabites": {
-      "emoji": "🏠",
+      "emoji": "\ud83c\udfe0",
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.voushabitez": {
-      "emoji": "🏠",
+      "emoji": "\ud83c\udfe0",
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.aparis": {
-      "emoji": "🗼",
+      "emoji": "\ud83d\uddfc",
       "src": "assets/media/emoji/1f5fc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.douviens": {
-      "emoji": "🌍",
+      "emoji": "\ud83c\udf0d",
       "src": "assets/media/emoji/1f30d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.douvenez": {
-      "emoji": "🌍",
+      "emoji": "\ud83c\udf0d",
       "src": "assets/media/emoji/1f30d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.nationalite": {
-      "emoji": "🛂",
+      "emoji": "\ud83d\udec2",
       "src": "assets/media/emoji/1f6c2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.langues": {
-      "emoji": "🗣️",
+      "emoji": "\ud83d\udde3\ufe0f",
       "src": "assets/media/emoji/1f5e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.unpeu": {
-      "emoji": "🤏",
+      "emoji": "\ud83e\udd0f",
       "src": "assets/media/emoji/1f90f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.jeparle": {
-      "emoji": "🗣️",
+      "emoji": "\ud83d\udde3\ufe0f",
       "src": "assets/media/emoji/1f5e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.quelage": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.quelagevous": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.jai25": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.ila30": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.elle26": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.vingt": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.trente": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.dixhuit": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.mais": {
-      "emoji": "↔️",
+      "emoji": "\u2194\ufe0f",
       "src": "assets/media/emoji/2194.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.cafelangues": {
-      "emoji": "☕",
+      "emoji": "\u2615",
       "src": "assets/media/emoji/2615.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.super": {
-      "emoji": "🎉",
+      "emoji": "\ud83c\udf89",
       "src": "assets/media/emoji/1f389.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.mamere": {
-      "emoji": "👥",
+      "emoji": "\ud83d\udc65",
       "src": "assets/media/emoji/1f465.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.zero": {
-      "emoji": "0️⃣",
+      "emoji": "0\ufe0f\u20e3",
       "src": "assets/media/emoji/30-20e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.dix": {
-      "emoji": "🔟",
+      "emoji": "\ud83d\udd1f",
       "src": "assets/media/emoji/1f51f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.quarante": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.cinquante": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.soixante": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.etun": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.soixantedix": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.soixanteetonze": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.quatrevingts": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.quatrevingtdix": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.cent": {
-      "emoji": "💯",
+      "emoji": "\ud83d\udcaf",
       "src": "assets/media/emoji/1f4af.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.deuxcents": {
-      "emoji": "💯",
+      "emoji": "\ud83d\udcaf",
       "src": "assets/media/emoji/1f4af.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.mille": {
-      "emoji": "🔢",
+      "emoji": "\ud83d\udd22",
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.annee": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.numero": {
-      "emoji": "📱",
+      "emoji": "\ud83d\udcf1",
       "src": "assets/media/emoji/1f4f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.cestquoi": {
-      "emoji": "📱",
+      "emoji": "\ud83d\udcf1",
       "src": "assets/media/emoji/1f4f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.apres": {
-      "emoji": "➡️",
+      "emoji": "\u27a1\ufe0f",
       "src": "assets/media/emoji/27a1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.dacc": {
-      "emoji": "👍",
+      "emoji": "\ud83d\udc4d",
       "src": "assets/media/emoji/1f44d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.combien": {
-      "emoji": "🏷️",
+      "emoji": "\ud83c\udff7\ufe0f",
       "src": "assets/media/emoji/1f3f7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.cafait": {
-      "emoji": "💶",
+      "emoji": "\ud83d\udcb6",
       "src": "assets/media/emoji/1f4b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.euro": {
-      "emoji": "💶",
+      "emoji": "\ud83d\udcb6",
       "src": "assets/media/emoji/1f4b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.cher": {
-      "emoji": "💸",
+      "emoji": "\ud83d\udcb8",
       "src": "assets/media/emoji/1f4b8.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.pascher": {
-      "emoji": "🏷️",
+      "emoji": "\ud83c\udff7\ufe0f",
       "src": "assets/media/emoji/1f3f7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.cafe": {
-      "emoji": "☕",
+      "emoji": "\u2615",
       "src": "assets/media/emoji/2615.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.the": {
-      "emoji": "🍵",
+      "emoji": "\ud83c\udf75",
       "src": "assets/media/emoji/1f375.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.croissant": {
-      "emoji": "🥐",
+      "emoji": "\ud83e\udd50",
       "src": "assets/media/emoji/1f950.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u3.billet": {
-      "emoji": "🎫",
+      "emoji": "\ud83c\udfab",
       "src": "assets/media/emoji/1f3ab.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jesuis": {
-      "emoji": "🧍",
+      "emoji": "\ud83e\uddcd",
       "src": "assets/media/emoji/1f9cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.tues": {
-      "emoji": "🧍",
+      "emoji": "\ud83e\uddcd",
       "src": "assets/media/emoji/1f9cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilest": {
-      "emoji": "🧍",
+      "emoji": "\ud83e\uddcd",
       "src": "assets/media/emoji/1f9cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.noussommes": {
-      "emoji": "👥",
+      "emoji": "\ud83d\udc65",
       "src": "assets/media/emoji/1f465.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.vousetes": {
-      "emoji": "👥",
+      "emoji": "\ud83d\udc65",
       "src": "assets/media/emoji/1f465.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilssont": {
-      "emoji": "👥",
+      "emoji": "\ud83d\udc65",
       "src": "assets/media/emoji/1f465.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.fatigue": {
-      "emoji": "😴",
+      "emoji": "\ud83d\ude34",
       "src": "assets/media/emoji/1f634.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.content": {
-      "emoji": "😄",
+      "emoji": "\ud83d\ude04",
       "src": "assets/media/emoji/1f604.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.enretard": {
-      "emoji": "⏰",
+      "emoji": "\u23f0",
       "src": "assets/media/emoji/23f0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.enavance": {
-      "emoji": "🕰️",
+      "emoji": "\ud83d\udd70\ufe0f",
       "src": "assets/media/emoji/1f570.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jai": {
-      "emoji": "🤲",
+      "emoji": "\ud83e\udd32",
       "src": "assets/media/emoji/1f932.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.tuas": {
-      "emoji": "🤲",
+      "emoji": "\ud83e\udd32",
       "src": "assets/media/emoji/1f932.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ila": {
-      "emoji": "🤲",
+      "emoji": "\ud83e\udd32",
       "src": "assets/media/emoji/1f932.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.nousavons": {
-      "emoji": "🤲",
+      "emoji": "\ud83e\udd32",
       "src": "assets/media/emoji/1f932.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.vousavez": {
-      "emoji": "🤲",
+      "emoji": "\ud83e\udd32",
       "src": "assets/media/emoji/1f932.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilsont": {
-      "emoji": "🤲",
+      "emoji": "\ud83e\udd32",
       "src": "assets/media/emoji/1f932.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.faim": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.soif": {
-      "emoji": "🥤",
+      "emoji": "\ud83e\udd64",
       "src": "assets/media/emoji/1f964.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.frere": {
-      "emoji": "👦",
+      "emoji": "\ud83d\udc66",
       "src": "assets/media/emoji/1f466.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.soeur": {
-      "emoji": "👧",
+      "emoji": "\ud83d\udc67",
       "src": "assets/media/emoji/1f467.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jevais": {
-      "emoji": "🚶",
+      "emoji": "\ud83d\udeb6",
       "src": "assets/media/emoji/1f6b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.tuvas": {
-      "emoji": "🚶",
+      "emoji": "\ud83d\udeb6",
       "src": "assets/media/emoji/1f6b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilva": {
-      "emoji": "🚶",
+      "emoji": "\ud83d\udeb6",
       "src": "assets/media/emoji/1f6b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.nousallons": {
-      "emoji": "🚶",
+      "emoji": "\ud83d\udeb6",
       "src": "assets/media/emoji/1f6b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.vousallez": {
-      "emoji": "🚶",
+      "emoji": "\ud83d\udeb6",
       "src": "assets/media/emoji/1f6b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilsvont": {
-      "emoji": "🚶",
+      "emoji": "\ud83d\udeb6",
       "src": "assets/media/emoji/1f6b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.aucafe": {
-      "emoji": "☕",
+      "emoji": "\u2615",
       "src": "assets/media/emoji/2615.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.alecole": {
-      "emoji": "🏫",
+      "emoji": "\ud83c\udfeb",
       "src": "assets/media/emoji/1f3eb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.aucinema": {
-      "emoji": "🎬",
+      "emoji": "\ud83c\udfac",
       "src": "assets/media/emoji/1f3ac.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.bonneidee": {
-      "emoji": "💡",
+      "emoji": "\ud83d\udca1",
       "src": "assets/media/emoji/1f4a1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jefais": {
-      "emoji": "🛠️",
+      "emoji": "\ud83d\udee0\ufe0f",
       "src": "assets/media/emoji/1f6e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilfait": {
-      "emoji": "🛠️",
+      "emoji": "\ud83d\udee0\ufe0f",
       "src": "assets/media/emoji/1f6e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.nousfaisons": {
-      "emoji": "🛠️",
+      "emoji": "\ud83d\udee0\ufe0f",
       "src": "assets/media/emoji/1f6e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.vousfaites": {
-      "emoji": "🛠️",
+      "emoji": "\ud83d\udee0\ufe0f",
       "src": "assets/media/emoji/1f6e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilsfont": {
-      "emoji": "🛠️",
+      "emoji": "\ud83d\udee0\ufe0f",
       "src": "assets/media/emoji/1f6e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.sport": {
-      "emoji": "🏃",
+      "emoji": "\ud83c\udfc3",
       "src": "assets/media/emoji/1f3c3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.courses": {
-      "emoji": "🛒",
+      "emoji": "\ud83d\uded2",
       "src": "assets/media/emoji/1f6d2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.cuisine": {
-      "emoji": "🍳",
+      "emoji": "\ud83c\udf73",
       "src": "assets/media/emoji/1f373.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.questcequetufais": {
-      "emoji": "❓",
+      "emoji": "\u2753",
       "src": "assets/media/emoji/2753.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jogging": {
-      "emoji": "👟",
+      "emoji": "\ud83d\udc5f",
       "src": "assets/media/emoji/1f45f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jeprends": {
-      "emoji": "✊",
+      "emoji": "\u270a",
       "src": "assets/media/emoji/270a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.nousprenons": {
-      "emoji": "✊",
+      "emoji": "\u270a",
       "src": "assets/media/emoji/270a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilsprennent": {
-      "emoji": "✊",
+      "emoji": "\u270a",
       "src": "assets/media/emoji/270a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jemets": {
-      "emoji": "📥",
+      "emoji": "\ud83d\udce5",
       "src": "assets/media/emoji/1f4e5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.nousmettons": {
-      "emoji": "📥",
+      "emoji": "\ud83d\udce5",
       "src": "assets/media/emoji/1f4e5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.train": {
-      "emoji": "🚆",
+      "emoji": "\ud83d\ude86",
       "src": "assets/media/emoji/1f686.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.petitdej": {
-      "emoji": "🥞",
+      "emoji": "\ud83e\udd5e",
       "src": "assets/media/emoji/1f95e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.table": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.sac": {
-      "emoji": "🎒",
+      "emoji": "\ud83c\udf92",
       "src": "assets/media/emoji/1f392.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ici": {
-      "emoji": "📍",
+      "emoji": "\ud83d\udccd",
       "src": "assets/media/emoji/1f4cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.parler": {
-      "emoji": "🗣️",
+      "emoji": "\ud83d\udde3\ufe0f",
       "src": "assets/media/emoji/1f5e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.aimer": {
-      "emoji": "❤️",
+      "emoji": "\u2764\ufe0f",
       "src": "assets/media/emoji/2764.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.travailler": {
-      "emoji": "💼",
+      "emoji": "\ud83d\udcbc",
       "src": "assets/media/emoji/1f4bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.etudier": {
-      "emoji": "📚",
+      "emoji": "\ud83d\udcda",
       "src": "assets/media/emoji/1f4da.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.manger": {
-      "emoji": "🍝",
+      "emoji": "\ud83c\udf5d",
       "src": "assets/media/emoji/1f35d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.regarder": {
-      "emoji": "📺",
+      "emoji": "\ud83d\udcfa",
       "src": "assets/media/emoji/1f4fa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.chanter": {
-      "emoji": "🎤",
+      "emoji": "\ud83c\udfa4",
       "src": "assets/media/emoji/1f3a4.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.danser": {
-      "emoji": "💃",
+      "emoji": "\ud83d\udc83",
       "src": "assets/media/emoji/1f483.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ecouter": {
-      "emoji": "🎧",
+      "emoji": "\ud83c\udfa7",
       "src": "assets/media/emoji/1f3a7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.habiter": {
-      "emoji": "🏠",
+      "emoji": "\ud83c\udfe0",
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jeveux": {
-      "emoji": "☕",
+      "emoji": "\u2615",
       "src": "assets/media/emoji/2615.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.tuveux": {
-      "emoji": "💭",
+      "emoji": "\ud83d\udcad",
       "src": "assets/media/emoji/1f4ad.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.nousvoulons": {
-      "emoji": "📚",
+      "emoji": "\ud83d\udcda",
       "src": "assets/media/emoji/1f4da.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.jevien": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.ilsviennent": {
-      "emoji": "🕙",
+      "emoji": "\ud83d\udd59",
       "src": "assets/media/emoji/1f559.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.mangeons": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.appelle": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.achete": {
-      "emoji": "🥐",
+      "emoji": "\ud83e\udd50",
       "src": "assets/media/emoji/1f950.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.appellons": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.nageons": {
-      "emoji": "🏊",
+      "emoji": "\ud83c\udfca",
       "src": "assets/media/emoji/1f3ca.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.pasfatigue": {
-      "emoji": "😴",
+      "emoji": "\ud83d\ude34",
       "src": "assets/media/emoji/1f634.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.pasparis": {
-      "emoji": "🗼",
+      "emoji": "\ud83d\uddfc",
       "src": "assets/media/emoji/1f5fc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.pasfaim": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.pascinema": {
-      "emoji": "🎬",
+      "emoji": "\ud83c\udfac",
       "src": "assets/media/emoji/1f3ac.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.pasthe": {
-      "emoji": "🍵",
+      "emoji": "\ud83c\udf75",
       "src": "assets/media/emoji/1f375.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.nonmerci": {
-      "emoji": "🙅",
+      "emoji": "\ud83d\ude45",
       "src": "assets/media/emoji/1f645.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u4.pasdutout": {
-      "emoji": "🙅",
+      "emoji": "\ud83d\ude45",
       "src": "assets/media/emoji/1f645.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.infirmier": {
-      "emoji": "🧑‍⚕️",
+      "emoji": "\ud83e\uddd1\u200d\u2695\ufe0f",
       "src": "assets/media/emoji/1f9d1-200d-2695.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.enseignant": {
-      "emoji": "🧑‍🏫",
+      "emoji": "\ud83e\uddd1\u200d\ud83c\udfeb",
       "src": "assets/media/emoji/1f9d1-200d-1f3eb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.serveur": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.cuisinier": {
-      "emoji": "🧑‍🍳",
+      "emoji": "\ud83e\uddd1\u200d\ud83c\udf73",
       "src": "assets/media/emoji/1f9d1-200d-1f373.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.boulanger": {
-      "emoji": "🥖",
+      "emoji": "\ud83e\udd56",
       "src": "assets/media/emoji/1f956.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.policier": {
-      "emoji": "👮",
+      "emoji": "\ud83d\udc6e",
       "src": "assets/media/emoji/1f46e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.acteur": {
-      "emoji": "🎭",
+      "emoji": "\ud83c\udfad",
       "src": "assets/media/emoji/1f3ad.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.chanteur": {
-      "emoji": "🎤",
+      "emoji": "\ud83c\udfa4",
       "src": "assets/media/emoji/1f3a4.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.vendeur": {
-      "emoji": "🛍️",
+      "emoji": "\ud83d\udecd\ufe0f",
       "src": "assets/media/emoji/1f6cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.medecin": {
-      "emoji": "🩺",
+      "emoji": "\ud83e\ude7a",
       "src": "assets/media/emoji/1fa7a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.ingenieur": {
-      "emoji": "👷",
+      "emoji": "\ud83d\udc77",
       "src": "assets/media/emoji/1f477.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.employe": {
-      "emoji": "💼",
+      "emoji": "\ud83d\udcbc",
       "src": "assets/media/emoji/1f4bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.ouvrier": {
-      "emoji": "🔧",
+      "emoji": "\ud83d\udd27",
       "src": "assets/media/emoji/1f527.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.etudiant": {
-      "emoji": "🎓",
+      "emoji": "\ud83c\udf93",
       "src": "assets/media/emoji/1f393.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.quelmetier": {
-      "emoji": "💼",
+      "emoji": "\ud83d\udcbc",
       "src": "assets/media/emoji/1f4bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.tufaisquoi": {
-      "emoji": "💼",
+      "emoji": "\ud83d\udcbc",
       "src": "assets/media/emoji/1f4bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.jesuismedecin": {
-      "emoji": "🩺",
+      "emoji": "\ud83e\ude7a",
       "src": "assets/media/emoji/1fa7a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.cestun": {
-      "emoji": "👷",
+      "emoji": "\ud83d\udc77",
       "src": "assets/media/emoji/1f477.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.bureau": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.hopital": {
-      "emoji": "🏥",
+      "emoji": "\ud83c\udfe5",
       "src": "assets/media/emoji/1f3e5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.usine": {
-      "emoji": "🏭",
+      "emoji": "\ud83c\udfed",
       "src": "assets/media/emoji/1f3ed.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.magasin": {
-      "emoji": "🏬",
+      "emoji": "\ud83c\udfec",
       "src": "assets/media/emoji/1f3ec.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.restaurant": {
-      "emoji": "🍝",
+      "emoji": "\ud83c\udf5d",
       "src": "assets/media/emoji/1f35d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.banque": {
-      "emoji": "🏦",
+      "emoji": "\ud83c\udfe6",
       "src": "assets/media/emoji/1f3e6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.bibliotheque": {
-      "emoji": "📚",
+      "emoji": "\ud83d\udcda",
       "src": "assets/media/emoji/1f4da.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.aeroport": {
-      "emoji": "✈️",
+      "emoji": "\u2708\ufe0f",
       "src": "assets/media/emoji/2708.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.laboratoire": {
-      "emoji": "🔬",
+      "emoji": "\ud83d\udd2c",
       "src": "assets/media/emoji/1f52c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.ferme": {
-      "emoji": "🚜",
+      "emoji": "\ud83d\ude9c",
       "src": "assets/media/emoji/1f69c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.ouvous": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.outu": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.estceque": {
-      "emoji": "💼",
+      "emoji": "\ud83d\udcbc",
       "src": "assets/media/emoji/1f4bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.travaillezvous": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.quelleentreprise": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.cestou": {
-      "emoji": "📍",
+      "emoji": "\ud83d\udccd",
       "src": "assets/media/emoji/1f4cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.loin": {
-      "emoji": "🛣️",
+      "emoji": "\ud83d\udee3\ufe0f",
       "src": "assets/media/emoji/1f6e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.pres": {
-      "emoji": "📍",
+      "emoji": "\ud83d\udccd",
       "src": "assets/media/emoji/1f4cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.netravaillepas": {
-      "emoji": "🚫",
+      "emoji": "\ud83d\udeab",
       "src": "assets/media/emoji/1f6ab.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.pasici": {
-      "emoji": "📍",
+      "emoji": "\ud83d\udccd",
       "src": "assets/media/emoji/1f4cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.cherche": {
-      "emoji": "🔍",
+      "emoji": "\ud83d\udd0d",
       "src": "assets/media/emoji/1f50d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.collegue": {
-      "emoji": "🧑‍💼",
+      "emoji": "\ud83e\uddd1\u200d\ud83d\udcbc",
       "src": "assets/media/emoji/1f9d1-200d-1f4bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.patron": {
-      "emoji": "🧑‍💼",
+      "emoji": "\ud83e\uddd1\u200d\ud83d\udcbc",
       "src": "assets/media/emoji/1f9d1-200d-1f4bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.entreprise": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.partiel": {
-      "emoji": "⏱️",
+      "emoji": "\u23f1\ufe0f",
       "src": "assets/media/emoji/23f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.pleintemps": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.pasdetravail": {
-      "emoji": "💼",
+      "emoji": "\ud83d\udcbc",
       "src": "assets/media/emoji/1f4bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.unjour": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.viensmanger": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.etta": {
-      "emoji": "👧",
+      "emoji": "\ud83d\udc67",
       "src": "assets/media/emoji/1f467.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u5.chezpaul": {
-      "emoji": "🏠",
+      "emoji": "\ud83c\udfe0",
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.quelleheure": {
-      "emoji": "🕐",
+      "emoji": "\ud83d\udd50",
       "src": "assets/media/emoji/1f550.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.ilestquelle": {
-      "emoji": "🕐",
+      "emoji": "\ud83d\udd50",
       "src": "assets/media/emoji/1f550.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.uneheure": {
-      "emoji": "🕐",
+      "emoji": "\ud83d\udd50",
       "src": "assets/media/emoji/1f550.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.quatreheures": {
-      "emoji": "🕓",
+      "emoji": "\ud83d\udd53",
       "src": "assets/media/emoji/1f553.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.septheures": {
-      "emoji": "🕖",
+      "emoji": "\ud83d\udd56",
       "src": "assets/media/emoji/1f556.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.pile": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.lheure": {
-      "emoji": "⌚",
+      "emoji": "\u231a",
       "src": "assets/media/emoji/231a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.minute": {
-      "emoji": "⏱️",
+      "emoji": "\u23f1\ufe0f",
       "src": "assets/media/emoji/23f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.reveil": {
-      "emoji": "⏰",
+      "emoji": "\u23f0",
       "src": "assets/media/emoji/23f0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.montre": {
-      "emoji": "⌚",
+      "emoji": "\u231a",
       "src": "assets/media/emoji/231a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.etquart": {
-      "emoji": "🕒",
+      "emoji": "\ud83d\udd52",
       "src": "assets/media/emoji/1f552.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.etdemie": {
-      "emoji": "🕜",
+      "emoji": "\ud83d\udd5c",
       "src": "assets/media/emoji/1f55c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.huitetquart": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.septetdemie": {
-      "emoji": "🕢",
+      "emoji": "\ud83d\udd62",
       "src": "assets/media/emoji/1f562.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.dixvingt": {
-      "emoji": "🕙",
+      "emoji": "\ud83d\udd59",
       "src": "assets/media/emoji/1f559.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.cinqcinq": {
-      "emoji": "🕔",
+      "emoji": "\ud83d\udd54",
       "src": "assets/media/emoji/1f554.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.trente": {
-      "emoji": "🕢",
+      "emoji": "\ud83d\udd62",
       "src": "assets/media/emoji/1f562.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.moinslequart": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.huitmoinsquart": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.huitmoinsdix": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.midi": {
-      "emoji": "🕛",
+      "emoji": "\ud83d\udd5b",
       "src": "assets/media/emoji/1f55b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.minuit": {
-      "emoji": "🌃",
+      "emoji": "\ud83c\udf03",
       "src": "assets/media/emoji/1f303.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.midietdemi": {
-      "emoji": "🌞",
+      "emoji": "\ud83c\udf1e",
       "src": "assets/media/emoji/1f31e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.presque": {
-      "emoji": "⏳",
+      "emoji": "\u23f3",
       "src": "assets/media/emoji/23f3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.vingtheures": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.douzequarantecinq": {
-      "emoji": "🕐",
+      "emoji": "\ud83d\udd50",
       "src": "assets/media/emoji/1f550.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.seizevingt": {
-      "emoji": "🕓",
+      "emoji": "\ud83d\udd53",
       "src": "assets/media/emoji/1f553.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.train": {
-      "emoji": "🚆",
+      "emoji": "\ud83d\ude86",
       "src": "assets/media/emoji/1f686.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.film": {
-      "emoji": "🎬",
+      "emoji": "\ud83c\udfac",
       "src": "assets/media/emoji/1f3ac.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.arrive": {
-      "emoji": "🚆",
+      "emoji": "\ud83d\ude86",
       "src": "assets/media/emoji/1f686.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.part": {
-      "emoji": "🚆",
+      "emoji": "\ud83d\ude86",
       "src": "assets/media/emoji/1f686.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.horaire": {
-      "emoji": "📋",
+      "emoji": "\ud83d\udccb",
       "src": "assets/media/emoji/1f4cb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.matin": {
-      "emoji": "🌅",
+      "emoji": "\ud83c\udf05",
       "src": "assets/media/emoji/1f305.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.apresmidi": {
-      "emoji": "🌤️",
+      "emoji": "\ud83c\udf24\ufe0f",
       "src": "assets/media/emoji/1f324.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.soir": {
-      "emoji": "🌆",
+      "emoji": "\ud83c\udf06",
       "src": "assets/media/emoji/1f306.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.nuit": {
-      "emoji": "🌙",
+      "emoji": "\ud83c\udf19",
       "src": "assets/media/emoji/1f319.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.amidi": {
-      "emoji": "🌞",
+      "emoji": "\ud83c\udf1e",
       "src": "assets/media/emoji/1f31e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.aquelleheure": {
-      "emoji": "🕐",
+      "emoji": "\ud83d\udd50",
       "src": "assets/media/emoji/1f550.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.commence": {
-      "emoji": "🏫",
+      "emoji": "\ud83c\udfeb",
       "src": "assets/media/emoji/1f3eb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.jedine": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.ouvre": {
-      "emoji": "🍝",
+      "emoji": "\ud83c\udf5d",
       "src": "assets/media/emoji/1f35d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.parfait": {
-      "emoji": "✅",
+      "emoji": "\u2705",
       "src": "assets/media/emoji/2705.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.jevousenprie": {
-      "emoji": "🙏",
+      "emoji": "\ud83d\ude4f",
       "src": "assets/media/emoji/1f64f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.boncours": {
-      "emoji": "🏫",
+      "emoji": "\ud83c\udfeb",
       "src": "assets/media/emoji/1f3eb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.bus": {
-      "emoji": "🚌",
+      "emoji": "\ud83d\ude8c",
       "src": "assets/media/emoji/1f68c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u6.presqueenretard": {
-      "emoji": "⏰",
+      "emoji": "\u23f0",
       "src": "assets/media/emoji/23f0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.lundi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.mardi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.mercredi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.jeudi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.vendredi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.samedi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.dimanche": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.semaine": {
-      "emoji": "🗓️",
+      "emoji": "\ud83d\uddd3\ufe0f",
       "src": "assets/media/emoji/1f5d3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.hier": {
-      "emoji": "⏪",
+      "emoji": "\u23ea",
       "src": "assets/media/emoji/23ea.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.aujourdhui": {
-      "emoji": "📍",
+      "emoji": "\ud83d\udccd",
       "src": "assets/media/emoji/1f4cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.janvier": {
-      "emoji": "❄️",
+      "emoji": "\u2744\ufe0f",
       "src": "assets/media/emoji/2744.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.fevrier": {
-      "emoji": "💝",
+      "emoji": "\ud83d\udc9d",
       "src": "assets/media/emoji/1f49d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.mars": {
-      "emoji": "🌱",
+      "emoji": "\ud83c\udf31",
       "src": "assets/media/emoji/1f331.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.avril": {
-      "emoji": "🌧️",
+      "emoji": "\ud83c\udf27\ufe0f",
       "src": "assets/media/emoji/1f327.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.mai": {
-      "emoji": "🌸",
+      "emoji": "\ud83c\udf38",
       "src": "assets/media/emoji/1f338.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.juin": {
-      "emoji": "☀️",
+      "emoji": "\u2600\ufe0f",
       "src": "assets/media/emoji/2600.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.juillet": {
-      "emoji": "🏖️",
+      "emoji": "\ud83c\udfd6\ufe0f",
       "src": "assets/media/emoji/1f3d6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.aout": {
-      "emoji": "🌞",
+      "emoji": "\ud83c\udf1e",
       "src": "assets/media/emoji/1f31e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.septembre": {
-      "emoji": "🍂",
+      "emoji": "\ud83c\udf42",
       "src": "assets/media/emoji/1f342.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.octobre": {
-      "emoji": "🎃",
+      "emoji": "\ud83c\udf83",
       "src": "assets/media/emoji/1f383.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.novembre": {
-      "emoji": "🍁",
+      "emoji": "\ud83c\udf41",
       "src": "assets/media/emoji/1f341.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.decembre": {
-      "emoji": "🎄",
+      "emoji": "\ud83c\udf84",
       "src": "assets/media/emoji/1f384.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.mois": {
-      "emoji": "🗓️",
+      "emoji": "\ud83d\uddd3\ufe0f",
       "src": "assets/media/emoji/1f5d3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.annee": {
-      "emoji": "🎆",
+      "emoji": "\ud83c\udf86",
       "src": "assets/media/emoji/1f386.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.enmai": {
-      "emoji": "🌸",
+      "emoji": "\ud83c\udf38",
       "src": "assets/media/emoji/1f338.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.printemps": {
-      "emoji": "🌸",
+      "emoji": "\ud83c\udf38",
       "src": "assets/media/emoji/1f338.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.ete": {
-      "emoji": "🏖️",
+      "emoji": "\ud83c\udfd6\ufe0f",
       "src": "assets/media/emoji/1f3d6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.automne": {
-      "emoji": "🍂",
+      "emoji": "\ud83c\udf42",
       "src": "assets/media/emoji/1f342.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.hiver": {
-      "emoji": "⛄",
+      "emoji": "\u26c4",
       "src": "assets/media/emoji/26c4.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.premierjanvier": {
-      "emoji": "🎆",
+      "emoji": "\ud83c\udf86",
       "src": "assets/media/emoji/1f386.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.quatorzefevrier": {
-      "emoji": "💝",
+      "emoji": "\ud83d\udc9d",
       "src": "assets/media/emoji/1f49d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.vingtcinqdec": {
-      "emoji": "🎄",
+      "emoji": "\ud83c\udf84",
       "src": "assets/media/emoji/1f384.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.quelledate": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.cestle": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.queljour": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.sommeslundi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.date": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.anniversaire": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.quand": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.monanniv": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.noel": {
-      "emoji": "🎄",
+      "emoji": "\ud83c\udf84",
       "src": "assets/media/emoji/1f384.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.norouz": {
-      "emoji": "🌱",
+      "emoji": "\ud83c\udf31",
       "src": "assets/media/emoji/1f331.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.nouvelan": {
-      "emoji": "🎆",
+      "emoji": "\ud83c\udf86",
       "src": "assets/media/emoji/1f386.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.saisonpref": {
-      "emoji": "🍂",
+      "emoji": "\ud83c\udf42",
       "src": "assets/media/emoji/1f342.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.parceque": {
-      "emoji": "💬",
+      "emoji": "\ud83d\udcac",
       "src": "assets/media/emoji/1f4ac.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.douzemois": {
-      "emoji": "🗓️",
+      "emoji": "\ud83d\uddd3\ufe0f",
       "src": "assets/media/emoji/1f5d3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.genial": {
-      "emoji": "🤩",
+      "emoji": "\ud83e\udd29",
       "src": "assets/media/emoji/1f929.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.joli": {
-      "emoji": "✨",
+      "emoji": "\u2728",
       "src": "assets/media/emoji/2728.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.feuilles": {
-      "emoji": "🍂",
+      "emoji": "\ud83c\udf42",
       "src": "assets/media/emoji/1f342.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u7.jepreferes": {
-      "emoji": "🌸",
+      "emoji": "\ud83c\udf38",
       "src": "assets/media/emoji/1f338.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.rdv": {
-      "emoji": "📆",
+      "emoji": "\ud83d\udcc6",
       "src": "assets/media/emoji/1f4c6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.jevoudrais": {
-      "emoji": "🙏",
+      "emoji": "\ud83d\ude4f",
       "src": "assets/media/emoji/1f64f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.prendrerdv": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.pourmardi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.possible": {
-      "emoji": "❓",
+      "emoji": "\u2753",
       "src": "assets/media/emoji/2753.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.cestpossible": {
-      "emoji": "✅",
+      "emoji": "\u2705",
       "src": "assets/media/emoji/2705.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.paspossible": {
-      "emoji": "❌",
+      "emoji": "\u274c",
       "src": "assets/media/emoji/274c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.votrenom": {
-      "emoji": "🪪",
+      "emoji": "\ud83e\udeaa",
       "src": "assets/media/emoji/1faaa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.cestnote": {
-      "emoji": "📝",
+      "emoji": "\ud83d\udcdd",
       "src": "assets/media/emoji/1f4dd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.cabinet": {
-      "emoji": "🏥",
+      "emoji": "\ud83c\udfe5",
       "src": "assets/media/emoji/1f3e5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.disponible": {
-      "emoji": "🟢",
+      "emoji": "\ud83d\udfe2",
       "src": "assets/media/emoji/1f7e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.etesvous": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.tuesdispo": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.suisdispo": {
-      "emoji": "✅",
+      "emoji": "\u2705",
       "src": "assets/media/emoji/2705.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.passdispo": {
-      "emoji": "🚫",
+      "emoji": "\ud83d\udeab",
       "src": "assets/media/emoji/1f6ab.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.malheureusement": {
-      "emoji": "🙁",
+      "emoji": "\ud83d\ude41",
       "src": "assets/media/emoji/1f641.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.apartirde": {
-      "emoji": "🕕",
+      "emoji": "\ud83d\udd55",
       "src": "assets/media/emoji/1f555.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.jetermine": {
-      "emoji": "🕕",
+      "emoji": "\ud83d\udd55",
       "src": "assets/media/emoji/1f555.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.desole": {
-      "emoji": "😔",
+      "emoji": "\ud83d\ude14",
       "src": "assets/media/emoji/1f614.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.jesuispasdispo": {
-      "emoji": "🚫",
+      "emoji": "\ud83d\udeab",
       "src": "assets/media/emoji/1f6ab.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.dentiste": {
-      "emoji": "🦷",
+      "emoji": "\ud83e\uddb7",
       "src": "assets/media/emoji/1f9b7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.secretaire": {
-      "emoji": "💁‍♀️",
+      "emoji": "\ud83d\udc81\u200d\u2640\ufe0f",
       "src": "assets/media/emoji/1f481-200d-2640.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.repousser": {
-      "emoji": "⏭️",
+      "emoji": "\u23ed\ufe0f",
       "src": "assets/media/emoji/23ed.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.avancer": {
-      "emoji": "⏮️",
+      "emoji": "\u23ee\ufe0f",
       "src": "assets/media/emoji/23ee.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.annuler": {
-      "emoji": "❌",
+      "emoji": "\u274c",
       "src": "assets/media/emoji/274c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.probleme": {
-      "emoji": "⚠️",
+      "emoji": "\u26a0\ufe0f",
       "src": "assets/media/emoji/26a0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.uninstant": {
-      "emoji": "⏳",
+      "emoji": "\u23f3",
       "src": "assets/media/emoji/23f3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.dure": {
-      "emoji": "⏱️",
+      "emoji": "\u23f1\ufe0f",
       "src": "assets/media/emoji/23f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.demiheure": {
-      "emoji": "⏱️",
+      "emoji": "\u23f1\ufe0f",
       "src": "assets/media/emoji/23f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.telephone": {
-      "emoji": "☎️",
+      "emoji": "\u260e\ufe0f",
       "src": "assets/media/emoji/260e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.allo": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.appareil": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.parlera": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.nequittezpas": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.absent": {
-      "emoji": "🚪",
+      "emoji": "\ud83d\udeaa",
       "src": "assets/media/emoji/1f6aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.rappeler": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.message": {
-      "emoji": "✉️",
+      "emoji": "\u2709\ufe0f",
       "src": "assets/media/emoji/2709.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.entendu": {
-      "emoji": "👍",
+      "emoji": "\ud83d\udc4d",
       "src": "assets/media/emoji/1f44d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.passe": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.musee": {
-      "emoji": "🏛️",
+      "emoji": "\ud83c\udfdb\ufe0f",
       "src": "assets/media/emoji/1f3db.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.resto": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.balade": {
-      "emoji": "🚶",
+      "emoji": "\ud83d\udeb6",
       "src": "assets/media/emoji/1f6b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.avecplaisir": {
-      "emoji": "😊",
+      "emoji": "\ud83d\ude0a",
       "src": "assets/media/emoji/1f60a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.biensur": {
-      "emoji": "👍",
+      "emoji": "\ud83d\udc4d",
       "src": "assets/media/emoji/1f44d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.daccord": {
-      "emoji": "👍",
+      "emoji": "\ud83d\udc4d",
       "src": "assets/media/emoji/1f44d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.onsevoit": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.vers": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.devant": {
-      "emoji": "🎬",
+      "emoji": "\ud83c\udfac",
       "src": "assets/media/emoji/1f3ac.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.pasdeprobleme": {
-      "emoji": "👍",
+      "emoji": "\ud83d\udc4d",
       "src": "assets/media/emoji/1f44d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.cabinetdu": {
-      "emoji": "🏥",
+      "emoji": "\ud83c\udfe5",
       "src": "assets/media/emoji/1f3e5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.cestparfait": {
-      "emoji": "✅",
+      "emoji": "\u2705",
       "src": "assets/media/emoji/2705.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u8.rdvmercredi": {
-      "emoji": "📅",
+      "emoji": "\ud83d\udcc5",
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.reveiller": {
-      "emoji": "⏰",
+      "emoji": "\u23f0",
       "src": "assets/media/emoji/23f0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.lever": {
-      "emoji": "🛏️",
+      "emoji": "\ud83d\udecf\ufe0f",
       "src": "assets/media/emoji/1f6cf.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.doucher": {
-      "emoji": "🚿",
+      "emoji": "\ud83d\udebf",
       "src": "assets/media/emoji/1f6bf.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.habiller": {
-      "emoji": "👕",
+      "emoji": "\ud83d\udc55",
       "src": "assets/media/emoji/1f455.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.dents": {
-      "emoji": "🪥",
+      "emoji": "\ud83e\udea5",
       "src": "assets/media/emoji/1faa5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.dejeuner": {
-      "emoji": "🥗",
+      "emoji": "\ud83e\udd57",
       "src": "assets/media/emoji/1f957.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.diner": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.coucher": {
-      "emoji": "🛌",
+      "emoji": "\ud83d\udecc",
       "src": "assets/media/emoji/1f6cc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.rentrer": {
-      "emoji": "🏠",
+      "emoji": "\ud83c\udfe0",
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.serie": {
-      "emoji": "📺",
+      "emoji": "\ud83d\udcfa",
       "src": "assets/media/emoji/1f4fa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.tard": {
-      "emoji": "🌙",
+      "emoji": "\ud83c\udf19",
       "src": "assets/media/emoji/1f319.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.tot": {
-      "emoji": "🌅",
+      "emoji": "\ud83c\udf05",
       "src": "assets/media/emoji/1f305.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.laver": {
-      "emoji": "🧼",
+      "emoji": "\ud83e\uddfc",
       "src": "assets/media/emoji/1f9fc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.yoga": {
-      "emoji": "🧘",
+      "emoji": "\ud83e\uddd8",
       "src": "assets/media/emoji/1f9d8.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.muscu": {
-      "emoji": "🏋️",
+      "emoji": "\ud83c\udfcb\ufe0f",
       "src": "assets/media/emoji/1f3cb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.course": {
-      "emoji": "🏃",
+      "emoji": "\ud83c\udfc3",
       "src": "assets/media/emoji/1f3c3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.nager": {
-      "emoji": "🏊",
+      "emoji": "\ud83c\udfca",
       "src": "assets/media/emoji/1f3ca.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.football": {
-      "emoji": "⚽",
+      "emoji": "\u26bd",
       "src": "assets/media/emoji/26bd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u9.piscine": {
-      "emoji": "🏊",
+      "emoji": "\ud83c\udfca",
       "src": "assets/media/emoji/1f3ca.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.livre": {
-      "emoji": "📖",
+      "emoji": "\ud83d\udcd6",
       "src": "assets/media/emoji/1f4d6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.stylo": {
-      "emoji": "🖊️",
+      "emoji": "\ud83d\udd8a\ufe0f",
       "src": "assets/media/emoji/1f58a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.sac": {
-      "emoji": "👜",
+      "emoji": "\ud83d\udc5c",
       "src": "assets/media/emoji/1f45c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.cle": {
-      "emoji": "🔑",
+      "emoji": "\ud83d\udd11",
       "src": "assets/media/emoji/1f511.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.montre": {
-      "emoji": "⌚",
+      "emoji": "\u231a",
       "src": "assets/media/emoji/231a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.telephone": {
-      "emoji": "📱",
+      "emoji": "\ud83d\udcf1",
       "src": "assets/media/emoji/1f4f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.ordinateur": {
-      "emoji": "💻",
+      "emoji": "\ud83d\udcbb",
       "src": "assets/media/emoji/1f4bb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.velo": {
-      "emoji": "🚲",
+      "emoji": "\ud83d\udeb2",
       "src": "assets/media/emoji/1f6b2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.voiture": {
-      "emoji": "🚗",
+      "emoji": "\ud83d\ude97",
       "src": "assets/media/emoji/1f697.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.chat": {
-      "emoji": "🐈",
+      "emoji": "\ud83d\udc08",
       "src": "assets/media/emoji/1f408.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.pere": {
-      "emoji": "👨",
+      "emoji": "\ud83d\udc68",
       "src": "assets/media/emoji/1f468.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.mere": {
-      "emoji": "👩",
+      "emoji": "\ud83d\udc69",
       "src": "assets/media/emoji/1f469.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.frere": {
-      "emoji": "👦",
+      "emoji": "\ud83d\udc66",
       "src": "assets/media/emoji/1f466.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.soeur": {
-      "emoji": "👧",
+      "emoji": "\ud83d\udc67",
       "src": "assets/media/emoji/1f467.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.fils": {
-      "emoji": "🧒",
+      "emoji": "\ud83e\uddd2",
       "src": "assets/media/emoji/1f9d2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.fille": {
-      "emoji": "👧",
+      "emoji": "\ud83d\udc67",
       "src": "assets/media/emoji/1f467.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.parents": {
-      "emoji": "👥",
+      "emoji": "\ud83d\udc65",
       "src": "assets/media/emoji/1f465.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.mari": {
-      "emoji": "🤵",
+      "emoji": "\ud83e\udd35",
       "src": "assets/media/emoji/1f935.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.femme": {
-      "emoji": "👰",
+      "emoji": "\ud83d\udc70",
       "src": "assets/media/emoji/1f470.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.enfant": {
-      "emoji": "👶",
+      "emoji": "\ud83d\udc76",
       "src": "assets/media/emoji/1f476.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u10.photo": {
-      "emoji": "🖼️",
+      "emoji": "\ud83d\uddbc\ufe0f",
       "src": "assets/media/emoji/1f5bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u11.voyager": {
-      "emoji": "✈️",
+      "emoji": "\u2708\ufe0f",
       "src": "assets/media/emoji/2708.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u11.visiter": {
-      "emoji": "🗺️",
+      "emoji": "\ud83d\uddfa\ufe0f",
       "src": "assets/media/emoji/1f5fa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u11.rester": {
-      "emoji": "🏠",
+      "emoji": "\ud83c\udfe0",
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u11.musee": {
-      "emoji": "🏛️",
+      "emoji": "\ud83c\udfdb\ufe0f",
       "src": "assets/media/emoji/1f3db.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u11.gateauN": {
-      "emoji": "🎂",
+      "emoji": "\ud83c\udf82",
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.soleil": {
-      "emoji": "☀️",
+      "emoji": "\u2600\ufe0f",
       "src": "assets/media/emoji/2600.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.vent": {
-      "emoji": "💨",
+      "emoji": "\ud83d\udca8",
       "src": "assets/media/emoji/1f4a8.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.nuage": {
-      "emoji": "☁️",
+      "emoji": "\u2601\ufe0f",
       "src": "assets/media/emoji/2601.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.nuages": {
-      "emoji": "☁️",
+      "emoji": "\u2601\ufe0f",
       "src": "assets/media/emoji/2601.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.ciel": {
-      "emoji": "🌌",
+      "emoji": "\ud83c\udf0c",
       "src": "assets/media/emoji/1f30c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.pleuvoir": {
-      "emoji": "🌧️",
+      "emoji": "\ud83c\udf27\ufe0f",
       "src": "assets/media/emoji/1f327.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.neiger": {
-      "emoji": "❄️",
+      "emoji": "\u2744\ufe0f",
       "src": "assets/media/emoji/2744.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.pluie": {
-      "emoji": "🌧️",
+      "emoji": "\ud83c\udf27\ufe0f",
       "src": "assets/media/emoji/1f327.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.neigeN": {
-      "emoji": "❄️",
+      "emoji": "\u2744\ufe0f",
       "src": "assets/media/emoji/2744.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u12.parapluie": {
-      "emoji": "☂️",
+      "emoji": "\u2602\ufe0f",
       "src": "assets/media/emoji/2602.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.cuisine": {
-      "emoji": "🍳",
+      "emoji": "\ud83c\udf73",
       "src": "assets/media/emoji/1f373.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.salon": {
-      "emoji": "🛋️",
+      "emoji": "\ud83d\udecb\ufe0f",
       "src": "assets/media/emoji/1f6cb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.chambre": {
-      "emoji": "🛏️",
+      "emoji": "\ud83d\udecf\ufe0f",
       "src": "assets/media/emoji/1f6cf.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.sdb": {
-      "emoji": "🛁",
+      "emoji": "\ud83d\udec1",
       "src": "assets/media/emoji/1f6c1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.jardin": {
-      "emoji": "🌳",
+      "emoji": "\ud83c\udf33",
       "src": "assets/media/emoji/1f333.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.balcon": {
-      "emoji": "🌇",
+      "emoji": "\ud83c\udf07",
       "src": "assets/media/emoji/1f307.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.couloir": {
-      "emoji": "🚪",
+      "emoji": "\ud83d\udeaa",
       "src": "assets/media/emoji/1f6aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.bureau": {
-      "emoji": "🖥️",
+      "emoji": "\ud83d\udda5\ufe0f",
       "src": "assets/media/emoji/1f5a5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.entree": {
-      "emoji": "🚪",
+      "emoji": "\ud83d\udeaa",
       "src": "assets/media/emoji/1f6aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.appart": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.table": {
-      "emoji": "🪑",
+      "emoji": "\ud83e\ude91",
       "src": "assets/media/emoji/1fa91.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.chaise": {
-      "emoji": "🪑",
+      "emoji": "\ud83e\ude91",
       "src": "assets/media/emoji/1fa91.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.lit": {
-      "emoji": "🛏️",
+      "emoji": "\ud83d\udecf\ufe0f",
       "src": "assets/media/emoji/1f6cf.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.canape": {
-      "emoji": "🛋️",
+      "emoji": "\ud83d\udecb\ufe0f",
       "src": "assets/media/emoji/1f6cb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.armoire": {
-      "emoji": "🚪",
+      "emoji": "\ud83d\udeaa",
       "src": "assets/media/emoji/1f6aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.lampe": {
-      "emoji": "💡",
+      "emoji": "\ud83d\udca1",
       "src": "assets/media/emoji/1f4a1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.fenetre": {
-      "emoji": "🪟",
+      "emoji": "\ud83e\ude9f",
       "src": "assets/media/emoji/1fa9f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.porte": {
-      "emoji": "🚪",
+      "emoji": "\ud83d\udeaa",
       "src": "assets/media/emoji/1f6aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.miroir": {
-      "emoji": "🪞",
+      "emoji": "\ud83e\ude9e",
       "src": "assets/media/emoji/1fa9e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.tapis": {
-      "emoji": "🧶",
+      "emoji": "\ud83e\uddf6",
       "src": "assets/media/emoji/1f9f6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.bleu": {
-      "emoji": "🔵",
+      "emoji": "\ud83d\udd35",
       "src": "assets/media/emoji/1f535.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.vert": {
-      "emoji": "🟢",
+      "emoji": "\ud83d\udfe2",
       "src": "assets/media/emoji/1f7e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.noir": {
-      "emoji": "⚫",
+      "emoji": "\u26ab",
       "src": "assets/media/emoji/26ab.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.blanc": {
-      "emoji": "⚪",
+      "emoji": "\u26aa",
       "src": "assets/media/emoji/26aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.gris": {
-      "emoji": "🩶",
+      "emoji": "\ud83e\ude76",
       "src": "assets/media/emoji/1fa76.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.rouge": {
-      "emoji": "🔴",
+      "emoji": "\ud83d\udd34",
       "src": "assets/media/emoji/1f534.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.jaune": {
-      "emoji": "🟡",
+      "emoji": "\ud83d\udfe1",
       "src": "assets/media/emoji/1f7e1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.marron": {
-      "emoji": "🟤",
+      "emoji": "\ud83d\udfe4",
       "src": "assets/media/emoji/1f7e4.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.orange": {
-      "emoji": "🟠",
+      "emoji": "\ud83d\udfe0",
       "src": "assets/media/emoji/1f7e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.rose": {
-      "emoji": "🩷",
+      "emoji": "\ud83e\ude77",
       "src": "assets/media/emoji/1fa77.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.banque": {
-      "emoji": "🏦",
+      "emoji": "\ud83c\udfe6",
       "src": "assets/media/emoji/1f3e6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.poste": {
-      "emoji": "📮",
+      "emoji": "\ud83d\udcee",
       "src": "assets/media/emoji/1f4ee.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.parc": {
-      "emoji": "🌳",
+      "emoji": "\ud83c\udf33",
       "src": "assets/media/emoji/1f333.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.boulangerie": {
-      "emoji": "🥖",
+      "emoji": "\ud83e\udd56",
       "src": "assets/media/emoji/1f956.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.super": {
-      "emoji": "🛒",
+      "emoji": "\ud83d\uded2",
       "src": "assets/media/emoji/1f6d2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.vaisselle": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.mettretable": {
-      "emoji": "🧺",
+      "emoji": "\ud83e\uddfa",
       "src": "assets/media/emoji/1f9fa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.ranger": {
-      "emoji": "🧹",
+      "emoji": "\ud83e\uddf9",
       "src": "assets/media/emoji/1f9f9.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.menage": {
-      "emoji": "🧹",
+      "emoji": "\ud83e\uddf9",
       "src": "assets/media/emoji/1f9f9.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.poubelle": {
-      "emoji": "🗑️",
+      "emoji": "\ud83d\uddd1\ufe0f",
       "src": "assets/media/emoji/1f5d1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u13.linge": {
-      "emoji": "👕",
+      "emoji": "\ud83d\udc55",
       "src": "assets/media/emoji/1f455.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.bus": {
-      "emoji": "🚌",
+      "emoji": "\ud83d\ude8c",
       "src": "assets/media/emoji/1f68c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.metro": {
-      "emoji": "🚇",
+      "emoji": "\ud83d\ude87",
       "src": "assets/media/emoji/1f687.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.train": {
-      "emoji": "🚆",
+      "emoji": "\ud83d\ude86",
       "src": "assets/media/emoji/1f686.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.avion": {
-      "emoji": "✈️",
+      "emoji": "\u2708\ufe0f",
       "src": "assets/media/emoji/2708.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.taxi": {
-      "emoji": "🚕",
+      "emoji": "\ud83d\ude95",
       "src": "assets/media/emoji/1f695.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.tram": {
-      "emoji": "🚊",
+      "emoji": "\ud83d\ude8a",
       "src": "assets/media/emoji/1f68a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.gare": {
-      "emoji": "🚉",
+      "emoji": "\ud83d\ude89",
       "src": "assets/media/emoji/1f689.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.aeroport": {
-      "emoji": "🛫",
+      "emoji": "\ud83d\udeeb",
       "src": "assets/media/emoji/1f6eb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.quai": {
-      "emoji": "🚉",
+      "emoji": "\ud83d\ude89",
       "src": "assets/media/emoji/1f689.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.depart": {
-      "emoji": "🕒",
+      "emoji": "\ud83d\udd52",
       "src": "assets/media/emoji/1f552.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u14.allersimple": {
-      "emoji": "🎫",
+      "emoji": "\ud83c\udfab",
       "src": "assets/media/emoji/1f3ab.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u15.pizza": {
-      "emoji": "🍕",
+      "emoji": "\ud83c\udf55",
       "src": "assets/media/emoji/1f355.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u15.marque": {
-      "emoji": "🏷️",
+      "emoji": "\ud83c\udff7\ufe0f",
       "src": "assets/media/emoji/1f3f7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u15.pain": {
-      "emoji": "🍞",
+      "emoji": "\ud83c\udf5e",
       "src": "assets/media/emoji/1f35e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.pomme": {
-      "emoji": "🍎",
+      "emoji": "\ud83c\udf4e",
       "src": "assets/media/emoji/1f34e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.banane": {
-      "emoji": "🍌",
+      "emoji": "\ud83c\udf4c",
       "src": "assets/media/emoji/1f34c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.orange": {
-      "emoji": "🍊",
+      "emoji": "\ud83c\udf4a",
       "src": "assets/media/emoji/1f34a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.fraise": {
-      "emoji": "🍓",
+      "emoji": "\ud83c\udf53",
       "src": "assets/media/emoji/1f353.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.tomate": {
-      "emoji": "🍅",
+      "emoji": "\ud83c\udf45",
       "src": "assets/media/emoji/1f345.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.carotte": {
-      "emoji": "🥕",
+      "emoji": "\ud83e\udd55",
       "src": "assets/media/emoji/1f955.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.salade": {
-      "emoji": "🥬",
+      "emoji": "\ud83e\udd6c",
       "src": "assets/media/emoji/1f96c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.oignon": {
-      "emoji": "🧅",
+      "emoji": "\ud83e\uddc5",
       "src": "assets/media/emoji/1f9c5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.citron": {
-      "emoji": "🍋",
+      "emoji": "\ud83c\udf4b",
       "src": "assets/media/emoji/1f34b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.patate": {
-      "emoji": "🥔",
+      "emoji": "\ud83e\udd54",
       "src": "assets/media/emoji/1f954.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.fromage": {
-      "emoji": "🧀",
+      "emoji": "\ud83e\uddc0",
       "src": "assets/media/emoji/1f9c0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.lait": {
-      "emoji": "🥛",
+      "emoji": "\ud83e\udd5b",
       "src": "assets/media/emoji/1f95b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.yaourt": {
-      "emoji": "🥛",
+      "emoji": "\ud83e\udd5b",
       "src": "assets/media/emoji/1f95b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.beurre": {
-      "emoji": "🧈",
+      "emoji": "\ud83e\uddc8",
       "src": "assets/media/emoji/1f9c8.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.riz": {
-      "emoji": "🍚",
+      "emoji": "\ud83c\udf5a",
       "src": "assets/media/emoji/1f35a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.pates": {
-      "emoji": "🍝",
+      "emoji": "\ud83c\udf5d",
       "src": "assets/media/emoji/1f35d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.viande": {
-      "emoji": "🥩",
+      "emoji": "\ud83e\udd69",
       "src": "assets/media/emoji/1f969.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.poisson": {
-      "emoji": "🐟",
+      "emoji": "\ud83d\udc1f",
       "src": "assets/media/emoji/1f41f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.oeuf": {
-      "emoji": "🥚",
+      "emoji": "\ud83e\udd5a",
       "src": "assets/media/emoji/1f95a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.poulet": {
-      "emoji": "🍗",
+      "emoji": "\ud83c\udf57",
       "src": "assets/media/emoji/1f357.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.eau": {
-      "emoji": "💧",
+      "emoji": "\ud83d\udca7",
       "src": "assets/media/emoji/1f4a7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.jus": {
-      "emoji": "🧃",
+      "emoji": "\ud83e\uddc3",
       "src": "assets/media/emoji/1f9c3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.vin": {
-      "emoji": "🍷",
+      "emoji": "\ud83c\udf77",
       "src": "assets/media/emoji/1f377.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.biere": {
-      "emoji": "🍺",
+      "emoji": "\ud83c\udf7a",
       "src": "assets/media/emoji/1f37a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.limonade": {
-      "emoji": "🥤",
+      "emoji": "\ud83e\udd64",
       "src": "assets/media/emoji/1f964.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.chocolat": {
-      "emoji": "🍫",
+      "emoji": "\ud83c\udf6b",
       "src": "assets/media/emoji/1f36b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.kilo": {
-      "emoji": "⚖️",
+      "emoji": "\u2696\ufe0f",
       "src": "assets/media/emoji/2696.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.bouteille": {
-      "emoji": "🍾",
+      "emoji": "\ud83c\udf7e",
       "src": "assets/media/emoji/1f37e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.tranche": {
-      "emoji": "🍞",
+      "emoji": "\ud83c\udf5e",
       "src": "assets/media/emoji/1f35e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.morceau": {
-      "emoji": "🧀",
+      "emoji": "\ud83e\uddc0",
       "src": "assets/media/emoji/1f9c0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.tasse": {
-      "emoji": "☕",
+      "emoji": "\u2615",
       "src": "assets/media/emoji/2615.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u16.monnaie": {
-      "emoji": "🪙",
+      "emoji": "\ud83e\ude99",
       "src": "assets/media/emoji/1fa99.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.carte": {
-      "emoji": "📋",
+      "emoji": "\ud83d\udccb",
       "src": "assets/media/emoji/1f4cb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.entree": {
-      "emoji": "🥗",
+      "emoji": "\ud83e\udd57",
       "src": "assets/media/emoji/1f957.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.plat": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.dessert": {
-      "emoji": "🍰",
+      "emoji": "\ud83c\udf70",
       "src": "assets/media/emoji/1f370.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.soupe": {
-      "emoji": "🥣",
+      "emoji": "\ud83e\udd63",
       "src": "assets/media/emoji/1f963.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.frites": {
-      "emoji": "🍟",
+      "emoji": "\ud83c\udf5f",
       "src": "assets/media/emoji/1f35f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.sauce": {
-      "emoji": "🥫",
+      "emoji": "\ud83e\udd6b",
       "src": "assets/media/emoji/1f96b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.boisson": {
-      "emoji": "🥤",
+      "emoji": "\ud83e\udd64",
       "src": "assets/media/emoji/1f964.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.addition": {
-      "emoji": "🧾",
+      "emoji": "\ud83e\uddfe",
       "src": "assets/media/emoji/1f9fe.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.carteb": {
-      "emoji": "💳",
+      "emoji": "\ud83d\udcb3",
       "src": "assets/media/emoji/1f4b3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.pourboire": {
-      "emoji": "🪙",
+      "emoji": "\ud83e\ude99",
       "src": "assets/media/emoji/1fa99.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.reserver": {
-      "emoji": "📞",
+      "emoji": "\ud83d\udcde",
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u18.table": {
-      "emoji": "🪑",
+      "emoji": "\ud83e\ude91",
       "src": "assets/media/emoji/1fa91.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.pantalon": {
-      "emoji": "👖",
+      "emoji": "\ud83d\udc56",
       "src": "assets/media/emoji/1f456.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.chemise": {
-      "emoji": "👔",
+      "emoji": "\ud83d\udc54",
       "src": "assets/media/emoji/1f454.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.robe": {
-      "emoji": "👗",
+      "emoji": "\ud83d\udc57",
       "src": "assets/media/emoji/1f457.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.jupe": {
-      "emoji": "🩳",
+      "emoji": "\ud83e\ude73",
       "src": "assets/media/emoji/1fa73.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.manteau": {
-      "emoji": "🧥",
+      "emoji": "\ud83e\udde5",
       "src": "assets/media/emoji/1f9e5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.chaussures": {
-      "emoji": "👟",
+      "emoji": "\ud83d\udc5f",
       "src": "assets/media/emoji/1f45f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.pull": {
-      "emoji": "🧶",
+      "emoji": "\ud83e\uddf6",
       "src": "assets/media/emoji/1f9f6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.veste": {
-      "emoji": "🧥",
+      "emoji": "\ud83e\udde5",
       "src": "assets/media/emoji/1f9e5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.cetimp": {
-      "emoji": "☔",
+      "emoji": "\u2614",
       "src": "assets/media/emoji/2614.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.essayer": {
-      "emoji": "🪞",
+      "emoji": "\ud83e\ude9e",
       "src": "assets/media/emoji/1fa9e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.cabine": {
-      "emoji": "🚪",
+      "emoji": "\ud83d\udeaa",
       "src": "assets/media/emoji/1f6aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.soldes": {
-      "emoji": "🏷️",
+      "emoji": "\ud83c\udff7\ufe0f",
       "src": "assets/media/emoji/1f3f7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.reduc": {
-      "emoji": "💸",
+      "emoji": "\ud83d\udcb8",
       "src": "assets/media/emoji/1f4b8.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u19.vendeuse": {
-      "emoji": "🛍️",
+      "emoji": "\ud83d\udecd\ufe0f",
       "src": "assets/media/emoji/1f6cd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.tete": {
-      "emoji": "🗣️",
+      "emoji": "\ud83d\udde3\ufe0f",
       "src": "assets/media/emoji/1f5e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.bras": {
-      "emoji": "💪",
+      "emoji": "\ud83d\udcaa",
       "src": "assets/media/emoji/1f4aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.jambe": {
-      "emoji": "🦵",
+      "emoji": "\ud83e\uddb5",
       "src": "assets/media/emoji/1f9b5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.dos": {
-      "emoji": "🔙",
+      "emoji": "\ud83d\udd19",
       "src": "assets/media/emoji/1f519.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.ventre": {
-      "emoji": "🫃",
+      "emoji": "\ud83e\udec3",
       "src": "assets/media/emoji/1fac3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.gorge": {
-      "emoji": "🗣️",
+      "emoji": "\ud83d\udde3\ufe0f",
       "src": "assets/media/emoji/1f5e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.main": {
-      "emoji": "✋",
+      "emoji": "\u270b",
       "src": "assets/media/emoji/270b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.pied": {
-      "emoji": "🦶",
+      "emoji": "\ud83e\uddb6",
       "src": "assets/media/emoji/1f9b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.cabinet": {
-      "emoji": "🏥",
+      "emoji": "\ud83c\udfe5",
       "src": "assets/media/emoji/1f3e5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.fievre": {
-      "emoji": "🌡️",
+      "emoji": "\ud83c\udf21\ufe0f",
       "src": "assets/media/emoji/1f321.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.toux": {
-      "emoji": "🤧",
+      "emoji": "\ud83e\udd27",
       "src": "assets/media/emoji/1f927.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.pharmacie": {
-      "emoji": "💊",
+      "emoji": "\ud83d\udc8a",
       "src": "assets/media/emoji/1f48a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.medicament": {
-      "emoji": "💊",
+      "emoji": "\ud83d\udc8a",
       "src": "assets/media/emoji/1f48a.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.ordonnance": {
-      "emoji": "📄",
+      "emoji": "\ud83d\udcc4",
       "src": "assets/media/emoji/1f4c4.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.sirop": {
-      "emoji": "🍼",
+      "emoji": "\ud83c\udf7c",
       "src": "assets/media/emoji/1f37c.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.comprime": {
-      "emoji": "⚪",
+      "emoji": "\u26aa",
       "src": "assets/media/emoji/26aa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.boite": {
-      "emoji": "📦",
+      "emoji": "\ud83d\udce6",
       "src": "assets/media/emoji/1f4e6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u20.pharmacien": {
-      "emoji": "👨‍⚕️",
+      "emoji": "\ud83d\udc68\u200d\u2695\ufe0f",
       "src": "assets/media/emoji/1f468-200d-2695.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.mairie": {
-      "emoji": "🏛️",
+      "emoji": "\ud83c\udfdb\ufe0f",
       "src": "assets/media/emoji/1f3db.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.place": {
-      "emoji": "⛲",
+      "emoji": "\u26f2",
       "src": "assets/media/emoji/26f2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.pont": {
-      "emoji": "🌉",
+      "emoji": "\ud83c\udf09",
       "src": "assets/media/emoji/1f309.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.rue": {
-      "emoji": "🛣️",
+      "emoji": "\ud83d\udee3\ufe0f",
       "src": "assets/media/emoji/1f6e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.eglise": {
-      "emoji": "⛪",
+      "emoji": "\u26ea",
       "src": "assets/media/emoji/26ea.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.hotel": {
-      "emoji": "🏨",
+      "emoji": "\ud83c\udfe8",
       "src": "assets/media/emoji/1f3e8.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.quartier": {
-      "emoji": "🏘️",
+      "emoji": "\ud83c\udfd8\ufe0f",
       "src": "assets/media/emoji/1f3d8.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.marche": {
-      "emoji": "🛒",
+      "emoji": "\ud83d\uded2",
       "src": "assets/media/emoji/1f6d2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.chdouble": {
-      "emoji": "🛏️",
+      "emoji": "\ud83d\udecf\ufe0f",
       "src": "assets/media/emoji/1f6cf.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.nuit": {
-      "emoji": "🌙",
+      "emoji": "\ud83c\udf19",
       "src": "assets/media/emoji/1f319.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.petitdej": {
-      "emoji": "🥐",
+      "emoji": "\ud83e\udd50",
       "src": "assets/media/emoji/1f950.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.clech": {
-      "emoji": "🔑",
+      "emoji": "\ud83d\udd11",
       "src": "assets/media/emoji/1f511.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.douche": {
-      "emoji": "🚿",
+      "emoji": "\ud83d\udebf",
       "src": "assets/media/emoji/1f6bf.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u21.reservation": {
-      "emoji": "🗒️",
+      "emoji": "\ud83d\uddd2\ufe0f",
       "src": "assets/media/emoji/1f5d2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u23.valise": {
-      "emoji": "🧳",
+      "emoji": "\ud83e\uddf3",
       "src": "assets/media/emoji/1f9f3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u23.billet": {
-      "emoji": "🎫",
+      "emoji": "\ud83c\udfab",
       "src": "assets/media/emoji/1f3ab.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u23.quai2": {
-      "emoji": "🚉",
+      "emoji": "\ud83d\ude89",
       "src": "assets/media/emoji/1f689.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u23.voyage": {
-      "emoji": "🧳",
+      "emoji": "\ud83e\uddf3",
       "src": "assets/media/emoji/1f9f3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u24.grandmere": {
-      "emoji": "👵",
+      "emoji": "\ud83d\udc75",
       "src": "assets/media/emoji/1f475.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u24.jardin2": {
-      "emoji": "🌳",
+      "emoji": "\ud83c\udf33",
       "src": "assets/media/emoji/1f333.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u24.telephone2": {
-      "emoji": "☎️",
+      "emoji": "\u260e\ufe0f",
       "src": "assets/media/emoji/260e.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u24.souvenir": {
-      "emoji": "💭",
+      "emoji": "\ud83d\udcad",
       "src": "assets/media/emoji/1f4ad.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u24.photo2": {
-      "emoji": "🖼️",
+      "emoji": "\ud83d\uddbc\ufe0f",
       "src": "assets/media/emoji/1f5bc.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u25.prof": {
-      "emoji": "👩‍🏫",
+      "emoji": "\ud83d\udc69\u200d\ud83c\udfeb",
       "src": "assets/media/emoji/1f469-200d-1f3eb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u25.conseil": {
-      "emoji": "💡",
+      "emoji": "\ud83d\udca1",
       "src": "assets/media/emoji/1f4a1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u25.projet": {
-      "emoji": "📋",
+      "emoji": "\ud83d\udccb",
       "src": "assets/media/emoji/1f4cb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u25.reve": {
-      "emoji": "✨",
+      "emoji": "\u2728",
       "src": "assets/media/emoji/2728.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u26.cadeau": {
-      "emoji": "🎁",
+      "emoji": "\ud83c\udf81",
       "src": "assets/media/emoji/1f381.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u26.fleur": {
-      "emoji": "🌸",
+      "emoji": "\ud83c\udf38",
       "src": "assets/media/emoji/1f338.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u26.ami2": {
-      "emoji": "🧑",
+      "emoji": "\ud83e\uddd1",
       "src": "assets/media/emoji/1f9d1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.annonce": {
-      "emoji": "📰",
+      "emoji": "\ud83d\udcf0",
       "src": "assets/media/emoji/1f4f0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.loyer": {
-      "emoji": "💶",
+      "emoji": "\ud83d\udcb6",
       "src": "assets/media/emoji/1f4b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.coloc": {
-      "emoji": "🏠",
+      "emoji": "\ud83c\udfe0",
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.studio": {
-      "emoji": "🛋️",
+      "emoji": "\ud83d\udecb\ufe0f",
       "src": "assets/media/emoji/1f6cb.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.balcon2": {
-      "emoji": "🪴",
+      "emoji": "\ud83e\udeb4",
       "src": "assets/media/emoji/1fab4.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.cv": {
-      "emoji": "📄",
+      "emoji": "\ud83d\udcc4",
       "src": "assets/media/emoji/1f4c4.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.salaire": {
-      "emoji": "💶",
+      "emoji": "\ud83d\udcb6",
       "src": "assets/media/emoji/1f4b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.entretien": {
-      "emoji": "🗣️",
+      "emoji": "\ud83d\udde3\ufe0f",
       "src": "assets/media/emoji/1f5e3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.equipe": {
-      "emoji": "👥",
+      "emoji": "\ud83d\udc65",
       "src": "assets/media/emoji/1f465.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.appart": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u27.bail": {
-      "emoji": "📝",
+      "emoji": "\ud83d\udcdd",
       "src": "assets/media/emoji/1f4dd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u28.homme": {
-      "emoji": "👨",
+      "emoji": "\ud83d\udc68",
       "src": "assets/media/emoji/1f468.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u28.femme": {
-      "emoji": "👩",
+      "emoji": "\ud83d\udc69",
       "src": "assets/media/emoji/1f469.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u29.message": {
-      "emoji": "💬",
+      "emoji": "\ud83d\udcac",
       "src": "assets/media/emoji/1f4ac.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u29.objet": {
-      "emoji": "✉️",
+      "emoji": "\u2709\ufe0f",
       "src": "assets/media/emoji/2709.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.poste": {
-      "emoji": "📮",
+      "emoji": "\ud83d\udcee",
       "src": "assets/media/emoji/1f4ee.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.colis": {
-      "emoji": "📦",
+      "emoji": "\ud83d\udce6",
       "src": "assets/media/emoji/1f4e6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.timbre": {
-      "emoji": "🏷️",
+      "emoji": "\ud83c\udff7\ufe0f",
       "src": "assets/media/emoji/1f3f7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.lettre2": {
-      "emoji": "✉️",
+      "emoji": "\u2709\ufe0f",
       "src": "assets/media/emoji/2709.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.guichet": {
-      "emoji": "🪟",
+      "emoji": "\ud83e\ude9f",
       "src": "assets/media/emoji/1fa9f.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.banque": {
-      "emoji": "🏦",
+      "emoji": "\ud83c\udfe6",
       "src": "assets/media/emoji/1f3e6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.compte": {
-      "emoji": "💳",
+      "emoji": "\ud83d\udcb3",
       "src": "assets/media/emoji/1f4b3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.cheque": {
-      "emoji": "🧾",
+      "emoji": "\ud83e\uddfe",
       "src": "assets/media/emoji/1f9fe.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u31.formulaire": {
-      "emoji": "📝",
+      "emoji": "\ud83d\udcdd",
       "src": "assets/media/emoji/1f4dd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u32.defile": {
-      "emoji": "🎺",
+      "emoji": "\ud83c\udfba",
       "src": "assets/media/emoji/1f3ba.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u32.cadeau2": {
-      "emoji": "🎁",
+      "emoji": "\ud83c\udf81",
       "src": "assets/media/emoji/1f381.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u32.repas": {
-      "emoji": "🍽️",
+      "emoji": "\ud83c\udf7d\ufe0f",
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u32.galette": {
-      "emoji": "🥧",
+      "emoji": "\ud83e\udd67",
       "src": "assets/media/emoji/1f967.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.cinema": {
-      "emoji": "🎬",
+      "emoji": "\ud83c\udfac",
       "src": "assets/media/emoji/1f3ac.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.film2": {
-      "emoji": "🎥",
+      "emoji": "\ud83c\udfa5",
       "src": "assets/media/emoji/1f3a5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.concert": {
-      "emoji": "🎵",
+      "emoji": "\ud83c\udfb5",
       "src": "assets/media/emoji/1f3b5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.musique3": {
-      "emoji": "🎶",
+      "emoji": "\ud83c\udfb6",
       "src": "assets/media/emoji/1f3b6.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.journal": {
-      "emoji": "📰",
+      "emoji": "\ud83d\udcf0",
       "src": "assets/media/emoji/1f4f0.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.serie": {
-      "emoji": "📺",
+      "emoji": "\ud83d\udcfa",
       "src": "assets/media/emoji/1f4fa.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.seance": {
-      "emoji": "🕗",
+      "emoji": "\ud83d\udd57",
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.sport2": {
-      "emoji": "⚽",
+      "emoji": "\u26bd",
       "src": "assets/media/emoji/26bd.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.equipe2": {
-      "emoji": "👥",
+      "emoji": "\ud83d\udc65",
       "src": "assets/media/emoji/1f465.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.portable": {
-      "emoji": "📱",
+      "emoji": "\ud83d\udcf1",
       "src": "assets/media/emoji/1f4f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.ecran": {
-      "emoji": "🖥️",
+      "emoji": "\ud83d\udda5\ufe0f",
       "src": "assets/media/emoji/1f5a5.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.appli": {
-      "emoji": "🧩",
+      "emoji": "\ud83e\udde9",
       "src": "assets/media/emoji/1f9e9.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.courriel": {
-      "emoji": "📧",
+      "emoji": "\ud83d\udce7",
       "src": "assets/media/emoji/1f4e7.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u33.batterie": {
-      "emoji": "🔋",
+      "emoji": "\ud83d\udd0b",
       "src": "assets/media/emoji/1f50b.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u34.caractere": {
-      "emoji": "🙂",
+      "emoji": "\ud83d\ude42",
       "src": "assets/media/emoji/1f642.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u35.valise": {
-      "emoji": "🧳",
+      "emoji": "\ud83e\uddf3",
       "src": "assets/media/emoji/1f9f3.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u35.bagage": {
-      "emoji": "🎒",
+      "emoji": "\ud83c\udf92",
       "src": "assets/media/emoji/1f392.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u35.billet3": {
-      "emoji": "🎫",
+      "emoji": "\ud83c\udfab",
       "src": "assets/media/emoji/1f3ab.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u35.quai": {
-      "emoji": "🚉",
+      "emoji": "\ud83d\ude89",
       "src": "assets/media/emoji/1f689.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u35.retard": {
-      "emoji": "⏱️",
+      "emoji": "\u23f1\ufe0f",
       "src": "assets/media/emoji/23f1.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u35.bureau": {
-      "emoji": "🏢",
+      "emoji": "\ud83c\udfe2",
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "kind": "emoji"
     },
     "u2.france": {
-      "emoji": "🇫🇷",
+      "emoji": "\ud83c\uddeb\ud83c\uddf7",
       "src": "assets/media/flags/fr.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.iran": {
-      "emoji": "🇮🇷",
+      "emoji": "\ud83c\uddee\ud83c\uddf7",
       "src": "assets/media/flags/ir.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.canada": {
-      "emoji": "🇨🇦",
+      "emoji": "\ud83c\udde8\ud83c\udde6",
       "src": "assets/media/flags/ca.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.allemagne": {
-      "emoji": "🇩🇪",
+      "emoji": "\ud83c\udde9\ud83c\uddea",
       "src": "assets/media/flags/de.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.italie": {
-      "emoji": "🇮🇹",
+      "emoji": "\ud83c\uddee\ud83c\uddf9",
       "src": "assets/media/flags/it.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.royaumeuni": {
-      "emoji": "🇬🇧",
+      "emoji": "\ud83c\uddec\ud83c\udde7",
       "src": "assets/media/flags/gb.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.japon": {
-      "emoji": "🇯🇵",
+      "emoji": "\ud83c\uddef\ud83c\uddf5",
       "src": "assets/media/flags/jp.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.etatsunis": {
-      "emoji": "🇺🇸",
+      "emoji": "\ud83c\uddfa\ud83c\uddf8",
       "src": "assets/media/flags/us.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.bresil": {
-      "emoji": "🇧🇷",
+      "emoji": "\ud83c\udde7\ud83c\uddf7",
       "src": "assets/media/flags/br.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.espagne": {
-      "emoji": "🇪🇸",
+      "emoji": "\ud83c\uddea\ud83c\uddf8",
       "src": "assets/media/flags/es.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.ilhabite": {
-      "emoji": "🇨🇦",
+      "emoji": "\ud83c\udde8\ud83c\udde6",
       "src": "assets/media/flags/ca.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.noushabitons": {
-      "emoji": "🇮🇷",
+      "emoji": "\ud83c\uddee\ud83c\uddf7",
       "src": "assets/media/flags/ir.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.ilshabitent": {
-      "emoji": "🇺🇸",
+      "emoji": "\ud83c\uddfa\ud83c\uddf8",
       "src": "assets/media/flags/us.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.enfrance": {
-      "emoji": "🇫🇷",
+      "emoji": "\ud83c\uddeb\ud83c\uddf7",
       "src": "assets/media/flags/fr.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.aucanada": {
-      "emoji": "🇨🇦",
+      "emoji": "\ud83c\udde8\ud83c\udde6",
       "src": "assets/media/flags/ca.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.auxeu": {
-      "emoji": "🇺🇸",
+      "emoji": "\ud83c\uddfa\ud83c\uddf8",
       "src": "assets/media/flags/us.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.iranien": {
-      "emoji": "🇮🇷",
+      "emoji": "\ud83c\uddee\ud83c\uddf7",
       "src": "assets/media/flags/ir.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.francais": {
-      "emoji": "🇫🇷",
+      "emoji": "\ud83c\uddeb\ud83c\uddf7",
       "src": "assets/media/flags/fr.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.allemand": {
-      "emoji": "🇩🇪",
+      "emoji": "\ud83c\udde9\ud83c\uddea",
       "src": "assets/media/flags/de.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.italien": {
-      "emoji": "🇮🇹",
+      "emoji": "\ud83c\uddee\ud83c\uddf9",
       "src": "assets/media/flags/it.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.anglais": {
-      "emoji": "🇬🇧",
+      "emoji": "\ud83c\uddec\ud83c\udde7",
       "src": "assets/media/flags/gb.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.canadien": {
-      "emoji": "🇨🇦",
+      "emoji": "\ud83c\udde8\ud83c\udde6",
       "src": "assets/media/flags/ca.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.americain": {
-      "emoji": "🇺🇸",
+      "emoji": "\ud83c\uddfa\ud83c\uddf8",
       "src": "assets/media/flags/us.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.espagnol": {
-      "emoji": "🇪🇸",
+      "emoji": "\ud83c\uddea\ud83c\uddf8",
       "src": "assets/media/flags/es.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.bresilien": {
-      "emoji": "🇧🇷",
+      "emoji": "\ud83c\udde7\ud83c\uddf7",
       "src": "assets/media/flags/br.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.japonais": {
-      "emoji": "🇯🇵",
+      "emoji": "\ud83c\uddef\ud83c\uddf5",
       "src": "assets/media/flags/jp.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.viensiran": {
-      "emoji": "🇮🇷",
+      "emoji": "\ud83c\uddee\ud83c\uddf7",
       "src": "assets/media/flags/ir.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.viensfrance": {
-      "emoji": "🇫🇷",
+      "emoji": "\ud83c\uddeb\ud83c\uddf7",
       "src": "assets/media/flags/fr.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.persan": {
-      "emoji": "🇮🇷",
+      "emoji": "\ud83c\uddee\ud83c\uddf7",
       "src": "assets/media/flags/ir.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u2.langlais": {
-      "emoji": "🇬🇧",
+      "emoji": "\ud83c\uddec\ud83c\udde7",
       "src": "assets/media/flags/gb.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     },
     "u4.pasallemand": {
-      "emoji": "🇩🇪",
+      "emoji": "\ud83c\udde9\ud83c\uddea",
       "src": "assets/media/flags/de.svg",
       "creditId": "flag-icons",
       "kind": "flag"
     }
   },
   "emoji": {
-    "👋": {
+    "\ud83d\udc4b": {
       "src": "assets/media/emoji/1f44b.svg",
       "creditId": "fluent-emoji",
       "cldr": "waving hand"
     },
-    "🌙": {
+    "\ud83c\udf19": {
       "src": "assets/media/emoji/1f319.svg",
       "creditId": "fluent-emoji",
       "cldr": "crescent moon"
     },
-    "🙌": {
+    "\ud83d\ude4c": {
       "src": "assets/media/emoji/1f64c.svg",
       "creditId": "fluent-emoji",
       "cldr": "raising hands"
     },
-    "🤗": {
+    "\ud83e\udd17": {
       "src": "assets/media/emoji/1f917.svg",
       "creditId": "fluent-emoji",
       "cldr": "hugging face"
     },
-    "🚪": {
+    "\ud83d\udeaa": {
       "src": "assets/media/emoji/1f6aa.svg",
       "creditId": "fluent-emoji",
       "cldr": "door"
     },
-    "✌️": {
+    "\u270c\ufe0f": {
       "src": "assets/media/emoji/270c.svg",
       "creditId": "fluent-emoji",
       "cldr": "victory hand"
     },
-    "✌": {
+    "\u270c": {
       "src": "assets/media/emoji/270c.svg",
       "creditId": "fluent-emoji",
       "cldr": "victory hand"
     },
-    "📅": {
+    "\ud83d\udcc5": {
       "src": "assets/media/emoji/1f4c5.svg",
       "creditId": "fluent-emoji",
       "cldr": "calendar"
     },
-    "☀️": {
+    "\u2600\ufe0f": {
       "src": "assets/media/emoji/2600.svg",
       "creditId": "fluent-emoji",
       "cldr": "sun"
     },
-    "☀": {
+    "\u2600": {
       "src": "assets/media/emoji/2600.svg",
       "creditId": "fluent-emoji",
       "cldr": "sun"
     },
-    "🌆": {
+    "\ud83c\udf06": {
       "src": "assets/media/emoji/1f306.svg",
       "creditId": "fluent-emoji",
       "cldr": "cityscape at dusk"
     },
-    "🙂": {
+    "\ud83d\ude42": {
       "src": "assets/media/emoji/1f642.svg",
       "creditId": "fluent-emoji",
       "cldr": "slightly smiling face"
     },
-    "🤝": {
+    "\ud83e\udd1d": {
       "src": "assets/media/emoji/1f91d.svg",
       "creditId": "fluent-emoji",
       "cldr": "handshake"
     },
-    "😄": {
+    "\ud83d\ude04": {
       "src": "assets/media/emoji/1f604.svg",
       "creditId": "fluent-emoji",
       "cldr": "grinning face with smiling eyes"
     },
-    "👌": {
+    "\ud83d\udc4c": {
       "src": "assets/media/emoji/1f44c.svg",
       "creditId": "fluent-emoji",
       "cldr": "OK hand"
     },
-    "🙁": {
+    "\ud83d\ude41": {
       "src": "assets/media/emoji/1f641.svg",
       "creditId": "fluent-emoji",
       "cldr": "slightly frowning face"
     },
-    "👉": {
+    "\ud83d\udc49": {
       "src": "assets/media/emoji/1f449.svg",
       "creditId": "fluent-emoji",
       "cldr": "backhand index pointing right"
     },
-    "🙏": {
+    "\ud83d\ude4f": {
       "src": "assets/media/emoji/1f64f.svg",
       "creditId": "fluent-emoji",
       "cldr": "folded hands"
     },
-    "🪪": {
+    "\ud83e\udeaa": {
       "src": "assets/media/emoji/1faaa.svg",
       "creditId": "fluent-emoji",
       "cldr": "identification card"
     },
-    "🙋": {
+    "\ud83d\ude4b": {
       "src": "assets/media/emoji/1f64b.svg",
       "creditId": "fluent-emoji",
       "cldr": "person raising hand"
     },
-    "👨": {
+    "\ud83d\udc68": {
       "src": "assets/media/emoji/1f468.svg",
       "creditId": "fluent-emoji",
       "cldr": "man"
     },
-    "👩": {
+    "\ud83d\udc69": {
       "src": "assets/media/emoji/1f469.svg",
       "creditId": "fluent-emoji",
       "cldr": "woman"
     },
-    "🔤": {
+    "\ud83d\udd24": {
       "src": "assets/media/emoji/1f524.svg",
       "creditId": "fluent-emoji",
       "cldr": "input latin letters"
     },
-    "👂": {
+    "\ud83d\udc42": {
       "src": "assets/media/emoji/1f442.svg",
       "creditId": "fluent-emoji",
       "cldr": "ear"
     },
-    "📛": {
+    "\ud83d\udcdb": {
       "src": "assets/media/emoji/1f4db.svg",
       "creditId": "fluent-emoji",
       "cldr": "name badge"
     },
-    "🏙️": {
+    "\ud83c\udfd9\ufe0f": {
       "src": "assets/media/emoji/1f3d9.svg",
       "creditId": "fluent-emoji",
       "cldr": "cityscape"
     },
-    "🏙": {
+    "\ud83c\udfd9": {
       "src": "assets/media/emoji/1f3d9.svg",
       "creditId": "fluent-emoji",
       "cldr": "cityscape"
     },
-    "↗️": {
+    "\u2197\ufe0f": {
       "src": "assets/media/emoji/2197.svg",
       "creditId": "fluent-emoji",
       "cldr": "up-right arrow"
     },
-    "↗": {
+    "\u2197": {
       "src": "assets/media/emoji/2197.svg",
       "creditId": "fluent-emoji",
       "cldr": "up-right arrow"
     },
-    "↘️": {
+    "\u2198\ufe0f": {
       "src": "assets/media/emoji/2198.svg",
       "creditId": "fluent-emoji",
       "cldr": "down-right arrow"
     },
-    "↘": {
+    "\u2198": {
       "src": "assets/media/emoji/2198.svg",
       "creditId": "fluent-emoji",
       "cldr": "down-right arrow"
     },
-    "📝": {
+    "\ud83d\udcdd": {
       "src": "assets/media/emoji/1f4dd.svg",
       "creditId": "fluent-emoji",
       "cldr": "memo"
     },
-    "✅": {
+    "\u2705": {
       "src": "assets/media/emoji/2705.svg",
       "creditId": "fluent-emoji",
       "cldr": "check mark button"
     },
-    "🤔": {
+    "\ud83e\udd14": {
       "src": "assets/media/emoji/1f914.svg",
       "creditId": "fluent-emoji",
       "cldr": "thinking face"
     },
-    "🔁": {
+    "\ud83d\udd01": {
       "src": "assets/media/emoji/1f501.svg",
       "creditId": "fluent-emoji",
       "cldr": "repeat button"
     },
-    "💬": {
+    "\ud83d\udcac": {
       "src": "assets/media/emoji/1f4ac.svg",
       "creditId": "fluent-emoji",
       "cldr": "speech balloon"
     },
-    "📷": {
+    "\ud83d\udcf7": {
       "src": "assets/media/emoji/1f4f7.svg",
       "creditId": "fluent-emoji",
       "cldr": "camera"
     },
-    "⏰": {
+    "\u23f0": {
       "src": "assets/media/emoji/23f0.svg",
       "creditId": "fluent-emoji",
       "cldr": "alarm clock"
     },
-    "🏫": {
+    "\ud83c\udfeb": {
       "src": "assets/media/emoji/1f3eb.svg",
       "creditId": "fluent-emoji",
       "cldr": "school"
     },
-    "📍": {
+    "\ud83d\udccd": {
       "src": "assets/media/emoji/1f4cd.svg",
       "creditId": "fluent-emoji",
       "cldr": "round pushpin"
     },
-    "💐": {
+    "\ud83d\udc90": {
       "src": "assets/media/emoji/1f490.svg",
       "creditId": "fluent-emoji",
       "cldr": "bouquet"
     },
-    "▶️": {
+    "\u25b6\ufe0f": {
       "src": "assets/media/emoji/25b6.svg",
       "creditId": "fluent-emoji",
       "cldr": "play button"
     },
-    "▶": {
+    "\u25b6": {
       "src": "assets/media/emoji/25b6.svg",
       "creditId": "fluent-emoji",
       "cldr": "play button"
     },
-    "☕": {
+    "\u2615": {
       "src": "assets/media/emoji/2615.svg",
       "creditId": "fluent-emoji",
       "cldr": "hot beverage"
     },
-    "🏠": {
+    "\ud83c\udfe0": {
       "src": "assets/media/emoji/1f3e0.svg",
       "creditId": "fluent-emoji",
       "cldr": "house"
     },
-    "🗼": {
+    "\ud83d\uddfc": {
       "src": "assets/media/emoji/1f5fc.svg",
       "creditId": "fluent-emoji",
       "cldr": "Tokyo tower"
     },
-    "🌍": {
+    "\ud83c\udf0d": {
       "src": "assets/media/emoji/1f30d.svg",
       "creditId": "fluent-emoji",
       "cldr": "globe showing Europe-Africa"
     },
-    "🛂": {
+    "\ud83d\udec2": {
       "src": "assets/media/emoji/1f6c2.svg",
       "creditId": "fluent-emoji",
       "cldr": "passport control"
     },
-    "🗣️": {
+    "\ud83d\udde3\ufe0f": {
       "src": "assets/media/emoji/1f5e3.svg",
       "creditId": "fluent-emoji",
       "cldr": "speaking head"
     },
-    "🗣": {
+    "\ud83d\udde3": {
       "src": "assets/media/emoji/1f5e3.svg",
       "creditId": "fluent-emoji",
       "cldr": "speaking head"
     },
-    "🤏": {
+    "\ud83e\udd0f": {
       "src": "assets/media/emoji/1f90f.svg",
       "creditId": "fluent-emoji",
       "cldr": "pinching hand"
     },
-    "🎂": {
+    "\ud83c\udf82": {
       "src": "assets/media/emoji/1f382.svg",
       "creditId": "fluent-emoji",
       "cldr": "birthday cake"
     },
-    "🔢": {
+    "\ud83d\udd22": {
       "src": "assets/media/emoji/1f522.svg",
       "creditId": "fluent-emoji",
       "cldr": "input numbers"
     },
-    "↔️": {
+    "\u2194\ufe0f": {
       "src": "assets/media/emoji/2194.svg",
       "creditId": "fluent-emoji",
       "cldr": "left-right arrow"
     },
-    "↔": {
+    "\u2194": {
       "src": "assets/media/emoji/2194.svg",
       "creditId": "fluent-emoji",
       "cldr": "left-right arrow"
     },
-    "🎉": {
+    "\ud83c\udf89": {
       "src": "assets/media/emoji/1f389.svg",
       "creditId": "fluent-emoji",
       "cldr": "party popper"
     },
-    "👥": {
+    "\ud83d\udc65": {
       "src": "assets/media/emoji/1f465.svg",
       "creditId": "fluent-emoji",
       "cldr": "busts in silhouette"
     },
-    "0️⃣": {
+    "0\ufe0f\u20e3": {
       "src": "assets/media/emoji/30-20e3.svg",
       "creditId": "fluent-emoji",
       "cldr": "keycap: 0"
     },
-    "0⃣": {
+    "0\u20e3": {
       "src": "assets/media/emoji/30-20e3.svg",
       "creditId": "fluent-emoji",
       "cldr": "keycap: 0"
     },
-    "🔟": {
+    "\ud83d\udd1f": {
       "src": "assets/media/emoji/1f51f.svg",
       "creditId": "fluent-emoji",
       "cldr": "keycap: 10"
     },
-    "💯": {
+    "\ud83d\udcaf": {
       "src": "assets/media/emoji/1f4af.svg",
       "creditId": "fluent-emoji",
       "cldr": "hundred points"
     },
-    "📱": {
+    "\ud83d\udcf1": {
       "src": "assets/media/emoji/1f4f1.svg",
       "creditId": "fluent-emoji",
       "cldr": "mobile phone"
     },
-    "➡️": {
+    "\u27a1\ufe0f": {
       "src": "assets/media/emoji/27a1.svg",
       "creditId": "fluent-emoji",
       "cldr": "right arrow"
     },
-    "➡": {
+    "\u27a1": {
       "src": "assets/media/emoji/27a1.svg",
       "creditId": "fluent-emoji",
       "cldr": "right arrow"
     },
-    "👍": {
+    "\ud83d\udc4d": {
       "src": "assets/media/emoji/1f44d.svg",
       "creditId": "fluent-emoji",
       "cldr": "thumbs up"
     },
-    "🏷️": {
+    "\ud83c\udff7\ufe0f": {
       "src": "assets/media/emoji/1f3f7.svg",
       "creditId": "fluent-emoji",
       "cldr": "label"
     },
-    "🏷": {
+    "\ud83c\udff7": {
       "src": "assets/media/emoji/1f3f7.svg",
       "creditId": "fluent-emoji",
       "cldr": "label"
     },
-    "💶": {
+    "\ud83d\udcb6": {
       "src": "assets/media/emoji/1f4b6.svg",
       "creditId": "fluent-emoji",
       "cldr": "euro banknote"
     },
-    "💸": {
+    "\ud83d\udcb8": {
       "src": "assets/media/emoji/1f4b8.svg",
       "creditId": "fluent-emoji",
       "cldr": "money with wings"
     },
-    "🍵": {
+    "\ud83c\udf75": {
       "src": "assets/media/emoji/1f375.svg",
       "creditId": "fluent-emoji",
       "cldr": "teacup without handle"
     },
-    "🥐": {
+    "\ud83e\udd50": {
       "src": "assets/media/emoji/1f950.svg",
       "creditId": "fluent-emoji",
       "cldr": "croissant"
     },
-    "🎫": {
+    "\ud83c\udfab": {
       "src": "assets/media/emoji/1f3ab.svg",
       "creditId": "fluent-emoji",
       "cldr": "ticket"
     },
-    "🧍": {
+    "\ud83e\uddcd": {
       "src": "assets/media/emoji/1f9cd.svg",
       "creditId": "fluent-emoji",
       "cldr": "person standing"
     },
-    "😴": {
+    "\ud83d\ude34": {
       "src": "assets/media/emoji/1f634.svg",
       "creditId": "fluent-emoji",
       "cldr": "sleeping face"
     },
-    "🕰️": {
+    "\ud83d\udd70\ufe0f": {
       "src": "assets/media/emoji/1f570.svg",
       "creditId": "fluent-emoji",
       "cldr": "mantelpiece clock"
     },
-    "🕰": {
+    "\ud83d\udd70": {
       "src": "assets/media/emoji/1f570.svg",
       "creditId": "fluent-emoji",
       "cldr": "mantelpiece clock"
     },
-    "🤲": {
+    "\ud83e\udd32": {
       "src": "assets/media/emoji/1f932.svg",
       "creditId": "fluent-emoji",
       "cldr": "palms up together"
     },
-    "🍽️": {
+    "\ud83c\udf7d\ufe0f": {
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "cldr": "fork and knife with plate"
     },
-    "🍽": {
+    "\ud83c\udf7d": {
       "src": "assets/media/emoji/1f37d.svg",
       "creditId": "fluent-emoji",
       "cldr": "fork and knife with plate"
     },
-    "🥤": {
+    "\ud83e\udd64": {
       "src": "assets/media/emoji/1f964.svg",
       "creditId": "fluent-emoji",
       "cldr": "cup with straw"
     },
-    "👦": {
+    "\ud83d\udc66": {
       "src": "assets/media/emoji/1f466.svg",
       "creditId": "fluent-emoji",
       "cldr": "boy"
     },
-    "👧": {
+    "\ud83d\udc67": {
       "src": "assets/media/emoji/1f467.svg",
       "creditId": "fluent-emoji",
       "cldr": "girl"
     },
-    "🚶": {
+    "\ud83d\udeb6": {
       "src": "assets/media/emoji/1f6b6.svg",
       "creditId": "fluent-emoji",
       "cldr": "person walking"
     },
-    "🎬": {
+    "\ud83c\udfac": {
       "src": "assets/media/emoji/1f3ac.svg",
       "creditId": "fluent-emoji",
       "cldr": "clapper board"
     },
-    "💡": {
+    "\ud83d\udca1": {
       "src": "assets/media/emoji/1f4a1.svg",
       "creditId": "fluent-emoji",
       "cldr": "light bulb"
     },
-    "🛠️": {
+    "\ud83d\udee0\ufe0f": {
       "src": "assets/media/emoji/1f6e0.svg",
       "creditId": "fluent-emoji",
       "cldr": "hammer and wrench"
     },
-    "🛠": {
+    "\ud83d\udee0": {
       "src": "assets/media/emoji/1f6e0.svg",
       "creditId": "fluent-emoji",
       "cldr": "hammer and wrench"
     },
-    "🏃": {
+    "\ud83c\udfc3": {
       "src": "assets/media/emoji/1f3c3.svg",
       "creditId": "fluent-emoji",
       "cldr": "person running"
     },
-    "🛒": {
+    "\ud83d\uded2": {
       "src": "assets/media/emoji/1f6d2.svg",
       "creditId": "fluent-emoji",
       "cldr": "shopping cart"
     },
-    "🍳": {
+    "\ud83c\udf73": {
       "src": "assets/media/emoji/1f373.svg",
       "creditId": "fluent-emoji",
       "cldr": "cooking"
     },
-    "❓": {
+    "\u2753": {
       "src": "assets/media/emoji/2753.svg",
       "creditId": "fluent-emoji",
       "cldr": "red question mark"
     },
-    "👟": {
+    "\ud83d\udc5f": {
       "src": "assets/media/emoji/1f45f.svg",
       "creditId": "fluent-emoji",
       "cldr": "running shoe"
     },
-    "✊": {
+    "\u270a": {
       "src": "assets/media/emoji/270a.svg",
       "creditId": "fluent-emoji",
       "cldr": "raised fist"
     },
-    "📥": {
+    "\ud83d\udce5": {
       "src": "assets/media/emoji/1f4e5.svg",
       "creditId": "fluent-emoji",
       "cldr": "inbox tray"
     },
-    "🚆": {
+    "\ud83d\ude86": {
       "src": "assets/media/emoji/1f686.svg",
       "creditId": "fluent-emoji",
       "cldr": "train"
     },
-    "🥞": {
+    "\ud83e\udd5e": {
       "src": "assets/media/emoji/1f95e.svg",
       "creditId": "fluent-emoji",
       "cldr": "pancakes"
     },
-    "🎒": {
+    "\ud83c\udf92": {
       "src": "assets/media/emoji/1f392.svg",
       "creditId": "fluent-emoji",
       "cldr": "backpack"
     },
-    "❤️": {
+    "\u2764\ufe0f": {
       "src": "assets/media/emoji/2764.svg",
       "creditId": "fluent-emoji",
       "cldr": "red heart"
     },
-    "❤": {
+    "\u2764": {
       "src": "assets/media/emoji/2764.svg",
       "creditId": "fluent-emoji",
       "cldr": "red heart"
     },
-    "💼": {
+    "\ud83d\udcbc": {
       "src": "assets/media/emoji/1f4bc.svg",
       "creditId": "fluent-emoji",
       "cldr": "briefcase"
     },
-    "📚": {
+    "\ud83d\udcda": {
       "src": "assets/media/emoji/1f4da.svg",
       "creditId": "fluent-emoji",
       "cldr": "books"
     },
-    "🍝": {
+    "\ud83c\udf5d": {
       "src": "assets/media/emoji/1f35d.svg",
       "creditId": "fluent-emoji",
       "cldr": "spaghetti"
     },
-    "📺": {
+    "\ud83d\udcfa": {
       "src": "assets/media/emoji/1f4fa.svg",
       "creditId": "fluent-emoji",
       "cldr": "television"
     },
-    "🎤": {
+    "\ud83c\udfa4": {
       "src": "assets/media/emoji/1f3a4.svg",
       "creditId": "fluent-emoji",
       "cldr": "microphone"
     },
-    "💃": {
+    "\ud83d\udc83": {
       "src": "assets/media/emoji/1f483.svg",
       "creditId": "fluent-emoji",
       "cldr": "woman dancing"
     },
-    "🎧": {
+    "\ud83c\udfa7": {
       "src": "assets/media/emoji/1f3a7.svg",
       "creditId": "fluent-emoji",
       "cldr": "headphone"
     },
-    "💭": {
+    "\ud83d\udcad": {
       "src": "assets/media/emoji/1f4ad.svg",
       "creditId": "fluent-emoji",
       "cldr": "thought balloon"
     },
-    "🕙": {
+    "\ud83d\udd59": {
       "src": "assets/media/emoji/1f559.svg",
       "creditId": "fluent-emoji",
-      "cldr": "ten o’clock"
+      "cldr": "ten o\u2019clock"
     },
-    "📞": {
+    "\ud83d\udcde": {
       "src": "assets/media/emoji/1f4de.svg",
       "creditId": "fluent-emoji",
       "cldr": "telephone receiver"
     },
-    "🏊": {
+    "\ud83c\udfca": {
       "src": "assets/media/emoji/1f3ca.svg",
       "creditId": "fluent-emoji",
       "cldr": "person swimming"
     },
-    "🙅": {
+    "\ud83d\ude45": {
       "src": "assets/media/emoji/1f645.svg",
       "creditId": "fluent-emoji",
       "cldr": "person gesturing NO"
     },
-    "🧑‍⚕️": {
+    "\ud83e\uddd1\u200d\u2695\ufe0f": {
       "src": "assets/media/emoji/1f9d1-200d-2695.svg",
       "creditId": "fluent-emoji",
       "cldr": "health worker"
     },
-    "🧑‍⚕": {
+    "\ud83e\uddd1\u200d\u2695": {
       "src": "assets/media/emoji/1f9d1-200d-2695.svg",
       "creditId": "fluent-emoji",
       "cldr": "health worker"
     },
-    "🧑‍🏫": {
+    "\ud83e\uddd1\u200d\ud83c\udfeb": {
       "src": "assets/media/emoji/1f9d1-200d-1f3eb.svg",
       "creditId": "fluent-emoji",
       "cldr": "teacher"
     },
-    "🧑‍🍳": {
+    "\ud83e\uddd1\u200d\ud83c\udf73": {
       "src": "assets/media/emoji/1f9d1-200d-1f373.svg",
       "creditId": "fluent-emoji",
       "cldr": "cook"
     },
-    "🥖": {
+    "\ud83e\udd56": {
       "src": "assets/media/emoji/1f956.svg",
       "creditId": "fluent-emoji",
       "cldr": "baguette bread"
     },
-    "👮": {
+    "\ud83d\udc6e": {
       "src": "assets/media/emoji/1f46e.svg",
       "creditId": "fluent-emoji",
       "cldr": "police officer"
     },
-    "🎭": {
+    "\ud83c\udfad": {
       "src": "assets/media/emoji/1f3ad.svg",
       "creditId": "fluent-emoji",
       "cldr": "performing arts"
     },
-    "🛍️": {
+    "\ud83d\udecd\ufe0f": {
       "src": "assets/media/emoji/1f6cd.svg",
       "creditId": "fluent-emoji",
       "cldr": "shopping bags"
     },
-    "🛍": {
+    "\ud83d\udecd": {
       "src": "assets/media/emoji/1f6cd.svg",
       "creditId": "fluent-emoji",
       "cldr": "shopping bags"
     },
-    "🩺": {
+    "\ud83e\ude7a": {
       "src": "assets/media/emoji/1fa7a.svg",
       "creditId": "fluent-emoji",
       "cldr": "stethoscope"
     },
-    "👷": {
+    "\ud83d\udc77": {
       "src": "assets/media/emoji/1f477.svg",
       "creditId": "fluent-emoji",
       "cldr": "construction worker"
     },
-    "🔧": {
+    "\ud83d\udd27": {
       "src": "assets/media/emoji/1f527.svg",
       "creditId": "fluent-emoji",
       "cldr": "wrench"
     },
-    "🎓": {
+    "\ud83c\udf93": {
       "src": "assets/media/emoji/1f393.svg",
       "creditId": "fluent-emoji",
       "cldr": "graduation cap"
     },
-    "🏢": {
+    "\ud83c\udfe2": {
       "src": "assets/media/emoji/1f3e2.svg",
       "creditId": "fluent-emoji",
       "cldr": "office building"
     },
-    "🏥": {
+    "\ud83c\udfe5": {
       "src": "assets/media/emoji/1f3e5.svg",
       "creditId": "fluent-emoji",
       "cldr": "hospital"
     },
-    "🏭": {
+    "\ud83c\udfed": {
       "src": "assets/media/emoji/1f3ed.svg",
       "creditId": "fluent-emoji",
       "cldr": "factory"
     },
-    "🏬": {
+    "\ud83c\udfec": {
       "src": "assets/media/emoji/1f3ec.svg",
       "creditId": "fluent-emoji",
       "cldr": "department store"
     },
-    "🏦": {
+    "\ud83c\udfe6": {
       "src": "assets/media/emoji/1f3e6.svg",
       "creditId": "fluent-emoji",
       "cldr": "bank"
     },
-    "✈️": {
+    "\u2708\ufe0f": {
       "src": "assets/media/emoji/2708.svg",
       "creditId": "fluent-emoji",
       "cldr": "airplane"
     },
-    "✈": {
+    "\u2708": {
       "src": "assets/media/emoji/2708.svg",
       "creditId": "fluent-emoji",
       "cldr": "airplane"
     },
-    "🔬": {
+    "\ud83d\udd2c": {
       "src": "assets/media/emoji/1f52c.svg",
       "creditId": "fluent-emoji",
       "cldr": "microscope"
     },
-    "🚜": {
+    "\ud83d\ude9c": {
       "src": "assets/media/emoji/1f69c.svg",
       "creditId": "fluent-emoji",
       "cldr": "tractor"
     },
-    "🛣️": {
+    "\ud83d\udee3\ufe0f": {
       "src": "assets/media/emoji/1f6e3.svg",
       "creditId": "fluent-emoji",
       "cldr": "motorway"
     },
-    "🛣": {
+    "\ud83d\udee3": {
       "src": "assets/media/emoji/1f6e3.svg",
       "creditId": "fluent-emoji",
       "cldr": "motorway"
     },
-    "🚫": {
+    "\ud83d\udeab": {
       "src": "assets/media/emoji/1f6ab.svg",
       "creditId": "fluent-emoji",
       "cldr": "prohibited"
     },
-    "🔍": {
+    "\ud83d\udd0d": {
       "src": "assets/media/emoji/1f50d.svg",
       "creditId": "fluent-emoji",
       "cldr": "magnifying glass tilted left"
     },
-    "🧑‍💼": {
+    "\ud83e\uddd1\u200d\ud83d\udcbc": {
       "src": "assets/media/emoji/1f9d1-200d-1f4bc.svg",
       "creditId": "fluent-emoji",
       "cldr": "office worker"
     },
-    "⏱️": {
+    "\u23f1\ufe0f": {
       "src": "assets/media/emoji/23f1.svg",
       "creditId": "fluent-emoji",
       "cldr": "stopwatch"
     },
-    "⏱": {
+    "\u23f1": {
       "src": "assets/media/emoji/23f1.svg",
       "creditId": "fluent-emoji",
       "cldr": "stopwatch"
     },
-    "🕗": {
+    "\ud83d\udd57": {
       "src": "assets/media/emoji/1f557.svg",
       "creditId": "fluent-emoji",
-      "cldr": "eight o’clock"
+      "cldr": "eight o\u2019clock"
     },
-    "🕐": {
+    "\ud83d\udd50": {
       "src": "assets/media/emoji/1f550.svg",
       "creditId": "fluent-emoji",
-      "cldr": "one o’clock"
+      "cldr": "one o\u2019clock"
     },
-    "🕓": {
+    "\ud83d\udd53": {
       "src": "assets/media/emoji/1f553.svg",
       "creditId": "fluent-emoji",
-      "cldr": "four o’clock"
+      "cldr": "four o\u2019clock"
     },
-    "🕖": {
+    "\ud83d\udd56": {
       "src": "assets/media/emoji/1f556.svg",
       "creditId": "fluent-emoji",
-      "cldr": "seven o’clock"
+      "cldr": "seven o\u2019clock"
     },
-    "⌚": {
+    "\u231a": {
       "src": "assets/media/emoji/231a.svg",
       "creditId": "fluent-emoji",
       "cldr": "watch"
     },
-    "🕒": {
+    "\ud83d\udd52": {
       "src": "assets/media/emoji/1f552.svg",
       "creditId": "fluent-emoji",
-      "cldr": "three o’clock"
+      "cldr": "three o\u2019clock"
     },
-    "🕜": {
+    "\ud83d\udd5c": {
       "src": "assets/media/emoji/1f55c.svg",
       "creditId": "fluent-emoji",
       "cldr": "one-thirty"
     },
-    "🕢": {
+    "\ud83d\udd62": {
       "src": "assets/media/emoji/1f562.svg",
       "creditId": "fluent-emoji",
       "cldr": "seven-thirty"
     },
-    "🕔": {
+    "\ud83d\udd54": {
       "src": "assets/media/emoji/1f554.svg",
       "creditId": "fluent-emoji",
-      "cldr": "five o’clock"
+      "cldr": "five o\u2019clock"
     },
-    "🕛": {
+    "\ud83d\udd5b": {
       "src": "assets/media/emoji/1f55b.svg",
       "creditId": "fluent-emoji",
-      "cldr": "twelve o’clock"
+      "cldr": "twelve o\u2019clock"
     },
-    "🌃": {
+    "\ud83c\udf03": {
       "src": "assets/media/emoji/1f303.svg",
       "creditId": "fluent-emoji",
       "cldr": "night with stars"
     },
-    "🌞": {
+    "\ud83c\udf1e": {
       "src": "assets/media/emoji/1f31e.svg",
       "creditId": "fluent-emoji",
       "cldr": "sun with face"
     },
-    "⏳": {
+    "\u23f3": {
       "src": "assets/media/emoji/23f3.svg",
       "creditId": "fluent-emoji",
       "cldr": "hourglass not done"
     },
-    "📋": {
+    "\ud83d\udccb": {
       "src": "assets/media/emoji/1f4cb.svg",
       "creditId": "fluent-emoji",
       "cldr": "clipboard"
     },
-    "🌅": {
+    "\ud83c\udf05": {
       "src": "assets/media/emoji/1f305.svg",
       "creditId": "fluent-emoji",
       "cldr": "sunrise"
     },
-    "🌤️": {
+    "\ud83c\udf24\ufe0f": {
       "src": "assets/media/emoji/1f324.svg",
       "creditId": "fluent-emoji",
       "cldr": "sun behind small cloud"
     },
-    "🌤": {
+    "\ud83c\udf24": {
       "src": "assets/media/emoji/1f324.svg",
       "creditId": "fluent-emoji",
       "cldr": "sun behind small cloud"
     },
-    "🚌": {
+    "\ud83d\ude8c": {
       "src": "assets/media/emoji/1f68c.svg",
       "creditId": "fluent-emoji",
       "cldr": "bus"
     },
-    "🗓️": {
+    "\ud83d\uddd3\ufe0f": {
       "src": "assets/media/emoji/1f5d3.svg",
       "creditId": "fluent-emoji",
       "cldr": "spiral calendar"
     },
-    "🗓": {
+    "\ud83d\uddd3": {
       "src": "assets/media/emoji/1f5d3.svg",
       "creditId": "fluent-emoji",
       "cldr": "spiral calendar"
     },
-    "⏪": {
+    "\u23ea": {
       "src": "assets/media/emoji/23ea.svg",
       "creditId": "fluent-emoji",
       "cldr": "fast reverse button"
     },
-    "❄️": {
+    "\u2744\ufe0f": {
       "src": "assets/media/emoji/2744.svg",
       "creditId": "fluent-emoji",
       "cldr": "snowflake"
     },
-    "❄": {
+    "\u2744": {
       "src": "assets/media/emoji/2744.svg",
       "creditId": "fluent-emoji",
       "cldr": "snowflake"
     },
-    "💝": {
+    "\ud83d\udc9d": {
       "src": "assets/media/emoji/1f49d.svg",
       "creditId": "fluent-emoji",
       "cldr": "heart with ribbon"
     },
-    "🌱": {
+    "\ud83c\udf31": {
       "src": "assets/media/emoji/1f331.svg",
       "creditId": "fluent-emoji",
       "cldr": "seedling"
     },
-    "🌧️": {
+    "\ud83c\udf27\ufe0f": {
       "src": "assets/media/emoji/1f327.svg",
       "creditId": "fluent-emoji",
       "cldr": "cloud with rain"
     },
-    "🌧": {
+    "\ud83c\udf27": {
       "src": "assets/media/emoji/1f327.svg",
       "creditId": "fluent-emoji",
       "cldr": "cloud with rain"
     },
-    "🌸": {
+    "\ud83c\udf38": {
       "src": "assets/media/emoji/1f338.svg",
       "creditId": "fluent-emoji",
       "cldr": "cherry blossom"
     },
-    "🏖️": {
+    "\ud83c\udfd6\ufe0f": {
       "src": "assets/media/emoji/1f3d6.svg",
       "creditId": "fluent-emoji",
       "cldr": "beach with umbrella"
     },
-    "🏖": {
+    "\ud83c\udfd6": {
       "src": "assets/media/emoji/1f3d6.svg",
       "creditId": "fluent-emoji",
       "cldr": "beach with umbrella"
     },
-    "🍂": {
+    "\ud83c\udf42": {
       "src": "assets/media/emoji/1f342.svg",
       "creditId": "fluent-emoji",
       "cldr": "fallen leaf"
     },
-    "🎃": {
+    "\ud83c\udf83": {
       "src": "assets/media/emoji/1f383.svg",
       "creditId": "fluent-emoji",
       "cldr": "jack-o-lantern"
     },
-    "🍁": {
+    "\ud83c\udf41": {
       "src": "assets/media/emoji/1f341.svg",
       "creditId": "fluent-emoji",
       "cldr": "maple leaf"
     },
-    "🎄": {
+    "\ud83c\udf84": {
       "src": "assets/media/emoji/1f384.svg",
       "creditId": "fluent-emoji",
       "cldr": "Christmas tree"
     },
-    "🎆": {
+    "\ud83c\udf86": {
       "src": "assets/media/emoji/1f386.svg",
       "creditId": "fluent-emoji",
       "cldr": "fireworks"
     },
-    "⛄": {
+    "\u26c4": {
       "src": "assets/media/emoji/26c4.svg",
       "creditId": "fluent-emoji",
       "cldr": "snowman without snow"
     },
-    "🤩": {
+    "\ud83e\udd29": {
       "src": "assets/media/emoji/1f929.svg",
       "creditId": "fluent-emoji",
       "cldr": "star-struck"
     },
-    "✨": {
+    "\u2728": {
       "src": "assets/media/emoji/2728.svg",
       "creditId": "fluent-emoji",
       "cldr": "sparkles"
     },
-    "📆": {
+    "\ud83d\udcc6": {
       "src": "assets/media/emoji/1f4c6.svg",
       "creditId": "fluent-emoji",
       "cldr": "tear-off calendar"
     },
-    "❌": {
+    "\u274c": {
       "src": "assets/media/emoji/274c.svg",
       "creditId": "fluent-emoji",
       "cldr": "cross mark"
     },
-    "🟢": {
+    "\ud83d\udfe2": {
       "src": "assets/media/emoji/1f7e2.svg",
       "creditId": "fluent-emoji",
       "cldr": "green circle"
     },
-    "🕕": {
+    "\ud83d\udd55": {
       "src": "assets/media/emoji/1f555.svg",
       "creditId": "fluent-emoji",
-      "cldr": "six o’clock"
+      "cldr": "six o\u2019clock"
     },
-    "😔": {
+    "\ud83d\ude14": {
       "src": "assets/media/emoji/1f614.svg",
       "creditId": "fluent-emoji",
       "cldr": "pensive face"
     },
-    "🦷": {
+    "\ud83e\uddb7": {
       "src": "assets/media/emoji/1f9b7.svg",
       "creditId": "fluent-emoji",
       "cldr": "tooth"
     },
-    "💁‍♀️": {
+    "\ud83d\udc81\u200d\u2640\ufe0f": {
       "src": "assets/media/emoji/1f481-200d-2640.svg",
       "creditId": "fluent-emoji",
       "cldr": "woman tipping hand"
     },
-    "💁‍♀": {
+    "\ud83d\udc81\u200d\u2640": {
       "src": "assets/media/emoji/1f481-200d-2640.svg",
       "creditId": "fluent-emoji",
       "cldr": "woman tipping hand"
     },
-    "⏭️": {
+    "\u23ed\ufe0f": {
       "src": "assets/media/emoji/23ed.svg",
       "creditId": "fluent-emoji",
       "cldr": "next track button"
     },
-    "⏭": {
+    "\u23ed": {
       "src": "assets/media/emoji/23ed.svg",
       "creditId": "fluent-emoji",
       "cldr": "next track button"
     },
-    "⏮️": {
+    "\u23ee\ufe0f": {
       "src": "assets/media/emoji/23ee.svg",
       "creditId": "fluent-emoji",
       "cldr": "last track button"
     },
-    "⏮": {
+    "\u23ee": {
       "src": "assets/media/emoji/23ee.svg",
       "creditId": "fluent-emoji",
       "cldr": "last track button"
     },
-    "⚠️": {
+    "\u26a0\ufe0f": {
       "src": "assets/media/emoji/26a0.svg",
       "creditId": "fluent-emoji",
       "cldr": "warning"
     },
-    "⚠": {
+    "\u26a0": {
       "src": "assets/media/emoji/26a0.svg",
       "creditId": "fluent-emoji",
       "cldr": "warning"
     },
-    "☎️": {
+    "\u260e\ufe0f": {
       "src": "assets/media/emoji/260e.svg",
       "creditId": "fluent-emoji",
       "cldr": "telephone"
     },
-    "☎": {
+    "\u260e": {
       "src": "assets/media/emoji/260e.svg",
       "creditId": "fluent-emoji",
       "cldr": "telephone"
     },
-    "✉️": {
+    "\u2709\ufe0f": {
       "src": "assets/media/emoji/2709.svg",
       "creditId": "fluent-emoji",
       "cldr": "envelope"
     },
-    "✉": {
+    "\u2709": {
       "src": "assets/media/emoji/2709.svg",
       "creditId": "fluent-emoji",
       "cldr": "envelope"
     },
-    "🏛️": {
+    "\ud83c\udfdb\ufe0f": {
       "src": "assets/media/emoji/1f3db.svg",
       "creditId": "fluent-emoji",
       "cldr": "classical building"
     },
-    "🏛": {
+    "\ud83c\udfdb": {
       "src": "assets/media/emoji/1f3db.svg",
       "creditId": "fluent-emoji",
       "cldr": "classical building"
     },
-    "😊": {
+    "\ud83d\ude0a": {
       "src": "assets/media/emoji/1f60a.svg",
       "creditId": "fluent-emoji",
       "cldr": "smiling face with smiling eyes"
     },
-    "🛏️": {
+    "\ud83d\udecf\ufe0f": {
       "src": "assets/media/emoji/1f6cf.svg",
       "creditId": "fluent-emoji",
       "cldr": "bed"
     },
-    "🛏": {
+    "\ud83d\udecf": {
       "src": "assets/media/emoji/1f6cf.svg",
       "creditId": "fluent-emoji",
       "cldr": "bed"
     },
-    "🚿": {
+    "\ud83d\udebf": {
       "src": "assets/media/emoji/1f6bf.svg",
       "creditId": "fluent-emoji",
       "cldr": "shower"
     },
-    "👕": {
+    "\ud83d\udc55": {
       "src": "assets/media/emoji/1f455.svg",
       "creditId": "fluent-emoji",
       "cldr": "t-shirt"
     },
-    "🪥": {
+    "\ud83e\udea5": {
       "src": "assets/media/emoji/1faa5.svg",
       "creditId": "fluent-emoji",
       "cldr": "toothbrush"
     },
-    "🥗": {
+    "\ud83e\udd57": {
       "src": "assets/media/emoji/1f957.svg",
       "creditId": "fluent-emoji",
       "cldr": "green salad"
     },
-    "🛌": {
+    "\ud83d\udecc": {
       "src": "assets/media/emoji/1f6cc.svg",
       "creditId": "fluent-emoji",
       "cldr": "person in bed"
     },
-    "🧼": {
+    "\ud83e\uddfc": {
       "src": "assets/media/emoji/1f9fc.svg",
       "creditId": "fluent-emoji",
       "cldr": "soap"
     },
-    "🧘": {
+    "\ud83e\uddd8": {
       "src": "assets/media/emoji/1f9d8.svg",
       "creditId": "fluent-emoji",
       "cldr": "person in lotus position"
     },
-    "🏋️": {
+    "\ud83c\udfcb\ufe0f": {
       "src": "assets/media/emoji/1f3cb.svg",
       "creditId": "fluent-emoji",
       "cldr": "person lifting weights"
     },
-    "🏋": {
+    "\ud83c\udfcb": {
       "src": "assets/media/emoji/1f3cb.svg",
       "creditId": "fluent-emoji",
       "cldr": "person lifting weights"
     },
-    "⚽": {
+    "\u26bd": {
       "src": "assets/media/emoji/26bd.svg",
       "creditId": "fluent-emoji",
       "cldr": "soccer ball"
     },
-    "📖": {
+    "\ud83d\udcd6": {
       "src": "assets/media/emoji/1f4d6.svg",
       "creditId": "fluent-emoji",
       "cldr": "open book"
     },
-    "🖊️": {
+    "\ud83d\udd8a\ufe0f": {
       "src": "assets/media/emoji/1f58a.svg",
       "creditId": "fluent-emoji",
       "cldr": "pen"
     },
-    "🖊": {
+    "\ud83d\udd8a": {
       "src": "assets/media/emoji/1f58a.svg",
       "creditId": "fluent-emoji",
       "cldr": "pen"
     },
-    "👜": {
+    "\ud83d\udc5c": {
       "src": "assets/media/emoji/1f45c.svg",
       "creditId": "fluent-emoji",
       "cldr": "handbag"
     },
-    "🔑": {
+    "\ud83d\udd11": {
       "src": "assets/media/emoji/1f511.svg",
       "creditId": "fluent-emoji",
       "cldr": "key"
     },
-    "💻": {
+    "\ud83d\udcbb": {
       "src": "assets/media/emoji/1f4bb.svg",
       "creditId": "fluent-emoji",
       "cldr": "laptop"
     },
-    "🚲": {
+    "\ud83d\udeb2": {
       "src": "assets/media/emoji/1f6b2.svg",
       "creditId": "fluent-emoji",
       "cldr": "bicycle"
     },
-    "🚗": {
+    "\ud83d\ude97": {
       "src": "assets/media/emoji/1f697.svg",
       "creditId": "fluent-emoji",
       "cldr": "automobile"
     },
-    "🐈": {
+    "\ud83d\udc08": {
       "src": "assets/media/emoji/1f408.svg",
       "creditId": "fluent-emoji",
       "cldr": "cat"
     },
-    "🧒": {
+    "\ud83e\uddd2": {
       "src": "assets/media/emoji/1f9d2.svg",
       "creditId": "fluent-emoji",
       "cldr": "child"
     },
-    "🤵": {
+    "\ud83e\udd35": {
       "src": "assets/media/emoji/1f935.svg",
       "creditId": "fluent-emoji",
       "cldr": "person in tuxedo"
     },
-    "👰": {
+    "\ud83d\udc70": {
       "src": "assets/media/emoji/1f470.svg",
       "creditId": "fluent-emoji",
       "cldr": "person with veil"
     },
-    "👶": {
+    "\ud83d\udc76": {
       "src": "assets/media/emoji/1f476.svg",
       "creditId": "fluent-emoji",
       "cldr": "baby"
     },
-    "🖼️": {
+    "\ud83d\uddbc\ufe0f": {
       "src": "assets/media/emoji/1f5bc.svg",
       "creditId": "fluent-emoji",
       "cldr": "framed picture"
     },
-    "🖼": {
+    "\ud83d\uddbc": {
       "src": "assets/media/emoji/1f5bc.svg",
       "creditId": "fluent-emoji",
       "cldr": "framed picture"
     },
-    "🗺️": {
+    "\ud83d\uddfa\ufe0f": {
       "src": "assets/media/emoji/1f5fa.svg",
       "creditId": "fluent-emoji",
       "cldr": "world map"
     },
-    "🗺": {
+    "\ud83d\uddfa": {
       "src": "assets/media/emoji/1f5fa.svg",
       "creditId": "fluent-emoji",
       "cldr": "world map"
     },
-    "💨": {
+    "\ud83d\udca8": {
       "src": "assets/media/emoji/1f4a8.svg",
       "creditId": "fluent-emoji",
       "cldr": "dashing away"
     },
-    "☁️": {
+    "\u2601\ufe0f": {
       "src": "assets/media/emoji/2601.svg",
       "creditId": "fluent-emoji",
       "cldr": "cloud"
     },
-    "☁": {
+    "\u2601": {
       "src": "assets/media/emoji/2601.svg",
       "creditId": "fluent-emoji",
       "cldr": "cloud"
     },
-    "🌌": {
+    "\ud83c\udf0c": {
       "src": "assets/media/emoji/1f30c.svg",
       "creditId": "fluent-emoji",
       "cldr": "milky way"
     },
-    "☂️": {
+    "\u2602\ufe0f": {
       "src": "assets/media/emoji/2602.svg",
       "creditId": "fluent-emoji",
       "cldr": "umbrella"
     },
-    "☂": {
+    "\u2602": {
       "src": "assets/media/emoji/2602.svg",
       "creditId": "fluent-emoji",
       "cldr": "umbrella"
     },
-    "🛋️": {
+    "\ud83d\udecb\ufe0f": {
       "src": "assets/media/emoji/1f6cb.svg",
       "creditId": "fluent-emoji",
       "cldr": "couch and lamp"
     },
-    "🛋": {
+    "\ud83d\udecb": {
       "src": "assets/media/emoji/1f6cb.svg",
       "creditId": "fluent-emoji",
       "cldr": "couch and lamp"
     },
-    "🛁": {
+    "\ud83d\udec1": {
       "src": "assets/media/emoji/1f6c1.svg",
       "creditId": "fluent-emoji",
       "cldr": "bathtub"
     },
-    "🌳": {
+    "\ud83c\udf33": {
       "src": "assets/media/emoji/1f333.svg",
       "creditId": "fluent-emoji",
       "cldr": "deciduous tree"
     },
-    "🌇": {
+    "\ud83c\udf07": {
       "src": "assets/media/emoji/1f307.svg",
       "creditId": "fluent-emoji",
       "cldr": "sunset"
     },
-    "🖥️": {
+    "\ud83d\udda5\ufe0f": {
       "src": "assets/media/emoji/1f5a5.svg",
       "creditId": "fluent-emoji",
       "cldr": "desktop computer"
     },
-    "🖥": {
+    "\ud83d\udda5": {
       "src": "assets/media/emoji/1f5a5.svg",
       "creditId": "fluent-emoji",
       "cldr": "desktop computer"
     },
-    "🪑": {
+    "\ud83e\ude91": {
       "src": "assets/media/emoji/1fa91.svg",
       "creditId": "fluent-emoji",
       "cldr": "chair"
     },
-    "🪟": {
+    "\ud83e\ude9f": {
       "src": "assets/media/emoji/1fa9f.svg",
       "creditId": "fluent-emoji",
       "cldr": "window"
     },
-    "🪞": {
+    "\ud83e\ude9e": {
       "src": "assets/media/emoji/1fa9e.svg",
       "creditId": "fluent-emoji",
       "cldr": "mirror"
     },
-    "🧶": {
+    "\ud83e\uddf6": {
       "src": "assets/media/emoji/1f9f6.svg",
       "creditId": "fluent-emoji",
       "cldr": "yarn"
     },
-    "🔵": {
+    "\ud83d\udd35": {
       "src": "assets/media/emoji/1f535.svg",
       "creditId": "fluent-emoji",
       "cldr": "blue circle"
     },
-    "⚫": {
+    "\u26ab": {
       "src": "assets/media/emoji/26ab.svg",
       "creditId": "fluent-emoji",
       "cldr": "black circle"
     },
-    "⚪": {
+    "\u26aa": {
       "src": "assets/media/emoji/26aa.svg",
       "creditId": "fluent-emoji",
       "cldr": "white circle"
     },
-    "🩶": {
+    "\ud83e\ude76": {
       "src": "assets/media/emoji/1fa76.svg",
       "creditId": "fluent-emoji",
       "cldr": "grey heart"
     },
-    "🔴": {
+    "\ud83d\udd34": {
       "src": "assets/media/emoji/1f534.svg",
       "creditId": "fluent-emoji",
       "cldr": "red circle"
     },
-    "🟡": {
+    "\ud83d\udfe1": {
       "src": "assets/media/emoji/1f7e1.svg",
       "creditId": "fluent-emoji",
       "cldr": "yellow circle"
     },
-    "🟤": {
+    "\ud83d\udfe4": {
       "src": "assets/media/emoji/1f7e4.svg",
       "creditId": "fluent-emoji",
       "cldr": "brown circle"
     },
-    "🟠": {
+    "\ud83d\udfe0": {
       "src": "assets/media/emoji/1f7e0.svg",
       "creditId": "fluent-emoji",
       "cldr": "orange circle"
     },
-    "🩷": {
+    "\ud83e\ude77": {
       "src": "assets/media/emoji/1fa77.svg",
       "creditId": "fluent-emoji",
       "cldr": "pink heart"
     },
-    "📮": {
+    "\ud83d\udcee": {
       "src": "assets/media/emoji/1f4ee.svg",
       "creditId": "fluent-emoji",
       "cldr": "postbox"
     },
-    "🧺": {
+    "\ud83e\uddfa": {
       "src": "assets/media/emoji/1f9fa.svg",
       "creditId": "fluent-emoji",
       "cldr": "basket"
     },
-    "🧹": {
+    "\ud83e\uddf9": {
       "src": "assets/media/emoji/1f9f9.svg",
       "creditId": "fluent-emoji",
       "cldr": "broom"
     },
-    "🗑️": {
+    "\ud83d\uddd1\ufe0f": {
       "src": "assets/media/emoji/1f5d1.svg",
       "creditId": "fluent-emoji",
       "cldr": "wastebasket"
     },
-    "🗑": {
+    "\ud83d\uddd1": {
       "src": "assets/media/emoji/1f5d1.svg",
       "creditId": "fluent-emoji",
       "cldr": "wastebasket"
     },
-    "🚇": {
+    "\ud83d\ude87": {
       "src": "assets/media/emoji/1f687.svg",
       "creditId": "fluent-emoji",
       "cldr": "metro"
     },
-    "🚕": {
+    "\ud83d\ude95": {
       "src": "assets/media/emoji/1f695.svg",
       "creditId": "fluent-emoji",
       "cldr": "taxi"
     },
-    "🚊": {
+    "\ud83d\ude8a": {
       "src": "assets/media/emoji/1f68a.svg",
       "creditId": "fluent-emoji",
       "cldr": "tram"
     },
-    "🚉": {
+    "\ud83d\ude89": {
       "src": "assets/media/emoji/1f689.svg",
       "creditId": "fluent-emoji",
       "cldr": "station"
     },
-    "🛫": {
+    "\ud83d\udeeb": {
       "src": "assets/media/emoji/1f6eb.svg",
       "creditId": "fluent-emoji",
       "cldr": "airplane departure"
     },
-    "🍕": {
+    "\ud83c\udf55": {
       "src": "assets/media/emoji/1f355.svg",
       "creditId": "fluent-emoji",
       "cldr": "pizza"
     },
-    "🍞": {
+    "\ud83c\udf5e": {
       "src": "assets/media/emoji/1f35e.svg",
       "creditId": "fluent-emoji",
       "cldr": "bread"
     },
-    "🍎": {
+    "\ud83c\udf4e": {
       "src": "assets/media/emoji/1f34e.svg",
       "creditId": "fluent-emoji",
       "cldr": "red apple"
     },
-    "🍌": {
+    "\ud83c\udf4c": {
       "src": "assets/media/emoji/1f34c.svg",
       "creditId": "fluent-emoji",
       "cldr": "banana"
     },
-    "🍊": {
+    "\ud83c\udf4a": {
       "src": "assets/media/emoji/1f34a.svg",
       "creditId": "fluent-emoji",
       "cldr": "tangerine"
     },
-    "🍓": {
+    "\ud83c\udf53": {
       "src": "assets/media/emoji/1f353.svg",
       "creditId": "fluent-emoji",
       "cldr": "strawberry"
     },
-    "🍅": {
+    "\ud83c\udf45": {
       "src": "assets/media/emoji/1f345.svg",
       "creditId": "fluent-emoji",
       "cldr": "tomato"
     },
-    "🥕": {
+    "\ud83e\udd55": {
       "src": "assets/media/emoji/1f955.svg",
       "creditId": "fluent-emoji",
       "cldr": "carrot"
     },
-    "🥬": {
+    "\ud83e\udd6c": {
       "src": "assets/media/emoji/1f96c.svg",
       "creditId": "fluent-emoji",
       "cldr": "leafy green"
     },
-    "🧅": {
+    "\ud83e\uddc5": {
       "src": "assets/media/emoji/1f9c5.svg",
       "creditId": "fluent-emoji",
       "cldr": "onion"
     },
-    "🍋": {
+    "\ud83c\udf4b": {
       "src": "assets/media/emoji/1f34b.svg",
       "creditId": "fluent-emoji",
       "cldr": "lemon"
     },
-    "🥔": {
+    "\ud83e\udd54": {
       "src": "assets/media/emoji/1f954.svg",
       "creditId": "fluent-emoji",
       "cldr": "potato"
     },
-    "🧀": {
+    "\ud83e\uddc0": {
       "src": "assets/media/emoji/1f9c0.svg",
       "creditId": "fluent-emoji",
       "cldr": "cheese wedge"
     },
-    "🥛": {
+    "\ud83e\udd5b": {
       "src": "assets/media/emoji/1f95b.svg",
       "creditId": "fluent-emoji",
       "cldr": "glass of milk"
     },
-    "🧈": {
+    "\ud83e\uddc8": {
       "src": "assets/media/emoji/1f9c8.svg",
       "creditId": "fluent-emoji",
       "cldr": "butter"
     },
-    "🍚": {
+    "\ud83c\udf5a": {
       "src": "assets/media/emoji/1f35a.svg",
       "creditId": "fluent-emoji",
       "cldr": "cooked rice"
     },
-    "🥩": {
+    "\ud83e\udd69": {
       "src": "assets/media/emoji/1f969.svg",
       "creditId": "fluent-emoji",
       "cldr": "cut of meat"
     },
-    "🐟": {
+    "\ud83d\udc1f": {
       "src": "assets/media/emoji/1f41f.svg",
       "creditId": "fluent-emoji",
       "cldr": "fish"
     },
-    "🥚": {
+    "\ud83e\udd5a": {
       "src": "assets/media/emoji/1f95a.svg",
       "creditId": "fluent-emoji",
       "cldr": "egg"
     },
-    "🍗": {
+    "\ud83c\udf57": {
       "src": "assets/media/emoji/1f357.svg",
       "creditId": "fluent-emoji",
       "cldr": "poultry leg"
     },
-    "💧": {
+    "\ud83d\udca7": {
       "src": "assets/media/emoji/1f4a7.svg",
       "creditId": "fluent-emoji",
       "cldr": "droplet"
     },
-    "🧃": {
+    "\ud83e\uddc3": {
       "src": "assets/media/emoji/1f9c3.svg",
       "creditId": "fluent-emoji",
       "cldr": "beverage box"
     },
-    "🍷": {
+    "\ud83c\udf77": {
       "src": "assets/media/emoji/1f377.svg",
       "creditId": "fluent-emoji",
       "cldr": "wine glass"
     },
-    "🍺": {
+    "\ud83c\udf7a": {
       "src": "assets/media/emoji/1f37a.svg",
       "creditId": "fluent-emoji",
       "cldr": "beer mug"
     },
-    "🍫": {
+    "\ud83c\udf6b": {
       "src": "assets/media/emoji/1f36b.svg",
       "creditId": "fluent-emoji",
       "cldr": "chocolate bar"
     },
-    "⚖️": {
+    "\u2696\ufe0f": {
       "src": "assets/media/emoji/2696.svg",
       "creditId": "fluent-emoji",
       "cldr": "balance scale"
     },
-    "⚖": {
+    "\u2696": {
       "src": "assets/media/emoji/2696.svg",
       "creditId": "fluent-emoji",
       "cldr": "balance scale"
     },
-    "🍾": {
+    "\ud83c\udf7e": {
       "src": "assets/media/emoji/1f37e.svg",
       "creditId": "fluent-emoji",
       "cldr": "bottle with popping cork"
     },
-    "🪙": {
+    "\ud83e\ude99": {
       "src": "assets/media/emoji/1fa99.svg",
       "creditId": "fluent-emoji",
       "cldr": "coin"
     },
-    "🍰": {
+    "\ud83c\udf70": {
       "src": "assets/media/emoji/1f370.svg",
       "creditId": "fluent-emoji",
       "cldr": "shortcake"
     },
-    "🥣": {
+    "\ud83e\udd63": {
       "src": "assets/media/emoji/1f963.svg",
       "creditId": "fluent-emoji",
       "cldr": "bowl with spoon"
     },
-    "🍟": {
+    "\ud83c\udf5f": {
       "src": "assets/media/emoji/1f35f.svg",
       "creditId": "fluent-emoji",
       "cldr": "french fries"
     },
-    "🥫": {
+    "\ud83e\udd6b": {
       "src": "assets/media/emoji/1f96b.svg",
       "creditId": "fluent-emoji",
       "cldr": "canned food"
     },
-    "🧾": {
+    "\ud83e\uddfe": {
       "src": "assets/media/emoji/1f9fe.svg",
       "creditId": "fluent-emoji",
       "cldr": "receipt"
     },
-    "💳": {
+    "\ud83d\udcb3": {
       "src": "assets/media/emoji/1f4b3.svg",
       "creditId": "fluent-emoji",
       "cldr": "credit card"
     },
-    "👖": {
+    "\ud83d\udc56": {
       "src": "assets/media/emoji/1f456.svg",
       "creditId": "fluent-emoji",
       "cldr": "jeans"
     },
-    "👔": {
+    "\ud83d\udc54": {
       "src": "assets/media/emoji/1f454.svg",
       "creditId": "fluent-emoji",
       "cldr": "necktie"
     },
-    "👗": {
+    "\ud83d\udc57": {
       "src": "assets/media/emoji/1f457.svg",
       "creditId": "fluent-emoji",
       "cldr": "dress"
     },
-    "🩳": {
+    "\ud83e\ude73": {
       "src": "assets/media/emoji/1fa73.svg",
       "creditId": "fluent-emoji",
       "cldr": "shorts"
     },
-    "🧥": {
+    "\ud83e\udde5": {
       "src": "assets/media/emoji/1f9e5.svg",
       "creditId": "fluent-emoji",
       "cldr": "coat"
     },
-    "☔": {
+    "\u2614": {
       "src": "assets/media/emoji/2614.svg",
       "creditId": "fluent-emoji",
       "cldr": "umbrella with rain drops"
     },
-    "💪": {
+    "\ud83d\udcaa": {
       "src": "assets/media/emoji/1f4aa.svg",
       "creditId": "fluent-emoji",
       "cldr": "flexed biceps"
     },
-    "🦵": {
+    "\ud83e\uddb5": {
       "src": "assets/media/emoji/1f9b5.svg",
       "creditId": "fluent-emoji",
       "cldr": "leg"
     },
-    "🔙": {
+    "\ud83d\udd19": {
       "src": "assets/media/emoji/1f519.svg",
       "creditId": "fluent-emoji",
       "cldr": "BACK arrow"
     },
-    "🫃": {
+    "\ud83e\udec3": {
       "src": "assets/media/emoji/1fac3.svg",
       "creditId": "fluent-emoji",
       "cldr": "pregnant man"
     },
-    "✋": {
+    "\u270b": {
       "src": "assets/media/emoji/270b.svg",
       "creditId": "fluent-emoji",
       "cldr": "raised hand"
     },
-    "🦶": {
+    "\ud83e\uddb6": {
       "src": "assets/media/emoji/1f9b6.svg",
       "creditId": "fluent-emoji",
       "cldr": "foot"
     },
-    "🌡️": {
+    "\ud83c\udf21\ufe0f": {
       "src": "assets/media/emoji/1f321.svg",
       "creditId": "fluent-emoji",
       "cldr": "thermometer"
     },
-    "🌡": {
+    "\ud83c\udf21": {
       "src": "assets/media/emoji/1f321.svg",
       "creditId": "fluent-emoji",
       "cldr": "thermometer"
     },
-    "🤧": {
+    "\ud83e\udd27": {
       "src": "assets/media/emoji/1f927.svg",
       "creditId": "fluent-emoji",
       "cldr": "sneezing face"
     },
-    "💊": {
+    "\ud83d\udc8a": {
       "src": "assets/media/emoji/1f48a.svg",
       "creditId": "fluent-emoji",
       "cldr": "pill"
     },
-    "📄": {
+    "\ud83d\udcc4": {
       "src": "assets/media/emoji/1f4c4.svg",
       "creditId": "fluent-emoji",
       "cldr": "page facing up"
     },
-    "🍼": {
+    "\ud83c\udf7c": {
       "src": "assets/media/emoji/1f37c.svg",
       "creditId": "fluent-emoji",
       "cldr": "baby bottle"
     },
-    "📦": {
+    "\ud83d\udce6": {
       "src": "assets/media/emoji/1f4e6.svg",
       "creditId": "fluent-emoji",
       "cldr": "package"
     },
-    "👨‍⚕️": {
+    "\ud83d\udc68\u200d\u2695\ufe0f": {
       "src": "assets/media/emoji/1f468-200d-2695.svg",
       "creditId": "fluent-emoji",
       "cldr": "man health worker"
     },
-    "👨‍⚕": {
+    "\ud83d\udc68\u200d\u2695": {
       "src": "assets/media/emoji/1f468-200d-2695.svg",
       "creditId": "fluent-emoji",
       "cldr": "man health worker"
     },
-    "⛲": {
+    "\u26f2": {
       "src": "assets/media/emoji/26f2.svg",
       "creditId": "fluent-emoji",
       "cldr": "fountain"
     },
-    "🌉": {
+    "\ud83c\udf09": {
       "src": "assets/media/emoji/1f309.svg",
       "creditId": "fluent-emoji",
       "cldr": "bridge at night"
     },
-    "⛪": {
+    "\u26ea": {
       "src": "assets/media/emoji/26ea.svg",
       "creditId": "fluent-emoji",
       "cldr": "church"
     },
-    "🏨": {
+    "\ud83c\udfe8": {
       "src": "assets/media/emoji/1f3e8.svg",
       "creditId": "fluent-emoji",
       "cldr": "hotel"
     },
-    "🏘️": {
+    "\ud83c\udfd8\ufe0f": {
       "src": "assets/media/emoji/1f3d8.svg",
       "creditId": "fluent-emoji",
       "cldr": "houses"
     },
-    "🏘": {
+    "\ud83c\udfd8": {
       "src": "assets/media/emoji/1f3d8.svg",
       "creditId": "fluent-emoji",
       "cldr": "houses"
     },
-    "🗒️": {
+    "\ud83d\uddd2\ufe0f": {
       "src": "assets/media/emoji/1f5d2.svg",
       "creditId": "fluent-emoji",
       "cldr": "spiral notepad"
     },
-    "🗒": {
+    "\ud83d\uddd2": {
       "src": "assets/media/emoji/1f5d2.svg",
       "creditId": "fluent-emoji",
       "cldr": "spiral notepad"
     },
-    "🧳": {
+    "\ud83e\uddf3": {
       "src": "assets/media/emoji/1f9f3.svg",
       "creditId": "fluent-emoji",
       "cldr": "luggage"
     },
-    "👵": {
+    "\ud83d\udc75": {
       "src": "assets/media/emoji/1f475.svg",
       "creditId": "fluent-emoji",
       "cldr": "old woman"
     },
-    "👩‍🏫": {
+    "\ud83d\udc69\u200d\ud83c\udfeb": {
       "src": "assets/media/emoji/1f469-200d-1f3eb.svg",
       "creditId": "fluent-emoji",
       "cldr": "woman teacher"
     },
-    "🎁": {
+    "\ud83c\udf81": {
       "src": "assets/media/emoji/1f381.svg",
       "creditId": "fluent-emoji",
       "cldr": "wrapped gift"
     },
-    "🧑": {
+    "\ud83e\uddd1": {
       "src": "assets/media/emoji/1f9d1.svg",
       "creditId": "fluent-emoji",
       "cldr": "person"
     },
-    "📰": {
+    "\ud83d\udcf0": {
       "src": "assets/media/emoji/1f4f0.svg",
       "creditId": "fluent-emoji",
       "cldr": "newspaper"
     },
-    "🪴": {
+    "\ud83e\udeb4": {
       "src": "assets/media/emoji/1fab4.svg",
       "creditId": "fluent-emoji",
       "cldr": "potted plant"
     },
-    "🎺": {
+    "\ud83c\udfba": {
       "src": "assets/media/emoji/1f3ba.svg",
       "creditId": "fluent-emoji",
       "cldr": "trumpet"
     },
-    "🥧": {
+    "\ud83e\udd67": {
       "src": "assets/media/emoji/1f967.svg",
       "creditId": "fluent-emoji",
       "cldr": "pie"
     },
-    "🎥": {
+    "\ud83c\udfa5": {
       "src": "assets/media/emoji/1f3a5.svg",
       "creditId": "fluent-emoji",
       "cldr": "movie camera"
     },
-    "🎵": {
+    "\ud83c\udfb5": {
       "src": "assets/media/emoji/1f3b5.svg",
       "creditId": "fluent-emoji",
       "cldr": "musical note"
     },
-    "🎶": {
+    "\ud83c\udfb6": {
       "src": "assets/media/emoji/1f3b6.svg",
       "creditId": "fluent-emoji",
       "cldr": "musical notes"
     },
-    "🧩": {
+    "\ud83e\udde9": {
       "src": "assets/media/emoji/1f9e9.svg",
       "creditId": "fluent-emoji",
       "cldr": "puzzle piece"
     },
-    "📧": {
+    "\ud83d\udce7": {
       "src": "assets/media/emoji/1f4e7.svg",
       "creditId": "fluent-emoji",
       "cldr": "e-mail"
     },
-    "🔋": {
+    "\ud83d\udd0b": {
       "src": "assets/media/emoji/1f50b.svg",
       "creditId": "fluent-emoji",
       "cldr": "battery"
     },
-    "🇫🇷": {
+    "\ud83c\uddeb\ud83c\uddf7": {
       "src": "assets/media/flags/fr.svg",
       "creditId": "flag-icons",
       "cldr": "flag fr"
     },
-    "🇨🇦": {
+    "\ud83c\udde8\ud83c\udde6": {
       "src": "assets/media/flags/ca.svg",
       "creditId": "flag-icons",
       "cldr": "flag ca"
     },
-    "🇩🇪": {
+    "\ud83c\udde9\ud83c\uddea": {
       "src": "assets/media/flags/de.svg",
       "creditId": "flag-icons",
       "cldr": "flag de"
     },
-    "🇪🇸": {
+    "\ud83c\uddea\ud83c\uddf8": {
       "src": "assets/media/flags/es.svg",
       "creditId": "flag-icons",
       "cldr": "flag es"
     },
-    "🇬🇧": {
+    "\ud83c\uddec\ud83c\udde7": {
       "src": "assets/media/flags/gb.svg",
       "creditId": "flag-icons",
       "cldr": "flag gb"
     },
-    "🇮🇷": {
+    "\ud83c\uddee\ud83c\uddf7": {
       "src": "assets/media/flags/ir.svg",
       "creditId": "flag-icons",
       "cldr": "flag ir"
     },
-    "🇮🇹": {
+    "\ud83c\uddee\ud83c\uddf9": {
       "src": "assets/media/flags/it.svg",
       "creditId": "flag-icons",
       "cldr": "flag it"
     },
-    "🇯🇵": {
+    "\ud83c\uddef\ud83c\uddf5": {
       "src": "assets/media/flags/jp.svg",
       "creditId": "flag-icons",
       "cldr": "flag jp"
     },
-    "🇺🇸": {
+    "\ud83c\uddfa\ud83c\uddf8": {
       "src": "assets/media/flags/us.svg",
       "creditId": "flag-icons",
       "cldr": "flag us"
     },
-    "🇧🇷": {
+    "\ud83c\udde7\ud83c\uddf7": {
       "src": "assets/media/flags/br.svg",
       "creditId": "flag-icons",
       "cldr": "flag br"
@@ -5946,7 +5946,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-trente.wav",
       "creditId": "lingua-trente"
     },
-    "zéro": {
+    "z\u00e9ro": {
       "src": "assets/media/audio/zero.mp3",
       "by": "Speaker: Poslovitch Recorder: Poslovitch",
       "licence": "CC0",
@@ -5981,7 +5981,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-mille.wav",
       "creditId": "lingua-mille"
     },
-    "café": {
+    "caf\u00e9": {
       "src": "assets/media/audio/cafe.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
@@ -5995,7 +5995,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-caf%C3%A9.wav",
       "creditId": "lingua-cafe"
     },
-    "thé": {
+    "th\u00e9": {
       "src": "assets/media/audio/the.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY 4.0",
@@ -6016,7 +6016,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-croissant.wav",
       "creditId": "lingua-croissant"
     },
-    "frère": {
+    "fr\u00e8re": {
       "src": "assets/media/audio/frere.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
@@ -6030,7 +6030,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-fr%C3%A8re.wav",
       "creditId": "lingua-frere"
     },
-    "sœur": {
+    "s\u0153ur": {
       "src": "assets/media/audio/s-ur.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
@@ -6044,7 +6044,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-0x010C-soeur.wav",
       "creditId": "lingua-soeur"
     },
-    "école": {
+    "\u00e9cole": {
       "src": "assets/media/audio/ecole.mp3",
       "by": "Speaker: Poslovitch Recorder: Poslovitch",
       "licence": "CC0",
@@ -6058,7 +6058,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Poslovitch-%C3%A9cole.wav",
       "creditId": "lingua-ecole"
     },
-    "médecin": {
+    "m\u00e9decin": {
       "src": "assets/media/audio/medecin.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
@@ -6079,7 +6079,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-boulanger.wav",
       "creditId": "lingua-boulanger"
     },
-    "hôpital": {
+    "h\u00f4pital": {
       "src": "assets/media/audio/hopital.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
@@ -6184,7 +6184,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-janvier.wav",
       "creditId": "lingua-janvier"
     },
-    "février": {
+    "f\u00e9vrier": {
       "src": "assets/media/audio/fevrier.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY 4.0",
@@ -6233,7 +6233,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-juillet.wav",
       "creditId": "lingua-juillet"
     },
-    "août": {
+    "ao\u00fbt": {
       "src": "assets/media/audio/aout.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
@@ -6268,7 +6268,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-novembre.wav",
       "creditId": "lingua-novembre"
     },
-    "décembre": {
+    "d\u00e9cembre": {
       "src": "assets/media/audio/decembre.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY 4.0",
@@ -6296,7 +6296,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-mois.wav",
       "creditId": "lingua-mois"
     },
-    "année": {
+    "ann\u00e9e": {
       "src": "assets/media/audio/annee.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
@@ -6338,7 +6338,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-rendez-vous.wav",
       "creditId": "lingua-rendez-vous"
     },
-    "téléphone": {
+    "t\u00e9l\u00e9phone": {
       "src": "assets/media/audio/telephone.mp3",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
@@ -6578,7 +6578,7 @@
     },
     {
       "id": "lingua-zero",
-      "title": "zéro",
+      "title": "z\u00e9ro",
       "by": "Speaker: Poslovitch Recorder: Poslovitch",
       "licence": "CC0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Poslovitch-z%C3%A9ro.wav",
@@ -6618,7 +6618,7 @@
     },
     {
       "id": "lingua-cafe",
-      "title": "café",
+      "title": "caf\u00e9",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-caf%C3%A9.wav",
@@ -6634,7 +6634,7 @@
     },
     {
       "id": "lingua-the",
-      "title": "thé",
+      "title": "th\u00e9",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-th%C3%A9.wav",
@@ -6658,7 +6658,7 @@
     },
     {
       "id": "lingua-frere",
-      "title": "frère",
+      "title": "fr\u00e8re",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-fr%C3%A8re.wav",
@@ -6674,7 +6674,7 @@
     },
     {
       "id": "lingua-s-ur",
-      "title": "sœur",
+      "title": "s\u0153ur",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-s%C5%93ur.wav",
@@ -6690,7 +6690,7 @@
     },
     {
       "id": "lingua-ecole",
-      "title": "école",
+      "title": "\u00e9cole",
       "by": "Speaker: Poslovitch Recorder: Poslovitch",
       "licence": "CC0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Poslovitch-%C3%A9cole.wav",
@@ -6706,7 +6706,7 @@
     },
     {
       "id": "lingua-medecin",
-      "title": "médecin",
+      "title": "m\u00e9decin",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-m%C3%A9decin.wav",
@@ -6730,7 +6730,7 @@
     },
     {
       "id": "lingua-hopital",
-      "title": "hôpital",
+      "title": "h\u00f4pital",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-h%C3%B4pital.wav",
@@ -6850,7 +6850,7 @@
     },
     {
       "id": "lingua-fevrier",
-      "title": "février",
+      "title": "f\u00e9vrier",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-f%C3%A9vrier.wav",
@@ -6906,7 +6906,7 @@
     },
     {
       "id": "lingua-aout",
-      "title": "août",
+      "title": "ao\u00fbt",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-ao%C3%BBt.wav",
@@ -6946,7 +6946,7 @@
     },
     {
       "id": "lingua-decembre",
-      "title": "décembre",
+      "title": "d\u00e9cembre",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-d%C3%A9cembre.wav",
@@ -6978,7 +6978,7 @@
     },
     {
       "id": "lingua-annee",
-      "title": "année",
+      "title": "ann\u00e9e",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-ann%C3%A9e.wav",
@@ -7026,7 +7026,7 @@
     },
     {
       "id": "lingua-telephone",
-      "title": "téléphone",
+      "title": "t\u00e9l\u00e9phone",
       "by": "Speaker: LoquaxFR Recorder: LoquaxFR",
       "licence": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-t%C3%A9l%C3%A9phone.wav",
@@ -7130,7 +7130,6 @@
     "assets/media/lingua.js",
     "assets/media/visual.css",
     "assets/vendor/lottie/lottie_light.min.js",
-    "assets/vendor/confetti/confetti.browser.js",
     "assets/media/lottie/correct.json",
     "assets/media/lottie/wrong.json",
     "assets/media/lottie/streak.json",

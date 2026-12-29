@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v33';
+const CACHE_NAME = 'atelier-francais-v34';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -50,6 +50,15 @@ const PRECACHE_URLS = [
   'assets/course/feedback.js',
   'assets/course/classe.js',
   'assets/course/classe.css',
+  'assets/engage/engage.css',
+  'assets/engage/clock.js',
+  'assets/engage/streak.js',
+  'assets/engage/goals.js',
+  'assets/engage/quests.js',
+  'assets/engage/levels.js',
+  'assets/engage/celebrate.js',
+  'assets/engage/index.js',
+  'assets/engage/ui.js',
   'assets/course/class-weeks.js',
   'assets/course/class-homework.js',
   'assets/course/class-homework-util.js',
@@ -75,7 +84,6 @@ const PRECACHE_URLS = [
   'assets/media/lottie/wrong.json',
   'assets/media/lottie/streak.json',
   'assets/vendor/lottie/lottie_light.min.js',
-  'assets/vendor/confetti/confetti.browser.js',
   'assets/notify.js',
   'assets/manifest.webmanifest',
   'assets/icons/icon.svg',
@@ -136,6 +144,8 @@ self.addEventListener('fetch', event => {
     || url.pathname.endsWith('/notify.js')
     || url.pathname.includes('/assets/v6/')
     || url.pathname.includes('/assets/course/')
+    || url.pathname.includes('/assets/engage/')
+    || url.pathname.includes('/assets/ui/')
     || url.pathname.endsWith('/sw.js');
   if (networkFirst) {
     event.respondWith(

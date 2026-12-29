@@ -78,6 +78,7 @@ function startSession(set, container, opts) {
     const l = logLoad(); l.secs = (l.secs || 0) + Math.round((Date.now() - started) / 1000); logSave(l);
     body.replaceChildren(el('div', { class: 'lv-card center' }, el('div', { class: 'lv-big', 'aria-hidden': 'true' }, '🎧'), el('h2', null, t('listen.doneTitle')), el('p', null, t('listen.doneCount', { n: set.segments.length })), el('p', { class: 'v6-sub' }, t('listen.doneHelp'))));
     back.hidden = true; next.textContent = t('common.finish'); next.onclick = null; next.replaceWith(next.cloneNode(true)); root.querySelector('#lv-next').addEventListener('click', close);
+    opts.onActivity?.('listen', { setId: set.id || 'review', segments: set.segments.length });
   }
 
   function draw() {

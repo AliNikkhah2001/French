@@ -39,10 +39,10 @@ Country pictures use SVGs from [flag-icons](https://github.com/lipis/flag-icons)
 
 Human word recordings on the word sheet come from [Lingua Libre](https://lingualibre.org) via Wikimedia Commons. Each clip keeps the licence chosen by its speaker (CC BY-SA 4.0, CC BY 4.0 or CC0). Per-file credits are in `assets/media/map.json`.
 
-## Lottie, canvas-confetti
+## Lottie
 
 - [lottie-web](https://github.com/airbnb/lottie-web) player, MIT, vendored as `assets/vendor/lottie/lottie_light.min.js`. The correct / wrong / streak animations in `assets/media/lottie/` were drawn for this app.
-- [canvas-confetti](https://github.com/catdad/canvas-confetti), ISC, vendored as `assets/vendor/confetti/confetti.browser.js`.
+- Lesson-complete confetti uses the Step 6 celebration overlay (`assets/engage/celebrate.js`).
 
 ## Unsplash and Pexels (optional photos)
 

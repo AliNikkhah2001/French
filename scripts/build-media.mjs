@@ -479,7 +479,6 @@ async function main() {
       'assets/media/lingua.js',
       'assets/media/visual.css',
       'assets/vendor/lottie/lottie_light.min.js',
-      'assets/vendor/confetti/confetti.browser.js',
       'assets/media/lottie/correct.json',
       'assets/media/lottie/wrong.json',
       'assets/media/lottie/streak.json',

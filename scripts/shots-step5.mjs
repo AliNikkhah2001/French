@@ -88,6 +88,13 @@ async function runEngine(engine, engineName) {
       await sleep(80);
     }
     if (await page.locator('#lpf-done').count()) await shot('complete');
+    if (await page.locator('#lpf-stay').count()) await page.click('#lpf-stay').catch(() => {});
+    else if (await page.locator('#lpf-back').count()) await page.click('#lpf-back').catch(() => {});
+    await sleep(1000);
+    if (await page.locator('#engage-celebrate').count()) {
+      await shot('celebration');
+      await page.click('#engage-cele-close').catch(() => {});
+    }
     await page.goto(BASE + '#lire', { waitUntil: 'networkidle' });
     await page.waitForSelector('[data-open-text]');
     await page.locator('[data-open-text]').first().click();
