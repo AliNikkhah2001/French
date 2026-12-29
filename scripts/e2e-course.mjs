@@ -487,8 +487,8 @@ try {
   await page.waitForSelector('[data-open-set]');
   check('five tabs, every label fully visible at 390 px', (await page.$$eval('#tabbar [data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'accueil|pratique|reels|mots|moi' && await page.evaluate(() => [...document.querySelectorAll('#tabbar .v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 12)));
   await page.goto(BASE + '#reels', { waitUntil: 'networkidle' });
-  await page.waitForSelector('#reels-feed');
-  check('reels feed opens from the hash route', await page.locator('.reels-slide').count() >= 30);
+  await page.waitForSelector('#reels-home');
+  check('reels home opens from the hash route', await page.locator('.reels-poster').count() >= 30);
   await page.goto(BASE + '#accueil', { waitUntil: 'networkidle' });
   await page.waitForSelector('#lpf-home');
   await tab('classe');

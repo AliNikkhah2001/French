@@ -1,0 +1,60 @@
+{
+  "topics": {
+    "cafe": {
+      "src": "assets/media/reels/posters/cafe.jpg",
+      "by": "Arnaud 25",
+      "licence": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore.jpg"
+    },
+    "travail": {
+      "src": "assets/media/reels/posters/travail.jpg",
+      "by": "DeskDriver",
+      "licence": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Office.jpg"
+    },
+    "logement": {
+      "src": "assets/media/reels/posters/logement.jpg",
+      "by": "30DAYSINVR",
+      "licence": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:30daysinVR2018_Turin_apartment_studio.jpg"
+    },
+    "voyage": {
+      "src": "assets/media/reels/posters/voyage.jpg",
+      "by": "Wikimedia Commons contributor",
+      "licence": "CC BY-SA 2.0 FR",
+      "url": "https://commons.wikimedia.org/wiki/File:Gare_de_Lyon.jpg"
+    },
+    "culture": {
+      "src": "assets/media/reels/posters/culture.jpg",
+      "by": "Gustave Caillebotte",
+      "licence": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg"
+    },
+    "tcf": {
+      "src": "assets/media/reels/posters/tcf.jpg",
+      "by": "Onderwijsgek",
+      "licence": "CC BY-SA 3.0 NL",
+      "url": "https://commons.wikimedia.org/wiki/File:Empty_classroom.jpg"
+    }
+  },
+  "videos": {
+    "vid-browser": {
+      "src": "assets/media/reels/posters/vid-browser.jpg",
+      "by": "Google",
+      "licence": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:What_is_a_browser-.webm"
+    },
+    "vid-bitcoin": {
+      "src": "assets/media/reels/posters/vid-bitcoin.jpg",
+      "by": "WeUseCoins",
+      "licence": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:What_is_Bitcoin%3F.webm"
+    },
+    "vid-goodness": {
+      "src": "assets/media/reels/posters/vid-goodness.jpg",
+      "by": "Wikimedia Foundation",
+      "licence": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:WP25Goodness.webm"
+    }
+  }
+}

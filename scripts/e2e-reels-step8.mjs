@@ -19,23 +19,16 @@ async function runEngine(name, launcher) {
   for (const theme of ['light', 'dark']) {
     const browser = await launcher.launch();
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: theme, serviceWorkers: 'block' });
-    await context.addInitScript((theme) => { try { localStorage.setItem('atelier-theme', theme); localStorage.setItem('lpf-reels-adaptive', '0'); } catch { /* ignore */ } }, theme);
+    await context.addInitScript((theme) => { try { localStorage.setItem('atelier-theme', theme); } catch { /* ignore */ } }, theme);
     const page = await context.newPage();
     await page.goto(BASE + '#reels', { waitUntil: 'networkidle' });
     await page.waitForSelector('#reels-series');
     await page.screenshot({ path: join(shots, name + '-' + theme + '-series.png') });
-    const video = page.locator('.reels-slide[data-kind="video"]').first();
-    check(name + ' ' + theme + ' has an open video reel', await page.locator('.reels-slide[data-kind="video"]').count() >= 3);
-    await video.evaluate((node) => node.scrollIntoView());
+    check(name + ' ' + theme + ' has an open video reel', await page.locator('.reels-poster[data-kind="video"]').count() >= 3);
+    await page.locator('.reels-poster[data-kind="video"]').first().click();
+    await page.waitForSelector('.reels-player[data-kind="video"]');
     await sleep(600);
     await page.screenshot({ path: join(shots, name + '-' + theme + '-video.png') });
-    const word = video.locator('.reels-k-word, .v7-w').first();
-    if (name === 'chromium' && await word.count()) {
-      await word.click({ force: true });
-      await page.waitForSelector('#v7-word-sheet', { timeout: 8000 });
-      await page.screenshot({ path: join(shots, name + '-' + theme + '-video-word.png') });
-      await page.click('#v7-word-close');
-    }
     await page.goto(BASE + '#tcf', { waitUntil: 'networkidle' });
     await page.waitForSelector('#tcf-prompt-text');
     const prompt = await page.locator('#tcf-prompt-text').textContent();
