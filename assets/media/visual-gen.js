@@ -43,11 +43,21 @@ export function exPicMatch(items, rng) {
 function sceneLine(a, b) {
   const left = a.fr.replace(/^[A-ZÀ-Ý]/, ch => ch.toLowerCase());
   const right = b.fr.replace(/^[A-ZÀ-Ý]/, ch => ch.toLowerCase());
-  return 'Voici ' + left + ' et ' + right + '.';
+  return 'Il y a ' + left + ' et ' + right + '.';
+}
+
+const ABSTRACT_NOUN = /accent|cédille|cedille|prénom|prenom|nom de famille|pause|nationalité|langue|numéro|minute|heure|semaine|mois|année|date|métier|question/i;
+
+function concreteNoun(item) {
+  if (item.kind !== 'noun') return false;
+  if (ABSTRACT_NOUN.test(item.fr) || ABSTRACT_NOUN.test(item.en || '')) return false;
+  const pic = picOf(item) || '';
+  if (!pic || /[\u{1F1E6}-\u{1F1FF}]/u.test(pic)) return false;
+  return /^(un |une |le |la |l'|les |des )/i.test(item.fr);
 }
 
 export function exScene(items, rng) {
-  const nouns = uniquePicItems(items.filter(i => i.kind === 'noun' || /^(un |une |le |la |l'|les )/i.test(i.fr)));
+  const nouns = uniquePicItems(items.filter(concreteNoun));
   if (nouns.length < 4) return null;
   const chosen = rng.shuffle(nouns).slice(0, 2);
   const rest = rng.shuffle(nouns.filter(n => !chosen.includes(n)));
@@ -72,25 +82,50 @@ export function visualPool(index, nodeId) {
   return pictured(known);
 }
 
+function itemCounts(list, items) {
+  return items.map(item => list.filter(ex => (ex.itemIds || []).includes(item.id)).length);
+}
+
+function keepsCoverage(list, items) {
+  return items.every(item => {
+    const hits = list.filter(ex => (ex.itemIds || []).includes(item.id));
+    const fmts = new Set(hits.map(ex => ex.fmt || ex.type));
+    return hits.length >= 2 && fmts.size >= 2;
+  });
+}
+
+function replaceIfSafe(list, idx, next, items) {
+  if (idx < 0 || !next) return list;
+  const copy = list.slice();
+  copy[idx] = next;
+  return keepsCoverage(copy, items) ? copy : list;
+}
+
 /** Swap a few intro/match slots for the new visual types when enough pictures exist. */
 export function applyVisualLesson(exercises, index, nodeId, items, rng) {
   const pool = visualPool(index, nodeId);
   const picturedHere = pictured(items);
-  const out = exercises.slice();
+  let out = exercises.slice();
   if (picturedHere.length && pool.length >= 4) {
     const idx = out.findIndex(ex => ex.type === 'picture' || ex.type === 'pick-meaning');
     const choice = exPicChoice(index, nodeId, picturedHere[0], rng, pool);
-    if (choice && idx >= 0) out[idx] = choice;
-    else if (choice) out.splice(Math.min(1, out.length), 0, choice);
+    out = replaceIfSafe(out, idx, choice, items);
   }
   const matchIdx = out.findIndex(ex => ex.type === 'match');
   const picMatch = exPicMatch(picturedHere.length >= 3 ? picturedHere : pool, rng);
-  if (picMatch && matchIdx >= 0) out[matchIdx] = picMatch;
+  out = replaceIfSafe(out, matchIdx, picMatch, items);
   const scene = exScene(pool, rng);
-  if (scene) {
-    const replaceAt = out.findIndex(ex => ex.type === 'pick-french' || ex.type === 'choose');
-    if (replaceAt >= 0) out[replaceAt] = scene;
-    else if (out.length < 20) out.push(scene);
+  if (scene && !out.some(ex => ex.type === 'scene')) {
+    const preferred = out.findIndex(ex => ex.type === 'pick-french' || ex.type === 'choose');
+    const next = replaceIfSafe(out, preferred, scene, items);
+    if (next !== out) out = next;
+    else {
+      for (let i = out.length - 1; i >= 0; i -= 1) {
+        if (out[i].type === 'speak' || out[i].fmt === 'story' || out[i].type === 'pic-choice' || out[i].type === 'pic-match') continue;
+        const swapped = replaceIfSafe(out, i, scene, items);
+        if (swapped !== out) { out = swapped; break; }
+      }
+    }
   }
   return out;
 }

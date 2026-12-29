@@ -96,6 +96,7 @@ async function runEngine(engine, engineName) {
       await page.click('#engage-cele-close').catch(() => {});
     }
     await page.goto(BASE + '#lire', { waitUntil: 'networkidle' });
+    if (await page.locator('#lpf-session').count()) await page.click('.lpf-close').catch(() => {});
     await page.waitForSelector('[data-open-text]');
     await page.locator('[data-open-text]').first().click();
     await sleep(400);
@@ -115,11 +116,34 @@ async function runEngine(engine, engineName) {
       await shot('word-sheet');
       await page.click('#v7-word-close');
     }
+    if (await page.locator('#lv-stepper').count()) await page.click('.lv-close').catch(() => {});
+    if (await page.locator('#lpf-session').count()) await page.click('.lpf-close').catch(() => {});
+    if (!seen.has('scene')) {
+      const ids = ['u2.l1', 'u3.l1', 'u5.l1', 'u10.l1', 'u13.l1', 'u16.l1'];
+      for (const id of ids) {
+        await page.evaluate(nid => window.__lpf.startNode(nid, { force: true }), id);
+        await page.waitForSelector('#lpf-session');
+        for (let guard = 0; guard < 24; guard += 1) {
+          if (await page.locator('#lpf-done').count()) break;
+          const ex = await page.evaluate(() => window.__lpfCurrent);
+          if (!ex) break;
+          if (ex.type === 'scene') { await shot('scene'); seen.add('scene'); break; }
+          await answer(page, ex);
+          if (await page.locator('#lpf-next').count() && await page.locator('#lpf-next').isVisible().catch(() => false)) await page.click('#lpf-next').catch(() => {});
+          await sleep(60);
+        }
+        if (await page.locator('.lpf-close').count()) await page.click('.lpf-close').catch(() => {});
+        if (await page.locator('#engage-celebrate').count()) await page.click('#engage-cele-close').catch(() => {});
+        if (seen.has('scene')) break;
+      }
+    }
+    if (await page.locator('#lpf-session').count()) await page.click('.lpf-close').catch(() => {});
     await page.click('#settings-button');
     await page.waitForSelector('#settings-sheet');
     await page.click('#settings-credits summary');
     await page.click('#settings-credits-v7');
     await page.waitForSelector('#v7-credits');
+    await page.locator('#v7-credits').evaluate(node => { node.scrollTop = node.scrollHeight; });
     await shot('credits');
     await context.close();
   }

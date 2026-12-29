@@ -101,7 +101,7 @@ export async function openWordSheet(word, ctx = {}) {
       el('h3', { lang: 'fr', class: 'v7-word-head' }, shown, ' ', speakBtn(shown, { small: true }), linguaEntry(hit.lemma) || linguaEntry(word) ? linguaButton(linguaEntry(hit.lemma) ? hit.lemma : word, t('sheet.humanAudio', { word: hit.lemma })) : null),
       e.ipa ? el('p', { class: 'v6-ipa' }, el('span', { lang: 'fr-Latn-fonipa' }, '/' + e.ipa + '/')) : null,
       el('p', { class: 'v6-gloss', lang: 'en' }, e.en || t('sheet.glossMissing')),
-      e.en ? null : wiktBox(hit.lemma),
+      e.en ? '' : wiktBox(hit.lemma),
       el('p', { class: 'v6-sub' }, hit.src === 'mots' ? t('sheet.dictMots') : t('sheet.dictText')),
       el('div', { class: 'v6-row' }, addBtn, D.words[hit.lemma] && hooks.openMots ? el('button', { type: 'button', class: 'v6-btn small', onClick: () => { closeWordSheet(); hooks.openMots(hit.lemma); } }, t('sheet.openWords')) : null, yg));
   } else {

@@ -81,6 +81,7 @@ export function trimCore(core, n, newIds) {
     if (i < newIds.size) continue;
     if (skill(ex) && kept.filter(skill).length <= minSkill) continue;
     if ((ex.type === 'clock' || ex.type === 'calendar') && kept.filter(e => e.type === ex.type).length <= 1) continue;
+    if ((ex.type === 'scene' || ex.type === 'pic-choice' || ex.type === 'pic-match') && kept.filter(e => e.type === ex.type).length <= 1) continue;
     const rest = kept.filter((_, k) => k !== i);
     const coverageOk = (ex.itemIds || []).filter(id => newIds.has(id)).every(id => fmtCount(rest, id) >= 2 && rest.filter(e => (e.itemIds || []).includes(id)).length >= 2);
     const listenOk = rest.some(e => e.fmt === 'listen');
