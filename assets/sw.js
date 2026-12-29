@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v32';
+const CACHE_NAME = 'atelier-francais-v33';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -7,6 +7,9 @@ const PRECACHE_URLS = [
   'assets/i18n/fr.json',
   'assets/i18n/en.json',
   'assets/speech.js',
+  'assets/ui/tokens.css',
+  'assets/ui/glass.css',
+  'assets/ui/components.css',
   'assets/v6/v6.css',
   'assets/v6/util.js',
   'assets/v6/learn.js',
@@ -126,6 +129,7 @@ self.addEventListener('fetch', event => {
     || url.pathname.includes('/assets/v6/')
     || url.pathname.includes('/assets/course/')
     || url.pathname.includes('/assets/engage/')
+    || url.pathname.includes('/assets/ui/')
     || url.pathname.endsWith('/sw.js');
   if (networkFirst) {
     event.respondWith(

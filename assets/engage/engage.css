@@ -1,34 +1,34 @@
-/* Engagement v2. Colours come from existing tokens, with Step 4 aliases when those land. */
+/* Engagement v2 on the Step 4 Liquid Glass tokens. Content cards stay solid. */
 .engage-home, .engage-calendar, .engage-week, .engage-league {
-  background: var(--ui-card, var(--lpf-card));
+  background: var(--ui-bg-elev, var(--lpf-card));
   color: var(--ui-ink, var(--lpf-ink));
   border: 1px solid var(--ui-line, var(--lpf-line));
-  border-radius: 20px;
+  border-radius: var(--ui-radius, 20px);
   padding: 14px;
 }
-.engage-home { display: grid; gap: 12px; }
+.engage-home { display: grid; gap: 12px; margin: 12px 0; }
 .engage-hero { display: flex; gap: 14px; align-items: center; }
 .engage-ring-wrap { position: relative; width: 88px; height: 88px; flex: none; }
 .engage-ring { width: 88px; height: 88px; transform: rotate(-90deg); }
 .engage-ring-bg, .engage-ring-fg { fill: none; stroke-width: 8; }
 .engage-ring-bg { stroke: var(--lpf-off-bg); }
 .engage-ring-fg { stroke: var(--lpf-green); stroke-linecap: round; }
-.engage-ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; transform: none; }
-.engage-ring-label b { font-size: 1.15rem; color: var(--lpf-ink); }
-.engage-ring-label small { color: var(--lpf-sub); font-size: .72rem; }
+.engage-ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.engage-ring-label b { font-size: 1.15rem; color: var(--ui-ink, var(--lpf-ink)); }
+.engage-ring-label small { color: var(--ui-sub, var(--lpf-sub)); font-size: .72rem; }
 .engage-hero-stats { display: grid; gap: 4px; }
-.engage-hero-stats p { margin: 0; }
-.engage-streak { font-weight: 800; font-size: 1.15rem; }
+.engage-hero-stats p, .engage-hero-stats span, .engage-hero-stats b { margin: 0; }
+.engage-streak { font-weight: 800; font-size: 1.05rem; color: var(--ui-ink, var(--lpf-ink)); }
 .engage-mastery { margin: 0; font-weight: 700; }
 .engage-quests { display: grid; gap: 8px; }
-.engage-quest { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--lpf-blue-soft); color: var(--lpf-ink); }
+.engage-quest { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--lpf-blue-soft); color: var(--ui-ink, var(--lpf-ink)); }
 .engage-quest.done { background: var(--lpf-green-soft); color: var(--lpf-green-ink); }
-.engage-risk { padding: 12px 14px; border-radius: 16px; background: var(--lpf-note-bg); color: var(--lpf-note-ink); border: 1px solid var(--lpf-note-line); }
+.engage-risk { padding: 12px 14px; border-radius: 16px; background: var(--lpf-note-bg); color: var(--lpf-note-ink); border: 1px solid var(--lpf-note-line); margin-bottom: 12px; }
 .engage-risk p { margin: 4px 0 0; }
 .engage-cal-weekdays, .engage-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-.engage-cal-weekdays { color: var(--lpf-sub); font-size: .75rem; font-weight: 700; margin: 8px 0 4px; }
-.engage-cal-day { min-height: 44px; border-radius: 10px; display: grid; place-content: center; background: var(--lpf-off-bg); color: var(--lpf-ink); }
-.engage-cal-day.out { color: var(--lpf-sub); background: transparent; }
+.engage-cal-weekdays { color: var(--ui-sub, var(--lpf-sub)); font-size: .75rem; font-weight: 700; margin: 8px 0 4px; }
+.engage-cal-day { min-height: 44px; border-radius: 10px; display: grid; place-content: center; background: var(--lpf-off-bg); color: var(--ui-ink, var(--lpf-ink)); }
+.engage-cal-day.out { color: var(--ui-sub, var(--lpf-sub)); background: transparent; }
 .engage-cal-day.on { background: var(--lpf-green-soft); color: var(--lpf-green-ink); font-weight: 700; }
 .engage-cal-day.freeze { background: var(--lpf-info-bg); color: var(--lpf-info-ink); }
 .engage-cal-day.today { outline: 2px solid var(--lpf-blue); }
@@ -37,21 +37,23 @@
 .engage-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; min-height: 120px; margin-top: 8px; }
 .engage-bar { display: grid; justify-items: center; gap: 4px; height: 120px; grid-template-rows: 1fr auto auto; }
 .engage-bar-fill { width: 100%; max-width: 28px; align-self: end; background: var(--lpf-blue); border-radius: 8px 8px 2px 2px; min-height: 4px; }
-.engage-bar small, .engage-bar b { font-size: .72rem; color: var(--lpf-ink); }
+.engage-bar small, .engage-bar b { font-size: .72rem; color: var(--ui-ink, var(--lpf-ink)); }
 .engage-league-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
-.engage-league-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--lpf-off-bg); color: var(--lpf-ink); }
+.engage-league-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--lpf-off-bg); color: var(--ui-ink, var(--lpf-ink)); }
 .engage-league-list li.you { background: var(--lpf-gold); color: var(--lpf-gold-ink); font-weight: 700; }
 .engage-celebrate { position: fixed; inset: 0; z-index: 4000; display: grid; place-items: center; padding: 20px;
-  background: color-mix(in srgb, var(--lpf-bg) 72%, transparent); }
-.engage-celebrate.reduce-transparency { background: var(--lpf-bg); }
+  background: color-mix(in srgb, var(--ui-bg, var(--lpf-bg)) 72%, transparent); }
+.engage-celebrate.reduce-transparency { background: var(--ui-bg, var(--lpf-bg)); }
 .engage-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.engage-cele-card { position: relative; z-index: 1; width: min(360px, 100%); background: var(--lpf-card); color: var(--lpf-ink);
-  border: 1px solid var(--lpf-line); border-radius: 24px; padding: 20px; display: grid; gap: 10px; justify-items: center; text-align: center; }
+.engage-cele-card { position: relative; z-index: 1; width: min(360px, 100%); background: var(--ui-bg-elev, var(--lpf-card)); color: var(--ui-ink, var(--lpf-ink));
+  border: 1px solid var(--ui-line, var(--lpf-line)); border-radius: 24px; padding: 20px; display: grid; gap: 10px; justify-items: center; text-align: center; }
 .engage-cele-card .engage-ring-wrap { margin: 4px 0; }
 .engage-cele-card p { margin: 0; }
 .engage-flame { font-size: 2.6rem; }
 .engage-cele-xp { font-size: 1.4rem; margin: 0; }
 .engage-milestone { font-weight: 800; color: var(--lpf-green-ink); }
+#lpf-daily-goal .engage-ring-wrap { width: 72px; height: 72px; }
+#lpf-daily-goal .engage-ring { width: 72px; height: 72px; }
 @media (prefers-reduced-motion: no-preference) {
   .engage-flame { animation: engage-flame 1.2s ease-in-out infinite; }
   .engage-ring-fg { transition: stroke-dasharray .6s ease; }
@@ -61,5 +63,5 @@
 }
 @keyframes engage-flame { 50% { transform: scale(1.08); } }
 @media (prefers-reduced-transparency: reduce) {
-  .engage-celebrate { background: var(--lpf-bg); }
+  .engage-celebrate { background: var(--ui-bg, var(--lpf-bg)); }
 }

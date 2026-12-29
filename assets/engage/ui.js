@@ -45,10 +45,22 @@ export function mountEngageHome(container, opts = {}) {
     el('b', null, t('engage.riskTitle')),
     el('p', null, t('engage.riskBody', { n: snap.streak }))) : null;
   const ringLabel = t('engage.goalAria', { xp: snap.goal.xp, goal: snap.goal.goal });
+  const ring = el('div', { class: 'engage-ring-wrap' }, ringSvg(snap.goal.pct, ringLabel),
+    el('div', { class: 'engage-ring-label' }, el('b', { id: 'engage-xp-today' }, String(snap.goal.xp)), el('small', null, t('engage.goalOf', { n: snap.goal.goal }))));
+  const homeRoot = container.querySelector('#lpf-home') || container;
+  const goalCard = homeRoot.querySelector('#lpf-daily-goal');
+  if (goalCard) {
+    goalCard.replaceChildren(
+      ring,
+      el('div', { class: 'engage-hero-stats' },
+        el('span', { class: 'lpf-kicker', text: t('path.goal') }),
+        el('b', { id: 'engage-streak' }, t(snap.streak === 1 ? 'engage.streakOne' : 'engage.streakN', { n: snap.streak })),
+        el('span', { class: 'lpf-muted', id: 'engage-level' }, t('engage.levelN', { n: snap.level.level, xp: snap.totalXp })),
+        el('span', { class: 'lpf-muted', id: 'engage-gems' }, t('engage.gemsN', { n: snap.gems })),
+        el('span', { class: 'lpf-muted', id: 'engage-freezes' }, t('engage.freezesN', { n: snap.freezes }))));
+  }
   const home = el('section', { class: 'engage-home', id: 'engage-home', 'aria-label': t('engage.homeAria') },
-    el('div', { class: 'engage-hero' },
-      el('div', { class: 'engage-ring-wrap' }, ringSvg(snap.goal.pct, ringLabel),
-        el('div', { class: 'engage-ring-label' }, el('b', { id: 'engage-xp-today' }, String(snap.goal.xp)), el('small', null, t('engage.goalOf', { n: snap.goal.goal })))),
+    goalCard ? null : el('div', { class: 'engage-hero' }, ring,
       el('div', { class: 'engage-hero-stats' },
         el('p', { class: 'engage-streak', id: 'engage-streak' }, t(snap.streak === 1 ? 'engage.streakOne' : 'engage.streakN', { n: snap.streak })),
         el('p', { class: 'engage-level', id: 'engage-level' }, t('engage.levelN', { n: snap.level.level, xp: snap.totalXp })),
@@ -68,8 +80,9 @@ export function mountEngageHome(container, opts = {}) {
         'aria-pressed': String(snap.state.goal === n),
         onClick: () => { setGoal(n); mountEngageHome(container, opts); }
       }, t('engage.goalChoice', { n }))))));
-  if (risk) container.prepend(risk);
-  container.prepend(home);
+  if (risk) homeRoot.prepend(risk);
+  if (goalCard) goalCard.after(home);
+  else homeRoot.prepend(home);
 }
 
 export function mountEngageProgress(container) {

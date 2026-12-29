@@ -1,0 +1,26 @@
+/* Liquid Glass on the functional layer only: tab bar, toolbar, chips, sheets, round buttons.
+ * WebKit fallback: blur + saturate + specular highlight + inner rim. SVG refraction is Chromium-only. */
+.glass, .glass-bar, .glass-tabbar, .glass-chip, .glass-round, .v6-sheet, .v6-icon-btn, .seg-bar {
+  --glass-fill: var(--ui-glass);
+  background: var(--glass-fill);
+  color: var(--ui-glass-ink);
+  border: 1px solid var(--ui-glass-line);
+  box-shadow: inset 0 1px 0 var(--ui-specular), inset 0 -1px 0 rgba(255,255,255,.08), var(--ui-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+.glass-bar {
+  background: var(--ui-glass-strong);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass, .glass-bar, .glass-tabbar, .glass-chip, .glass-round, .v6-sheet, .v6-icon-btn, .seg-bar {
+    background: color-mix(in srgb, var(--ui-glass) 78%, transparent);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-bar, .glass-tabbar, .glass-chip, .glass-round, .v6-sheet, .v6-icon-btn, .seg-bar {
+    background: var(--ui-bg-elev);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

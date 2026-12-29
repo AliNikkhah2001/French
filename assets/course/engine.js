@@ -209,18 +209,41 @@ function renderHome(root) {
   const up = unitProgress(p, unit);
   const due = dueCount(p);
   const streak = hooks.streak ? hooks.streak() : null;
-  root.appendChild(el('div', { class: 'lpf-hero' },
-    el('div', { class: 'lpf-hero-top' },
-      el('div', null,
-        el('span', { class: 'lpf-kicker', text: t('path.kicker') }),
-        el('h2', { lang: front ? 'fr' : null, text: front ? front.title : t('path.finished', { n: COURSE.units.length }) }),
-        el('p', { class: 'lpf-muted', lang: 'fr', text: unit.emoji + ' ' + unit.title + ' · ' + up.done + '/' + up.total })),
-      el('div', { class: 'lpf-facts' },
-        streak !== null ? el('div', null, el('b', { text: String(streak) }), el('small', { text: t('path.days') })) : null,
-        el('div', null, el('b', { text: String(p.xp) }), el('small', { text: 'XP' })),
-        el('div', null, el('b', { text: String(due) }), el('small', { text: t('path.due') })))),
-    el('div', { class: 'lpf-hero-actions' },
-      front ? el('button', { class: 'lpf-btn primary', type: 'button', id: 'lpf-continue', onClick: () => startNode(front.id) }, t('path.continue')) : null)));
+  const today = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+  const activity = readJson('atelier-activity-v1', {});
+  const todayCount = (() => { const cur = activity[today]; return typeof cur === 'number' ? cur : (cur && cur.count) || 0; })();
+  root.appendChild(el('div', { class: 'lpf-stats glass', id: 'lpf-stats' },
+    el('div', null, el('b', { text: String(streak ?? 0) }), el('small', { text: t('path.days') })),
+    el('div', null, el('b', { text: String(p.xp) }), el('small', { text: 'XP' })),
+    el('div', null, el('b', { text: String(due) }), el('small', { text: t('path.due') }))));
+  const slides = COURSE.units.slice(Math.max(0, COURSE.units.findIndex(u => u.id === unit.id)), Math.max(0, COURSE.units.findIndex(u => u.id === unit.id)) + 3);
+  const heroWrap = el('div', { class: 'lpf-hero-carousel', id: 'lpf-hero-carousel' });
+  const paintHero = (slideUnit) => {
+    const slideFront = slideUnit.id === unit.id ? front : slideUnit.nodes[0];
+    const slideProg = unitProgress(p, slideUnit);
+    heroWrap.replaceChildren(
+      el('div', { class: 'lpf-hero', id: 'lpf-hero' },
+        el('div', { class: 'lpf-hero-top' },
+          el('div', null,
+            el('span', { class: 'lpf-kicker', text: t('path.upNext') }),
+            el('h2', { lang: 'fr', text: slideFront ? slideFront.title : t('path.finished', { n: COURSE.units.length }) }),
+            el('p', { class: 'lpf-muted', lang: 'fr', text: slideUnit.emoji + ' ' + slideUnit.title + ' · ' + slideProg.done + '/' + slideProg.total }))),
+        el('div', { class: 'lpf-hero-actions' },
+          slideFront && nodeState(p, slideFront) !== 'locked'
+            ? el('button', { class: 'lpf-btn primary ui-play', type: 'button', id: slideUnit.id === unit.id ? 'lpf-continue' : 'lpf-play', onClick: () => startNode(slideFront.id) }, t('path.play'))
+            : el('button', { class: 'lpf-btn primary ui-play', type: 'button', id: 'lpf-continue', disabled: true }, t('path.play')))),
+      el('div', { class: 'lpf-dots', id: 'lpf-hero-dots' }, slides.map((s, i) => el('button', { type: 'button', class: s.id === slideUnit.id ? 'on' : '', 'aria-label': t('path.unit', { n: COURSE.units.indexOf(s) + 1, done: unitProgress(p, s).done, total: unitProgress(p, s).total }), onClick: () => paintHero(s) }))));
+  };
+  paintHero(unit);
+  root.appendChild(heroWrap);
+  root.appendChild(el('div', { class: 'lpf-goal', id: 'lpf-daily-goal' },
+    el('div', null, el('span', { class: 'lpf-kicker', text: t('path.goal') }), el('b', { text: todayCount ? t('path.goalDone') : t('path.goalTodo') })),
+    el('span', { class: 'lpf-muted', text: String(todayCount) })));
+  const rail = el('div', { class: 'lpf-rail', id: 'lpf-unit-rail' }, COURSE.units.map((u, ui) => el('button', {
+    type: 'button', class: 'lpf-rail-card', 'data-rail-unit': u.id,
+    onClick: () => document.getElementById('lpf-unit-' + u.id)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }, el('b', { 'aria-hidden': 'true', text: u.emoji }), el('span', { lang: 'fr', text: u.title }), el('small', { text: t('path.unit', { n: ui + 1, done: unitProgress(p, u).done, total: unitProgress(p, u).total }) }))));
+  root.appendChild(el('div', { class: 'lpf-rail-wrap' }, el('h3', { text: t('path.rail') }), rail));
 
   renderMini(root, p);
 
@@ -228,11 +251,13 @@ function renderHome(root) {
     const prog = unitProgress(p, u);
     const unitEl = el('section', { class: 'lpf-unit', id: 'lpf-unit-' + u.id },
       el('header', { class: 'lpf-unit-head' },
-        el('div', null,
-          el('span', { class: 'lpf-kicker', text: t('path.unit', { n: ui + 1, done: prog.done, total: prog.total }) }),
-          el('h3', { lang: 'fr', text: u.emoji + ' ' + u.title }),
-          el('p', { class: 'lpf-muted', lang: 'fr', text: u.can }),
-          el('small', { class: 'lpf-muted', text: u.classRef })),
+        el('div', { class: 'lpf-unit-banner' },
+          el('span', { class: 'emoji', 'aria-hidden': 'true', text: u.emoji }),
+          el('div', null,
+            el('span', { class: 'lpf-kicker', text: t('path.unit', { n: ui + 1, done: prog.done, total: prog.total }) }),
+            el('h3', { lang: 'fr', text: u.title }),
+            el('p', { class: 'lpf-muted', lang: 'fr', text: u.can }),
+            el('small', { class: 'lpf-muted', text: u.classRef }))),
         el('button', { class: 'lpf-btn small', type: 'button', 'data-learn': String(ui + 1), onClick: () => (hooks.openLearn ? hooks.openLearn(ui + 1) : openGuide(u)) }, t('path.learn'))));
     const list = el('ol', { class: 'lpf-path' });
     u.nodes.forEach((node, ni) => {

@@ -11,6 +11,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { contrastScan } from './contrast-lib.mjs';
+import { openTab } from './e2e-tabs.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shots = process.argv[2] || join(root, 'shots-contrast');
@@ -154,8 +155,8 @@ try {
     await page.locator('#lpf-ch-madness').scrollIntoViewIfNeeded().catch(() => {});
     await shot('home-defis');
     // 1b. v6 tabs, dictionary entry, Réglages, Apprendre stepper
-    const tabTo = async (t) => { await page.click('[data-tab="' + t + '"]'); await sleep(500); };
-    for (const t of ['defis', 'apprendre', 'ecouter', 'lire', 'mots', 'classe', 'progres']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
+    const tabTo = async (t) => { await openTab(page, t, sleep); };
+    for (const t of ['defis', 'apprendre', 'ecouter', 'lire', 'mots', 'classe', 'progres', 'reels']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
     await tabTo('classe');
     if (await page.locator('[data-week="w19"]').count()) { await page.click('[data-week="w19"]'); await sleep(300); await scan('classe-week'); await page.click('#classe-back'); }
     await tabTo('defis');

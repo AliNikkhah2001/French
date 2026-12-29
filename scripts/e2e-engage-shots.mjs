@@ -5,6 +5,7 @@ import { mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright';
+import { openTab } from './e2e-tabs.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shots = process.argv[2] || join(root, 'docs/screenshots/step-6');
@@ -49,13 +50,14 @@ try {
         try { localStorage.setItem('lpf-test', '1'); localStorage.setItem('lpf-note-v4', '1'); localStorage.setItem('atelier-theme', saved); } catch { /* ignore */ }
       }, theme);
       const page = await context.newPage();
-      await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
+      await page.goto(BASE + '#accueil', { waitUntil: 'networkidle' });
       await page.waitForSelector('#engage-home');
+      await page.waitForSelector('#lpf-daily-goal .engage-ring');
       await page.screenshot({ path: join(shots, engine.name + '-' + theme + '-home.png') });
       await finishListenSet(page);
       await page.screenshot({ path: join(shots, engine.name + '-' + theme + '-celebration.png') });
       await page.click('#engage-cele-close');
-      await page.click('[data-tab="progres"]');
+      await openTab(page, 'progres', sleep);
       await page.waitForSelector('#engage-calendar');
       await page.screenshot({ path: join(shots, engine.name + '-' + theme + '-calendar.png') });
       await context.close();

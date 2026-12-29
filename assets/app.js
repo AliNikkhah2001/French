@@ -1,4 +1,4 @@
-/** Le Petit Français v7 shell: eight tabs and the Réglages sheet. */
+/** Le Petit Français shell: five Liquid Glass tabs and the Réglages sheet. */
 import { mountCourseHome, mountChallenges, settings, saveSettings } from './course/engine.js';
 import { EXAM_IDS, examProfile } from './course/difficulty.js';
 import { highScoreStreak, paceSummary } from './course/pacing.js';
@@ -18,9 +18,26 @@ import { PACE_PRESETS, lessonPaceOf, paceLabel, NEW_SHARE_MIN, NEW_SHARE_MAX } f
 import { defaultNotify, readNotify, writeNotify, permissionState, supportHint, requestNotifyPermission, sendTestNotification, startNotifyWatch, isStandalone, generateNtfyTopic, isValidNtfyTopic, ntfyTopicUrl, copyText, subscribePush, currentPushSubscription, subscriptionJson, isValidVapidPublicKey, testNotificationCopy } from './notify.js';
 import { t, uiLang, setUiLang, applyChromeLang } from './i18n.js';
 
-const TABS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'classe', 'progres'];
+const TABS = ['accueil', 'pratique', 'reels', 'mots', 'moi'];
+const VIEWS = ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'classe', 'progres', 'reels'];
+const ROUTES = {
+  accueil: { tab: 'accueil', view: 'parcours' },
+  parcours: { tab: 'accueil', view: 'parcours' },
+  apprendre: { tab: 'accueil', view: 'apprendre' },
+  pratique: { tab: 'pratique', view: 'defis', seg: 'defis' },
+  defis: { tab: 'pratique', view: 'defis', seg: 'defis' },
+  ecouter: { tab: 'pratique', view: 'ecouter', seg: 'ecouter' },
+  lire: { tab: 'pratique', view: 'lire', seg: 'lire' },
+  reels: { tab: 'reels', view: 'reels' },
+  mots: { tab: 'mots', view: 'mots' },
+  moi: { tab: 'moi', view: 'progres', seg: 'progres' },
+  progres: { tab: 'moi', view: 'progres', seg: 'progres' },
+  classe: { tab: 'moi', view: 'classe', seg: 'classe' },
+  reglages: { tab: 'moi', view: 'progres', seg: 'reglages' }
+};
 const THEME_KEY = 'atelier-theme';
 let current = null;
+let currentRoute = 'accueil';
 
 /* ---------- theme ---------- */
 function systemTheme() { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
@@ -29,7 +46,7 @@ function applyTheme() {
   const theme = pref === 'dark' || pref === 'light' ? pref : systemTheme();
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', theme === 'dark' ? '#131b24' : '#f6f1e7'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', theme === 'dark' ? '#07090c' : '#f3f5f8'));
 }
 applyTheme();
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
@@ -44,35 +61,60 @@ function recordActivity(kind = 'course', detail = {}) {
 }
 
 /* ---------- tabs ---------- */
-const views = () => Object.fromEntries(TABS.map(tab => [tab, document.getElementById('view-' + tab)]));
-function show(tab, opts = {}) {
-  if (!TABS.includes(tab)) tab = 'parcours';
+const views = () => Object.fromEntries(VIEWS.map(id => [id, document.getElementById('view-' + id)]));
+function routeOf(name) { return ROUTES[name] || ROUTES.accueil; }
+function paintSegs(route) {
+  const pratique = document.getElementById('pratique-segs');
+  const moi = document.getElementById('moi-segs');
+  if (pratique) {
+    pratique.hidden = route.tab !== 'pratique';
+    pratique.querySelectorAll('[data-seg]').forEach(b => b.classList.toggle('on', b.dataset.seg === route.seg));
+  }
+  if (moi) {
+    moi.hidden = route.tab !== 'moi';
+    moi.querySelectorAll('[data-seg]').forEach(b => b.classList.toggle('on', b.dataset.seg === (route.seg || 'progres')));
+  }
+}
+function show(name, opts = {}) {
+  const route = routeOf(name);
   const v = views();
-  TABS.forEach(id => { v[id].hidden = id !== tab; });
-  document.querySelectorAll('[data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
-  current = tab;
-  if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
-  render(tab, opts);
+  VIEWS.forEach(id => { if (v[id]) v[id].hidden = id !== route.view; });
+  document.querySelectorAll('#tabbar [data-tab]').forEach(b => { const on = b.dataset.tab === route.tab; b.classList.toggle('active', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
+  paintSegs(route);
+  current = route.view;
+  currentRoute = ROUTES[name] ? name : 'accueil';
+  const hash = '#' + currentRoute;
+  if (location.hash !== hash) history.replaceState(null, '', hash);
+  render(route.view, opts);
+  if (route.seg === 'reglages' || opts.settings) openSettings();
   if (!opts.keepScroll) window.scrollTo(0, 0);
 }
-function render(tab, opts = {}) {
-  const v = views()[tab];
+function render(view, opts = {}) {
+  const v = views()[view];
+  if (!v) return;
   try {
-    if (tab === 'parcours') {
+    if (view === 'parcours') {
       mountCourseHome(v, { onActivity: recordActivity, streak: () => streak(), openLearn: (n) => { show('apprendre'); openChapter(n); }, onRefresh: () => { if (current === 'progres') render('progres'); } });
       mountEngageHome(v, { openReview: () => show('mots') });
       if (opts.unit) v.querySelector('#lpf-unit-u' + opts.unit)?.scrollIntoView({ block: 'start' });
-    } else if (tab === 'apprendre') mountLearn(v, { openPath: (n) => show('parcours', { unit: n }), onClose: () => { if (current === 'apprendre') mountLearn(v, {}); } });
-    else if (tab === 'ecouter') mountEcouter(v, { onActivity: recordActivity });
-    else if (tab === 'lire') mountLire(v, { onActivity: recordActivity });
-    else if (tab === 'mots') mountMots(v, { onActivity: recordActivity }).then(() => { if (opts.word) openWord(opts.word); });
-    else if (tab === 'defis') mountChallenges(v, { onActivity: recordActivity });
-    else if (tab === 'classe') mountClasse(v);
-    else if (tab === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
+    } else if (view === 'apprendre') mountLearn(v, { openPath: (n) => show('parcours', { unit: n }), onClose: () => { if (current === 'apprendre') mountLearn(v, {}); } });
+    else if (view === 'ecouter') mountEcouter(v, { onActivity: recordActivity });
+    else if (view === 'lire') mountLire(v, { onActivity: recordActivity });
+    else if (view === 'mots') mountMots(v, { onActivity: recordActivity }).then(() => { if (opts.word) openWord(opts.word); });
+    else if (view === 'defis') mountChallenges(v, { onActivity: recordActivity });
+    else if (view === 'classe') mountClasse(v);
+    else if (view === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
+    else if (view === 'reels') mountReels(v);
   } catch (error) {
     console.error(error);
     v.replaceChildren(el('p', { class: 'v6-sub' }, t('app.pageError')));
   }
+}
+function mountReels(container) {
+  container.replaceChildren(el('section', { class: 'reels-placeholder', id: 'reels-placeholder' },
+    el('span', { class: 'lpf-kicker' }, t('reels.kicker')),
+    el('h2', null, t('reels.title')),
+    el('p', null, t('reels.body'))));
 }
 
 /* ---------- Réglages ---------- */
@@ -266,7 +308,7 @@ function exportProgress() {
 
 function refreshChrome() {
   applyChromeLang();
-  if (current) render(current, { keepScroll: true });
+  if (currentRoute) show(currentRoute, { keepScroll: true });
   if (document.getElementById('settings-sheet')) openSettings();
 }
 
@@ -274,12 +316,13 @@ function refreshChrome() {
 applyChromeLang();
 bootEngage();
 setHooks({ openMots: (w) => show('mots', { word: w }) });
-document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+document.querySelectorAll('[data-seg]').forEach(b => b.addEventListener('click', () => show(b.dataset.seg)));
 document.getElementById('settings-button')?.addEventListener('click', openSettings);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
-window.addEventListener('hashchange', () => { const tab = location.hash.slice(1); if (TABS.includes(tab) && tab !== current) show(tab); });
+window.addEventListener('hashchange', () => { const name = location.hash.slice(1); if (ROUTES[name] && name !== currentRoute) show(name); });
 window.addEventListener('lpf-lang', refreshChrome);
-show(location.hash.slice(1) || 'parcours');
+show(location.hash.slice(1) || 'accueil');
 startNotifyWatch();
 
 if ('speechSynthesis' in window) {
