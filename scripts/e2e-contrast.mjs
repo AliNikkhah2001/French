@@ -157,6 +157,7 @@ try {
     // 1b. v6 tabs, dictionary entry, Réglages, Apprendre stepper
     const tabTo = async (t) => { await openTab(page, t, sleep); };
     for (const t of ['defis', 'apprendre', 'ecouter', 'lire', 'mots', 'classe', 'progres', 'reels']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
+    await page.waitForSelector('#reels-feed');
     await tabTo('classe');
     if (await page.locator('[data-week="w19"]').count()) { await page.click('[data-week="w19"]'); await sleep(300); await scan('classe-week'); await page.click('#classe-back'); }
     await tabTo('defis');
@@ -246,6 +247,8 @@ try {
         await page.waitForSelector('#lpf-session');
         await play({ max: 4, shotTypes: [] });
         await page.click('.lpf-close').catch(() => {}); await home();
+        await sleep(400);
+        if (await page.locator('#engage-celebrate').count()) await page.click('#engage-cele-close').catch(() => {});
       }
       const missing = TYPES.filter(t => !seenTypes.has(t));
       if (missing.length) console.log('note [' + tag + '] question types not rendered in this run (covered in other screens or not generated): ' + missing.join(','));

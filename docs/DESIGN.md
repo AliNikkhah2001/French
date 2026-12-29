@@ -23,7 +23,7 @@ Five tabs: **Accueil**, **Pratique**, **Reels**, **Mots**, **Moi**.
 |---|---|---|
 | Accueil | Path, daily goal, unit rail | `#parcours`, `#apprendre`, `#accueil` |
 | Pratique | Défis, Écouter, Lire | `#defis`, `#ecouter`, `#lire`, `#pratique` |
-| Reels | Placeholder until Step 7 | `#reels` |
+| Reels | Vertical short-clip feed | `#reels` |
 | Mots | Dictionary and deck | `#mots` |
 | Moi | Progrès, Classe, Réglages | `#progres`, `#classe`, `#moi` |
 

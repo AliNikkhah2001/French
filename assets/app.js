@@ -8,11 +8,12 @@ import { el, store, toast } from './v6/util.js';
 import { mountLearn, openChapter } from './v6/learn.js';
 import { mountMots, openWord } from './v6/mots.js';
 import { mountProgres, streak } from './v6/progres.js';
-import { bootEngage, completeActivity } from './engage/index.js';
+import { bootEngage, completeActivity, recordReelQuiz } from './engage/index.js';
 import { mountEngageHome, mountGoalSettings, queueCelebration } from './engage/ui.js';
 import { mountEcouter } from './v7/ecouter.js';
 import { mountLire } from './v7/lire.js';
 import { setHooks, openCredits } from './v7/common.js';
+import { mountReels, unmountReels } from './reels/reels.js';
 import { mountClasse } from './course/classe.js';
 import { PACE_PRESETS, lessonPaceOf, paceLabel, NEW_SHARE_MIN, NEW_SHARE_MAX } from './course/lesson-pace.js';
 import { defaultNotify, readNotify, writeNotify, permissionState, supportHint, requestNotifyPermission, sendTestNotification, startNotifyWatch, isStandalone, generateNtfyTopic, isValidNtfyTopic, ntfyTopicUrl, copyText, subscribePush, currentPushSubscription, subscriptionJson, isValidVapidPublicKey, testNotificationCopy } from './notify.js';
@@ -59,6 +60,11 @@ function recordActivity(kind = 'course', detail = {}) {
   queueCelebration(result);
   return result;
 }
+function recordReelActivity(payload = {}) {
+  const result = recordReelQuiz(payload);
+  queueCelebration(result);
+  return result;
+}
 
 /* ---------- tabs ---------- */
 const views = () => Object.fromEntries(VIEWS.map(id => [id, document.getElementById('view-' + id)]));
@@ -83,6 +89,8 @@ function show(name, opts = {}) {
   paintSegs(route);
   current = route.view;
   currentRoute = ROUTES[name] ? name : 'accueil';
+  if (route.view !== 'reels') unmountReels();
+  document.body.classList.toggle('reels-open', route.view === 'reels');
   const hash = '#' + currentRoute;
   if (location.hash !== hash) history.replaceState(null, '', hash);
   render(route.view, opts);
@@ -104,19 +112,12 @@ function render(view, opts = {}) {
     else if (view === 'defis') mountChallenges(v, { onActivity: recordActivity });
     else if (view === 'classe') mountClasse(v);
     else if (view === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
-    else if (view === 'reels') mountReels(v);
+    else if (view === 'reels') mountReels(v, { onActivity: recordReelActivity });
   } catch (error) {
     console.error(error);
     v.replaceChildren(el('p', { class: 'v6-sub' }, t('app.pageError')));
   }
 }
-function mountReels(container) {
-  container.replaceChildren(el('section', { class: 'reels-placeholder', id: 'reels-placeholder' },
-    el('span', { class: 'lpf-kicker' }, t('reels.kicker')),
-    el('h2', null, t('reels.title')),
-    el('p', null, t('reels.body'))));
-}
-
 /* ---------- Réglages ---------- */
 function openSettings() {
   closeSettings();

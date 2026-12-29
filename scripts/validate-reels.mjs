@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/**
+ * Validates assets/data/reels.json:
+ * - 30+ reels across 5+ topics;
+ * - YouTube items have videoId/start/end and no copied caption or transcript fields;
+ * - audio items point at bundled Tatoeba files with an allowed licence;
+ * - every reel has credits, a glossary and tap-only questions.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/reels.json'), 'utf8'));
+const errors = [];
+const err = (where, msg) => errors.push(where + ': ' + msg);
+const TOPICS = new Set(['cafe', 'travail', 'logement', 'voyage', 'culture', 'tcf']);
+const LEVELS = new Set(['A1', 'A2', 'B1', 'B2']);
+const OPEN = /^(Public domain|Domaine public|CC0 1\.0|CC BY(-SA)? [34]\.0|CC BY-NC [34]\.0|YouTube embed \(official IFrame player\))$/;
+const FORBIDDEN_YT = ['sentences', 'captions', 'caption', 'transcript', 'vtt', 'srt', 'subtitle', 'subtitles', 'captionText', 'cc'];
+const TYPES = new Set(['choose', 'gist', 'meaning', 'tfng']);
+
+if (!Array.isArray(data.reels)) err('reels.json', 'reels array missing');
+if ((data.reels || []).length < 30) err('reels.json', 'need 30 or more reels');
+const topics = new Set((data.reels || []).map(r => r.topic));
+if (topics.size < 5) err('reels.json', 'need 5 or more topics');
+
+const ids = new Set();
+for (const r of data.reels || []) {
+  const where = 'reel ' + r.id;
+  if (!r.id) err(where, 'missing id');
+  if (ids.has(r.id)) err(where, 'duplicate id');
+  ids.add(r.id);
+  if (!TOPICS.has(r.topic)) err(where, 'unknown topic ' + r.topic);
+  if (!LEVELS.has(r.level)) err(where, 'unknown level ' + r.level);
+  if (!r.title) err(where, 'missing title');
+  if (!r.credits?.length) err(where, 'missing credits');
+  (r.credits || []).forEach(c => {
+    if (!c.by || !c.url) err(where, 'credit needs by and url');
+    if (!OPEN.test(c.licence || '')) err(where, 'licence not allowed: ' + c.licence);
+  });
+  if (!Array.isArray(r.glossary) || r.glossary.length < 5) err(where, 'need 5+ glossary items');
+  (r.glossary || []).forEach(g => { if (!g.fr) err(where, 'glossary item needs fr'); });
+  if (!Array.isArray(r.qs) || r.qs.length < 2 || r.qs.length > 3) err(where, 'need 2–3 questions');
+  (r.qs || []).forEach(q => {
+    if (!TYPES.has(q.type)) err(where + ' ' + q.id, 'question type not tap-only');
+    if ('input' in q || q.typed) err(where + ' ' + q.id, 'typed answers are not allowed');
+    if (!Array.isArray(q.options) || q.options.length < 3) err(where + ' ' + q.id, 'needs 3+ options');
+    if (!(q.answer >= 0 && q.answer < (q.options || []).length)) err(where + ' ' + q.id, 'answer index out of range');
+    if (r.level === 'A1' && !q.hint) err(where + ' ' + q.id, 'A1 question needs an English hint');
+  });
+  if (r.kind === 'youtube') {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(r.videoId || '')) err(where, 'bad videoId');
+    if (!(r.start >= 0) || !(r.end > r.start)) err(where, 'start/end required');
+    for (const key of FORBIDDEN_YT) if (key in r) err(where, 'YouTube item must not store caption field ' + key);
+    const blob = JSON.stringify(r);
+    if (/"sentences"\s*:|"captions"\s*:|"transcript"\s*:/.test(blob)) err(where, 'YouTube item must not store caption payloads');
+  } else if (r.kind === 'audio') {
+    if (!r.audio || !fs.existsSync(path.join(ROOT, r.audio))) err(where, 'missing audio ' + r.audio);
+    if (!r.sentences?.length) err(where, 'audio reel needs Tatoeba sentences');
+    (r.credits || []).forEach(c => {
+      if (!/CC BY/.test(c.licence || '')) err(where, 'audio licence must be a reusable CC BY licence');
+    });
+  } else err(where, 'kind must be youtube or audio');
+}
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log('reels check: ' + data.reels.length + ' reels, ' + topics.size + ' topics.');

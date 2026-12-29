@@ -224,6 +224,7 @@ try {
   check('drill answers feed the SRS', srsCount > 5, srsCount + ' keys');
   await shot('10-drill-done');
   await page.click('#lpf-back');
+  await home();
 
   // 4. Checkpoint test-out for unit 1
   await page.click('[data-node="u1.cp"]');
@@ -485,6 +486,11 @@ try {
   await tab('ecouter');
   await page.waitForSelector('[data-open-set]');
   check('five tabs, every label fully visible at 390 px', (await page.$$eval('#tabbar [data-tab]', bs => bs.map(b => b.dataset.tab))).join('|') === 'accueil|pratique|reels|mots|moi' && await page.evaluate(() => [...document.querySelectorAll('#tabbar .v6-tab span:last-child')].every(s => s.scrollWidth <= s.clientWidth + 1 && s.getBoundingClientRect().width > 12)));
+  await page.goto(BASE + '#reels', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#reels-feed');
+  check('reels feed opens from the hash route', await page.locator('.reels-slide').count() >= 30);
+  await page.goto(BASE + '#accueil', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#lpf-home');
   await tab('classe');
   await page.waitForSelector('#classe-home');
   check('Classe lists 20 weeks and highlights the latest body/health week', await page.locator('[data-week]').count() === 20 && await page.locator('[data-week="w19"]').count() === 1);
