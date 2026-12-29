@@ -47,6 +47,9 @@ jobs:
       - name: Test streak, freeze, goals, quests and levels
         run: node scripts/test-engage.mjs
 
+      - name: Test on-device Anki and CSV import
+        run: npm ci && node scripts/test-anki-import.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 

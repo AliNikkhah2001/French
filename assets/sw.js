@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v38';
+const CACHE_NAME = 'atelier-francais-v39';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -14,6 +14,12 @@ const PRECACHE_URLS = [
   'assets/v6/util.js',
   'assets/v6/learn.js',
   'assets/v6/mots.js',
+  'assets/mots/cards.js',
+  'assets/mots/apkg.js',
+  'assets/mots/import-ui.js',
+  'assets/vendor/sqljs/sql-wasm.js',
+  'assets/vendor/sqljs/sql-wasm.wasm',
+  'assets/vendor/fflate/browser.js',
   'assets/v6/progres.js',
   'assets/v7/common.js',
   'assets/v7/ecouter.js',
@@ -162,6 +168,9 @@ self.addEventListener('fetch', event => {
     || url.pathname.includes('/assets/i18n/')
     || url.pathname.endsWith('/notify.js')
     || url.pathname.includes('/assets/v6/')
+    || url.pathname.includes('/assets/mots/')
+    || url.pathname.includes('/assets/vendor/sqljs/')
+    || url.pathname.includes('/assets/vendor/fflate/')
     || url.pathname.includes('/assets/course/')
     || url.pathname.includes('/assets/engage/')
     || url.pathname.includes('/assets/ui/')

@@ -16,6 +16,7 @@
     "test:reels": "node --test scripts/test-reels.mjs",
     "test:course": "node --test scripts/test-course.mjs scripts/test-practice-hub.mjs scripts/test-class-features.mjs scripts/test-notify.mjs scripts/test-i18n.mjs scripts/test-media.mjs && node scripts/test-engage.mjs",
     "test:engage": "node scripts/test-engage.mjs",
+    "test:anki": "node scripts/test-anki-import.mjs",
     "build:media": "node scripts/build-media.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
     "e2e": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-course.mjs && PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-contrast.mjs",
@@ -28,6 +29,8 @@
     "playwright": "^1.66.0"
   },
   "dependencies": {
+    "fflate": "^0.8.4",
+    "sql.js": "^1.17.0",
     "web-push": "^4.0.0"
   }
 }
