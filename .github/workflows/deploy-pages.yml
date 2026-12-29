@@ -53,6 +53,9 @@ jobs:
       - name: Validate Écouter and Lire (segment lengths, open licences, tap-only questions, offline word taps)
         run: node scripts/v7/validate-v7.mjs && node scripts/v7/build-textdict.mjs --check
 
+      - name: Validate Reels (count, topics, YouTube embed rules, credits, tap-only quiz)
+        run: node scripts/validate-reels.mjs && node --test scripts/test-reels.mjs
+
       - name: Build lesson manifest and static site
         run: node scripts/build-content.mjs
         env:

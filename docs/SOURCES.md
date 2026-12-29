@@ -20,3 +20,9 @@ Not copied, but useful if you want to read further under an open license:
 - **GIFs:** not included. Add a curated, pre-downloaded GIPHY set later only if wanted, with “Powered by GIPHY” attribution.
 
 The in-app page is `#view=credits`.
+
+## Reels
+
+- Easy French YouTube clips are embedded with the official IFrame player. The catalogue is `assets/data/reels.json`. Caption text is never copied.
+- Audio reels reuse Tatoeba human recordings from `assets/audio/tatoeba/` with the same licence rules as Écouter.
+- Open the Reels tab, or `#reels`, to use the feed.

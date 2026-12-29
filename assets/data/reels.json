@@ -1,0 +1,4534 @@
+{
+  "version": 1,
+  "topics": [
+    "cafe",
+    "travail",
+    "logement",
+    "voyage",
+    "culture",
+    "tcf"
+  ],
+  "sources": [
+    {
+      "name": "Easy French (YouTube)",
+      "licence": "YouTube embed via the official IFrame player",
+      "url": "https://www.youtube.com/@EasyFrench",
+      "note": "Video and captions stay on YouTube. The app stores ids, timestamps, our glossary and our questions only."
+    },
+    {
+      "name": "Tatoeba",
+      "licence": "Sentences CC BY 2.0 FR; audio CC BY-SA 4.0 or CC BY-NC 4.0",
+      "url": "https://tatoeba.org",
+      "note": "Human recordings already bundled for Écouter. Empty-licence audio is not used."
+    }
+  ],
+  "reels": [
+    {
+      "id": "yt-cafe-coffee",
+      "kind": "youtube",
+      "videoId": "MBK7K1Xw3Lc",
+      "start": 0,
+      "end": 48,
+      "topic": "cafe",
+      "level": "A1",
+      "title": "How to Order Coffee in a French Café",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=MBK7K1Xw3Lc",
+      "glossary": [
+        {
+          "fr": "un café",
+          "en": "a coffee / a café"
+        },
+        {
+          "fr": "commander",
+          "en": "to order"
+        },
+        {
+          "fr": "s'il vous plaît",
+          "en": "please"
+        },
+        {
+          "fr": "l'addition",
+          "en": "the bill"
+        },
+        {
+          "fr": "un croissant",
+          "en": "a croissant"
+        },
+        {
+          "fr": "une terrasse",
+          "en": "a terrace"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "De quoi parle cette vidéo ?",
+          "hint": "What is this clip about?",
+          "options": [
+            "Commander un café",
+            "Prendre le train",
+            "Louer un appartement"
+          ],
+          "answer": 0,
+          "en": "Ordering a coffee.",
+          "why": "The clip is a café order in slow French."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Où se passe la scène ?",
+          "hint": "Where does the scene take place?",
+          "options": [
+            "Dans un café",
+            "À la gare",
+            "Chez le médecin"
+          ],
+          "answer": 0,
+          "en": "In a café.",
+          "why": "The title and the setting are a French café."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « commander » ?",
+          "hint": "What does “commander” mean?",
+          "options": [
+            "to order",
+            "to sleep",
+            "to travel"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "to order",
+          "why": "Commander is the verb used when you ask for a drink."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=MBK7K1Xw3Lc"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-cafe-interview",
+      "kind": "youtube",
+      "videoId": "PjcbR7TxxF8",
+      "start": 12,
+      "end": 58,
+      "topic": "cafe",
+      "level": "A2",
+      "title": "Job Interview in French: Getting Hired at Easy Coffee",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=PjcbR7TxxF8",
+      "glossary": [
+        {
+          "fr": "un entretien",
+          "en": "an interview"
+        },
+        {
+          "fr": "embaucher",
+          "en": "to hire"
+        },
+        {
+          "fr": "un serveur",
+          "en": "a waiter"
+        },
+        {
+          "fr": "le travail",
+          "en": "work"
+        },
+        {
+          "fr": "un café",
+          "en": "a café"
+        },
+        {
+          "fr": "l'expérience",
+          "en": "experience"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Quel est le sujet de la vidéo ?",
+          "hint": "What is the subject?",
+          "options": [
+            "Un entretien pour un café",
+            "Une recette de gâteau",
+            "Un match de foot"
+          ],
+          "answer": 0,
+          "en": "A job interview at a café.",
+          "why": "The clip is a slow French job interview at Easy Coffee."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Le poste est dans quel lieu ?",
+          "hint": "Where is the job?",
+          "options": [
+            "Dans un café",
+            "Dans un hôpital",
+            "Dans une école"
+          ],
+          "answer": 0,
+          "en": "In a café.",
+          "why": "Easy Coffee is the café in the title."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Un entretien » ici, c'est…",
+          "hint": "Here “un entretien” means…",
+          "options": [
+            "a job interview",
+            "a train ticket",
+            "a bedroom"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "a job interview",
+          "why": "In this clip entretien means a job interview."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=PjcbR7TxxF8"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-cafe-terrace",
+      "kind": "youtube",
+      "videoId": "v2whO4U3S34",
+      "start": 8,
+      "end": 52,
+      "topic": "cafe",
+      "level": "A2",
+      "title": "Summer Drinks & Terrace Culture",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=v2whO4U3S34",
+      "glossary": [
+        {
+          "fr": "une terrasse",
+          "en": "a terrace"
+        },
+        {
+          "fr": "une boisson",
+          "en": "a drink"
+        },
+        {
+          "fr": "l'été",
+          "en": "summer"
+        },
+        {
+          "fr": "frais",
+          "en": "cold / fresh"
+        },
+        {
+          "fr": "s'asseoir",
+          "en": "to sit down"
+        },
+        {
+          "fr": "dehors",
+          "en": "outside"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "La vidéo parle surtout…",
+          "hint": "The video is mainly about…",
+          "options": [
+            "des boissons en terrasse",
+            "des devoirs de maths",
+            "du ski"
+          ],
+          "answer": 0,
+          "en": "Terrace drinks.",
+          "why": "The title is about summer drinks and terrace culture."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Quelle saison est liée à ce sujet ?",
+          "hint": "Which season is tied to this topic?",
+          "options": [
+            "L'été",
+            "L'hiver",
+            "L'automne seulement"
+          ],
+          "answer": 0,
+          "en": "Summer.",
+          "why": "The clip is about summer drinks."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Une boisson », c'est…",
+          "hint": "“Une boisson” is…",
+          "options": [
+            "a drink",
+            "a chair",
+            "a street"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "a drink",
+          "why": "Boisson means a drink."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=v2whO4U3S34"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-cafe-food",
+      "kind": "youtube",
+      "videoId": "n8ToxrNbOAI",
+      "start": 20,
+      "end": 68,
+      "topic": "cafe",
+      "level": "A2",
+      "title": "Conversations About Food (Breakfast, Picnic, Pastries)",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=n8ToxrNbOAI",
+      "glossary": [
+        {
+          "fr": "le petit-déjeuner",
+          "en": "breakfast"
+        },
+        {
+          "fr": "un pique-nique",
+          "en": "a picnic"
+        },
+        {
+          "fr": "une pâtisserie",
+          "en": "a pastry / pastry shop"
+        },
+        {
+          "fr": "manger",
+          "en": "to eat"
+        },
+        {
+          "fr": "le pain",
+          "en": "bread"
+        },
+        {
+          "fr": "avoir faim",
+          "en": "to be hungry"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Les conversations portent sur…",
+          "hint": "The conversations are about…",
+          "options": [
+            "la nourriture",
+            "les impôts",
+            "la météo spatiale"
+          ],
+          "answer": 0,
+          "en": "Food.",
+          "why": "The title lists breakfast, picnic and pastries."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Quel repas du matin est cité dans le titre ?",
+          "hint": "Which morning meal is in the title?",
+          "options": [
+            "Le petit-déjeuner",
+            "Le dîner de gala",
+            "Le goûter de minuit"
+          ],
+          "answer": 0,
+          "en": "Breakfast.",
+          "why": "Breakfast is named in the public title."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Une pâtisserie », c'est…",
+          "hint": "“Une pâtisserie” is…",
+          "options": [
+            "a pastry shop or a pastry",
+            "a bus stop",
+            "a library card"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "a pastry shop or a pastry",
+          "why": "Pâtisserie is the shop or the pastry."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=n8ToxrNbOAI"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-travail-dreams",
+      "kind": "youtube",
+      "videoId": "T_vJquJ-2LM",
+      "start": 10,
+      "end": 55,
+      "topic": "travail",
+      "level": "A2",
+      "title": "Jobs in French: Childhood Dreams vs. Reality",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=T_vJquJ-2LM",
+      "glossary": [
+        {
+          "fr": "un métier",
+          "en": "a job / occupation"
+        },
+        {
+          "fr": "un rêve",
+          "en": "a dream"
+        },
+        {
+          "fr": "enfant",
+          "en": "child"
+        },
+        {
+          "fr": "la réalité",
+          "en": "reality"
+        },
+        {
+          "fr": "travailler",
+          "en": "to work"
+        },
+        {
+          "fr": "devenir",
+          "en": "to become"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Les personnes parlent…",
+          "hint": "People talk about…",
+          "options": [
+            "de leurs métiers",
+            "de leurs animaux marins",
+            "de la Bourse"
+          ],
+          "answer": 0,
+          "en": "Their jobs.",
+          "why": "The clip asks about jobs, childhood dreams and real work."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Le contraste du titre oppose le rêve d'enfant et…",
+          "hint": "The title contrasts a childhood dream with…",
+          "options": [
+            "la réalité",
+            "la lune",
+            "un dessert"
+          ],
+          "answer": 0,
+          "en": "Reality.",
+          "why": "The public title is Childhood Dreams vs. Reality."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Un métier », c'est…",
+          "hint": "“Un métier” is…",
+          "options": [
+            "an occupation",
+            "a colour",
+            "a river"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "an occupation",
+          "why": "Métier means a job or trade."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=T_vJquJ-2LM"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-travail-jobs",
+      "kind": "youtube",
+      "videoId": "IxHvEOgIkGg",
+      "start": 6,
+      "end": 50,
+      "topic": "travail",
+      "level": "A2",
+      "title": "Jobs and Occupations: Vocabulary and Real Conversations",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=IxHvEOgIkGg",
+      "glossary": [
+        {
+          "fr": "un travail",
+          "en": "a job"
+        },
+        {
+          "fr": "un collègue",
+          "en": "a colleague"
+        },
+        {
+          "fr": "un bureau",
+          "en": "an office / a desk"
+        },
+        {
+          "fr": "chercher",
+          "en": "to look for"
+        },
+        {
+          "fr": "gagner",
+          "en": "to earn"
+        },
+        {
+          "fr": "un salaire",
+          "en": "a salary"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Cette leçon en rue porte sur…",
+          "hint": "This street lesson is about…",
+          "options": [
+            "les métiers",
+            "les volcans",
+            "les timbres"
+          ],
+          "answer": 0,
+          "en": "Jobs.",
+          "why": "The title is Jobs and Occupations."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "On entend surtout du vocabulaire de…",
+          "hint": "You mainly hear vocabulary about…",
+          "options": [
+            "travail",
+            "jardinage lunaire",
+            "plongée"
+          ],
+          "answer": 0,
+          "en": "Work.",
+          "why": "The clip teaches job vocabulary in real conversations."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Un collègue », c'est…",
+          "hint": "“Un collègue” is…",
+          "options": [
+            "a colleague",
+            "a suitcase",
+            "a cloud"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "a colleague",
+          "why": "Collègue means a co-worker."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=IxHvEOgIkGg"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-travail-interview",
+      "kind": "youtube",
+      "videoId": "cxl-necIvrA",
+      "start": 5,
+      "end": 50,
+      "topic": "travail",
+      "level": "A1",
+      "title": "French Job Interview | Super Easy French 86",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=cxl-necIvrA",
+      "glossary": [
+        {
+          "fr": "un entretien",
+          "en": "an interview"
+        },
+        {
+          "fr": "bonjour",
+          "en": "hello"
+        },
+        {
+          "fr": "je m'appelle",
+          "en": "my name is"
+        },
+        {
+          "fr": "pourquoi",
+          "en": "why"
+        },
+        {
+          "fr": "ce poste",
+          "en": "this position"
+        },
+        {
+          "fr": "merci",
+          "en": "thank you"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "La scène est…",
+          "hint": "The scene is…",
+          "options": [
+            "un entretien d'embauche",
+            "un cours de natation",
+            "une visite au zoo"
+          ],
+          "answer": 0,
+          "en": "A job interview.",
+          "why": "The title is French Job Interview."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Le niveau annoncé est…",
+          "hint": "The advertised level is…",
+          "options": [
+            "très facile",
+            "uniquement C2",
+            "sans paroles"
+          ],
+          "answer": 0,
+          "en": "Very easy.",
+          "why": "The series is Super Easy French."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Ce poste » veut dire…",
+          "hint": "“Ce poste” means…",
+          "options": [
+            "this job / this position",
+            "this stamp",
+            "this soup"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "this job / this position",
+          "why": "In a job interview, poste means the position."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=cxl-necIvrA"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-logement-11",
+      "kind": "youtube",
+      "videoId": "aADdGa75fbw",
+      "start": 15,
+      "end": 60,
+      "topic": "logement",
+      "level": "B1",
+      "title": "Paris by The Locals: What To See in The 11th Arrondissement?",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=aADdGa75fbw",
+      "glossary": [
+        {
+          "fr": "un quartier",
+          "en": "a neighbourhood"
+        },
+        {
+          "fr": "habiter",
+          "en": "to live"
+        },
+        {
+          "fr": "un arrondissement",
+          "en": "a city district"
+        },
+        {
+          "fr": "un voisin",
+          "en": "a neighbour"
+        },
+        {
+          "fr": "un commerce",
+          "en": "a shop"
+        },
+        {
+          "fr": "chez moi",
+          "en": "at my place"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Les habitants parlent de…",
+          "hint": "Residents talk about…",
+          "options": [
+            "leur quartier à Paris",
+            "une recette secrète",
+            "un match de tennis"
+          ],
+          "answer": 0,
+          "en": "Their Paris neighbourhood.",
+          "why": "The clip asks locals about the 11th arrondissement."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "Quel arrondissement est au centre ?",
+          "hint": "Which district is the focus?",
+          "options": [
+            "Le 11e",
+            "Le 1er uniquement",
+            "Aucun, c'est Lyon"
+          ],
+          "answer": 0,
+          "en": "The 11th.",
+          "why": "The public title names the 11th arrondissement."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Un quartier », c'est…",
+          "hint": "“Un quartier” is…",
+          "options": [
+            "a neighbourhood",
+            "a suitcase",
+            "a verb tense"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "a neighbourhood",
+          "why": "Quartier means neighbourhood."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=aADdGa75fbw"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-logement-17",
+      "kind": "youtube",
+      "videoId": "vKyMMWExyks",
+      "start": 12,
+      "end": 56,
+      "topic": "logement",
+      "level": "B1",
+      "title": "What To See in the 17th Arrondissement - Paris by the Locals",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=vKyMMWExyks",
+      "glossary": [
+        {
+          "fr": "visiter",
+          "en": "to visit"
+        },
+        {
+          "fr": "un parc",
+          "en": "a park"
+        },
+        {
+          "fr": "près de",
+          "en": "near"
+        },
+        {
+          "fr": "habiter",
+          "en": "to live"
+        },
+        {
+          "fr": "la rue",
+          "en": "the street"
+        },
+        {
+          "fr": "le quartier",
+          "en": "the neighbourhood"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "On demande aux passants…",
+          "hint": "Passers-by are asked…",
+          "options": [
+            "ce qu'il faut voir dans le 17e",
+            "comment réparer un vélo",
+            "le prix de l'or"
+          ],
+          "answer": 0,
+          "en": "What to see in the 17th.",
+          "why": "The title is What To See in the 17th Arrondissement."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "La ville est…",
+          "hint": "The city is…",
+          "options": [
+            "Paris",
+            "Tokyo",
+            "Montréal"
+          ],
+          "answer": 0,
+          "en": "Paris.",
+          "why": "The series is Paris by the Locals."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Habiter », c'est…",
+          "hint": "“Habiter” means…",
+          "options": [
+            "to live (somewhere)",
+            "to fly",
+            "to paint"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "to live (somewhere)",
+          "why": "Habiter means to live in a place."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=vKyMMWExyks"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-voyage-dream",
+      "kind": "youtube",
+      "videoId": "fJlGBC7OviQ",
+      "start": 8,
+      "end": 52,
+      "topic": "voyage",
+      "level": "A2",
+      "title": "French People Reveal Their Dream Vacation Destinations",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=fJlGBC7OviQ",
+      "glossary": [
+        {
+          "fr": "les vacances",
+          "en": "holidays"
+        },
+        {
+          "fr": "un voyage",
+          "en": "a trip"
+        },
+        {
+          "fr": "partir",
+          "en": "to leave"
+        },
+        {
+          "fr": "la mer",
+          "en": "the sea"
+        },
+        {
+          "fr": "un pays",
+          "en": "a country"
+        },
+        {
+          "fr": "rêver",
+          "en": "to dream"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Les passants parlent…",
+          "hint": "People talk about…",
+          "options": [
+            "de destinations de vacances",
+            "de leurs impôts",
+            "de chimie"
+          ],
+          "answer": 0,
+          "en": "Holiday destinations.",
+          "why": "The title is about dream vacation destinations."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Le thème est…",
+          "hint": "The theme is…",
+          "options": [
+            "le voyage",
+            "la dentisterie",
+            "l'astronomie"
+          ],
+          "answer": 0,
+          "en": "Travel.",
+          "why": "Vacation destinations are a travel topic."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Les vacances », c'est…",
+          "hint": "“Les vacances” means…",
+          "options": [
+            "holidays",
+            "homework",
+            "a headache"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "holidays",
+          "why": "Vacances means holidays."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=fJlGBC7OviQ"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-culture-mistakes",
+      "kind": "youtube",
+      "videoId": "nDCVXdenDII",
+      "start": 10,
+      "end": 55,
+      "topic": "culture",
+      "level": "B1",
+      "title": "Cultural Mistakes to Avoid in France",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=nDCVXdenDII",
+      "glossary": [
+        {
+          "fr": "une erreur",
+          "en": "a mistake"
+        },
+        {
+          "fr": "poli",
+          "en": "polite"
+        },
+        {
+          "fr": "bonjour",
+          "en": "hello"
+        },
+        {
+          "fr": "la culture",
+          "en": "culture"
+        },
+        {
+          "fr": "éviter",
+          "en": "to avoid"
+        },
+        {
+          "fr": "en France",
+          "en": "in France"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "La vidéo prévient contre…",
+          "hint": "The video warns against…",
+          "options": [
+            "des erreurs culturelles",
+            "des pannes de train",
+            "des virus informatiques"
+          ],
+          "answer": 0,
+          "en": "Cultural mistakes.",
+          "why": "The title is Cultural Mistakes to Avoid in France."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "Le pays concerné est…",
+          "hint": "The country is…",
+          "options": [
+            "la France",
+            "le Japon",
+            "le Brésil"
+          ],
+          "answer": 0,
+          "en": "France.",
+          "why": "The title names France."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Éviter », c'est…",
+          "hint": "“Éviter” means…",
+          "options": [
+            "to avoid",
+            "to cook",
+            "to sing"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "to avoid",
+          "why": "Éviter means to avoid."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=nDCVXdenDII"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-culture-season",
+      "kind": "youtube",
+      "videoId": "uHufTcchpW0",
+      "start": 6,
+      "end": 50,
+      "topic": "culture",
+      "level": "A2",
+      "title": "What's Your Favourite Season?",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=uHufTcchpW0",
+      "glossary": [
+        {
+          "fr": "une saison",
+          "en": "a season"
+        },
+        {
+          "fr": "préféré",
+          "en": "favourite"
+        },
+        {
+          "fr": "l'hiver",
+          "en": "winter"
+        },
+        {
+          "fr": "le printemps",
+          "en": "spring"
+        },
+        {
+          "fr": "l'été",
+          "en": "summer"
+        },
+        {
+          "fr": "l'automne",
+          "en": "autumn"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "On demande aux gens…",
+          "hint": "People are asked…",
+          "options": [
+            "leur saison préférée",
+            "leur code secret",
+            "leur pointure"
+          ],
+          "answer": 0,
+          "en": "Their favourite season.",
+          "why": "The title is What's Your Favourite Season?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Combien de saisons y a-t-il dans l'année scolaire ici ?",
+          "hint": "How many seasons are in the school year here?",
+          "options": [
+            "Quatre",
+            "Une",
+            "Douze"
+          ],
+          "answer": 0,
+          "en": "Four.",
+          "why": "French school vocabulary uses four seasons."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Le printemps », c'est…",
+          "hint": "“Le printemps” is…",
+          "options": [
+            "spring",
+            "midnight",
+            "a spoon"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "spring",
+          "why": "Printemps means spring."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=uHufTcchpW0"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-culture-protest",
+      "kind": "youtube",
+      "videoId": "kSOeK-1fppY",
+      "start": 14,
+      "end": 58,
+      "topic": "culture",
+      "level": "B1",
+      "title": "Why Are the French Protesting?",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=kSOeK-1fppY",
+      "glossary": [
+        {
+          "fr": "manifester",
+          "en": "to protest / demonstrate"
+        },
+        {
+          "fr": "une manifestation",
+          "en": "a protest"
+        },
+        {
+          "fr": "pourquoi",
+          "en": "why"
+        },
+        {
+          "fr": "la rue",
+          "en": "the street"
+        },
+        {
+          "fr": "les gens",
+          "en": "people"
+        },
+        {
+          "fr": "demander",
+          "en": "to ask"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Le reportage se passe…",
+          "hint": "The report takes place…",
+          "options": [
+            "lors d'une manifestation",
+            "dans une piscine",
+            "dans un laboratoire"
+          ],
+          "answer": 0,
+          "en": "At a demonstration.",
+          "why": "The title asks people at a demonstration why the French protest."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "La question principale est…",
+          "hint": "The main question is…",
+          "options": [
+            "Pourquoi manifester ?",
+            "Comment nager ?",
+            "Où dormir ?"
+          ],
+          "answer": 0,
+          "en": "Why protest?",
+          "why": "The public title is Why Are the French Protesting?"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Une manifestation », c'est…",
+          "hint": "“Une manifestation” is…",
+          "options": [
+            "a protest",
+            "a sandwich",
+            "a password"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "a protest",
+          "why": "Manifestation means a demonstration."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=kSOeK-1fppY"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-culture-friend",
+      "kind": "youtube",
+      "videoId": "og9R-J6bduk",
+      "start": 8,
+      "end": 52,
+      "topic": "culture",
+      "level": "B1",
+      "title": "The French Describe Their Best Friend",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=og9R-J6bduk",
+      "glossary": [
+        {
+          "fr": "un ami",
+          "en": "a friend"
+        },
+        {
+          "fr": "meilleur",
+          "en": "best"
+        },
+        {
+          "fr": "gentil",
+          "en": "kind"
+        },
+        {
+          "fr": "drôle",
+          "en": "funny"
+        },
+        {
+          "fr": "depuis",
+          "en": "since / for"
+        },
+        {
+          "fr": "ensemble",
+          "en": "together"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Les personnes décrivent…",
+          "hint": "People describe…",
+          "options": [
+            "leur meilleur ami",
+            "leur voiture",
+            "leur mot de passe"
+          ],
+          "answer": 0,
+          "en": "Their best friend.",
+          "why": "The title is The French Describe Their Best Friend."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "Le niveau indiqué est…",
+          "hint": "The stated level is…",
+          "options": [
+            "B1",
+            "uniquement débutant A0",
+            "sans audio"
+          ],
+          "answer": 0,
+          "en": "B1.",
+          "why": "The title marks B1 listening comprehension."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Drôle » veut souvent dire…",
+          "hint": "“Drôle” often means…",
+          "options": [
+            "funny",
+            "frozen",
+            "empty"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "funny",
+          "why": "Drôle commonly means funny."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=og9R-J6bduk"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-tcf-names",
+      "kind": "youtube",
+      "videoId": "PPj7Z1y3oVU",
+      "start": 0,
+      "end": 45,
+      "topic": "tcf",
+      "level": "A1",
+      "title": "Asking Parisians About Their First Names",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=PPj7Z1y3oVU",
+      "glossary": [
+        {
+          "fr": "un prénom",
+          "en": "a first name"
+        },
+        {
+          "fr": "comment",
+          "en": "how"
+        },
+        {
+          "fr": "tu t'appelles",
+          "en": "your name is"
+        },
+        {
+          "fr": "moi",
+          "en": "me"
+        },
+        {
+          "fr": "enchanté",
+          "en": "nice to meet you"
+        },
+        {
+          "fr": "Paris",
+          "en": "Paris"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "On pose une question sur…",
+          "hint": "The question is about…",
+          "options": [
+            "les prénoms",
+            "les volcans",
+            "les impôts"
+          ],
+          "answer": 0,
+          "en": "First names.",
+          "why": "The short asks Parisians about their first names."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "La ville est…",
+          "hint": "The city is…",
+          "options": [
+            "Paris",
+            "Oslo",
+            "Lima"
+          ],
+          "answer": 0,
+          "en": "Paris.",
+          "why": "The title says Parisians."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Un prénom », c'est…",
+          "hint": "“Un prénom” is…",
+          "options": [
+            "a first name",
+            "a surname only",
+            "a bus number"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "a first name",
+          "why": "Prénom means first name."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=PPj7Z1y3oVU"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-tcf-questions",
+      "kind": "youtube",
+      "videoId": "695ludBa7sc",
+      "start": 5,
+      "end": 50,
+      "topic": "tcf",
+      "level": "A1",
+      "title": "9 Beginner Questions to Get to Know Someone in French",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=695ludBa7sc",
+      "glossary": [
+        {
+          "fr": "une question",
+          "en": "a question"
+        },
+        {
+          "fr": "connaître",
+          "en": "to know (someone)"
+        },
+        {
+          "fr": "d'où",
+          "en": "from where"
+        },
+        {
+          "fr": "quel âge",
+          "en": "how old"
+        },
+        {
+          "fr": "aimer",
+          "en": "to like"
+        },
+        {
+          "fr": "répondre",
+          "en": "to answer"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "La vidéo enseigne…",
+          "hint": "The video teaches…",
+          "options": [
+            "des questions pour faire connaissance",
+            "la physique nucléaire",
+            "le code de la route lunaire"
+          ],
+          "answer": 0,
+          "en": "Questions to get to know someone.",
+          "why": "The title is 9 Beginner Questions to Get to Know Someone."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Combien de questions le titre annonce-t-il ?",
+          "hint": "How many questions does the title announce?",
+          "options": [
+            "Neuf",
+            "Deux",
+            "Cinquante"
+          ],
+          "answer": 0,
+          "en": "Nine.",
+          "why": "The public title says 9 beginner questions."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Répondre », c'est…",
+          "hint": "“Répondre” means…",
+          "options": [
+            "to answer",
+            "to sleep",
+            "to fly"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "to answer",
+          "why": "Répondre means to answer."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=695ludBa7sc"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-tcf-doing",
+      "kind": "youtube",
+      "videoId": "5r1yJ3BKkFA",
+      "start": 10,
+      "end": 54,
+      "topic": "tcf",
+      "level": "B1",
+      "title": "We Asked The French How They Are Doing",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=5r1yJ3BKkFA",
+      "glossary": [
+        {
+          "fr": "ça va",
+          "en": "how are you / it's going"
+        },
+        {
+          "fr": "comment",
+          "en": "how"
+        },
+        {
+          "fr": "aujourd'hui",
+          "en": "today"
+        },
+        {
+          "fr": "fatigué",
+          "en": "tired"
+        },
+        {
+          "fr": "content",
+          "en": "happy"
+        },
+        {
+          "fr": "merci",
+          "en": "thank you"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "On demande aux gens…",
+          "hint": "People are asked…",
+          "options": [
+            "comment ils vont",
+            "leur numéro de carte",
+            "la capitale du Pérou"
+          ],
+          "answer": 0,
+          "en": "How they are doing.",
+          "why": "The title is We Asked The French How They Are Doing."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "C'est une question de…",
+          "hint": "This is a question of…",
+          "options": [
+            "conversation quotidienne",
+            "chimie",
+            "jardinage spatial"
+          ],
+          "answer": 0,
+          "en": "Everyday conversation.",
+          "why": "Asking how someone is is everyday talk, useful for TCF speaking."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Fatigué » veut dire…",
+          "hint": "“Fatigué” means…",
+          "options": [
+            "tired",
+            "hungry only",
+            "early"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "tired",
+          "why": "Fatigué means tired."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=5r1yJ3BKkFA"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-tcf-likes",
+      "kind": "youtube",
+      "videoId": "GP7NNcgK8H4",
+      "start": 8,
+      "end": 52,
+      "topic": "tcf",
+      "level": "A1",
+      "title": "How to Talk About What You Like in French",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=GP7NNcgK8H4",
+      "glossary": [
+        {
+          "fr": "aimer",
+          "en": "to like / love"
+        },
+        {
+          "fr": "j'aime",
+          "en": "I like"
+        },
+        {
+          "fr": "je n'aime pas",
+          "en": "I don't like"
+        },
+        {
+          "fr": "préférer",
+          "en": "to prefer"
+        },
+        {
+          "fr": "aussi",
+          "en": "also"
+        },
+        {
+          "fr": "beaucoup",
+          "en": "a lot"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "On apprend à parler…",
+          "hint": "You learn to talk about…",
+          "options": [
+            "de ce qu'on aime",
+            "de la Bourse",
+            "des dinosaures"
+          ],
+          "answer": 0,
+          "en": "What you like.",
+          "why": "The title is How to Talk About What You Like."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Le verbe clé est…",
+          "hint": "The key verb is…",
+          "options": [
+            "aimer",
+            "neiger",
+            "conduire un train"
+          ],
+          "answer": 0,
+          "en": "Aimer.",
+          "why": "Likes and dislikes use aimer."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Beaucoup » veut dire…",
+          "hint": "“Beaucoup” means…",
+          "options": [
+            "a lot",
+            "never",
+            "yesterday"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "a lot",
+          "why": "Beaucoup means a lot."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=GP7NNcgK8H4"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "yt-tcf-beginners",
+      "kind": "youtube",
+      "videoId": "LXR7Z8oG7w8",
+      "start": 30,
+      "end": 78,
+      "topic": "tcf",
+      "level": "A1",
+      "title": "Learn French in 30 Minutes: Slow French for Absolute Beginners",
+      "channel": "Easy French",
+      "channelUrl": "https://www.youtube.com/@EasyFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=LXR7Z8oG7w8",
+      "glossary": [
+        {
+          "fr": "bonjour",
+          "en": "hello"
+        },
+        {
+          "fr": "merci",
+          "en": "thank you"
+        },
+        {
+          "fr": "oui",
+          "en": "yes"
+        },
+        {
+          "fr": "non",
+          "en": "no"
+        },
+        {
+          "fr": "s'il vous plaît",
+          "en": "please"
+        },
+        {
+          "fr": "au revoir",
+          "en": "goodbye"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Cette vidéo s'adresse…",
+          "hint": "This video is aimed at…",
+          "options": [
+            "aux grands débutants",
+            "aux pilotes de ligne",
+            "aux chirurgiens"
+          ],
+          "answer": 0,
+          "en": "Absolute beginners.",
+          "why": "The title says Slow French for Absolute Beginners."
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Le débit annoncé est…",
+          "hint": "The advertised pace is…",
+          "options": [
+            "lent",
+            "très rapide seulement",
+            "sans voix"
+          ],
+          "answer": 0,
+          "en": "Slow.",
+          "why": "The title says Slow French."
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Au revoir » veut dire…",
+          "hint": "“Au revoir” means…",
+          "options": [
+            "goodbye",
+            "please sit",
+            "good night only"
+          ],
+          "answer": 0,
+          "optLang": "en",
+          "en": "goodbye",
+          "why": "Au revoir means goodbye."
+        }
+      ],
+      "credits": [
+        {
+          "by": "Easy French",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=LXR7Z8oG7w8"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube."
+    },
+    {
+      "id": "au-tat-a1-2-08",
+      "kind": "audio",
+      "topic": "cafe",
+      "level": "A1",
+      "title": "Un thé préparé",
+      "emoji": "🍵",
+      "audio": "assets/audio/tatoeba/tat-a1-2-08.mp3",
+      "dur": 4.41,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "J'ai reçu de l'aide.",
+          "en": "I had help.",
+          "tatoeba": 2429982
+        },
+        {
+          "fr": "J'arrive à le faire.",
+          "en": "I can do it.",
+          "tatoeba": 1684549
+        },
+        {
+          "fr": "J'ai préparé du thé.",
+          "en": "I made tea.",
+          "tatoeba": 5063646
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "reçu",
+          "en": ""
+        },
+        {
+          "fr": "aide",
+          "en": ""
+        },
+        {
+          "fr": "arrive",
+          "en": ""
+        },
+        {
+          "fr": "faire",
+          "en": ""
+        },
+        {
+          "fr": "préparé",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Qu'est-ce qui a été préparé ?",
+          "hint": "What was prepared?",
+          "options": [
+            "du thé",
+            "un train",
+            "un lit"
+          ],
+          "answer": 0,
+          "why": "On entend : « J'ai préparé du thé. »",
+          "en": "What was prepared?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "La phrase parle…",
+          "hint": "The sentence is about…",
+          "options": [
+            "d'une boisson",
+            "d'un animal",
+            "d'un pays"
+          ],
+          "answer": 0,
+          "why": "Le thé est une boisson.",
+          "en": "The sentence is about…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Du thé », c'est…",
+          "hint": "“Du thé” is…",
+          "options": [
+            "some tea",
+            "some snow",
+            "some paper"
+          ],
+          "answer": 0,
+          "why": "Thé means tea.",
+          "en": "“Du thé” is…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #2429982, #1684549, #5063646",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-3-01",
+      "kind": "audio",
+      "topic": "cafe",
+      "level": "A1",
+      "title": "La bière est bonne",
+      "emoji": "🍺",
+      "audio": "assets/audio/tatoeba/tat-a1-3-01.mp3",
+      "dur": 5.56,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Nous avons survécu.",
+          "en": "We survived.",
+          "tatoeba": 2109545
+        },
+        {
+          "fr": "Allez le chercher !",
+          "en": "Go get it.",
+          "tatoeba": 1973304
+        },
+        {
+          "fr": "Je m'en suis remis.",
+          "en": "I recovered.",
+          "tatoeba": 4678633
+        },
+        {
+          "fr": "La bière est bonne.",
+          "en": "Beer's good.",
+          "tatoeba": 6463069
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Nous",
+          "en": ""
+        },
+        {
+          "fr": "avons",
+          "en": ""
+        },
+        {
+          "fr": "survécu",
+          "en": ""
+        },
+        {
+          "fr": "Allez",
+          "en": ""
+        },
+        {
+          "fr": "chercher",
+          "en": ""
+        },
+        {
+          "fr": "suis",
+          "en": ""
+        },
+        {
+          "fr": "remis",
+          "en": ""
+        },
+        {
+          "fr": "bière",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Que dit-on de la bière ?",
+          "hint": "What is said about the beer?",
+          "options": [
+            "Elle est bonne",
+            "Elle est bleue",
+            "Elle est fermée"
+          ],
+          "answer": 0,
+          "why": "On entend : « La bière est bonne. »",
+          "en": "What is said about the beer?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "La boisson citée est…",
+          "hint": "The drink named is…",
+          "options": [
+            "la bière",
+            "le lait de coco spatial",
+            "l'eau de mer"
+          ],
+          "answer": 0,
+          "why": "La phrase nomme la bière.",
+          "en": "The drink named is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Bonne » ici veut dire…",
+          "hint": "Here “bonne” means…",
+          "options": [
+            "good",
+            "late",
+            "empty"
+          ],
+          "answer": 0,
+          "why": "Bonne is the feminine of bon.",
+          "en": "Here “bonne” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #2109545, #1973304, #4678633, #6463069",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-3-08",
+      "kind": "audio",
+      "topic": "cafe",
+      "level": "A1",
+      "title": "Apporte à manger",
+      "emoji": "🍽️",
+      "audio": "assets/audio/tatoeba/tat-a1-3-08.mp3",
+      "dur": 4.19,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Apporte à manger.",
+          "en": "Bring food.",
+          "tatoeba": 6465509
+        },
+        {
+          "fr": "Ce n'est pas bon.",
+          "en": "This is bad.",
+          "tatoeba": 1112217
+        },
+        {
+          "fr": "Reste tranquille.",
+          "en": "Stay calm.",
+          "tatoeba": 1076641
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Apporte",
+          "en": ""
+        },
+        {
+          "fr": "manger",
+          "en": ""
+        },
+        {
+          "fr": "Reste",
+          "en": ""
+        },
+        {
+          "fr": "tranquille",
+          "en": ""
+        },
+        {
+          "fr": "bonjour",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Que demande-t-on ?",
+          "hint": "What is requested?",
+          "options": [
+            "À manger",
+            "Un billet d'avion",
+            "Un dictionnaire"
+          ],
+          "answer": 0,
+          "why": "On entend : « Apporte à manger. »",
+          "en": "What is requested?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "On parle de…",
+          "hint": "This is about…",
+          "options": [
+            "nourriture",
+            "météo",
+            "musique"
+          ],
+          "answer": 0,
+          "why": "Manger = food.",
+          "en": "This is about…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Apporte » veut dire…",
+          "hint": "“Apporte” means…",
+          "options": [
+            "bring",
+            "sleep",
+            "hide"
+          ],
+          "answer": 0,
+          "why": "Apporter = to bring.",
+          "en": "“Apporte” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #6465509, #1112217, #1076641",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a2-3-01",
+      "kind": "audio",
+      "topic": "cafe",
+      "level": "A2",
+      "title": "Un peu de gâteau",
+      "emoji": "🍰",
+      "audio": "assets/audio/tatoeba/tat-nc-a2-3-01.mp3",
+      "dur": 7.66,
+      "voice": "Aiji (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "D'abord, je veux manger un peu de gâteau.",
+          "en": "First, I want to eat a little bit of cake.",
+          "tatoeba": 1720049
+        },
+        {
+          "fr": "Nous vous demandons de ne pas faire cela.",
+          "en": "We're asking you not to do that.",
+          "tatoeba": 6134189
+        },
+        {
+          "fr": "Je n'aime pas beaucoup les mathématiques.",
+          "en": "I don't like mathematics very much.",
+          "tatoeba": 431620
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "abord",
+          "en": ""
+        },
+        {
+          "fr": "veux",
+          "en": ""
+        },
+        {
+          "fr": "manger",
+          "en": ""
+        },
+        {
+          "fr": "gâteau",
+          "en": ""
+        },
+        {
+          "fr": "Nous",
+          "en": ""
+        },
+        {
+          "fr": "vous",
+          "en": ""
+        },
+        {
+          "fr": "demandons",
+          "en": ""
+        },
+        {
+          "fr": "faire",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Que veut d'abord la personne ?",
+          "hint": "What does the person want first?",
+          "options": [
+            "manger un peu de gâteau",
+            "partir en fusée",
+            "fermer la gare"
+          ],
+          "answer": 0,
+          "why": "On entend : « D'abord, je veux manger un peu de gâteau. »",
+          "en": "What does the person want first?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "Le gâteau est…",
+          "hint": "The cake is…",
+          "options": [
+            "à manger",
+            "un moyen de transport",
+            "un outil"
+          ],
+          "answer": 0,
+          "why": "Gâteau is food.",
+          "en": "The cake is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« D'abord » veut dire…",
+          "hint": "“D'abord” means…",
+          "options": [
+            "first",
+            "never",
+            "under"
+          ],
+          "answer": 0,
+          "why": "D'abord = first.",
+          "en": "“D'abord” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Aiji",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Aiji"
+        }
+      ],
+      "via": "Tatoeba #1720049, #6134189, #431620",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a2-4-02",
+      "kind": "audio",
+      "topic": "cafe",
+      "level": "A2",
+      "title": "Une tranche de pain",
+      "emoji": "🍞",
+      "audio": "assets/audio/tatoeba/tat-nc-a2-4-02.mp3",
+      "dur": 6.39,
+      "voice": "Aiji (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Peux-tu me donner une tranche de pain ?",
+          "en": "Can you give me a slice of bread?",
+          "tatoeba": 3138115
+        },
+        {
+          "fr": "Mon cousin est un peu plus âgé que moi.",
+          "en": "My cousin is a little older than I am.",
+          "tatoeba": 973716
+        },
+        {
+          "fr": "C'était plus facile que je le pensais.",
+          "en": "This was easier than I thought.",
+          "tatoeba": 6668616
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Peux-tu",
+          "en": ""
+        },
+        {
+          "fr": "donner",
+          "en": ""
+        },
+        {
+          "fr": "tranche",
+          "en": ""
+        },
+        {
+          "fr": "pain",
+          "en": ""
+        },
+        {
+          "fr": "cousin",
+          "en": ""
+        },
+        {
+          "fr": "plus",
+          "en": ""
+        },
+        {
+          "fr": "était",
+          "en": ""
+        },
+        {
+          "fr": "facile",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Que demande-t-on ?",
+          "hint": "What is asked for?",
+          "options": [
+            "une tranche de pain",
+            "une clé de voiture",
+            "un billet"
+          ],
+          "answer": 0,
+          "why": "On entend : « Peux-tu me donner une tranche de pain ? »",
+          "en": "What is asked for?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "« Une tranche », c'est…",
+          "hint": "“Une tranche” is…",
+          "options": [
+            "a slice",
+            "a mountain",
+            "a week"
+          ],
+          "answer": 0,
+          "why": "Tranche = slice.",
+          "en": "“Une tranche” is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Pain » veut dire…",
+          "hint": "“Pain” means…",
+          "options": [
+            "bread",
+            "pain in English",
+            "rain"
+          ],
+          "answer": 0,
+          "why": "In French pain means bread.",
+          "en": "“Pain” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Aiji",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Aiji"
+        }
+      ],
+      "via": "Tatoeba #3138115, #973716, #6668616",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a2-2-01",
+      "kind": "audio",
+      "topic": "cafe",
+      "level": "A2",
+      "title": "Seulement de l'eau",
+      "emoji": "💧",
+      "audio": "assets/audio/tatoeba/tat-nc-a2-2-01.mp3",
+      "dur": 7.01,
+      "voice": "Aiji (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Comment cela pourrait ne pas vous déranger ?",
+          "en": "How could it not bother you?",
+          "tatoeba": 5535121
+        },
+        {
+          "fr": "Vous êtes sûrs de ne vouloir que de l'eau ?",
+          "en": "Are you sure you just want water?",
+          "tatoeba": 5594130
+        },
+        {
+          "fr": "Je ne peux pas atteindre l'étagère du haut.",
+          "en": "I can't reach the top shelf.",
+          "tatoeba": 5369741
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Comment",
+          "en": ""
+        },
+        {
+          "fr": "cela",
+          "en": ""
+        },
+        {
+          "fr": "pourrait",
+          "en": ""
+        },
+        {
+          "fr": "vous",
+          "en": ""
+        },
+        {
+          "fr": "déranger",
+          "en": ""
+        },
+        {
+          "fr": "êtes",
+          "en": ""
+        },
+        {
+          "fr": "sûrs",
+          "en": ""
+        },
+        {
+          "fr": "vouloir",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Que propose-t-on comme boisson ?",
+          "hint": "Which drink is mentioned?",
+          "options": [
+            "de l'eau",
+            "un café glacé spatial",
+            "du sable"
+          ],
+          "answer": 0,
+          "why": "On entend : « Vous êtes sûrs de ne vouloir que de l'eau ? »",
+          "en": "Which drink is mentioned?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "« Que de l'eau » veut dire…",
+          "hint": "“Que de l'eau” means…",
+          "options": [
+            "only water",
+            "no water",
+            "hot soup"
+          ],
+          "answer": 0,
+          "why": "Ne… que = only.",
+          "en": "“Que de l'eau” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Eau » veut dire…",
+          "hint": "“Eau” means…",
+          "options": [
+            "water",
+            "fire",
+            "wood"
+          ],
+          "answer": 0,
+          "why": "Eau = water.",
+          "en": "“Eau” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Aiji",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Aiji"
+        }
+      ],
+      "via": "Tatoeba #5535121, #5594130, #5369741",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-1-02",
+      "kind": "audio",
+      "topic": "travail",
+      "level": "A1",
+      "title": "Enseignant et travail",
+      "emoji": "👩‍🏫",
+      "audio": "assets/audio/tatoeba/tat-a1-1-02.mp3",
+      "dur": 5.21,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Je suis enseignant en français.",
+          "en": "I'm a French teacher.",
+          "tatoeba": 4592082
+        },
+        {
+          "fr": "Je suis en train de travailler.",
+          "en": "I'm working.",
+          "tatoeba": 3669707
+        },
+        {
+          "fr": "Je ne suis pas bon en français.",
+          "en": "I'm not good at French.",
+          "tatoeba": 6734465
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "suis",
+          "en": ""
+        },
+        {
+          "fr": "enseignant",
+          "en": ""
+        },
+        {
+          "fr": "français",
+          "en": ""
+        },
+        {
+          "fr": "train",
+          "en": ""
+        },
+        {
+          "fr": "travailler",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Quel métier est nommé ?",
+          "hint": "Which job is named?",
+          "options": [
+            "enseignant",
+            "pilote",
+            "boulanger"
+          ],
+          "answer": 0,
+          "why": "On entend : « Je suis enseignant en français. »",
+          "en": "Which job is named?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "La personne est aussi…",
+          "hint": "The person is also…",
+          "options": [
+            "en train de travailler",
+            "à la plage",
+            "endormie"
+          ],
+          "answer": 0,
+          "why": "On entend : « Je suis en train de travailler. »",
+          "en": "The person is also…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Travailler » veut dire…",
+          "hint": "“Travailler” means…",
+          "options": [
+            "to work",
+            "to swim",
+            "to sing"
+          ],
+          "answer": 0,
+          "why": "Travailler = to work.",
+          "en": "“Travailler” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #4592082, #3669707, #6734465",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-3-07",
+      "kind": "audio",
+      "topic": "travail",
+      "level": "A1",
+      "title": "C'est mon métier",
+      "emoji": "💼",
+      "audio": "assets/audio/tatoeba/tat-a1-3-07.mp3",
+      "dur": 4.27,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "C'est mon métier.",
+          "en": "It's my job.",
+          "tatoeba": 1313560
+        },
+        {
+          "fr": "Vous êtes riches.",
+          "en": "You're rich.",
+          "tatoeba": 4655475
+        },
+        {
+          "fr": "Je l'ai enterrée.",
+          "en": "I buried it.",
+          "tatoeba": 4679059
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "métier",
+          "en": ""
+        },
+        {
+          "fr": "Vous",
+          "en": ""
+        },
+        {
+          "fr": "êtes",
+          "en": ""
+        },
+        {
+          "fr": "riches",
+          "en": ""
+        },
+        {
+          "fr": "enterrée",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "De quoi parle la première phrase ?",
+          "hint": "What is the first sentence about?",
+          "options": [
+            "un métier",
+            "un dessert",
+            "un animal"
+          ],
+          "answer": 0,
+          "why": "On entend : « C'est mon métier. »",
+          "en": "What is the first sentence about?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "« Mon métier », c'est…",
+          "hint": "“Mon métier” is…",
+          "options": [
+            "my job",
+            "my hat",
+            "my river"
+          ],
+          "answer": 0,
+          "why": "Métier = job.",
+          "en": "“Mon métier” is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Métier » veut dire…",
+          "hint": "“Métier” means…",
+          "options": [
+            "occupation",
+            "colour",
+            "season"
+          ],
+          "answer": 0,
+          "why": "Métier = occupation.",
+          "en": "“Métier” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #1313560, #4655475, #4679059",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-4-06",
+      "kind": "audio",
+      "topic": "travail",
+      "level": "A1",
+      "title": "J'ai été engagé",
+      "emoji": "✅",
+      "audio": "assets/audio/tatoeba/tat-a1-4-06.mp3",
+      "dur": 5.38,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Tu es en retard.",
+          "en": "You're late.",
+          "tatoeba": 1407088
+        },
+        {
+          "fr": "Laissez tomber !",
+          "en": "Drop it!",
+          "tatoeba": 1973431
+        },
+        {
+          "fr": "J'ai été engagé.",
+          "en": "I was hired.",
+          "tatoeba": 3273231
+        },
+        {
+          "fr": "Suis-je engagé ?",
+          "en": "Am I hired?",
+          "tatoeba": 5063548
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "retard",
+          "en": ""
+        },
+        {
+          "fr": "Laissez",
+          "en": ""
+        },
+        {
+          "fr": "tomber",
+          "en": ""
+        },
+        {
+          "fr": "engagé",
+          "en": ""
+        },
+        {
+          "fr": "Suis-je",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Que dit la personne sur le travail ?",
+          "hint": "What does the person say about work?",
+          "options": [
+            "Elle a été engagée",
+            "Elle a perdu un chat",
+            "Elle a pris le bus"
+          ],
+          "answer": 0,
+          "why": "On entend : « J'ai été engagé. »",
+          "en": "What does the person say about work?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "« Engagé » ici veut dire…",
+          "hint": "Here “engagé” means…",
+          "options": [
+            "hired",
+            "asleep",
+            "lost"
+          ],
+          "answer": 0,
+          "why": "Être engagé = to be hired.",
+          "en": "Here “engagé” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« En retard » veut dire…",
+          "hint": "“En retard” means…",
+          "options": [
+            "late",
+            "early",
+            "happy"
+          ],
+          "answer": 0,
+          "why": "On entend aussi « Tu es en retard. »",
+          "en": "“En retard” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #1407088, #1973431, #3273231, #5063548",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a2-1-02",
+      "kind": "audio",
+      "topic": "travail",
+      "level": "A2",
+      "title": "Pas pu aller travailler",
+      "emoji": "🤒",
+      "audio": "assets/audio/tatoeba/tat-nc-a2-1-02.mp3",
+      "dur": 9.41,
+      "voice": "Aiji (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Je n'ai pas pu aller travailler parce que j'étais malade.",
+          "en": "I couldn't go to work because I was sick.",
+          "tatoeba": 135972
+        },
+        {
+          "fr": "Nous avons terminé le nettoyage de la salle de classe.",
+          "en": "We've finished cleaning the classroom.",
+          "tatoeba": 882394
+        },
+        {
+          "fr": "Je viens tous les jours sauf le samedi et le dimanche.",
+          "en": "I come every day except Saturday and Sunday.",
+          "tatoeba": 6307944
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "aller",
+          "en": ""
+        },
+        {
+          "fr": "travailler",
+          "en": ""
+        },
+        {
+          "fr": "parce",
+          "en": ""
+        },
+        {
+          "fr": "étais",
+          "en": ""
+        },
+        {
+          "fr": "malade",
+          "en": ""
+        },
+        {
+          "fr": "Nous",
+          "en": ""
+        },
+        {
+          "fr": "avons",
+          "en": ""
+        },
+        {
+          "fr": "terminé",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Pourquoi la personne n'est pas allée travailler ?",
+          "hint": "Why didn't the person go to work?",
+          "options": [
+            "parce qu'elle était malade",
+            "parce qu'il neigeait des bonbons",
+            "parce que c'était un concert"
+          ],
+          "answer": 0,
+          "why": "On entend : « Je n'ai pas pu aller travailler parce que j'étais malade. »",
+          "en": "Why didn't the person go to work?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "« Malade » veut dire…",
+          "hint": "“Malade” means…",
+          "options": [
+            "ill",
+            "rich",
+            "early"
+          ],
+          "answer": 0,
+          "why": "Malade = ill.",
+          "en": "“Malade” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Travailler » veut dire…",
+          "hint": "“Travailler” means…",
+          "options": [
+            "to work",
+            "to dance",
+            "to paint"
+          ],
+          "answer": 0,
+          "why": "Travailler = to work.",
+          "en": "“Travailler” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Aiji",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Aiji"
+        }
+      ],
+      "via": "Tatoeba #135972, #882394, #6307944",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a2-1-07",
+      "kind": "audio",
+      "topic": "travail",
+      "level": "A2",
+      "title": "Je travaille tous les jours",
+      "emoji": "📅",
+      "audio": "assets/audio/tatoeba/tat-nc-a2-1-07.mp3",
+      "dur": 7.65,
+      "voice": "Aiji (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Tu penses que je suis stupide, n'est-ce pas ?",
+          "en": "You think I'm stupid, don't you?",
+          "tatoeba": 5835116
+        },
+        {
+          "fr": "Je travaille tous les jours sauf le dimanche.",
+          "en": "I work every day but Sunday.",
+          "tatoeba": 477936
+        },
+        {
+          "fr": "Je mange de la viande presque tous les jours.",
+          "en": "I eat meat almost every day.",
+          "tatoeba": 5708077
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "penses",
+          "en": ""
+        },
+        {
+          "fr": "suis",
+          "en": ""
+        },
+        {
+          "fr": "stupide",
+          "en": ""
+        },
+        {
+          "fr": "est-ce",
+          "en": ""
+        },
+        {
+          "fr": "travaille",
+          "en": ""
+        },
+        {
+          "fr": "tous",
+          "en": ""
+        },
+        {
+          "fr": "jours",
+          "en": ""
+        },
+        {
+          "fr": "sauf",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Quand la personne travaille-t-elle ?",
+          "hint": "When does the person work?",
+          "options": [
+            "tous les jours sauf le dimanche",
+            "seulement en juillet",
+            "jamais"
+          ],
+          "answer": 0,
+          "why": "On entend : « Je travaille tous les jours sauf le dimanche. »",
+          "en": "When does the person work?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "Le jour de repos nommé est…",
+          "hint": "The named day off is…",
+          "options": [
+            "dimanche",
+            "lundi",
+            "mardi"
+          ],
+          "answer": 0,
+          "why": "Sauf le dimanche.",
+          "en": "The named day off is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Sauf » veut dire…",
+          "hint": "“Sauf” means…",
+          "options": [
+            "except",
+            "always",
+            "under"
+          ],
+          "answer": 0,
+          "why": "Sauf = except.",
+          "en": "“Sauf” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Aiji",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Aiji"
+        }
+      ],
+      "via": "Tatoeba #5835116, #477936, #5708077",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-2-01",
+      "kind": "audio",
+      "topic": "logement",
+      "level": "A1",
+      "title": "À la maison ?",
+      "emoji": "🏠",
+      "audio": "assets/audio/tatoeba/tat-a1-2-01.mp3",
+      "dur": 4.48,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Permettez-moi d'essayer.",
+          "en": "Let me try.",
+          "tatoeba": 5999284
+        },
+        {
+          "fr": "Regardez autour de vous.",
+          "en": "Look around.",
+          "tatoeba": 1293486
+        },
+        {
+          "fr": "Êtes-vous à la maison ?",
+          "en": "Are you home?",
+          "tatoeba": 1250768
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Permettez-moi",
+          "en": ""
+        },
+        {
+          "fr": "essayer",
+          "en": ""
+        },
+        {
+          "fr": "Regardez",
+          "en": ""
+        },
+        {
+          "fr": "autour",
+          "en": ""
+        },
+        {
+          "fr": "vous",
+          "en": ""
+        },
+        {
+          "fr": "Êtes-vous",
+          "en": ""
+        },
+        {
+          "fr": "maison",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Que demande-t-on ?",
+          "hint": "What is asked?",
+          "options": [
+            "si vous êtes à la maison",
+            "si vous avez un avion",
+            "si vous aimez le ski"
+          ],
+          "answer": 0,
+          "why": "On entend : « Êtes-vous à la maison ? »",
+          "en": "What is asked?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "« La maison », c'est…",
+          "hint": "“La maison” is…",
+          "options": [
+            "the house",
+            "the train",
+            "the cloud"
+          ],
+          "answer": 0,
+          "why": "Maison = house.",
+          "en": "“La maison” is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Autour de vous » veut dire…",
+          "hint": "“Autour de vous” means…",
+          "options": [
+            "around you",
+            "under the sea",
+            "next year"
+          ],
+          "answer": 0,
+          "why": "On entend aussi « Regardez autour de vous. »",
+          "en": "“Autour de vous” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #5999284, #1293486, #1250768",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-4-07",
+      "kind": "audio",
+      "topic": "logement",
+      "level": "A1",
+      "title": "Venez chez moi",
+      "emoji": "🚪",
+      "audio": "assets/audio/tatoeba/tat-a1-4-07.mp3",
+      "dur": 5.05,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Prends la boîte.",
+          "en": "Get the box.",
+          "tatoeba": 4992878
+        },
+        {
+          "fr": "Venez chez moi !",
+          "en": "Come over.",
+          "tatoeba": 1973460
+        },
+        {
+          "fr": "Ne le fais pas !",
+          "en": "Don't do it!",
+          "tatoeba": 1111977
+        },
+        {
+          "fr": "Elles ont perdu.",
+          "en": "They lost.",
+          "tatoeba": 4729359
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Prends",
+          "en": ""
+        },
+        {
+          "fr": "boîte",
+          "en": ""
+        },
+        {
+          "fr": "Venez",
+          "en": ""
+        },
+        {
+          "fr": "chez",
+          "en": ""
+        },
+        {
+          "fr": "fais",
+          "en": ""
+        },
+        {
+          "fr": "Elles",
+          "en": ""
+        },
+        {
+          "fr": "perdu",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Où invite-t-on les gens ?",
+          "hint": "Where are people invited?",
+          "options": [
+            "chez moi",
+            "à la gare",
+            "au musée"
+          ],
+          "answer": 0,
+          "why": "On entend : « Venez chez moi ! »",
+          "en": "Where are people invited?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "« Chez moi » veut dire…",
+          "hint": "“Chez moi” means…",
+          "options": [
+            "at my place",
+            "at school",
+            "in the sky"
+          ],
+          "answer": 0,
+          "why": "Chez moi = at my home.",
+          "en": "“Chez moi” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Venez » veut dire…",
+          "hint": "“Venez” means…",
+          "options": [
+            "come",
+            "sleep",
+            "hide"
+          ],
+          "answer": 0,
+          "why": "Venez = come (vous).",
+          "en": "“Venez” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #4992878, #1973460, #1111977, #4729359",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a2-2-05",
+      "kind": "audio",
+      "topic": "logement",
+      "level": "A2",
+      "title": "Acheter une maison",
+      "emoji": "🏡",
+      "audio": "assets/audio/tatoeba/tat-a2-2-05.mp3",
+      "dur": 6.68,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Combien de temps vas-tu rester à Boston ?",
+          "en": "How long will you be in Boston?",
+          "tatoeba": 6455924
+        },
+        {
+          "fr": "Nous voulons acheter une maison à Boston.",
+          "en": "We want to buy a house in Boston.",
+          "tatoeba": 5707603
+        },
+        {
+          "fr": "Je suis le professeur de français de Tom.",
+          "en": "I'm Tom's French teacher.",
+          "tatoeba": 6572573
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Combien",
+          "en": ""
+        },
+        {
+          "fr": "temps",
+          "en": ""
+        },
+        {
+          "fr": "vas-tu",
+          "en": ""
+        },
+        {
+          "fr": "rester",
+          "en": ""
+        },
+        {
+          "fr": "Boston",
+          "en": ""
+        },
+        {
+          "fr": "Nous",
+          "en": ""
+        },
+        {
+          "fr": "voulons",
+          "en": ""
+        },
+        {
+          "fr": "acheter",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Que veut-on acheter ?",
+          "hint": "What do they want to buy?",
+          "options": [
+            "une maison",
+            "un bateau",
+            "un piano"
+          ],
+          "answer": 0,
+          "why": "On entend : « Nous voulons acheter une maison à Boston. »",
+          "en": "What do they want to buy?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "La ville nommée est…",
+          "hint": "The named city is…",
+          "options": [
+            "Boston",
+            "Lyon",
+            "Osaka"
+          ],
+          "answer": 0,
+          "why": "La phrase nomme Boston.",
+          "en": "The named city is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Acheter » veut dire…",
+          "hint": "“Acheter” means…",
+          "options": [
+            "to buy",
+            "to sell",
+            "to lend"
+          ],
+          "answer": 0,
+          "why": "Acheter = to buy.",
+          "en": "“Acheter” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #6455924, #5707603, #6572573",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a1-4-07",
+      "kind": "audio",
+      "topic": "logement",
+      "level": "A1",
+      "title": "La porte ouverte",
+      "emoji": "📷",
+      "audio": "assets/audio/tatoeba/tat-nc-a1-4-07.mp3",
+      "dur": 5.21,
+      "voice": "Phoenix (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "J'ai laissé la porte ouverte.",
+          "en": "I left the door open.",
+          "tatoeba": 751125
+        },
+        {
+          "fr": "As-tu vu mon appareil photo ?",
+          "en": "Did you see my camera?",
+          "tatoeba": 10403
+        },
+        {
+          "fr": "Maintenant arrête de pleurer.",
+          "en": "Now stop crying.",
+          "tatoeba": 710398
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "laissé",
+          "en": ""
+        },
+        {
+          "fr": "porte",
+          "en": ""
+        },
+        {
+          "fr": "ouverte",
+          "en": ""
+        },
+        {
+          "fr": "As-tu",
+          "en": ""
+        },
+        {
+          "fr": "appareil",
+          "en": ""
+        },
+        {
+          "fr": "photo",
+          "en": ""
+        },
+        {
+          "fr": "Maintenant",
+          "en": ""
+        },
+        {
+          "fr": "arrête",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Qu'est-ce qui est resté ouvert ?",
+          "hint": "What was left open?",
+          "options": [
+            "la porte",
+            "la valise",
+            "le livre"
+          ],
+          "answer": 0,
+          "why": "On entend : « J'ai laissé la porte ouverte. »",
+          "en": "What was left open?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "« Ouverte » veut dire…",
+          "hint": "“Ouverte” means…",
+          "options": [
+            "open",
+            "closed",
+            "broken"
+          ],
+          "answer": 0,
+          "why": "Ouverte = open.",
+          "en": "“Ouverte” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Laissé » vient du verbe…",
+          "hint": "“Laissé” comes from the verb…",
+          "options": [
+            "laisser",
+            "lire",
+            "laver"
+          ],
+          "answer": 0,
+          "why": "Laisser = to leave.",
+          "en": "“Laissé” comes from the verb…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Phoenix",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Phoenix"
+        }
+      ],
+      "via": "Tatoeba #751125, #10403, #710398",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a2-3-01",
+      "kind": "audio",
+      "topic": "voyage",
+      "level": "A2",
+      "title": "Vacances à Boston",
+      "emoji": "✈️",
+      "audio": "assets/audio/tatoeba/tat-a2-3-01.mp3",
+      "dur": 7.93,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "J'étais en train de penser à Boston.",
+          "en": "I was thinking about Boston.",
+          "tatoeba": 6166982
+        },
+        {
+          "fr": "Je vais à Boston pour les vacances.",
+          "en": "I'm going to Boston for the holidays.",
+          "tatoeba": 6367970
+        },
+        {
+          "fr": "Je sais que vous êtes née à Boston.",
+          "en": "I know you were born in Boston.",
+          "tatoeba": 2382860
+        },
+        {
+          "fr": "J'aimerais aller à Boston avec toi.",
+          "en": "I'd love to go to Boston with you.",
+          "tatoeba": 4604682
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "étais",
+          "en": ""
+        },
+        {
+          "fr": "train",
+          "en": ""
+        },
+        {
+          "fr": "penser",
+          "en": ""
+        },
+        {
+          "fr": "Boston",
+          "en": ""
+        },
+        {
+          "fr": "vais",
+          "en": ""
+        },
+        {
+          "fr": "pour",
+          "en": ""
+        },
+        {
+          "fr": "vacances",
+          "en": ""
+        },
+        {
+          "fr": "sais",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Pourquoi la personne va-t-elle à Boston ?",
+          "hint": "Why is the person going to Boston?",
+          "options": [
+            "pour les vacances",
+            "pour un examen de chimie",
+            "pour vendre un piano"
+          ],
+          "answer": 0,
+          "why": "On entend : « Je vais à Boston pour les vacances. »",
+          "en": "Why is the person going to Boston?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "« Les vacances », c'est…",
+          "hint": "“Les vacances” means…",
+          "options": [
+            "holidays",
+            "homework",
+            "winter only"
+          ],
+          "answer": 0,
+          "why": "Vacances = holidays.",
+          "en": "“Les vacances” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Je vais » indique…",
+          "hint": "“Je vais” indicates…",
+          "options": [
+            "going / movement",
+            "sleeping",
+            "forgetting"
+          ],
+          "answer": 0,
+          "why": "Aller = to go.",
+          "en": "“Je vais” indicates…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #6166982, #6367970, #2382860, #4604682",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a2-1-03",
+      "kind": "audio",
+      "topic": "voyage",
+      "level": "A2",
+      "title": "Aller là-bas en bus",
+      "emoji": "🚌",
+      "audio": "assets/audio/tatoeba/tat-nc-a2-1-03.mp3",
+      "dur": 8.76,
+      "voice": "Aiji (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Combien de temps ça prend pour aller là-bas en bus ?",
+          "en": "How long does it take to go there by bus?",
+          "tatoeba": 138905
+        },
+        {
+          "fr": "Je déteste dire cela mais je pense qu'elle a raison.",
+          "en": "I hate to say it, but I think she's right.",
+          "tatoeba": 2334351
+        },
+        {
+          "fr": "Je suis en train d'étudier la grammaire française.",
+          "en": "I'm studying French grammar.",
+          "tatoeba": 2577083
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Combien",
+          "en": ""
+        },
+        {
+          "fr": "temps",
+          "en": ""
+        },
+        {
+          "fr": "prend",
+          "en": ""
+        },
+        {
+          "fr": "pour",
+          "en": ""
+        },
+        {
+          "fr": "aller",
+          "en": ""
+        },
+        {
+          "fr": "là-bas",
+          "en": ""
+        },
+        {
+          "fr": "déteste",
+          "en": ""
+        },
+        {
+          "fr": "dire",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "On demande le temps pour aller où ?",
+          "hint": "Travel time is asked for going where?",
+          "options": [
+            "là-bas en bus",
+            "sur la Lune à pied",
+            "dans un livre"
+          ],
+          "answer": 0,
+          "why": "On entend : « Combien de temps ça prend pour aller là-bas en bus ? »",
+          "en": "Travel time is asked for going where?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "Le moyen de transport est…",
+          "hint": "The means of transport is…",
+          "options": [
+            "le bus",
+            "le cheval",
+            "le bateau"
+          ],
+          "answer": 0,
+          "why": "La phrase nomme le bus.",
+          "en": "The means of transport is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Combien de temps » demande…",
+          "hint": "“Combien de temps” asks…",
+          "options": [
+            "how long",
+            "how much money",
+            "how old"
+          ],
+          "answer": 0,
+          "why": "Combien de temps = how long.",
+          "en": "“Combien de temps” asks…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Aiji",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Aiji"
+        }
+      ],
+      "via": "Tatoeba #138905, #2334351, #2577083",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a1-5-05",
+      "kind": "audio",
+      "topic": "voyage",
+      "level": "A1",
+      "title": "Allée à l'étranger",
+      "emoji": "🌍",
+      "audio": "assets/audio/tatoeba/tat-nc-a1-5-05.mp3",
+      "dur": 4.88,
+      "voice": "Phoenix (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Tu peux regarder, maintenant.",
+          "en": "You can look now.",
+          "tatoeba": 3470468
+        },
+        {
+          "fr": "Je ne suis pas un enseignant.",
+          "en": "I am not a teacher.",
+          "tatoeba": 6247
+        },
+        {
+          "fr": "Elle est allée à l'étranger.",
+          "en": "She went abroad.",
+          "tatoeba": 15592
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "peux",
+          "en": ""
+        },
+        {
+          "fr": "regarder",
+          "en": ""
+        },
+        {
+          "fr": "maintenant",
+          "en": ""
+        },
+        {
+          "fr": "suis",
+          "en": ""
+        },
+        {
+          "fr": "enseignant",
+          "en": ""
+        },
+        {
+          "fr": "Elle",
+          "en": ""
+        },
+        {
+          "fr": "allée",
+          "en": ""
+        },
+        {
+          "fr": "étranger",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Où est-elle allée ?",
+          "hint": "Where did she go?",
+          "options": [
+            "à l'étranger",
+            "au sous-sol",
+            "dans un tiroir"
+          ],
+          "answer": 0,
+          "why": "On entend : « Elle est allée à l'étranger. »",
+          "en": "Where did she go?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "« L'étranger » ici, c'est…",
+          "hint": "Here “l'étranger” is…",
+          "options": [
+            "abroad",
+            "a stranger only",
+            "a shop"
+          ],
+          "answer": 0,
+          "why": "À l'étranger = abroad.",
+          "en": "Here “l'étranger” is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Allée » indique…",
+          "hint": "“Allée” indicates…",
+          "options": [
+            "she went",
+            "she slept",
+            "she cooked"
+          ],
+          "answer": 0,
+          "why": "Aller au passé.",
+          "en": "“Allée” indicates…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Phoenix",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Phoenix"
+        }
+      ],
+      "via": "Tatoeba #3470468, #6247, #15592",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-1-01",
+      "kind": "audio",
+      "topic": "culture",
+      "level": "A1",
+      "title": "Apprendre le français",
+      "emoji": "🇫🇷",
+      "audio": "assets/audio/tatoeba/tat-a1-1-01.mp3",
+      "dur": 5.84,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Est-il difficile d'apprendre le français ?",
+          "en": "Is it hard to learn French?",
+          "tatoeba": 6463150
+        },
+        {
+          "fr": "Est-ce que vous parlez tous français ?",
+          "en": "Do all of you speak French?",
+          "tatoeba": 2046021
+        },
+        {
+          "fr": "Tu parles le français, n'est-ce pas ?",
+          "en": "You speak French, right?",
+          "tatoeba": 2403197
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Est-il",
+          "en": ""
+        },
+        {
+          "fr": "difficile",
+          "en": ""
+        },
+        {
+          "fr": "apprendre",
+          "en": ""
+        },
+        {
+          "fr": "français",
+          "en": ""
+        },
+        {
+          "fr": "Est-ce",
+          "en": ""
+        },
+        {
+          "fr": "vous",
+          "en": ""
+        },
+        {
+          "fr": "parlez",
+          "en": ""
+        },
+        {
+          "fr": "tous",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "De quelle langue parle-t-on ?",
+          "hint": "Which language is discussed?",
+          "options": [
+            "le français",
+            "le japonais",
+            "le swahili"
+          ],
+          "answer": 0,
+          "why": "On entend des questions sur le français.",
+          "en": "Which language is discussed?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "On demande si apprendre le français est…",
+          "hint": "Learning French is asked to be…",
+          "options": [
+            "difficile",
+            "interdit",
+            "invisible"
+          ],
+          "answer": 0,
+          "why": "On entend : « Est-il difficile d'apprendre le français ? »",
+          "en": "Learning French is asked to be…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Parler » veut dire…",
+          "hint": "“Parler” means…",
+          "options": [
+            "to speak",
+            "to eat",
+            "to run"
+          ],
+          "answer": 0,
+          "why": "Parler = to speak.",
+          "en": "“Parler” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #6463150, #2046021, #2403197",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a1-5-07",
+      "kind": "audio",
+      "topic": "culture",
+      "level": "A1",
+      "title": "Il aime la musique",
+      "emoji": "🎵",
+      "audio": "assets/audio/tatoeba/tat-nc-a1-5-07.mp3",
+      "dur": 4.73,
+      "voice": "Phoenix (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Il aime beaucoup la musique.",
+          "en": "He likes music a lot.",
+          "tatoeba": 131666
+        },
+        {
+          "fr": "Je crois qu'elle est malade.",
+          "en": "I think she is sick.",
+          "tatoeba": 14725
+        },
+        {
+          "fr": "Je ne suis qu'un enseignant.",
+          "en": "I'm just a teacher.",
+          "tatoeba": 4096610
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "aime",
+          "en": ""
+        },
+        {
+          "fr": "beaucoup",
+          "en": ""
+        },
+        {
+          "fr": "musique",
+          "en": ""
+        },
+        {
+          "fr": "crois",
+          "en": ""
+        },
+        {
+          "fr": "elle",
+          "en": ""
+        },
+        {
+          "fr": "malade",
+          "en": ""
+        },
+        {
+          "fr": "suis",
+          "en": ""
+        },
+        {
+          "fr": "enseignant",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Qu'est-ce qu'il aime beaucoup ?",
+          "hint": "What does he like a lot?",
+          "options": [
+            "la musique",
+            "la pluie de sable",
+            "les impôts"
+          ],
+          "answer": 0,
+          "why": "On entend : « Il aime beaucoup la musique. »",
+          "en": "What does he like a lot?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "« Beaucoup » veut dire…",
+          "hint": "“Beaucoup” means…",
+          "options": [
+            "a lot",
+            "never",
+            "under"
+          ],
+          "answer": 0,
+          "why": "Beaucoup = a lot.",
+          "en": "“Beaucoup” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "« Musique » veut dire…",
+          "hint": "“Musique” means…",
+          "options": [
+            "music",
+            "bread",
+            "train"
+          ],
+          "answer": 0,
+          "why": "Musique = music.",
+          "en": "“Musique” means…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Phoenix",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Phoenix"
+        }
+      ],
+      "via": "Tatoeba #131666, #14725, #4096610",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-nc-a2-2-06",
+      "kind": "audio",
+      "topic": "tcf",
+      "level": "A2",
+      "title": "Épeler le nom",
+      "emoji": "🔤",
+      "audio": "assets/audio/tatoeba/tat-nc-a2-2-06.mp3",
+      "dur": 7.81,
+      "voice": "Aiji (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Comment épelle-t-on votre nom de famille ?",
+          "en": "How do you spell your surname?",
+          "tatoeba": 1049690
+        },
+        {
+          "fr": "Je pourrais payer en cas d'extrême besoin.",
+          "en": "I could pay if it's really needed badly.",
+          "tatoeba": 2168617
+        },
+        {
+          "fr": "En général, vous faites quoi le week-end ?",
+          "en": "What do you usually do on weekends?",
+          "tatoeba": 6275766
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Comment",
+          "en": ""
+        },
+        {
+          "fr": "épelle-t-on",
+          "en": ""
+        },
+        {
+          "fr": "votre",
+          "en": ""
+        },
+        {
+          "fr": "famille",
+          "en": ""
+        },
+        {
+          "fr": "pourrais",
+          "en": ""
+        },
+        {
+          "fr": "payer",
+          "en": ""
+        },
+        {
+          "fr": "extrême",
+          "en": ""
+        },
+        {
+          "fr": "besoin",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "Que demande-t-on d'épeler ?",
+          "hint": "What is asked to be spelled?",
+          "options": [
+            "le nom de famille",
+            "une recette",
+            "un poème"
+          ],
+          "answer": 0,
+          "why": "On entend : « Comment épelle-t-on votre nom de famille ? »",
+          "en": "What is asked to be spelled?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "« Épeler » veut dire…",
+          "hint": "“Épeler” means…",
+          "options": [
+            "to spell",
+            "to cook",
+            "to swim"
+          ],
+          "answer": 0,
+          "why": "Épeler = to spell.",
+          "en": "“Épeler” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "Cette question sert souvent à…",
+          "hint": "This question is often used to…",
+          "options": [
+            "se présenter",
+            "commander un train",
+            "fermer une porte"
+          ],
+          "answer": 0,
+          "why": "Spelling a surname is a TCF-style personal question.",
+          "en": "This question is often used to…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Aiji",
+          "licence": "CC BY-NC 4.0",
+          "url": "https://tatoeba.org/user/profile/Aiji"
+        }
+      ],
+      "via": "Tatoeba #1049690, #2168617, #6275766",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a2-2-04",
+      "kind": "audio",
+      "topic": "tcf",
+      "level": "A2",
+      "title": "Le cours de français",
+      "emoji": "📚",
+      "audio": "assets/audio/tatoeba/tat-a2-2-04.mp3",
+      "dur": 6.44,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "J'ai rêvé que j'étais de nouveau à Boston.",
+          "en": "I dreamed I was in Boston again.",
+          "tatoeba": 5665639
+        },
+        {
+          "fr": "Comment s'est passé le cours de français ?",
+          "en": "How was the French class?",
+          "tatoeba": 393406
+        },
+        {
+          "fr": "Je veux que tu voles vers Boston, demain.",
+          "en": "I want you to fly to Boston tomorrow.",
+          "tatoeba": 1848567
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "rêvé",
+          "en": ""
+        },
+        {
+          "fr": "étais",
+          "en": ""
+        },
+        {
+          "fr": "nouveau",
+          "en": ""
+        },
+        {
+          "fr": "Boston",
+          "en": ""
+        },
+        {
+          "fr": "Comment",
+          "en": ""
+        },
+        {
+          "fr": "passé",
+          "en": ""
+        },
+        {
+          "fr": "cours",
+          "en": ""
+        },
+        {
+          "fr": "français",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 2,
+          "stem": "On demande comment s'est passé…",
+          "hint": "The question is about how something went…",
+          "options": [
+            "le cours de français",
+            "le match de hockey",
+            "le vol spatial"
+          ],
+          "answer": 0,
+          "why": "On entend : « Comment s'est passé le cours de français ? »",
+          "en": "The question is about how something went…"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 2,
+          "stem": "« Un cours », c'est…",
+          "hint": "“Un cours” is…",
+          "options": [
+            "a class",
+            "a cake",
+            "a cloud"
+          ],
+          "answer": 0,
+          "why": "Cours = class.",
+          "en": "“Un cours” is…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 2,
+          "stem": "« Comment » demande…",
+          "hint": "“Comment” asks…",
+          "options": [
+            "how",
+            "where",
+            "who"
+          ],
+          "answer": 0,
+          "why": "Comment = how.",
+          "en": "“Comment” asks…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #5665639, #393406, #1848567",
+      "sentenceLicence": "CC BY 2.0 FR"
+    },
+    {
+      "id": "au-tat-a1-1-03",
+      "kind": "audio",
+      "topic": "tcf",
+      "level": "A1",
+      "title": "Elle nous apprend le français",
+      "emoji": "🗣️",
+      "audio": "assets/audio/tatoeba/tat-a1-1-03.mp3",
+      "dur": 5.37,
+      "voice": "vlecomte (Tatoeba)",
+      "sentences": [
+        {
+          "fr": "Aimez-vous les vins français ?",
+          "en": "Do you like French wines?",
+          "tatoeba": 487334
+        },
+        {
+          "fr": "Nous avons étudié le français.",
+          "en": "We studied French.",
+          "tatoeba": 5829928
+        },
+        {
+          "fr": "Elle nous apprend le français.",
+          "en": "She teaches us French.",
+          "tatoeba": 133648
+        }
+      ],
+      "glossary": [
+        {
+          "fr": "Aimez-vous",
+          "en": ""
+        },
+        {
+          "fr": "vins",
+          "en": ""
+        },
+        {
+          "fr": "français",
+          "en": ""
+        },
+        {
+          "fr": "Nous",
+          "en": ""
+        },
+        {
+          "fr": "avons",
+          "en": ""
+        },
+        {
+          "fr": "étudié",
+          "en": ""
+        },
+        {
+          "fr": "Elle",
+          "en": ""
+        },
+        {
+          "fr": "apprend",
+          "en": ""
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Que fait-elle ?",
+          "hint": "What does she do?",
+          "options": [
+            "Elle nous apprend le français",
+            "Elle conduit un bus",
+            "Elle ferme la banque"
+          ],
+          "answer": 0,
+          "why": "On entend : « Elle nous apprend le français. »",
+          "en": "What does she do?"
+        },
+        {
+          "id": "d",
+          "type": "choose",
+          "tier": 1,
+          "stem": "« Apprendre » ici veut dire…",
+          "hint": "Here “apprendre” means…",
+          "options": [
+            "to teach / learn",
+            "to sleep",
+            "to hide"
+          ],
+          "answer": 0,
+          "why": "Apprendre can mean to teach someone.",
+          "en": "Here “apprendre” means…"
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "La langue nommée est…",
+          "hint": "The named language is…",
+          "options": [
+            "le français",
+            "le latin",
+            "le grec ancien"
+          ],
+          "answer": 0,
+          "why": "La phrase nomme le français.",
+          "en": "The named language is…",
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "vlecomte",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://tatoeba.org/user/profile/vlecomte"
+        }
+      ],
+      "via": "Tatoeba #487334, #5829928, #133648",
+      "sentenceLicence": "CC BY 2.0 FR"
+    }
+  ],
+  "counts": {
+    "reels": 42,
+    "youtube": 19,
+    "audio": 23,
+    "topics": [
+      "cafe",
+      "culture",
+      "logement",
+      "tcf",
+      "travail",
+      "voyage"
+    ]
+  }
+}

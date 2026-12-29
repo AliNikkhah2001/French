@@ -74,4 +74,10 @@ Check each upstream repository for its exact license before redistribution. The 
 - **LibriVox** (https://librivox.org): public-domain recordings of La Fontaine's *Fables*, livre 01, read by Ezwa; cut into short segments. Text from Wikisource (public domain).
 - **Vikidia** (https://fr.vikidia.org): « Tour Eiffel » (revision 2566903), CC BY-SA 3.0, adapted and simplified for the app; the adaptation is shared under CC BY-SA 3.0.
 - Adapted tales (Perrault, La Fontaine): written for the app from public-domain originals.
+
+## Reels (Step 7)
+
+- **Easy French** (https://www.youtube.com/@EasyFrench): short clips played only through the official YouTube IFrame player (`playsinline=1`, French captions requested with `cc_lang_pref=fr` and `cc_load_policy=1`). The app stores video ids, start/end times, our own glossary and our own questions. Video files and caption text are not downloaded or re-hosted.
+- **Tatoeba** audio reels reuse the human recordings already bundled for Écouter (CC BY-SA 4.0 by vlecomte; CC BY-NC 4.0 by Phoenix and Aiji, approved for this personal app). Sentences and English translations are CC BY 2.0 FR. Recordings with an empty licence field are not used.
+- Dreaming French videos were checked as a starter channel; the public oEmbed/embed check returned 401, so those clips are not in the catalogue.
 - `legacy-content/` is an archive of old files from the repository history. It is not part of the app or the build, and its licences have not been reviewed.

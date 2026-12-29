@@ -157,6 +157,7 @@ try {
     // 1b. v6 tabs, dictionary entry, Réglages, Apprendre stepper
     const tabTo = async (t) => { await openTab(page, t, sleep); };
     for (const t of ['defis', 'apprendre', 'ecouter', 'lire', 'mots', 'classe', 'progres', 'reels']) { await tabTo(t); await sleep(400); await scan('tab-' + t); await shot('tab-' + t); }
+    await page.waitForSelector('#reels-feed');
     await tabTo('classe');
     if (await page.locator('[data-week="w19"]').count()) { await page.click('[data-week="w19"]'); await sleep(300); await scan('classe-week'); await page.click('#classe-back'); }
     await tabTo('defis');
