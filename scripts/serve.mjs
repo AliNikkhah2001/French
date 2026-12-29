@@ -16,6 +16,7 @@ const MIME = {
   '.mp3': 'audio/mpeg', '.vtt': 'text/vtt; charset=utf-8', '.webm': 'video/webm', '.mp4': 'video/mp4',
   '.pdf': 'application/pdf', '.epub': 'application/epub+zip', '.txt': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon',
+  '.wasm': 'application/wasm',
   '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg'
 };
 

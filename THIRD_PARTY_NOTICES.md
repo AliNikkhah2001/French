@@ -14,6 +14,15 @@ The build uses the first 5,000 ranked rows for the learner-facing comparison. Wo
 
 The site also links to [Lexique](https://www.lexique.org/) as an independent French lexical database and pedagogical reference. Lexique data is not redistributed in this project.
 
+## sql.js and fflate (Anki import)
+
+On-device `.apkg` import uses:
+
+- [sql.js](https://github.com/sql-js/sql.js) 1.17.0, MIT, vendored as `assets/vendor/sqljs/sql-wasm.js` and `sql-wasm.wasm`.
+- [fflate](https://github.com/101arrowz/fflate), MIT, vendored as `assets/vendor/fflate/browser.js`.
+
+Imported Anki decks stay in the browser. They are never uploaded, committed or bundled. AnkiWeb decks named in study notes have no reuse licence, so they are not included.
+
 ## PDF.js
 
 The PDF reader uses [PDF.js](https://mozilla.github.io/pdf.js/), Copyright © 2012 Mozilla Foundation and contributors.

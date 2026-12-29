@@ -46,6 +46,11 @@ html.lv-open, html.lpf-open { overflow: hidden; }
 .v6-btn.small { min-height: 38px; padding: 6px 12px; font-size: .9rem; }
 .v6-btn.primary { background: var(--lpf-blue); border-color: var(--lpf-blue-edge); color: #fff; box-shadow: 0 3px 0 var(--lpf-blue-edge); }
 .v6-btn:disabled { background: var(--lpf-off-bg); border-color: var(--lpf-off-bg); color: var(--lpf-off-ink); box-shadow: none; cursor: default; }
+.mots-preview { display: grid; gap: 8px; }
+.mots-preview-card { padding: 10px 12px; }
+.mots-back[dir="rtl"] { text-align: right; font-size: 1.05rem; }
+.mots-import-row { justify-content: space-between; }
+#mots-import select.v6-input, #mots-import input.v6-input { width: 100%; }
 .v6-say { min-width: 44px; min-height: 40px; border-radius: 12px; border: 1px solid var(--lpf-line); background: var(--lpf-blue-soft); color: var(--lpf-blue-ink); cursor: pointer; font-size: 1rem; }
 .v6-say.small { min-width: 34px; min-height: 32px; margin-left: 6px; font-size: .85rem; border-radius: 10px; vertical-align: middle; }
 .v6-blank { display: inline-block; min-width: 2.2em; border-bottom: 2px solid var(--lpf-blue-ink); color: transparent; }

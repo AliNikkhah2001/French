@@ -21,6 +21,10 @@ Not copied, but useful if you want to read further under an open license:
 
 The in-app page is `#view=credits`.
 
+## Anki import (Step 9)
+
+Mots can import an Anki `.apkg` or a CSV/TSV on the device, using sql.js (MIT) and fflate (MIT). Imported cards stay in local storage. They are not uploaded or committed.
+
 ## Reels
 
 - Easy French YouTube clips are embedded with the official IFrame player. The catalogue is `assets/data/reels.json`. Caption text is never copied.
