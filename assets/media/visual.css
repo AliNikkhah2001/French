@@ -1,11 +1,11 @@
 /* Visual lessons: picture cards, image choices, feedback motion.
-   Colours come from the existing --lpf-* tokens so Step 4 can restyle via tokens. */
+   Uses Step 4 --ui-* tokens and the existing --lpf-* status colours. Do not restyle the shell. */
 .media-pic { display: grid; justify-items: center; gap: 6px; }
 .media-pic img { width: 112px; height: 112px; object-fit: contain; }
 .media-pic.small img { width: 64px; height: 64px; }
 .media-pic.scene { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .media-pic.scene img { width: 96px; height: 96px; }
-.media-credit { color: var(--lpf-sub); font-size: .72rem; font-weight: 600; }
+.media-credit { color: var(--ui-sub, var(--lpf-sub)); font-size: .72rem; font-weight: 600; }
 .lpf-pic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .lpf-pic-choice { display: grid; justify-items: center; gap: 8px; min-height: 120px; padding: 10px; }
 .lpf-pic-choice .lpf-opt-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

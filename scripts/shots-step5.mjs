@@ -55,7 +55,7 @@ async function runEngine(engine, engineName) {
     }, theme);
     const page = await context.newPage();
     const shot = async name => { await page.screenshot({ path: join(out, engineName + '-' + theme + '-' + name + '.png') }); };
-    await page.goto(BASE + '#parcours', { waitUntil: 'networkidle' });
+    await page.goto(BASE + '#accueil', { waitUntil: 'networkidle' });
     await page.waitForSelector('#lpf-home');
     await page.click('[data-node="u1.l1"]');
     await page.waitForSelector('#lpf-session');
@@ -86,19 +86,22 @@ async function runEngine(engine, engineName) {
       await sleep(80);
     }
     if (await page.locator('#lpf-done').count()) await shot('complete');
-    await page.goto(BASE + '#lire', { waitUntil: 'networkidle' });
+    await page.goto(BASE + '#mots', { waitUntil: 'networkidle' });
+    await page.waitForSelector('#mots-search');
+    await page.fill('#mots-search', 'bonjour');
     await sleep(400);
-    const word = page.locator('.v7-w').first();
-    if (await word.count()) {
-      await word.click();
-      await page.waitForSelector('#v7-word-sheet');
+    const hit = page.locator('#mots-results [data-word]').first();
+    if (await hit.count()) {
+      await hit.click();
+      await sleep(300);
       await shot('word-sheet');
-      await page.click('#v7-word-close');
     }
     await page.click('#settings-button');
-    await sleep(300);
-    const credits = page.getByRole('button', { name: /Crédits|Credits/i });
-    if (await credits.count()) { await credits.first().click(); await sleep(300); await shot('credits'); }
+    await page.waitForSelector('#settings-sheet');
+    await page.click('#settings-credits summary');
+    await page.click('#settings-credits-v7');
+    await page.waitForSelector('#v7-credits');
+    await shot('credits');
     await context.close();
   }
   await browser.close();

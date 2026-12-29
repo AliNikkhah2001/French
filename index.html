@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Le Petit Français — parcours A1, guide pas à pas, écoute, lecture, dictionnaire et révisions." data-i18n-content="app.description">
-  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131b24" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Petit Français">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="application-name" content="Le Petit Français">
@@ -18,20 +18,33 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-192.png">
   <title>Le Petit Français</title>
   <script>try{var t=localStorage.getItem('atelier-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="assets/ui/tokens.css">
   <link rel="stylesheet" href="assets/course/course.css">
   <link rel="stylesheet" href="assets/v6/v6.css">
   <link rel="stylesheet" href="assets/v7/v7.css">
   <link rel="stylesheet" href="assets/course/classe.css">
+  <link rel="stylesheet" href="assets/ui/glass.css">
+  <link rel="stylesheet" href="assets/ui/components.css">
   <link rel="stylesheet" href="assets/media/visual.css">
 </head>
 <body>
-  <header class="v6-top" role="banner" lang="fr">
-    <a class="v6-brand" href="#parcours" aria-label="Le Petit Français — parcours" data-i18n-aria="app.brandAria"><span aria-hidden="true">🥐</span><b>Le Petit Français</b></a>
-    <button type="button" class="v6-icon-btn" id="settings-button" aria-label="Réglages" title="Réglages" data-i18n-aria="app.settings" data-i18n-title="app.settings">⚙️</button>
+  <header class="v6-top glass-bar" role="banner" lang="fr">
+    <a class="v6-brand" href="#accueil" aria-label="Le Petit Français — parcours" data-i18n-aria="app.brandAria"><span aria-hidden="true">🥐</span><b>Le Petit Français</b></a>
+    <button type="button" class="v6-icon-btn glass-round" id="settings-button" aria-label="Réglages" title="Réglages" data-i18n-aria="app.settings" data-i18n-title="app.settings">⚙️</button>
   </header>
   <p class="v6-voice-hint" id="voice-hint" role="note" hidden lang="fr"></p>
   <main class="v6-main" id="app">
-    <section id="view-parcours" class="v6-view" aria-label="Parcours" data-i18n-aria="view.path"></section>
+    <div class="seg-bar glass" id="pratique-segs" hidden>
+      <button type="button" data-seg="defis" data-i18n="nav.challenges">Défis</button>
+      <button type="button" data-seg="ecouter" data-i18n="nav.listen">Écouter</button>
+      <button type="button" data-seg="lire" data-i18n="nav.read">Lire</button>
+    </div>
+    <div class="seg-bar glass" id="moi-segs" hidden>
+      <button type="button" data-seg="progres" data-i18n="nav.progress">Progrès</button>
+      <button type="button" data-seg="classe" data-i18n="nav.class">Classe</button>
+      <button type="button" data-seg="reglages" data-i18n="app.settings">Réglages</button>
+    </div>
+    <section id="view-parcours" class="v6-view" aria-label="Accueil" data-i18n-aria="view.home"></section>
     <section id="view-apprendre" class="v6-view" aria-label="Apprendre" data-i18n-aria="view.learn" hidden></section>
     <section id="view-ecouter" class="v6-view" aria-label="Écouter" data-i18n-aria="view.listen" hidden></section>
     <section id="view-lire" class="v6-view" aria-label="Lire" data-i18n-aria="view.read" hidden></section>
@@ -39,17 +52,15 @@
     <section id="view-defis" class="v6-view" aria-label="Défis" data-i18n-aria="view.challenges" hidden></section>
     <section id="view-progres" class="v6-view" aria-label="Progrès" data-i18n-aria="view.progress" hidden></section>
     <section id="view-classe" class="v6-view" aria-label="Classe" data-i18n-aria="view.class" hidden></section>
+    <section id="view-reels" class="v6-view" aria-label="Reels" data-i18n-aria="view.reels" hidden></section>
   </main>
   <button class="v6-install" id="install-button" type="button" hidden lang="fr" data-i18n="app.install">📲 Installer l’app</button>
-  <nav class="v6-tabbar tabs-8" id="tabbar" aria-label="Navigation principale" data-i18n-aria="app.nav" lang="fr">
-    <button type="button" data-tab="parcours" class="v6-tab active"><span aria-hidden="true">🧭</span><span data-i18n="nav.path">Parcours</span></button>
-    <button type="button" data-tab="apprendre" class="v6-tab"><span aria-hidden="true">🎓</span><span data-i18n="nav.learn">Apprendre</span></button>
-    <button type="button" data-tab="ecouter" class="v6-tab"><span aria-hidden="true">🎧</span><span data-i18n="nav.listen">Écouter</span></button>
-    <button type="button" data-tab="lire" class="v6-tab"><span aria-hidden="true">📖</span><span data-i18n="nav.read">Lire</span></button>
-    <button type="button" data-tab="mots" class="v6-tab"><span aria-hidden="true">🔤</span><span data-i18n="nav.words">Mots</span></button>
-    <button type="button" data-tab="defis" class="v6-tab"><span aria-hidden="true">⚡</span><span data-i18n="nav.challenges">Défis</span></button>
-    <button type="button" data-tab="classe" class="v6-tab"><span aria-hidden="true">🏫</span><span data-i18n="nav.class">Classe</span></button>
-    <button type="button" data-tab="progres" class="v6-tab"><span aria-hidden="true">📈</span><span data-i18n="nav.progress">Progrès</span></button>
+  <nav class="v6-tabbar glass-tabbar tabs-5" id="tabbar" aria-label="Navigation principale" data-i18n-aria="app.nav" lang="fr">
+    <button type="button" data-tab="accueil" class="v6-tab active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg><span data-i18n="nav.home">Accueil</span></button>
+    <button type="button" data-tab="pratique" class="v6-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="nav.practice">Pratique</span></button>
+    <button type="button" data-tab="reels" class="v6-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10 9 6 3-6 3z"/></svg><span data-i18n="nav.reels">Reels</span></button>
+    <button type="button" data-tab="mots" class="v6-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4H19v14H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 6.5v14"/></svg><span data-i18n="nav.words">Mots</span></button>
+    <button type="button" data-tab="moi" class="v6-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.4-3 4-4.5 7-4.5S17.6 16 19 19"/></svg><span data-i18n="nav.me">Moi</span></button>
   </nav>
   <script type="module" src="assets/app.js"></script>
 </body>

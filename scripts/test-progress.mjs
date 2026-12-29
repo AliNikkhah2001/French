@@ -101,18 +101,24 @@ test('Learn: every chapter has teaching then questions and an end step', () => {
   assert.ok(stepsFor(L.chapters[5]).some(s => s.kind === 'clock'));
   assert.ok(stepsFor(L.chapters[6]).some(s => s.kind === 'calendar'));
 });
-test('shell: eight tabs, settings gear, no stale Atelier parts', () => {
+test('shell: five tabs, settings gear, no stale Atelier parts', () => {
   const html = fs.readFileSync('index.html', 'utf8');
-  assert.deepEqual([...html.matchAll(/data-tab="(\w+)"/g)].map(m => m[1]), ['parcours', 'apprendre', 'ecouter', 'lire', 'mots', 'defis', 'classe', 'progres']);
+  assert.deepEqual([...html.matchAll(/data-tab="(\w+)"/g)].map(m => m[1]), ['accueil', 'pratique', 'reels', 'mots', 'moi']);
   assert.ok(html.includes('id="settings-button"'));
-  ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Accueil', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
+  assert.ok(html.includes('id="view-reels"'));
+  assert.ok(html.includes('assets/ui/tokens.css'));
+  assert.ok(html.includes('assets/ui/glass.css'));
+  ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
 });
-test('service worker v32 precaches only files that exist', () => {
+test('service worker v33 precaches design tokens and only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v32'"));
+  assert.ok(sw.includes("'atelier-francais-v33'"));
   assert.ok(sw.includes('assets/i18n.js'));
   assert.ok(sw.includes('assets/i18n/fr.json'));
   assert.ok(sw.includes('assets/i18n/en.json'));
+  assert.ok(sw.includes('assets/ui/tokens.css'));
+  assert.ok(sw.includes('assets/ui/glass.css'));
+  assert.ok(sw.includes('assets/ui/components.css'));
   assert.ok(sw.includes('assets/course/speech-check.js'));
   assert.ok(sw.includes('assets/course/speech-session.js'));
   assert.ok(sw.includes('assets/course/class-homework.js'));
