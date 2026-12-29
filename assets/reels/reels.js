@@ -151,14 +151,27 @@ function creditLine(reel) {
     c.licence ? ' · ' + c.licence : '');
 }
 
-function markDone(reel, score, total, opts) {
+function deckWords() {
+  const deck = store.get('lpf-deck-v1', {});
+  return deck && typeof deck === 'object' ? Object.keys(deck) : [];
+}
+
+function markDone(reel, score, total, opts, savedWords = []) {
   const p = progress();
   p.done[reel.id] = { at: Date.now(), score, total };
   p.lastId = reel.id;
   saveProgress(p);
-  opts.onActivity?.();
+  opts.onActivity?.({
+    reelId: reel.id,
+    id: reel.id,
+    correct: score,
+    score,
+    total,
+    savedWords,
+    newWords: savedWords.length,
+    topic: reel.topic
+  });
   if (typeof opts.onReelComplete === 'function') opts.onReelComplete({ id: reel.id, score, total, topic: reel.topic });
-  else if (globalThis.LPFEngage?.recordReel) globalThis.LPFEngage.recordReel({ id: reel.id, score, total });
 }
 
 function closeQuizSheet() { document.getElementById('reels-quiz-sheet')?.remove(); }
@@ -173,7 +186,8 @@ function quizBlock(reel, slide, opts) {
   const open = () => {
     closeQuizSheet();
     let i = 0; let right = 0;
-    const panel = el('div', { class: 'reels-quiz-panel' });
+    const deckBefore = new Set(deckWords());
+    const panel = el('div', { class: 'reels-quiz-panel v6-sheet glass' });
     const sheet = el('div', { class: 'reels-quiz-sheet', id: 'reels-quiz-sheet', onClick: (e) => { if (e.target === sheet) closeQuizSheet(); } }, panel);
     const show = () => {
       const q = reel.qs[i];
@@ -187,7 +201,8 @@ function quizBlock(reel, slide, opts) {
           i += 1;
           panel.append(el('button', { type: 'button', class: 'v6-btn primary', 'data-reel-next': reel.id, onClick: () => {
             if (i >= reel.qs.length) {
-              markDone(reel, right, reel.qs.length, opts);
+              const savedWords = deckWords().filter((w) => !deckBefore.has(w));
+              markDone(reel, right, reel.qs.length, opts, savedWords);
               panel.replaceChildren(el('p', { class: 'reels-done' }, t('reels.quizDone', { n: right, total: reel.qs.length })),
                 el('button', { type: 'button', class: 'v6-btn primary', onClick: () => { closeQuizSheet(); wrap.replaceChildren(el('p', { class: 'reels-done' }, t('reels.quizDone', { n: right, total: reel.qs.length }))); } }, t('common.finish')));
             } else show();

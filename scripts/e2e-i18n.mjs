@@ -49,7 +49,7 @@ try {
     if (id === 'mots') await page.waitForSelector('#mots-search');
     if (id === 'classe') await page.waitForSelector('#classe-home');
     if (id === 'progres') await page.waitForSelector('#progres-path');
-    if (id === 'reels') await page.waitForSelector('#reels-placeholder');
+    if (id === 'reels') await page.waitForSelector('#reels-feed');
     await shot('fr-' + id);
   }
   await page.click('#settings-button');
@@ -74,7 +74,7 @@ try {
     ecouter: ['Listening', 'Free practice'],
     lire: ['Reading', 'Free reading'],
     mots: ['Dictionary and deck'],
-    reels: ['Reels are coming soon'],
+    reels: ['Short clips'],
     classe: ['Class and homework'],
     progres: ['Where you are'],
     moi: ['Where you are']
@@ -89,7 +89,7 @@ try {
     if (id === 'mots') await page.waitForSelector('#mots-search');
     if (id === 'classe') await page.waitForSelector('#classe-home');
     if (id === 'progres') await page.waitForSelector('#progres-words', { timeout: 8000 }).catch(() => {});
-    if (id === 'reels') await page.waitForSelector('#reels-placeholder');
+    if (id === 'reels') await page.waitForSelector('#reels-feed');
     const view = await page.evaluate(() => [...document.querySelectorAll('.v6-view')].find(v => !v.hidden)?.id || '');
     const text = view ? await page.locator('#' + view).innerText() : '';
     const missing = (englishChrome[id] || []).filter(s => !text.toLowerCase().includes(s.toLowerCase()));

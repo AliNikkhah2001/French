@@ -37,6 +37,15 @@ test('audio reels reuse bundled Tatoeba files and French sentences', () => {
   }
 });
 
+test('the Reels tab records a finished quiz through Step 6 recordReelQuiz', () => {
+  const app = readFileSync(join(root, 'assets/app.js'), 'utf8');
+  const feed = readFileSync(join(root, 'assets/reels/reels.js'), 'utf8');
+  assert.match(app, /recordReelQuiz/);
+  assert.match(app, /mountReels\(v, \{ onActivity: recordReelActivity \}\)/);
+  assert.match(feed, /opts\.onActivity\?\.\(\{/);
+  assert.match(feed, /reelId: reel\.id/);
+});
+
 test('every reel has a tap-only quiz of gist, detail and meaning', () => {
   for (const r of data.reels) {
     assert.ok(r.qs.length >= 2 && r.qs.length <= 3);

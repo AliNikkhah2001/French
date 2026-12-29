@@ -8,7 +8,7 @@ import { el, store, toast } from './v6/util.js';
 import { mountLearn, openChapter } from './v6/learn.js';
 import { mountMots, openWord } from './v6/mots.js';
 import { mountProgres, streak } from './v6/progres.js';
-import { bootEngage, completeActivity } from './engage/index.js';
+import { bootEngage, completeActivity, recordReelQuiz } from './engage/index.js';
 import { mountEngageHome, mountGoalSettings, queueCelebration } from './engage/ui.js';
 import { mountEcouter } from './v7/ecouter.js';
 import { mountLire } from './v7/lire.js';
@@ -60,6 +60,11 @@ function recordActivity(kind = 'course', detail = {}) {
   queueCelebration(result);
   return result;
 }
+function recordReelActivity(payload = {}) {
+  const result = recordReelQuiz(payload);
+  queueCelebration(result);
+  return result;
+}
 
 /* ---------- tabs ---------- */
 const views = () => Object.fromEntries(VIEWS.map(id => [id, document.getElementById('view-' + id)]));
@@ -107,7 +112,7 @@ function render(view, opts = {}) {
     else if (view === 'defis') mountChallenges(v, { onActivity: recordActivity });
     else if (view === 'classe') mountClasse(v);
     else if (view === 'progres') mountProgres(v, { openWord: (w) => show('mots', { word: w }) });
-    else if (view === 'reels') mountReels(v, { onActivity: recordActivity });
+    else if (view === 'reels') mountReels(v, { onActivity: recordReelActivity });
   } catch (error) {
     console.error(error);
     v.replaceChildren(el('p', { class: 'v6-sub' }, t('app.pageError')));

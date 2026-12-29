@@ -1,4 +1,4 @@
-/* Reels feed. Colours go through existing --lpf-* tokens, with Step 4 --ui-* aliases when those files land. */
+/* Reels feed. Colours use Step 4 --ui-* tokens; status colours stay on --lpf-*. */
 :root {
   --reels-bg: var(--ui-bg, var(--lpf-bg));
   --reels-card: var(--ui-bg-elev, var(--lpf-card));

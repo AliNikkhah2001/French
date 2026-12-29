@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Step 4 navigation: five tabs, old hash routes, Pratique/Moi segments, Reels placeholder.
+ * Step 4 navigation: five tabs, old hash routes, Pratique/Moi segments, Reels feed.
  * Usage: node scripts/build-content.mjs && node scripts/e2e-nav.mjs
  */
 import { spawn } from 'node:child_process';
@@ -79,8 +79,8 @@ try {
   await page.click('#settings-close');
 
   await page.click('#tabbar [data-tab="reels"]');
-  await page.waitForSelector('#reels-placeholder');
-  check('Reels tab is a placeholder until Step 7', /reel/i.test(await page.textContent('#reels-placeholder')));
+  await page.waitForSelector('#reels-feed');
+  check('Reels tab opens the vertical feed', await page.locator('.reels-slide').count() >= 30);
 
   await page.click('#tabbar [data-tab="accueil"]');
   await page.waitForSelector('[data-learn="1"]');
