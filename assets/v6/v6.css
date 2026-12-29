@@ -170,6 +170,7 @@ html.lv-open, html.lpf-open { overflow: hidden; }
 .v6-sheet-head h2 { margin: 0; font-size: 1.3rem; }
 .v6-field { display: grid; gap: 8px; }
 .v6-segs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.v6-segs.two { grid-template-columns: repeat(2, 1fr); }
 .v6-seg { min-height: 44px; border-radius: 12px; border: 1px solid var(--lpf-line); background: var(--lpf-bg); color: var(--lpf-ink); cursor: pointer; font-weight: 600; }
 .v6-seg.on { background: var(--lpf-blue); border-color: var(--lpf-blue-edge); color: #fff; }
 .v6-toggle { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 12px; }

@@ -42,9 +42,9 @@ test('platform copy stays honest about the in-app test versus closed-app deliver
   assert.match(iphoneTab, /Home Screen/);
   assert.match(iphoneTab, /ntfy/);
   const granted = testNotificationCopy({ ok: true, state: 'granted' });
-  assert.match(granted, /does not prove a reminder will arrive after you close the app/);
+  assert.match(granted, /ne prouve pas qu’un rappel arrivera après la fermeture de l’app/);
   const denied = testNotificationCopy({ ok: false, state: 'denied' });
-  assert.match(denied, /blocked/);
+  assert.match(denied, /bloquées/);
   assert.ok(granted.length < 120 && denied.length < 120);
 });
 
@@ -63,8 +63,9 @@ test('payload text is generic and always includes a click target', () => {
     assert.ok(payload.title && payload.body);
     assert.match(payload.url, /#parcours$/);
   }
-  assert.match(reminderPayload('streak').body, /cannot see your in-app progress/);
+  assert.match(reminderPayload('streak').body, /ne voit pas votre progression/);
   assert.match(reminderPayload('class').body, /17:00/);
+  assert.match(reminderPayload('daily', 'en').body, /short French session/);
 });
 
 test('subscription JSON accepts one device or a list, and rejects incomplete entries', () => {

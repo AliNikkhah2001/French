@@ -4,6 +4,8 @@
  * and optional Web Push, both sent by the GitHub Actions workflow.
  * Permission is requested only from a user tap.
  */
+import { t } from './i18n.js';
+
 export const NOTIFY_KEY = 'lpf-notify-v1';
 export const CLASS_DAYS = [3, 6]; // Wednesday, Saturday
 export const CLASS_HOUR = 17;
@@ -78,26 +80,26 @@ export function platformNotifyReport(opts = {}) {
   const lines = [];
 
   if (appleMobile && !standalone) {
-    lines.push('On iPhone, add this app to the Home Screen and open it from that icon. Closed-app reminders still need ntfy, or Web Push after that install.');
+    lines.push(t('notify.iphoneTab'));
   } else if (permission === 'unsupported') {
-    lines.push('This browser cannot show in-app notifications. ntfy can still deliver reminders when the app is closed.');
+    lines.push(t('notify.unsupported'));
   } else if (permission === 'denied') {
-    lines.push('In-app notifications are blocked. Allow them in system settings, then come back. ntfy can still deliver reminders.');
+    lines.push(t('notify.denied'));
   } else if (permission === 'granted') {
-    lines.push('In-app notifications are allowed. The test button only proves this browser can show a banner.');
+    lines.push(t('notify.granted'));
   } else {
-    lines.push('Tap Enable to ask for in-app notification permission.');
+    lines.push(t('notify.ask'));
   }
 
   if (appleMobile && standalone) {
-    lines.push('This Home Screen app can use Web Push on iOS 16.4+. ntfy remains the reliable closed-app channel.');
+    lines.push(t('notify.iphoneStandalone'));
   } else if (mac) {
-    lines.push('On a Mac, closed-app delivery uses ntfy or Web Push after the GitHub secrets are set.');
+    lines.push(t('notify.mac'));
   } else if (push) {
-    lines.push('This browser supports Web Push. Periodic Background Sync works only in Chromium.');
+    lines.push(t('notify.pushBrowser'));
   }
 
-  lines.push('A test banner does not prove a reminder will arrive after you close the app.');
+  lines.push(t('notify.testNotProof'));
   return lines.join(' ');
 }
 
@@ -107,15 +109,15 @@ export function supportHint(state = permissionState()) {
 
 export function testNotificationCopy(result) {
   if (result?.ok) {
-    return 'Test banner shown. That does not prove a reminder will arrive after you close the app.';
+    return t('notify.testOk');
   }
   if (result?.state === 'unsupported') {
-    return 'This browser cannot show the in-app test. Use ntfy for closed-app reminders.';
+    return t('notify.testUnsupported');
   }
   if (result?.state === 'denied') {
-    return 'Notifications are blocked, so the in-app test cannot run. ntfy can still deliver reminders.';
+    return t('notify.testDenied');
   }
-  return 'Allow in-app notifications first, then send the test.';
+  return t('notify.testNeed');
 }
 
 export async function requestNotifyPermission() {
@@ -146,19 +148,19 @@ export function dueReminders(cfg, now = new Date()) {
   if (cfg.daily) {
     const { h, min } = parseHm(cfg.dailyTime);
     if ((now.getHours() > h || (now.getHours() === h && now.getMinutes() >= min)) && cfg.lastDaily !== key) {
-      due.push({ id: 'daily', title: 'Le Petit Français', body: 'Time for a short French session. Tap to open the path.' });
+      due.push({ id: 'daily', title: t('notify.dailyTitle'), body: t('notify.dailyBody') });
     }
   }
   if (cfg.classDays && CLASS_DAYS.includes(now.getDay())) {
     if ((now.getHours() > CLASS_HOUR || (now.getHours() === CLASS_HOUR && now.getMinutes() >= CLASS_MINUTE)) && cfg.lastClass !== key) {
-      due.push({ id: 'class', title: 'Cours de français', body: 'Class is today at 17:00. Review this week’s homework in Classe.' });
+      due.push({ id: 'class', title: t('notify.classTitle'), body: t('notify.classBody') });
     }
   }
   return due;
 }
 
 export async function showAppNotification(payload) {
-  const title = payload.title || 'Le Petit Français';
+  const title = payload.title || t('notify.dailyTitle');
   const options = {
     body: payload.body || '',
     icon: 'assets/icons/icon-192.png',
@@ -200,8 +202,8 @@ export async function sendTestNotification() {
   const ok = await showAppNotification({
     id: 'test',
     tag: 'lpf-test',
-    title: 'Le Petit Français',
-    body: 'Test banner: this device can show a notification while the app can run.'
+    title: t('notify.testTitle'),
+    body: t('notify.testBody')
   });
   return { ok, state, note: testNotificationCopy({ ok, state }) };
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Le Petit Français — parcours A1, guide pas à pas, écoute, lecture, dictionnaire et révisions.">
+  <meta name="description" content="Le Petit Français — parcours A1, guide pas à pas, écoute, lecture, dictionnaire et révisions." data-i18n-content="app.description">
   <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#131b24" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,31 +24,31 @@
   <link rel="stylesheet" href="assets/course/classe.css">
 </head>
 <body>
-  <header class="v6-top" role="banner">
-    <a class="v6-brand" href="#parcours" aria-label="Le Petit Français — parcours"><span aria-hidden="true">🥐</span><b>Le Petit Français</b></a>
-    <button type="button" class="v6-icon-btn" id="settings-button" aria-label="Réglages" title="Réglages">⚙️</button>
+  <header class="v6-top" role="banner" lang="fr">
+    <a class="v6-brand" href="#parcours" aria-label="Le Petit Français — parcours" data-i18n-aria="app.brandAria"><span aria-hidden="true">🥐</span><b>Le Petit Français</b></a>
+    <button type="button" class="v6-icon-btn" id="settings-button" aria-label="Réglages" title="Réglages" data-i18n-aria="app.settings" data-i18n-title="app.settings">⚙️</button>
   </header>
-  <p class="v6-voice-hint" id="voice-hint" role="note" hidden></p>
+  <p class="v6-voice-hint" id="voice-hint" role="note" hidden lang="fr"></p>
   <main class="v6-main" id="app">
-    <section id="view-parcours" class="v6-view" aria-label="Parcours"></section>
-    <section id="view-apprendre" class="v6-view" aria-label="Apprendre" hidden></section>
-    <section id="view-ecouter" class="v6-view" aria-label="Écouter" hidden></section>
-    <section id="view-lire" class="v6-view" aria-label="Lire" hidden></section>
-    <section id="view-mots" class="v6-view" aria-label="Mots" hidden></section>
-    <section id="view-defis" class="v6-view" aria-label="Défis" hidden></section>
-    <section id="view-progres" class="v6-view" aria-label="Progrès" hidden></section>
-    <section id="view-classe" class="v6-view" aria-label="Classe" hidden></section>
+    <section id="view-parcours" class="v6-view" aria-label="Parcours" data-i18n-aria="view.path"></section>
+    <section id="view-apprendre" class="v6-view" aria-label="Apprendre" data-i18n-aria="view.learn" hidden></section>
+    <section id="view-ecouter" class="v6-view" aria-label="Écouter" data-i18n-aria="view.listen" hidden></section>
+    <section id="view-lire" class="v6-view" aria-label="Lire" data-i18n-aria="view.read" hidden></section>
+    <section id="view-mots" class="v6-view" aria-label="Mots" data-i18n-aria="view.words" hidden></section>
+    <section id="view-defis" class="v6-view" aria-label="Défis" data-i18n-aria="view.challenges" hidden></section>
+    <section id="view-progres" class="v6-view" aria-label="Progrès" data-i18n-aria="view.progress" hidden></section>
+    <section id="view-classe" class="v6-view" aria-label="Classe" data-i18n-aria="view.class" hidden></section>
   </main>
-  <button class="v6-install" id="install-button" type="button" hidden>📲 Installer l’app</button>
-  <nav class="v6-tabbar tabs-8" id="tabbar" aria-label="Navigation principale">
-    <button type="button" data-tab="parcours" class="v6-tab active"><span aria-hidden="true">🧭</span><span>Parcours</span></button>
-    <button type="button" data-tab="apprendre" class="v6-tab"><span aria-hidden="true">🎓</span><span>Apprendre</span></button>
-    <button type="button" data-tab="ecouter" class="v6-tab"><span aria-hidden="true">🎧</span><span>Écouter</span></button>
-    <button type="button" data-tab="lire" class="v6-tab"><span aria-hidden="true">📖</span><span>Lire</span></button>
-    <button type="button" data-tab="mots" class="v6-tab"><span aria-hidden="true">🔤</span><span>Mots</span></button>
-    <button type="button" data-tab="defis" class="v6-tab"><span aria-hidden="true">⚡</span><span>Défis</span></button>
-    <button type="button" data-tab="classe" class="v6-tab"><span aria-hidden="true">🏫</span><span>Classe</span></button>
-    <button type="button" data-tab="progres" class="v6-tab"><span aria-hidden="true">📈</span><span>Progrès</span></button>
+  <button class="v6-install" id="install-button" type="button" hidden lang="fr" data-i18n="app.install">📲 Installer l’app</button>
+  <nav class="v6-tabbar tabs-8" id="tabbar" aria-label="Navigation principale" data-i18n-aria="app.nav" lang="fr">
+    <button type="button" data-tab="parcours" class="v6-tab active"><span aria-hidden="true">🧭</span><span data-i18n="nav.path">Parcours</span></button>
+    <button type="button" data-tab="apprendre" class="v6-tab"><span aria-hidden="true">🎓</span><span data-i18n="nav.learn">Apprendre</span></button>
+    <button type="button" data-tab="ecouter" class="v6-tab"><span aria-hidden="true">🎧</span><span data-i18n="nav.listen">Écouter</span></button>
+    <button type="button" data-tab="lire" class="v6-tab"><span aria-hidden="true">📖</span><span data-i18n="nav.read">Lire</span></button>
+    <button type="button" data-tab="mots" class="v6-tab"><span aria-hidden="true">🔤</span><span data-i18n="nav.words">Mots</span></button>
+    <button type="button" data-tab="defis" class="v6-tab"><span aria-hidden="true">⚡</span><span data-i18n="nav.challenges">Défis</span></button>
+    <button type="button" data-tab="classe" class="v6-tab"><span aria-hidden="true">🏫</span><span data-i18n="nav.class">Classe</span></button>
+    <button type="button" data-tab="progres" class="v6-tab"><span aria-hidden="true">📈</span><span data-i18n="nav.progress">Progrès</span></button>
   </nav>
   <script type="module" src="assets/app.js"></script>
 </body>

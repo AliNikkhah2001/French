@@ -3,6 +3,7 @@
  * move a slice of the review share into new material, inside a fixed cap and floor.
  * The two-lesson nudge in mixFor stays as it is; this layer is extra.
  */
+import { t } from '../i18n.js';
 export const PACE = {
   high: 90,
   step: 0.04,
@@ -44,12 +45,11 @@ export function paceSummary(streak) {
   const cap = Math.round(PACE.maxSteps * PACE.step * 100);
   const floor = Math.round(PACE.reviewFloor * 100);
   if (!steps) {
-    return { streak: 0, shift: 0, label: 'Rythme de départ : le mélange habituel de nouveau et de révision.' };
+    return { streak: 0, shift: 0, label: t('pace.start') };
   }
-  const noun = steps > 1 ? 'leçons' : 'leçon';
   return {
     streak,
     shift,
-    label: `Rythme accéléré : ${streak} ${noun} à ${PACE.high} % ou plus d’affilée. +${shift} % de nouveau, pris sur la révision (plafond +${cap} %, révision au moins ${floor} %).`
+    label: t(steps > 1 ? 'pace.fasterMany' : 'pace.fasterOne', { streak, high: PACE.high, shift, cap, floor })
   };
 }

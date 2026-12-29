@@ -2,6 +2,7 @@
  * Tunable checkpoint / Boss difficulty. Stored on lpf-course-settings.exam.
  * Standard keeps the original Boss (80 %, 3 hearts, no per-question timer).
  */
+import { t } from '../i18n.js';
 export const EXAM_LEVELS = {
   standard: {
     id: 'standard',
@@ -32,5 +33,6 @@ export const EXAM_LEVELS = {
 export const EXAM_IDS = ['standard', 'challenging', 'intensive'];
 
 export function examProfile(id) {
-  return EXAM_LEVELS[id] || EXAM_LEVELS.standard;
+  const base = EXAM_LEVELS[id] || EXAM_LEVELS.standard;
+  return { ...base, blurb: t('exam.' + base.id) };
 }

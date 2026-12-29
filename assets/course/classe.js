@@ -4,6 +4,7 @@ import { itemsForWeek, sheetById, pdfHomeworkItems } from './class-homework.js';
 import { toEngineExercise } from './class-homework-util.js';
 import { startClassSession } from './engine.js';
 import { el } from '../v6/util.js';
+import { t } from '../i18n.js';
 
 const ORDER_KEY = 'lpf-classe-order';
 
@@ -33,22 +34,22 @@ function renderList(container, state, paint) {
   const official = pdfHomeworkItems().length;
   container.replaceChildren(el('section', { class: 'classe-home', id: 'classe-home' },
     el('header', { class: 'v6-head' },
-      el('span', { class: 'v6-kicker' }, 'Français A1-1'),
-      el('h2', null, 'Classe et devoirs'),
-      el('p', { class: 'v6-sub' }, '20 semaines de cours, du 13 septembre au 23 décembre 2026. ' + official + ' questions des fiches du professeur, toutes au toucher.')),
+      el('span', { class: 'v6-kicker' }, t('class.kicker')),
+      el('h2', null, t('class.title')),
+      el('p', { class: 'v6-sub' }, t('class.intro', { n: official }))),
     el('div', { class: 'classe-toolbar' },
-      el('button', { type: 'button', class: 'v6-btn' + (state.order === 'newest' ? ' primary' : ''), id: 'classe-newest', onClick: () => { state.order = 'newest'; saveOrder('newest'); paint(); } }, 'Plus récent d’abord'),
-      el('button', { type: 'button', class: 'v6-btn' + (state.order === 'oldest' ? ' primary' : ''), id: 'classe-oldest', onClick: () => { state.order = 'oldest'; saveOrder('oldest'); paint(); } }, 'Ordre du cours')),
+      el('button', { type: 'button', class: 'v6-btn' + (state.order === 'newest' ? ' primary' : ''), id: 'classe-newest', onClick: () => { state.order = 'newest'; saveOrder('newest'); paint(); } }, t('class.newest')),
+      el('button', { type: 'button', class: 'v6-btn' + (state.order === 'oldest' ? ' primary' : ''), id: 'classe-oldest', onClick: () => { state.order = 'oldest'; saveOrder('oldest'); paint(); } }, t('class.oldest'))),
     ...weeks.map(week => el('button', {
       type: 'button',
       class: 'classe-week' + (week.latest ? ' latest' : ''),
       'data-week': week.id,
       onClick: () => { state.weekId = week.id; paint(); }
     },
-      el('span', { class: 'v6-kicker' }, 'Semaine ' + week.n + ' · ' + week.dates),
-      el('h3', null, week.title),
-      week.latest ? el('span', { class: 'classe-badge' }, 'Dernière semaine · corps, santé, émotions') : null,
-      el('p', { class: 'v6-sub' }, week.homework.length ? weekItems(week).filter(i => !i.extra).length + ' questions de devoir' : 'Pas de fiche PDF cette semaine')
+      el('span', { class: 'v6-kicker' }, t('class.week', { n: week.n, dates: week.dates })),
+      el('h3', { lang: 'fr' }, week.title),
+      week.latest ? el('span', { class: 'classe-badge' }, t('class.latest')) : null,
+      el('p', { class: 'v6-sub' }, week.homework.length ? t('class.hwCount', { n: weekItems(week).filter(i => !i.extra).length }) : t('class.noPdf'))
     ))
   ));
 }
@@ -59,36 +60,36 @@ function renderWeek(container, state, paint) {
   const items = weekItems(week);
   const sheets = [...new Set(items.map(i => i.sheet))].map(id => sheetById(id)).filter(Boolean);
   container.replaceChildren(el('section', { class: 'classe-detail', id: 'classe-week' },
-    el('button', { type: 'button', class: 'v6-btn', id: 'classe-back', onClick: () => { state.weekId = null; paint(); } }, '← Toutes les semaines'),
+    el('button', { type: 'button', class: 'v6-btn', id: 'classe-back', onClick: () => { state.weekId = null; paint(); } }, t('class.allWeeks')),
     el('header', { class: 'v6-head' },
-      el('span', { class: 'v6-kicker' }, 'Semaine ' + week.n + ' · ' + week.dates),
-      el('h2', null, week.title),
-      week.latest ? el('span', { class: 'classe-badge' }, 'Semaine actuelle') : null,
-      week.note ? el('p', { class: 'v6-sub' }, week.note) : null),
+      el('span', { class: 'v6-kicker' }, t('class.week', { n: week.n, dates: week.dates })),
+      el('h2', { lang: 'fr' }, week.title),
+      week.latest ? el('span', { class: 'classe-badge' }, t('class.current')) : null,
+      week.note ? el('p', { class: 'v6-sub', lang: 'fr' }, week.note) : null),
     week.vocab.length ? el('section', { class: 'v6-card' },
-      el('h3', null, 'Vocabulaire'),
+      el('h3', null, t('class.vocab')),
       el('ul', { class: 'classe-vocab' }, week.vocab.map(v => el('li', null,
         el('b', { lang: 'fr' }, (v.g ? v.g + ' · ' : '') + v.fr),
         el('span', null, v.en))))) : null,
     week.expressions.length ? el('section', { class: 'v6-card' },
-      el('h3', null, 'Expressions'),
+      el('h3', null, t('class.expressions')),
       el('ul', null, week.expressions.map(x => el('li', { lang: 'fr' }, x)))) : null,
     week.grammar.length ? el('section', { class: 'v6-card' },
-      el('h3', null, 'Grammaire'),
-      el('ul', null, week.grammar.map(x => el('li', null, x)))) : null,
+      el('h3', null, t('class.grammar')),
+      el('ul', null, week.grammar.map(x => el('li', { lang: 'fr' }, x)))) : null,
     el('section', { class: 'v6-card classe-hw' },
-      el('h3', null, 'Devoirs et évaluations'),
+      el('h3', null, t('class.homework')),
       sheets.length ? sheets.map(sheet => el('div', null,
-        el('b', null, sheet.title),
-        el('p', { class: 'v6-sub' }, sheet.items.filter(i => !i.extra).length + ' questions · envoyé ' + sheet.sent),
+        el('b', { lang: 'fr' }, sheet.title),
+        el('p', { class: 'v6-sub' }, t('class.sheetMeta', { n: sheet.items.filter(i => !i.extra).length, sent: sheet.sent })),
         el('button', {
           type: 'button', class: 'v6-btn primary', 'data-sheet': sheet.id,
           onClick: () => startSheet(sheet, week)
-        }, 'Faire le devoir'))) : el('p', { class: 'v6-sub' }, 'Pas de fiche cette semaine. Relisez le vocabulaire.'),
+        }, t('class.doSheet')))) : el('p', { class: 'v6-sub' }, t('class.noSheet')),
       items.length ? el('button', {
         type: 'button', class: 'v6-btn', id: 'classe-week-all',
-        onClick: () => startClassSession({ title: 'Semaine ' + week.n, exercises: items.map(toEngineExercise) })
-      }, 'Tout pratiquer (' + items.length + ')') : null)
+        onClick: () => startClassSession({ title: t('class.weekTitle', { n: week.n }), exercises: items.map(toEngineExercise) })
+      }, t('class.practiceAll', { n: items.length })) : null)
   ));
 }
 

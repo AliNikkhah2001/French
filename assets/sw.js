@@ -1,8 +1,11 @@
-const CACHE_NAME = 'atelier-francais-v30';
+const CACHE_NAME = 'atelier-francais-v31';
 const PRECACHE_URLS = [
   './',
   'index.html',
   'assets/app.js',
+  'assets/i18n.js',
+  'assets/i18n/fr.json',
+  'assets/i18n/en.json',
   'assets/speech.js',
   'assets/v6/v6.css',
   'assets/v6/util.js',
@@ -108,6 +111,8 @@ self.addEventListener('fetch', event => {
   const networkFirst = url.pathname.includes('/content/')
     || url.pathname.includes('/data/')
     || url.pathname.endsWith('/app.js')
+    || url.pathname.endsWith('/i18n.js')
+    || url.pathname.includes('/assets/i18n/')
     || url.pathname.endsWith('/notify.js')
     || url.pathname.includes('/assets/v6/')
     || url.pathname.includes('/assets/course/')
@@ -165,7 +170,7 @@ function reminderTarget(url) {
 self.addEventListener('push', event => {
   let payload = {
     title: 'Le Petit Français',
-    body: 'Time for a short French session. Tap to open the path.',
+    body: 'C’est l’heure d’une courte séance de français. Touchez pour ouvrir le parcours.',
     tag: 'lpf-push',
     url: './#parcours'
   };
@@ -206,7 +211,7 @@ self.addEventListener('notificationclick', event => {
 self.addEventListener('periodicsync', event => {
   if (event.tag === 'lpf-reminders') {
     event.waitUntil(self.registration.showNotification('Le Petit Français', {
-      body: 'A short French session keeps the streak going.',
+      body: 'Une courte séance de français aide à garder la série.',
       icon: 'assets/icons/icon-192.png',
       tag: 'lpf-periodic',
       data: { url: './#parcours' }
