@@ -26,6 +26,30 @@
       "licence": "CC BY / CC BY-SA per file",
       "url": "https://commons.wikimedia.org",
       "note": "Open video files and human-written French TimedText converted to WebVTT. No Whisper run on this machine."
+    },
+    {
+      "name": "Alice Ayel (YouTube)",
+      "licence": "YouTube embed via the official IFrame player",
+      "url": "https://www.youtube.com/@aliceayel",
+      "note": "Video and captions stay on YouTube. The app stores ids, timestamps, our glossary and our questions only."
+    },
+    {
+      "name": "Français avec Pierre (YouTube)",
+      "licence": "YouTube embed via the official IFrame player",
+      "url": "https://www.youtube.com/@francaisavecpierre",
+      "note": "Video and captions stay on YouTube. The app stores ids, timestamps, our glossary and our questions only."
+    },
+    {
+      "name": "innerFrench (YouTube)",
+      "licence": "YouTube embed via the official IFrame player",
+      "url": "https://www.youtube.com/@innerFrench",
+      "note": "Video and captions stay on YouTube. The app stores ids, timestamps, our glossary and our questions only."
+    },
+    {
+      "name": "Le français des affaires (YouTube)",
+      "licence": "YouTube embed via the official IFrame player",
+      "url": "https://www.youtube.com/@lefrancaisdesaffaires",
+      "note": "Official TEF workshops played only through the official IFrame player."
     }
   ],
   "reels": [
@@ -5347,11 +5371,1223 @@
         "licence": "YouTube thumbnail (official i.ytimg URL)",
         "url": "https://www.youtube.com/watch?v=IKc5xMs0UMM"
       }
+    },
+    {
+      "id": "yt-alice-marie",
+      "kind": "youtube",
+      "videoId": "DcuVNAnsWZM",
+      "start": 0,
+      "end": 50,
+      "topic": "culture",
+      "level": "A1",
+      "title": "Marie l’artiste",
+      "channel": "Alice Ayel",
+      "channelUrl": "https://www.youtube.com/@aliceayel",
+      "watchUrl": "https://www.youtube.com/watch?v=DcuVNAnsWZM",
+      "glossary": [
+        {
+          "fr": "il y a",
+          "en": "there is / there are"
+        },
+        {
+          "fr": "une femme",
+          "en": "a woman"
+        },
+        {
+          "fr": "un chien",
+          "en": "a dog"
+        },
+        {
+          "fr": "elle veut",
+          "en": "she wants"
+        },
+        {
+          "fr": "une girafe",
+          "en": "a giraffe"
+        },
+        {
+          "fr": "une histoire",
+          "en": "a story"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "De quoi parle cette histoire ?",
+          "hint": "What is this story about?",
+          "options": [
+            "Une artiste et son chien",
+            "Un voyage en train",
+            "Un entretien d’embauche"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Quel animal Marie veut-elle ?",
+          "hint": "Which animal does Marie want?",
+          "options": [
+            "Une girafe",
+            "Un chat",
+            "Un cheval"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « il y a » ?",
+          "hint": "What does “il y a” mean?",
+          "options": [
+            "there is / there are",
+            "I want",
+            "goodbye"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Alice Ayel",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=DcuVNAnsWZM"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-alice",
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/DcuVNAnsWZM/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=DcuVNAnsWZM"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles."
+    },
+    {
+      "id": "yt-alice-marc",
+      "kind": "youtube",
+      "videoId": "YYwWHCUQaAs",
+      "start": 0,
+      "end": 55,
+      "topic": "cafe",
+      "level": "A1",
+      "title": "Marc et la cuisine italienne",
+      "channel": "Alice Ayel",
+      "channelUrl": "https://www.youtube.com/@aliceayel",
+      "watchUrl": "https://www.youtube.com/watch?v=YYwWHCUQaAs",
+      "glossary": [
+        {
+          "fr": "la cuisine",
+          "en": "cooking / cuisine"
+        },
+        {
+          "fr": "il adore",
+          "en": "he loves"
+        },
+        {
+          "fr": "tous les jours",
+          "en": "every day"
+        },
+        {
+          "fr": "le déjeuner",
+          "en": "lunch"
+        },
+        {
+          "fr": "le dîner",
+          "en": "dinner"
+        },
+        {
+          "fr": "manger",
+          "en": "to eat"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "De quoi parle cette histoire ?",
+          "hint": "What is this story about?",
+          "options": [
+            "Un homme et la cuisine",
+            "Une chambre d’hôtel",
+            "Un cours de maths"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Quand Marc mange-t-il ?",
+          "hint": "When does Marc eat?",
+          "options": [
+            "Tous les jours",
+            "Une fois par an",
+            "Jamais"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « il adore » ?",
+          "hint": "What does “il adore” mean?",
+          "options": [
+            "he loves",
+            "he sleeps",
+            "he leaves"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Alice Ayel",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=YYwWHCUQaAs"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-alice",
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/YYwWHCUQaAs/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=YYwWHCUQaAs"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles."
+    },
+    {
+      "id": "yt-alice-girafe",
+      "kind": "youtube",
+      "videoId": "ytlbdwhKVuE",
+      "start": 0,
+      "end": 50,
+      "topic": "culture",
+      "level": "A1",
+      "title": "Marie veut une vraie girafe",
+      "channel": "Alice Ayel",
+      "channelUrl": "https://www.youtube.com/@aliceayel",
+      "watchUrl": "https://www.youtube.com/watch?v=ytlbdwhKVuE",
+      "glossary": [
+        {
+          "fr": "une vraie",
+          "en": "a real one"
+        },
+        {
+          "fr": "elle veut",
+          "en": "she wants"
+        },
+        {
+          "fr": "encore",
+          "en": "again / still"
+        },
+        {
+          "fr": "un animal",
+          "en": "an animal"
+        },
+        {
+          "fr": "contente",
+          "en": "happy (feminine)"
+        },
+        {
+          "fr": "l’histoire",
+          "en": "the story"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Qui est le personnage principal ?",
+          "hint": "Who is the main character?",
+          "options": [
+            "Marie",
+            "Un serveur",
+            "Un médecin"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Que veut Marie ?",
+          "hint": "What does Marie want?",
+          "options": [
+            "Une vraie girafe",
+            "Un billet de train",
+            "Un appartement"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « vraie » ?",
+          "hint": "What does “vraie” mean?",
+          "options": [
+            "real",
+            "small",
+            "late"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Alice Ayel",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=ytlbdwhKVuE"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-alice",
+      "episode": 3,
+      "poster": "https://i.ytimg.com/vi/ytlbdwhKVuE/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=ytlbdwhKVuE"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles."
+    },
+    {
+      "id": "yt-pierre-bonjour",
+      "kind": "youtube",
+      "videoId": "2sCXhPefmz8",
+      "start": 20,
+      "end": 70,
+      "topic": "culture",
+      "level": "A1",
+      "title": "Cours débutants : bonjour",
+      "channel": "Français avec Pierre",
+      "channelUrl": "https://www.youtube.com/@francaisavecpierre",
+      "watchUrl": "https://www.youtube.com/watch?v=2sCXhPefmz8",
+      "glossary": [
+        {
+          "fr": "bonjour",
+          "en": "hello"
+        },
+        {
+          "fr": "débutant",
+          "en": "beginner"
+        },
+        {
+          "fr": "saluer",
+          "en": "to greet"
+        },
+        {
+          "fr": "un cours",
+          "en": "a lesson"
+        },
+        {
+          "fr": "gratuit",
+          "en": "free"
+        },
+        {
+          "fr": "apprendre",
+          "en": "to learn"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "À qui s’adresse ce cours ?",
+          "hint": "Who is this lesson for?",
+          "options": [
+            "Des débutants",
+            "Des médecins",
+            "Des pilotes"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Quel est le thème de la leçon 1 ?",
+          "hint": "What is lesson 1 about?",
+          "options": [
+            "Saluer",
+            "Louer un studio",
+            "Passer le TEF"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « saluer » ?",
+          "hint": "What does “saluer” mean?",
+          "options": [
+            "to greet",
+            "to buy",
+            "to sleep"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Français avec Pierre",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=2sCXhPefmz8"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-pierre",
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/2sCXhPefmz8/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=2sCXhPefmz8"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Français avec Pierre beginner course; the lesson is taught in French for A1 learners."
+    },
+    {
+      "id": "yt-pierre-suite",
+      "kind": "youtube",
+      "videoId": "SjuQIoaiAQo",
+      "start": 15,
+      "end": 65,
+      "topic": "culture",
+      "level": "A1",
+      "title": "Cours débutants : suite",
+      "channel": "Français avec Pierre",
+      "channelUrl": "https://www.youtube.com/@francaisavecpierre",
+      "watchUrl": "https://www.youtube.com/watch?v=SjuQIoaiAQo",
+      "glossary": [
+        {
+          "fr": "la suite",
+          "en": "the next part"
+        },
+        {
+          "fr": "un débutant",
+          "en": "a beginner"
+        },
+        {
+          "fr": "écouter",
+          "en": "to listen"
+        },
+        {
+          "fr": "répéter",
+          "en": "to repeat"
+        },
+        {
+          "fr": "une phrase",
+          "en": "a sentence"
+        },
+        {
+          "fr": "comprendre",
+          "en": "to understand"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Quel type de vidéo est-ce ?",
+          "hint": "What kind of video is this?",
+          "options": [
+            "Un cours de français",
+            "Un match de foot",
+            "Une recette"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Quel public vise ce cours ?",
+          "hint": "Who is the course for?",
+          "options": [
+            "Les débutants",
+            "Les architectes",
+            "Les juristes"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « écouter » ?",
+          "hint": "What does “écouter” mean?",
+          "options": [
+            "to listen",
+            "to drive",
+            "to sell"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Français avec Pierre",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=SjuQIoaiAQo"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-pierre",
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/SjuQIoaiAQo/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=SjuQIoaiAQo"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Français avec Pierre beginner course; the lesson is taught in French for A1 learners."
+    },
+    {
+      "id": "yt-pierre-nombres",
+      "kind": "youtube",
+      "videoId": "juqHxdEF0dU",
+      "start": 0,
+      "end": 50,
+      "topic": "culture",
+      "level": "A1",
+      "title": "Les nombres en français",
+      "channel": "Français avec Pierre",
+      "channelUrl": "https://www.youtube.com/@francaisavecpierre",
+      "watchUrl": "https://www.youtube.com/watch?v=juqHxdEF0dU",
+      "glossary": [
+        {
+          "fr": "un nombre",
+          "en": "a number"
+        },
+        {
+          "fr": "compter",
+          "en": "to count"
+        },
+        {
+          "fr": "dix",
+          "en": "ten"
+        },
+        {
+          "fr": "vingt",
+          "en": "twenty"
+        },
+        {
+          "fr": "cent",
+          "en": "a hundred"
+        },
+        {
+          "fr": "combien",
+          "en": "how many / how much"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "De quoi parle cette vidéo ?",
+          "hint": "What is this video about?",
+          "options": [
+            "Les nombres",
+            "La météo",
+            "Le logement"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Que fait-on avec les nombres ?",
+          "hint": "What do you do with numbers?",
+          "options": [
+            "On compte",
+            "On nage",
+            "On dort"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « compter » ?",
+          "hint": "What does “compter” mean?",
+          "options": [
+            "to count",
+            "to cook",
+            "to wait"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Français avec Pierre",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=juqHxdEF0dU"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-pierre",
+      "episode": 3,
+      "poster": "https://i.ytimg.com/vi/juqHxdEF0dU/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=juqHxdEF0dU"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Français avec Pierre lesson on French numbers, taught in French."
+    },
+    {
+      "id": "yt-inner-ordre",
+      "kind": "youtube",
+      "videoId": "BC6Wa27VVz0",
+      "start": 30,
+      "end": 85,
+      "topic": "culture",
+      "level": "B1",
+      "title": "Apprendre le français dans le bon ordre",
+      "channel": "innerFrench",
+      "channelUrl": "https://www.youtube.com/@innerFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=BC6Wa27VVz0",
+      "glossary": [
+        {
+          "fr": "apprendre",
+          "en": "to learn"
+        },
+        {
+          "fr": "dans le bon ordre",
+          "en": "in the right order"
+        },
+        {
+          "fr": "un conseil",
+          "en": "a piece of advice"
+        },
+        {
+          "fr": "progresser",
+          "en": "to make progress"
+        },
+        {
+          "fr": "écouter",
+          "en": "to listen"
+        },
+        {
+          "fr": "lire",
+          "en": "to read"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "De quoi parle Hugo ?",
+          "hint": "What is Hugo talking about?",
+          "options": [
+            "L’ordre pour apprendre le français",
+            "La recette d’un gâteau",
+            "Un match de tennis"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Quel public vise innerFrench ?",
+          "hint": "Who is innerFrench for?",
+          "options": [
+            "Des apprenants intermédiaires",
+            "Des enfants de maternelle seulement",
+            "Des pilotes"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « progresser » ?",
+          "hint": "What does “progresser” mean?",
+          "options": [
+            "to make progress",
+            "to forget",
+            "to close"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "innerFrench",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=BC6Wa27VVz0"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-inner",
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/BC6Wa27VVz0/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=BC6Wa27VVz0"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts."
+    },
+    {
+      "id": "yt-inner-naturel",
+      "kind": "youtube",
+      "videoId": "0l2fFuu31vs",
+      "start": 20,
+      "end": 75,
+      "topic": "culture",
+      "level": "B1",
+      "title": "Parler français naturellement",
+      "channel": "innerFrench",
+      "channelUrl": "https://www.youtube.com/@innerFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=0l2fFuu31vs",
+      "glossary": [
+        {
+          "fr": "naturellement",
+          "en": "naturally"
+        },
+        {
+          "fr": "parler",
+          "en": "to speak"
+        },
+        {
+          "fr": "une expression",
+          "en": "an expression"
+        },
+        {
+          "fr": "à l’oral",
+          "en": "in speech"
+        },
+        {
+          "fr": "s’entraîner",
+          "en": "to practise"
+        },
+        {
+          "fr": "courant",
+          "en": "fluent / common"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Quel est le sujet ?",
+          "hint": "What is the topic?",
+          "options": [
+            "Parler plus naturellement",
+            "Réparer un vélo",
+            "Choisir un hôtel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Que cherche-t-on à améliorer ?",
+          "hint": "What is the speaker trying to improve?",
+          "options": [
+            "La façon de parler",
+            "La cuisine",
+            "Le jardin"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « s’entraîner » ?",
+          "hint": "What does “s’entraîner” mean?",
+          "options": [
+            "to practise",
+            "to sell",
+            "to hide"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "innerFrench",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=0l2fFuu31vs"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-inner",
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/0l2fFuu31vs/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=0l2fFuu31vs"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts."
+    },
+    {
+      "id": "yt-inner-2026",
+      "kind": "youtube",
+      "videoId": "AqxY-gvgiqM",
+      "start": 40,
+      "end": 95,
+      "topic": "culture",
+      "level": "B1",
+      "title": "Apprendre le français en 2026",
+      "channel": "innerFrench",
+      "channelUrl": "https://www.youtube.com/@innerFrench",
+      "watchUrl": "https://www.youtube.com/watch?v=AqxY-gvgiqM",
+      "glossary": [
+        {
+          "fr": "apprendre",
+          "en": "to learn"
+        },
+        {
+          "fr": "une langue",
+          "en": "a language"
+        },
+        {
+          "fr": "un traducteur",
+          "en": "a translator"
+        },
+        {
+          "fr": "des progrès",
+          "en": "progress"
+        },
+        {
+          "fr": "un mythe",
+          "en": "a myth"
+        },
+        {
+          "fr": "la recherche",
+          "en": "research"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "De quoi parle cet épisode ?",
+          "hint": "What is this episode about?",
+          "options": [
+            "Apprendre une langue aujourd’hui",
+            "Un voyage en bateau",
+            "Un match de rugby"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Quel outil est évoqué ?",
+          "hint": "Which tool is mentioned?",
+          "options": [
+            "Les traducteurs automatiques",
+            "Les tracteurs",
+            "Les pianos"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « une langue » ?",
+          "hint": "What does “une langue” mean?",
+          "options": [
+            "a language",
+            "a chair",
+            "a ticket"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "innerFrench",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=AqxY-gvgiqM"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-inner",
+      "episode": 3,
+      "poster": "https://i.ytimg.com/vi/AqxY-gvgiqM/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=AqxY-gvgiqM"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts."
+    },
+    {
+      "id": "yt-tef-orale",
+      "kind": "youtube",
+      "videoId": "65S2cpYs0hI",
+      "start": 30,
+      "end": 85,
+      "topic": "tcf",
+      "level": "B1",
+      "title": "Atelier TEF : compréhension orale",
+      "channel": "Le français des affaires",
+      "channelUrl": "https://www.youtube.com/@lefrancaisdesaffaires",
+      "watchUrl": "https://www.youtube.com/watch?v=65S2cpYs0hI",
+      "glossary": [
+        {
+          "fr": "la compréhension orale",
+          "en": "listening comprehension"
+        },
+        {
+          "fr": "une épreuve",
+          "en": "a test section"
+        },
+        {
+          "fr": "un conseil",
+          "en": "advice"
+        },
+        {
+          "fr": "s’entraîner",
+          "en": "to practise"
+        },
+        {
+          "fr": "un exemple",
+          "en": "an example"
+        },
+        {
+          "fr": "réussir",
+          "en": "to succeed"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Quelle épreuve est présentée ?",
+          "hint": "Which test section is presented?",
+          "options": [
+            "La compréhension orale",
+            "La natation",
+            "La cuisine"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Qui propose cet atelier ?",
+          "hint": "Who offers this workshop?",
+          "options": [
+            "Le français des affaires",
+            "Une agence de voyage",
+            "Un club de sport"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « une épreuve » ?",
+          "hint": "What does “une épreuve” mean here?",
+          "options": [
+            "a test section",
+            "a sandwich",
+            "a garden"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Le français des affaires",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=65S2cpYs0hI"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-tef-atelier",
+      "episode": 1,
+      "poster": "https://i.ytimg.com/vi/65S2cpYs0hI/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=65S2cpYs0hI"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Official Le français des affaires TEF workshop, presented in French."
+    },
+    {
+      "id": "yt-tef-ecrite",
+      "kind": "youtube",
+      "videoId": "P1aw5hFmJCY",
+      "start": 30,
+      "end": 85,
+      "topic": "tcf",
+      "level": "B1",
+      "title": "Atelier TEF : compréhension écrite",
+      "channel": "Le français des affaires",
+      "channelUrl": "https://www.youtube.com/@lefrancaisdesaffaires",
+      "watchUrl": "https://www.youtube.com/watch?v=P1aw5hFmJCY",
+      "glossary": [
+        {
+          "fr": "la compréhension écrite",
+          "en": "reading comprehension"
+        },
+        {
+          "fr": "un document",
+          "en": "a document"
+        },
+        {
+          "fr": "lire",
+          "en": "to read"
+        },
+        {
+          "fr": "une question",
+          "en": "a question"
+        },
+        {
+          "fr": "un texte",
+          "en": "a text"
+        },
+        {
+          "fr": "répondre",
+          "en": "to answer"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Quelle compétence travaille cet atelier ?",
+          "hint": "Which skill does this workshop practise?",
+          "options": [
+            "La lecture",
+            "La natation",
+            "Le dessin"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Que fait le candidat ?",
+          "hint": "What does the candidate do?",
+          "options": [
+            "Il lit des documents",
+            "Il conduit",
+            "Il jardine"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « répondre » ?",
+          "hint": "What does “répondre” mean?",
+          "options": [
+            "to answer",
+            "to sleep",
+            "to fly"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Le français des affaires",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=P1aw5hFmJCY"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-tef-atelier",
+      "episode": 2,
+      "poster": "https://i.ytimg.com/vi/P1aw5hFmJCY/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=P1aw5hFmJCY"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Official Le français des affaires TEF workshop, presented in French."
+    },
+    {
+      "id": "yt-tef-ecrire",
+      "kind": "youtube",
+      "videoId": "EBuQUobZbHg",
+      "start": 25,
+      "end": 80,
+      "topic": "tcf",
+      "level": "B1",
+      "title": "Atelier TEF : expression écrite",
+      "channel": "Le français des affaires",
+      "channelUrl": "https://www.youtube.com/@lefrancaisdesaffaires",
+      "watchUrl": "https://www.youtube.com/watch?v=EBuQUobZbHg",
+      "glossary": [
+        {
+          "fr": "l’expression écrite",
+          "en": "written expression"
+        },
+        {
+          "fr": "rédiger",
+          "en": "to write / draft"
+        },
+        {
+          "fr": "un message",
+          "en": "a message"
+        },
+        {
+          "fr": "convaincre",
+          "en": "to convince"
+        },
+        {
+          "fr": "un conseil",
+          "en": "advice"
+        },
+        {
+          "fr": "un exemple",
+          "en": "an example"
+        }
+      ],
+      "qs": [
+        {
+          "id": "g",
+          "type": "gist",
+          "tier": 1,
+          "stem": "Quelle épreuve est présentée ?",
+          "hint": "Which test section is presented?",
+          "options": [
+            "L’expression écrite",
+            "La course",
+            "La peinture"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "c",
+          "type": "choose",
+          "tier": 1,
+          "stem": "Que doit faire le candidat ?",
+          "hint": "What must the candidate do?",
+          "options": [
+            "Écrire",
+            "Nager",
+            "Chanter seulement"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "m",
+          "type": "meaning",
+          "tier": 1,
+          "stem": "Que veut dire « rédiger » ?",
+          "hint": "What does “rédiger” mean?",
+          "options": [
+            "to write",
+            "to jump",
+            "to buy"
+          ],
+          "answer": 0,
+          "optLang": "en"
+        }
+      ],
+      "credits": [
+        {
+          "by": "Le français des affaires",
+          "licence": "YouTube embed (official IFrame player)",
+          "url": "https://www.youtube.com/watch?v=EBuQUobZbHg"
+        }
+      ],
+      "note": "Played only through the official YouTube IFrame player. Video files stay on YouTube.",
+      "series": "serie-tef-atelier",
+      "episode": 3,
+      "poster": "https://i.ytimg.com/vi/EBuQUobZbHg/hqdefault.jpg",
+      "posterCredit": {
+        "by": "YouTube",
+        "licence": "YouTube thumbnail (official i.ytimg URL)",
+        "url": "https://www.youtube.com/watch?v=EBuQUobZbHg"
+      },
+      "lang": "fr",
+      "audioLang": "fr",
+      "captionLang": "fr",
+      "langEvidence": "Official Le français des affaires TEF workshop, presented in French."
     }
   ],
   "counts": {
-    "reels": 45,
-    "youtube": 22,
+    "reels": 57,
+    "youtube": 34,
     "audio": 23,
     "video": 0,
     "topics": [
@@ -5403,6 +6639,42 @@
       "title": "TCF",
       "topic": "tcf",
       "host": "Easy French"
+    },
+    {
+      "id": "serie-easy",
+      "title": "Easy French",
+      "topic": "cafe",
+      "host": "Easy French",
+      "place": "France",
+      "reelIds": [
+        "yt-cafe-coffee",
+        "yt-cafe-interview",
+        "yt-cafe-terrace"
+      ]
+    },
+    {
+      "id": "serie-alice",
+      "title": "Alice Ayel",
+      "topic": "culture",
+      "host": "Alice Ayel"
+    },
+    {
+      "id": "serie-pierre",
+      "title": "Français avec Pierre",
+      "topic": "culture",
+      "host": "Français avec Pierre"
+    },
+    {
+      "id": "serie-inner",
+      "title": "innerFrench",
+      "topic": "culture",
+      "host": "innerFrench"
+    },
+    {
+      "id": "serie-tef-atelier",
+      "title": "Ateliers TEF",
+      "topic": "tcf",
+      "host": "Le français des affaires"
     }
   ]
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v43';
+const CACHE_NAME = 'atelier-francais-v44';
 const PRECACHE_URLS = [
   './',
   'index.html',
@@ -74,6 +74,9 @@ const PRECACHE_URLS = [
   'assets/course/pacing.js',
   'assets/course/feedback.js',
   'assets/course/classe.js',
+  'assets/course/edito-sync.js',
+  'assets/course/books.js',
+  'assets/course/sync-ui.js',
   'assets/course/classe.css',
   'assets/engage/engage.css',
   'assets/engage/clock.js',

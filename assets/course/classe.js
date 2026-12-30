@@ -5,6 +5,7 @@ import { toEngineExercise } from './class-homework-util.js';
 import { startClassSession } from './engine.js';
 import { el } from '../v6/util.js';
 import { t } from '../i18n.js';
+import { mountSyncPanel } from './sync-ui.js';
 
 const ORDER_KEY = 'lpf-classe-order';
 
@@ -24,7 +25,10 @@ export function mountClasse(container) {
   const state = { order: orderPref(), weekId: null };
   const paint = () => {
     if (state.weekId) renderWeek(container, state, paint);
-    else renderList(container, state, paint);
+    else {
+      renderList(container, state, paint);
+      mountSyncPanel(container, { onOpenUnit: (id) => { location.hash = '#parcours'; setTimeout(() => document.getElementById('lpf-unit-' + id)?.scrollIntoView({ block: 'start' }), 50); } });
+    }
   };
   paint();
 }

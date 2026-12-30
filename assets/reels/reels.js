@@ -361,6 +361,10 @@ function paintPlaceholder(stage, reel) {
 }
 
 function seriesEpisodes(data, seriesId) {
+  const series = (data.series || []).find((s) => s.id === seriesId);
+  if (series?.reelIds?.length) {
+    return series.reelIds.map((id) => data.reels.find((r) => r.id === id)).filter(Boolean);
+  }
   return data.reels.filter((r) => r.series === seriesId).sort((a, b) => (a.episode || 0) - (b.episode || 0));
 }
 

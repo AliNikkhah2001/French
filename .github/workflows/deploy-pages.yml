@@ -56,6 +56,9 @@ jobs:
       - name: Build and test TEF / NCLC exam track
         run: node scripts/build-exam-sets.mjs && node scripts/test-exam-nclc.mjs
 
+      - name: Test class sync, book checklist and channel series
+        run: node scripts/test-step12.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 
