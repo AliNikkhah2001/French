@@ -566,6 +566,8 @@
   "reels.youtubeOffline": "Le lecteur YouTube a besoin d’une connexion. Vous pouvez encore ouvrir l’extrait sur YouTube.",
   "reels.openYoutube": "Ouvrir sur YouTube",
   "reels.youtubeCaptions": "Les sous-titres français viennent du lecteur YouTube officiel. Touchez un mot-clé ci-dessous pour ouvrir le dictionnaire.",
+  "reels.subsOwn": "Sous-titres synchronisés de l’extrait",
+  "reels.subsYoutube": "Sous-titres YouTube · mots-clés de l’app",
   "reels.glossary": "Mots-clés",
   "reels.credit": "Crédit :",
   "reels.kindYoutube": "Intégration YouTube",

@@ -566,6 +566,8 @@
   "reels.youtubeOffline": "The YouTube player needs a connection. You can still open the clip on YouTube.",
   "reels.openYoutube": "Open on YouTube",
   "reels.youtubeCaptions": "French captions come from the official YouTube player. Tap a key word below to open the dictionary.",
+  "reels.subsOwn": "Synced subtitles from this clip",
+  "reels.subsYoutube": "YouTube captions · app key words",
   "reels.glossary": "Key words",
   "reels.credit": "Credit:",
   "reels.kindYoutube": "YouTube embed",

@@ -40,13 +40,19 @@ async function runEngine(name, launcher) {
     await page.waitForSelector('.reels-player[data-kind="youtube"]');
     await page.waitForSelector('#reels-show-meaning');
     await page.waitForSelector('.reels-word-card span');
+    const practice = await page.evaluate(() => ({
+      word: document.querySelector('.reels-word-card strong')?.textContent || '',
+      kind: document.querySelector('.reels-sub-kind')?.textContent || ''
+    }));
+    check(name + ' ' + theme + ' practice word is not a cliché', !/bonjour|merci/i.test(practice.word) && practice.word.length > 1, practice.word);
+    check(name + ' ' + theme + ' player labels the subtitle source', /YouTube|synchronis/i.test(practice.kind), practice.kind);
     await sleep(600);
     await page.screenshot({ path: join(shots, name + '-' + theme + '-player.png') });
     await page.click('#reels-show-meaning');
     await page.waitForSelector('#reels-got-it');
     await sleep(400);
     await page.screenshot({ path: join(shots, name + '-' + theme + '-player-meaning.png') });
-    for (let i = 0; i < 8; i += 1) {
+    for (let i = 0; i < 16; i += 1) {
       if (await page.locator('#reels-got-it').count()) await page.click('#reels-got-it');
       else if (await page.locator('#reels-show-meaning').count()) {
         await page.click('#reels-show-meaning');
@@ -73,7 +79,7 @@ async function runEngine(name, launcher) {
     });
     check(name + ' ' + theme + ' quiz card is dark with light text and no highlight boxes', /rgba?\(/.test(quizPaint.qBg) && quizPaint.qBg !== 'rgb(255, 253, 248)' && quizPaint.stem === 'rgb(255, 255, 255)' && quizPaint.option === 'rgb(255, 255, 255)' && !quizPaint.highlights, JSON.stringify(quizPaint));
     await page.screenshot({ path: join(shots, name + '-' + theme + '-quiz.png') });
-    for (let qn = 0; qn < 4; qn += 1) {
+    for (let qn = 0; qn < 14; qn += 1) {
       const option = page.locator('.reels-word-card .lv-option[data-correct]').first();
       if (!(await option.count())) break;
       await option.click();
@@ -102,7 +108,7 @@ async function runEngine(name, launcher) {
   await page.goto(BASE + '#reels', { waitUntil: 'networkidle' });
   await page.click('#reels-lecture');
   await page.waitForSelector('#reels-show-meaning');
-  for (let i = 0; i < 10; i += 1) {
+  for (let i = 0; i < 16; i += 1) {
     if (await page.locator('.reels-word-card.is-quiz .v7-q').count()) break;
     if (await page.locator('#reels-got-it').count()) await page.click('#reels-got-it');
     else if (await page.locator('#reels-show-meaning').count()) {

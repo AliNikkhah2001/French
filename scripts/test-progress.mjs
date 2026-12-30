@@ -110,12 +110,14 @@ test('shell: five tabs, settings gear, no stale Atelier parts', () => {
   assert.ok(html.includes('assets/ui/glass.css'));
   ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
 });
-test('service worker v44 precaches design tokens, engagement files, visual media, reels, Anki import, CEFR packs, exam track, class sync, and only files that exist', () => {
+test('service worker v45 precaches design tokens, engagement files, visual media, reels, Anki import, CEFR packs, exam track, class sync, and only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v44'"));
+  assert.ok(sw.includes("'atelier-francais-v45'"));
   assert.ok(sw.includes('assets/data/exam-sets.json'));
   assert.ok(sw.includes('assets/course/edito-sync.js'));
   assert.ok(sw.includes('assets/course/books.js'));
+  assert.ok(sw.includes('assets/reels/practice.js'));
+  assert.ok(sw.includes('assets/data/unit-lemmas.json'));
   assert.ok(sw.includes('assets/data/cefr-packs.json'));
   assert.ok(sw.includes('assets/mots/import-ui.js'));
   assert.ok(sw.includes('assets/vendor/sqljs/sql-wasm.wasm'));

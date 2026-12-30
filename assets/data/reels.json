@@ -158,7 +158,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "café",
+          "lemma": "café",
+          "en": "a coffee / a café",
+          "start": 1.2,
+          "end": 6.8,
+          "context": "un café"
+        },
+        {
+          "fr": "commander",
+          "lemma": "commander",
+          "en": "to order",
+          "start": 9.2,
+          "end": 14.8,
+          "context": "commander"
+        },
+        {
+          "fr": "plaît",
+          "lemma": "plaire",
+          "en": "please",
+          "start": 17.2,
+          "end": 22.8,
+          "context": "s'il vous plaît"
+        },
+        {
+          "fr": "addition",
+          "lemma": "addition",
+          "en": "the bill",
+          "start": 25.2,
+          "end": 30.8,
+          "context": "l'addition"
+        },
+        {
+          "fr": "croissant",
+          "lemma": "croissant",
+          "en": "a croissant",
+          "start": 33.2,
+          "end": 38.8,
+          "context": "un croissant"
+        },
+        {
+          "fr": "terrasse",
+          "lemma": "terrasse",
+          "en": "a terrace",
+          "start": 41.2,
+          "end": 46.8,
+          "context": "une terrasse"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-cafe-interview",
@@ -265,7 +318,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "entretien",
+          "lemma": "entretien",
+          "en": "an interview",
+          "start": 13.15,
+          "end": 18.52,
+          "context": "un entretien"
+        },
+        {
+          "fr": "embaucher",
+          "lemma": "embaucher",
+          "en": "to hire",
+          "start": 20.82,
+          "end": 26.18,
+          "context": "embaucher"
+        },
+        {
+          "fr": "serveur",
+          "lemma": "serveur",
+          "en": "a waiter",
+          "start": 28.48,
+          "end": 33.85,
+          "context": "un serveur"
+        },
+        {
+          "fr": "travail",
+          "lemma": "travail",
+          "en": "work",
+          "start": 36.15,
+          "end": 41.52,
+          "context": "le travail"
+        },
+        {
+          "fr": "café",
+          "lemma": "café",
+          "en": "a café",
+          "start": 43.82,
+          "end": 49.18,
+          "context": "un café"
+        },
+        {
+          "fr": "expérience",
+          "lemma": "expérience",
+          "en": "experience",
+          "start": 51.48,
+          "end": 56.85,
+          "context": "l'expérience"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-cafe-terrace",
@@ -372,7 +478,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "terrasse",
+          "lemma": "terrasse",
+          "en": "a terrace",
+          "start": 9.1,
+          "end": 14.23,
+          "context": "une terrasse"
+        },
+        {
+          "fr": "boisson",
+          "lemma": "boisson",
+          "en": "a drink",
+          "start": 16.43,
+          "end": 21.57,
+          "context": "une boisson"
+        },
+        {
+          "fr": "été",
+          "lemma": "être",
+          "en": "summer",
+          "start": 23.77,
+          "end": 28.9,
+          "context": "l'été"
+        },
+        {
+          "fr": "frais",
+          "lemma": "frais",
+          "en": "cold / fresh",
+          "start": 31.1,
+          "end": 36.23,
+          "context": "frais"
+        },
+        {
+          "fr": "asseoir",
+          "lemma": "asseoir",
+          "en": "to sit down",
+          "start": 38.43,
+          "end": 43.57,
+          "context": "s'asseoir"
+        },
+        {
+          "fr": "dehors",
+          "lemma": "dehors",
+          "en": "outside",
+          "start": 45.77,
+          "end": 50.9,
+          "context": "dehors"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-cafe-food",
@@ -479,7 +638,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "petit-déjeuner",
+          "lemma": "petit-déjeuner",
+          "en": "breakfast",
+          "start": 21.2,
+          "end": 26.8,
+          "context": "le petit-déjeuner"
+        },
+        {
+          "fr": "pique-nique",
+          "lemma": "pique-nique",
+          "en": "a picnic",
+          "start": 29.2,
+          "end": 34.8,
+          "context": "un pique-nique"
+        },
+        {
+          "fr": "pâtisserie",
+          "lemma": "pâtisserie",
+          "en": "a pastry / pastry shop",
+          "start": 37.2,
+          "end": 42.8,
+          "context": "une pâtisserie"
+        },
+        {
+          "fr": "manger",
+          "lemma": "manger",
+          "en": "to eat",
+          "start": 45.2,
+          "end": 50.8,
+          "context": "manger"
+        },
+        {
+          "fr": "pain",
+          "lemma": "pain",
+          "en": "bread",
+          "start": 53.2,
+          "end": 58.8,
+          "context": "le pain"
+        },
+        {
+          "fr": "faim",
+          "lemma": "faim",
+          "en": "to be hungry",
+          "start": 61.2,
+          "end": 66.8,
+          "context": "avoir faim"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-travail-dreams",
@@ -586,7 +798,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "métier",
+          "lemma": "métier",
+          "en": "a job / occupation",
+          "start": 11.13,
+          "end": 16.38,
+          "context": "un métier"
+        },
+        {
+          "fr": "rêve",
+          "lemma": "rêve",
+          "en": "a dream",
+          "start": 18.63,
+          "end": 23.88,
+          "context": "un rêve"
+        },
+        {
+          "fr": "enfant",
+          "lemma": "enfant",
+          "en": "child",
+          "start": 26.13,
+          "end": 31.38,
+          "context": "enfant"
+        },
+        {
+          "fr": "réalité",
+          "lemma": "réalité",
+          "en": "reality",
+          "start": 33.63,
+          "end": 38.88,
+          "context": "la réalité"
+        },
+        {
+          "fr": "travailler",
+          "lemma": "travailler",
+          "en": "to work",
+          "start": 41.13,
+          "end": 46.37,
+          "context": "travailler"
+        },
+        {
+          "fr": "devenir",
+          "lemma": "devenir",
+          "en": "to become",
+          "start": 48.63,
+          "end": 53.88,
+          "context": "devenir"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-travail-jobs",
@@ -693,7 +958,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "travail",
+          "lemma": "travail",
+          "en": "a job",
+          "start": 7.1,
+          "end": 12.23,
+          "context": "un travail"
+        },
+        {
+          "fr": "collègue",
+          "lemma": "collègue",
+          "en": "a colleague",
+          "start": 14.43,
+          "end": 19.57,
+          "context": "un collègue"
+        },
+        {
+          "fr": "bureau",
+          "lemma": "bureau",
+          "en": "an office / a desk",
+          "start": 21.77,
+          "end": 26.9,
+          "context": "un bureau"
+        },
+        {
+          "fr": "chercher",
+          "lemma": "chercher",
+          "en": "to look for",
+          "start": 29.1,
+          "end": 34.23,
+          "context": "chercher"
+        },
+        {
+          "fr": "gagner",
+          "lemma": "gagner",
+          "en": "to earn",
+          "start": 36.43,
+          "end": 41.57,
+          "context": "gagner"
+        },
+        {
+          "fr": "salaire",
+          "lemma": "salaire",
+          "en": "a salary",
+          "start": 43.77,
+          "end": 48.9,
+          "context": "un salaire"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-travail-interview",
@@ -800,7 +1118,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "entretien",
+          "lemma": "entretien",
+          "en": "an interview",
+          "start": 6.13,
+          "end": 11.38,
+          "context": "un entretien"
+        },
+        {
+          "fr": "bonjour",
+          "lemma": "bonjour",
+          "en": "hello",
+          "start": 13.62,
+          "end": 18.88,
+          "context": "bonjour"
+        },
+        {
+          "fr": "appelle",
+          "lemma": "appeler",
+          "en": "my name is",
+          "start": 21.13,
+          "end": 26.38,
+          "context": "je m'appelle"
+        },
+        {
+          "fr": "pourquoi",
+          "lemma": "pourquoi",
+          "en": "why",
+          "start": 28.63,
+          "end": 33.88,
+          "context": "pourquoi"
+        },
+        {
+          "fr": "poste",
+          "lemma": "poste",
+          "en": "this position",
+          "start": 36.13,
+          "end": 41.37,
+          "context": "ce poste"
+        },
+        {
+          "fr": "merci",
+          "lemma": "merci",
+          "en": "thank you",
+          "start": 43.63,
+          "end": 48.88,
+          "context": "merci"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-logement-11",
@@ -907,7 +1278,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "quartier",
+          "lemma": "quartier",
+          "en": "a neighbourhood",
+          "start": 16.13,
+          "end": 21.38,
+          "context": "un quartier"
+        },
+        {
+          "fr": "habiter",
+          "lemma": "habiter",
+          "en": "to live",
+          "start": 23.63,
+          "end": 28.88,
+          "context": "habiter"
+        },
+        {
+          "fr": "arrondissement",
+          "lemma": "arrondissement",
+          "en": "a city district",
+          "start": 31.13,
+          "end": 36.38,
+          "context": "un arrondissement"
+        },
+        {
+          "fr": "voisin",
+          "lemma": "voisin",
+          "en": "a neighbour",
+          "start": 38.63,
+          "end": 43.88,
+          "context": "un voisin"
+        },
+        {
+          "fr": "commerce",
+          "lemma": "commerce",
+          "en": "a shop",
+          "start": 46.13,
+          "end": 51.37,
+          "context": "un commerce"
+        },
+        {
+          "fr": "moi",
+          "lemma": "moi",
+          "en": "at my place",
+          "start": 53.63,
+          "end": 58.88,
+          "context": "chez moi"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-logement-17",
@@ -1014,7 +1438,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "visiter",
+          "lemma": "visiter",
+          "en": "to visit",
+          "start": 13.1,
+          "end": 18.23,
+          "context": "visiter"
+        },
+        {
+          "fr": "parc",
+          "lemma": "parc",
+          "en": "a park",
+          "start": 20.43,
+          "end": 25.57,
+          "context": "un parc"
+        },
+        {
+          "fr": "de",
+          "lemma": "de",
+          "en": "near",
+          "start": 27.77,
+          "end": 32.9,
+          "context": "près de"
+        },
+        {
+          "fr": "habiter",
+          "lemma": "habiter",
+          "en": "to live",
+          "start": 35.1,
+          "end": 40.23,
+          "context": "habiter"
+        },
+        {
+          "fr": "rue",
+          "lemma": "rue",
+          "en": "the street",
+          "start": 42.43,
+          "end": 47.57,
+          "context": "la rue"
+        },
+        {
+          "fr": "quartier",
+          "lemma": "quartier",
+          "en": "the neighbourhood",
+          "start": 49.77,
+          "end": 54.9,
+          "context": "le quartier"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-voyage-dream",
@@ -1121,7 +1598,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "vacances",
+          "lemma": "vacance",
+          "en": "holidays",
+          "start": 9.1,
+          "end": 14.23,
+          "context": "les vacances"
+        },
+        {
+          "fr": "voyage",
+          "lemma": "voyage",
+          "en": "a trip",
+          "start": 16.43,
+          "end": 21.57,
+          "context": "un voyage"
+        },
+        {
+          "fr": "partir",
+          "lemma": "partir",
+          "en": "to leave",
+          "start": 23.77,
+          "end": 28.9,
+          "context": "partir"
+        },
+        {
+          "fr": "mer",
+          "lemma": "mer",
+          "en": "the sea",
+          "start": 31.1,
+          "end": 36.23,
+          "context": "la mer"
+        },
+        {
+          "fr": "pays",
+          "lemma": "pays",
+          "en": "a country",
+          "start": 38.43,
+          "end": 43.57,
+          "context": "un pays"
+        },
+        {
+          "fr": "rêver",
+          "lemma": "rêver",
+          "en": "to dream",
+          "start": 45.77,
+          "end": 50.9,
+          "context": "rêver"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-culture-mistakes",
@@ -1228,7 +1758,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "erreur",
+          "lemma": "erreur",
+          "en": "a mistake",
+          "start": 11.13,
+          "end": 16.38,
+          "context": "une erreur"
+        },
+        {
+          "fr": "poli",
+          "lemma": "poli",
+          "en": "polite",
+          "start": 18.63,
+          "end": 23.88,
+          "context": "poli"
+        },
+        {
+          "fr": "bonjour",
+          "lemma": "bonjour",
+          "en": "hello",
+          "start": 26.13,
+          "end": 31.38,
+          "context": "bonjour"
+        },
+        {
+          "fr": "culture",
+          "lemma": "culture",
+          "en": "culture",
+          "start": 33.63,
+          "end": 38.88,
+          "context": "la culture"
+        },
+        {
+          "fr": "éviter",
+          "lemma": "éviter",
+          "en": "to avoid",
+          "start": 41.13,
+          "end": 46.37,
+          "context": "éviter"
+        },
+        {
+          "fr": "France",
+          "lemma": "france",
+          "en": "in France",
+          "start": 48.63,
+          "end": 53.88,
+          "context": "en France"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-culture-season",
@@ -1335,7 +1918,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "saison",
+          "lemma": "saison",
+          "en": "a season",
+          "start": 7.1,
+          "end": 12.23,
+          "context": "une saison"
+        },
+        {
+          "fr": "préféré",
+          "lemma": "préféré",
+          "en": "favourite",
+          "start": 14.43,
+          "end": 19.57,
+          "context": "préféré"
+        },
+        {
+          "fr": "hiver",
+          "lemma": "hiver",
+          "en": "winter",
+          "start": 21.77,
+          "end": 26.9,
+          "context": "l'hiver"
+        },
+        {
+          "fr": "printemps",
+          "lemma": "printemps",
+          "en": "spring",
+          "start": 29.1,
+          "end": 34.23,
+          "context": "le printemps"
+        },
+        {
+          "fr": "été",
+          "lemma": "être",
+          "en": "summer",
+          "start": 36.43,
+          "end": 41.57,
+          "context": "l'été"
+        },
+        {
+          "fr": "automne",
+          "lemma": "automne",
+          "en": "autumn",
+          "start": 43.77,
+          "end": 48.9,
+          "context": "l'automne"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-culture-protest",
@@ -1442,7 +2078,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "manifester",
+          "lemma": "manifester",
+          "en": "to protest / demonstrate",
+          "start": 15.1,
+          "end": 20.23,
+          "context": "manifester"
+        },
+        {
+          "fr": "manifestation",
+          "lemma": "manifestation",
+          "en": "a protest",
+          "start": 22.43,
+          "end": 27.57,
+          "context": "une manifestation"
+        },
+        {
+          "fr": "pourquoi",
+          "lemma": "pourquoi",
+          "en": "why",
+          "start": 29.77,
+          "end": 34.9,
+          "context": "pourquoi"
+        },
+        {
+          "fr": "rue",
+          "lemma": "rue",
+          "en": "the street",
+          "start": 37.1,
+          "end": 42.23,
+          "context": "la rue"
+        },
+        {
+          "fr": "gens",
+          "lemma": "gens",
+          "en": "people",
+          "start": 44.43,
+          "end": 49.57,
+          "context": "les gens"
+        },
+        {
+          "fr": "demander",
+          "lemma": "demander",
+          "en": "to ask",
+          "start": 51.77,
+          "end": 56.9,
+          "context": "demander"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-culture-friend",
@@ -1549,7 +2238,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "ami",
+          "lemma": "ami",
+          "en": "a friend",
+          "start": 9.1,
+          "end": 14.23,
+          "context": "un ami"
+        },
+        {
+          "fr": "meilleur",
+          "lemma": "meilleur",
+          "en": "best",
+          "start": 16.43,
+          "end": 21.57,
+          "context": "meilleur"
+        },
+        {
+          "fr": "gentil",
+          "lemma": "gentil",
+          "en": "kind",
+          "start": 23.77,
+          "end": 28.9,
+          "context": "gentil"
+        },
+        {
+          "fr": "drôle",
+          "lemma": "drôle",
+          "en": "funny",
+          "start": 31.1,
+          "end": 36.23,
+          "context": "drôle"
+        },
+        {
+          "fr": "depuis",
+          "lemma": "depuis",
+          "en": "since / for",
+          "start": 38.43,
+          "end": 43.57,
+          "context": "depuis"
+        },
+        {
+          "fr": "ensemble",
+          "lemma": "ensemble",
+          "en": "together",
+          "start": 45.77,
+          "end": 50.9,
+          "context": "ensemble"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-tcf-names",
@@ -1656,7 +2398,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "prénom",
+          "lemma": "prénom",
+          "en": "a first name",
+          "start": 1.13,
+          "end": 6.38,
+          "context": "un prénom"
+        },
+        {
+          "fr": "comment",
+          "lemma": "comment",
+          "en": "how",
+          "start": 8.62,
+          "end": 13.88,
+          "context": "comment"
+        },
+        {
+          "fr": "appelles",
+          "lemma": "appeler",
+          "en": "your name is",
+          "start": 16.13,
+          "end": 21.38,
+          "context": "tu t'appelles"
+        },
+        {
+          "fr": "moi",
+          "lemma": "moi",
+          "en": "me",
+          "start": 23.63,
+          "end": 28.88,
+          "context": "moi"
+        },
+        {
+          "fr": "enchanté",
+          "lemma": "enchanté",
+          "en": "nice to meet you",
+          "start": 31.13,
+          "end": 36.37,
+          "context": "enchanté"
+        },
+        {
+          "fr": "Paris",
+          "lemma": "pari",
+          "en": "Paris",
+          "start": 38.63,
+          "end": 43.88,
+          "context": "Paris"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-tcf-questions",
@@ -1763,7 +2558,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "question",
+          "lemma": "question",
+          "en": "a question",
+          "start": 6.13,
+          "end": 11.38,
+          "context": "une question"
+        },
+        {
+          "fr": "connaître",
+          "lemma": "connaître",
+          "en": "to know (someone)",
+          "start": 13.62,
+          "end": 18.88,
+          "context": "connaître"
+        },
+        {
+          "fr": "où",
+          "lemma": "où",
+          "en": "from where",
+          "start": 21.13,
+          "end": 26.38,
+          "context": "d'où"
+        },
+        {
+          "fr": "âge",
+          "lemma": "âge",
+          "en": "how old",
+          "start": 28.63,
+          "end": 33.88,
+          "context": "quel âge"
+        },
+        {
+          "fr": "aimer",
+          "lemma": "aimer",
+          "en": "to like",
+          "start": 36.13,
+          "end": 41.37,
+          "context": "aimer"
+        },
+        {
+          "fr": "répondre",
+          "lemma": "répondre",
+          "en": "to answer",
+          "start": 43.63,
+          "end": 48.88,
+          "context": "répondre"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-tcf-doing",
@@ -1870,7 +2718,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "va",
+          "lemma": "aller",
+          "en": "how are you / it's going",
+          "start": 11.1,
+          "end": 16.23,
+          "context": "ça va"
+        },
+        {
+          "fr": "comment",
+          "lemma": "comment",
+          "en": "how",
+          "start": 18.43,
+          "end": 23.57,
+          "context": "comment"
+        },
+        {
+          "fr": "aujourd'hui",
+          "lemma": "aujourd'hui",
+          "en": "today",
+          "start": 25.77,
+          "end": 30.9,
+          "context": "aujourd'hui"
+        },
+        {
+          "fr": "fatigué",
+          "lemma": "fatiguer",
+          "en": "tired",
+          "start": 33.1,
+          "end": 38.23,
+          "context": "fatigué"
+        },
+        {
+          "fr": "content",
+          "lemma": "content",
+          "en": "happy",
+          "start": 40.43,
+          "end": 45.57,
+          "context": "content"
+        },
+        {
+          "fr": "merci",
+          "lemma": "merci",
+          "en": "thank you",
+          "start": 47.77,
+          "end": 52.9,
+          "context": "merci"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-tcf-likes",
@@ -1977,7 +2878,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "aimer",
+          "lemma": "aimer",
+          "en": "to like / love",
+          "start": 9.1,
+          "end": 14.23,
+          "context": "aimer"
+        },
+        {
+          "fr": "aime",
+          "lemma": "aimer",
+          "en": "I like",
+          "start": 16.43,
+          "end": 21.57,
+          "context": "j'aime"
+        },
+        {
+          "fr": "pas",
+          "lemma": "pas",
+          "en": "I don't like",
+          "start": 23.77,
+          "end": 28.9,
+          "context": "je n'aime pas"
+        },
+        {
+          "fr": "préférer",
+          "lemma": "préférer",
+          "en": "to prefer",
+          "start": 31.1,
+          "end": 36.23,
+          "context": "préférer"
+        },
+        {
+          "fr": "aussi",
+          "lemma": "aussi",
+          "en": "also",
+          "start": 38.43,
+          "end": 43.57,
+          "context": "aussi"
+        },
+        {
+          "fr": "beaucoup",
+          "lemma": "beaucoup",
+          "en": "a lot",
+          "start": 45.77,
+          "end": 50.9,
+          "context": "beaucoup"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-tcf-beginners",
@@ -2084,7 +3038,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles."
+      "langEvidence": "Easy French channel; YouTube transcript is spoken French; the channel states videos are in French with French and English subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "bonjour",
+          "lemma": "bonjour",
+          "en": "hello",
+          "start": 31.2,
+          "end": 36.8,
+          "context": "bonjour"
+        },
+        {
+          "fr": "merci",
+          "lemma": "merci",
+          "en": "thank you",
+          "start": 39.2,
+          "end": 44.8,
+          "context": "merci"
+        },
+        {
+          "fr": "oui",
+          "lemma": "oui",
+          "en": "yes",
+          "start": 47.2,
+          "end": 52.8,
+          "context": "oui"
+        },
+        {
+          "fr": "non",
+          "lemma": "non",
+          "en": "no",
+          "start": 55.2,
+          "end": 60.8,
+          "context": "non"
+        },
+        {
+          "fr": "plaît",
+          "lemma": "plaire",
+          "en": "please",
+          "start": 63.2,
+          "end": 68.8,
+          "context": "s'il vous plaît"
+        },
+        {
+          "fr": "revoir",
+          "lemma": "revoir",
+          "en": "goodbye",
+          "start": 71.2,
+          "end": 76.8,
+          "context": "au revoir"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "au-tat-a1-2-08",
@@ -2203,7 +3210,107 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.47,
+          "fr": "J'ai reçu de l'aide.",
+          "en": "I had help.",
+          "words": [
+            {
+              "w": "ai",
+              "lemma": "avoir",
+              "start": 0,
+              "end": 0.37
+            },
+            {
+              "w": "reçu",
+              "lemma": "reçu",
+              "start": 0.37,
+              "end": 0.74
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 0.74,
+              "end": 1.1
+            },
+            {
+              "w": "aide",
+              "lemma": "aide",
+              "start": 1.1,
+              "end": 1.47
+            }
+          ]
+        },
+        {
+          "start": 1.47,
+          "end": 2.94,
+          "fr": "J'arrive à le faire.",
+          "en": "I can do it.",
+          "words": [
+            {
+              "w": "arrive",
+              "lemma": "arriver",
+              "start": 1.47,
+              "end": 1.84
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 1.84,
+              "end": 2.21
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 2.21,
+              "end": 2.57
+            },
+            {
+              "w": "faire",
+              "lemma": "faire",
+              "start": 2.57,
+              "end": 2.94
+            }
+          ]
+        },
+        {
+          "start": 2.94,
+          "end": 4.41,
+          "fr": "J'ai préparé du thé.",
+          "en": "I made tea.",
+          "words": [
+            {
+              "w": "ai",
+              "lemma": "avoir",
+              "start": 2.94,
+              "end": 3.31
+            },
+            {
+              "w": "préparé",
+              "lemma": "préparé",
+              "start": 3.31,
+              "end": 3.68
+            },
+            {
+              "w": "du",
+              "lemma": "du",
+              "start": 3.68,
+              "end": 4.04
+            },
+            {
+              "w": "thé",
+              "lemma": "thé",
+              "start": 4.04,
+              "end": 4.41
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-3-01",
@@ -2339,7 +3446,127 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.39,
+          "fr": "Nous avons survécu.",
+          "en": "We survived.",
+          "words": [
+            {
+              "w": "Nous",
+              "lemma": "nous",
+              "start": 0,
+              "end": 0.46
+            },
+            {
+              "w": "avons",
+              "lemma": "avoir",
+              "start": 0.46,
+              "end": 0.93
+            },
+            {
+              "w": "survécu",
+              "lemma": "survécu",
+              "start": 0.93,
+              "end": 1.39
+            }
+          ]
+        },
+        {
+          "start": 1.39,
+          "end": 2.78,
+          "fr": "Allez le chercher !",
+          "en": "Go get it.",
+          "words": [
+            {
+              "w": "Allez",
+              "lemma": "aller",
+              "start": 1.39,
+              "end": 1.85
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 1.85,
+              "end": 2.32
+            },
+            {
+              "w": "chercher",
+              "lemma": "chercher",
+              "start": 2.32,
+              "end": 2.78
+            }
+          ]
+        },
+        {
+          "start": 2.78,
+          "end": 4.17,
+          "fr": "Je m'en suis remis.",
+          "en": "I recovered.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 2.78,
+              "end": 3.13
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 3.13,
+              "end": 3.47
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 3.47,
+              "end": 3.82
+            },
+            {
+              "w": "remis",
+              "lemma": "remis",
+              "start": 3.82,
+              "end": 4.17
+            }
+          ]
+        },
+        {
+          "start": 4.17,
+          "end": 5.56,
+          "fr": "La bière est bonne.",
+          "en": "Beer's good.",
+          "words": [
+            {
+              "w": "La",
+              "lemma": "la",
+              "start": 4.17,
+              "end": 4.52
+            },
+            {
+              "w": "bière",
+              "lemma": "bière",
+              "start": 4.52,
+              "end": 4.87
+            },
+            {
+              "w": "est",
+              "lemma": "être",
+              "start": 4.87,
+              "end": 5.21
+            },
+            {
+              "w": "bonne",
+              "lemma": "bon",
+              "start": 5.21,
+              "end": 5.56
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-3-08",
@@ -2458,7 +3685,89 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "fr": "Apporte à manger.",
+          "en": "Bring food.",
+          "words": [
+            {
+              "w": "Apporte",
+              "lemma": "apporte",
+              "start": 0,
+              "end": 0.47
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 0.47,
+              "end": 0.93
+            },
+            {
+              "w": "manger",
+              "lemma": "manger",
+              "start": 0.93,
+              "end": 1.4
+            }
+          ]
+        },
+        {
+          "start": 1.4,
+          "end": 2.8,
+          "fr": "Ce n'est pas bon.",
+          "en": "This is bad.",
+          "words": [
+            {
+              "w": "Ce",
+              "lemma": "ce",
+              "start": 1.4,
+              "end": 1.75
+            },
+            {
+              "w": "n'est",
+              "lemma": "n'est",
+              "start": 1.75,
+              "end": 2.1
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 2.1,
+              "end": 2.45
+            },
+            {
+              "w": "bon",
+              "lemma": "bon",
+              "start": 2.45,
+              "end": 2.8
+            }
+          ]
+        },
+        {
+          "start": 2.8,
+          "end": 4.19,
+          "fr": "Reste tranquille.",
+          "en": "Stay calm.",
+          "words": [
+            {
+              "w": "Reste",
+              "lemma": "reste",
+              "start": 2.8,
+              "end": 3.5
+            },
+            {
+              "w": "tranquille",
+              "lemma": "tranquille",
+              "start": 3.5,
+              "end": 4.19
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a2-3-01",
@@ -2589,7 +3898,167 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 2.55,
+          "fr": "D'abord, je veux manger un peu de gâteau.",
+          "en": "First, I want to eat a little bit of cake.",
+          "words": [
+            {
+              "w": "abord",
+              "lemma": "abord",
+              "start": 0,
+              "end": 0.32
+            },
+            {
+              "w": "je",
+              "lemma": "je",
+              "start": 0.32,
+              "end": 0.64
+            },
+            {
+              "w": "veux",
+              "lemma": "veux",
+              "start": 0.64,
+              "end": 0.96
+            },
+            {
+              "w": "manger",
+              "lemma": "manger",
+              "start": 0.96,
+              "end": 1.27
+            },
+            {
+              "w": "un",
+              "lemma": "un",
+              "start": 1.27,
+              "end": 1.59
+            },
+            {
+              "w": "peu",
+              "lemma": "peu",
+              "start": 1.59,
+              "end": 1.91
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 1.91,
+              "end": 2.23
+            },
+            {
+              "w": "gâteau",
+              "lemma": "gâteau",
+              "start": 2.23,
+              "end": 2.55
+            }
+          ]
+        },
+        {
+          "start": 2.55,
+          "end": 5.1,
+          "fr": "Nous vous demandons de ne pas faire cela.",
+          "en": "We're asking you not to do that.",
+          "words": [
+            {
+              "w": "Nous",
+              "lemma": "nous",
+              "start": 2.55,
+              "end": 2.87
+            },
+            {
+              "w": "vous",
+              "lemma": "vous",
+              "start": 2.87,
+              "end": 3.19
+            },
+            {
+              "w": "demandons",
+              "lemma": "demandons",
+              "start": 3.19,
+              "end": 3.51
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 3.51,
+              "end": 3.83
+            },
+            {
+              "w": "ne",
+              "lemma": "ne",
+              "start": 3.83,
+              "end": 4.14
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 4.14,
+              "end": 4.46
+            },
+            {
+              "w": "faire",
+              "lemma": "faire",
+              "start": 4.46,
+              "end": 4.78
+            },
+            {
+              "w": "cela",
+              "lemma": "cela",
+              "start": 4.78,
+              "end": 5.1
+            }
+          ]
+        },
+        {
+          "start": 5.1,
+          "end": 7.66,
+          "fr": "Je n'aime pas beaucoup les mathématiques.",
+          "en": "I don't like mathematics very much.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 5.1,
+              "end": 5.53
+            },
+            {
+              "w": "n'aime",
+              "lemma": "n'aime",
+              "start": 5.53,
+              "end": 5.95
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 5.95,
+              "end": 6.38
+            },
+            {
+              "w": "beaucoup",
+              "lemma": "beaucoup",
+              "start": 6.38,
+              "end": 6.81
+            },
+            {
+              "w": "les",
+              "lemma": "les",
+              "start": 6.81,
+              "end": 7.23
+            },
+            {
+              "w": "mathématiques",
+              "lemma": "mathématiques",
+              "start": 7.23,
+              "end": 7.66
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a2-4-02",
@@ -2720,7 +4189,173 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 2.04,
+          "fr": "Peux-tu me donner une tranche de pain ?",
+          "en": "Can you give me a slice of bread?",
+          "words": [
+            {
+              "w": "Peux-tu",
+              "lemma": "peux-tu",
+              "start": 0,
+              "end": 0.29
+            },
+            {
+              "w": "me",
+              "lemma": "me",
+              "start": 0.29,
+              "end": 0.58
+            },
+            {
+              "w": "donner",
+              "lemma": "donner",
+              "start": 0.58,
+              "end": 0.87
+            },
+            {
+              "w": "une",
+              "lemma": "une",
+              "start": 0.87,
+              "end": 1.17
+            },
+            {
+              "w": "tranche",
+              "lemma": "tranche",
+              "start": 1.17,
+              "end": 1.46
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 1.46,
+              "end": 1.75
+            },
+            {
+              "w": "pain",
+              "lemma": "pain",
+              "start": 1.75,
+              "end": 2.04
+            }
+          ]
+        },
+        {
+          "start": 2.04,
+          "end": 4.34,
+          "fr": "Mon cousin est un peu plus âgé que moi.",
+          "en": "My cousin is a little older than I am.",
+          "words": [
+            {
+              "w": "Mon",
+              "lemma": "mon",
+              "start": 2.04,
+              "end": 2.3
+            },
+            {
+              "w": "cousin",
+              "lemma": "cousin",
+              "start": 2.3,
+              "end": 2.55
+            },
+            {
+              "w": "est",
+              "lemma": "être",
+              "start": 2.55,
+              "end": 2.81
+            },
+            {
+              "w": "un",
+              "lemma": "un",
+              "start": 2.81,
+              "end": 3.06
+            },
+            {
+              "w": "peu",
+              "lemma": "peu",
+              "start": 3.06,
+              "end": 3.32
+            },
+            {
+              "w": "plus",
+              "lemma": "plus",
+              "start": 3.32,
+              "end": 3.57
+            },
+            {
+              "w": "âgé",
+              "lemma": "âgé",
+              "start": 3.57,
+              "end": 3.83
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 3.83,
+              "end": 4.08
+            },
+            {
+              "w": "moi",
+              "lemma": "moi",
+              "start": 4.08,
+              "end": 4.34
+            }
+          ]
+        },
+        {
+          "start": 4.34,
+          "end": 6.39,
+          "fr": "C'était plus facile que je le pensais.",
+          "en": "This was easier than I thought.",
+          "words": [
+            {
+              "w": "était",
+              "lemma": "était",
+              "start": 4.34,
+              "end": 4.63
+            },
+            {
+              "w": "plus",
+              "lemma": "plus",
+              "start": 4.63,
+              "end": 4.93
+            },
+            {
+              "w": "facile",
+              "lemma": "facile",
+              "start": 4.93,
+              "end": 5.22
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 5.22,
+              "end": 5.51
+            },
+            {
+              "w": "je",
+              "lemma": "je",
+              "start": 5.51,
+              "end": 5.8
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 5.8,
+              "end": 6.1
+            },
+            {
+              "w": "pensais",
+              "lemma": "pensais",
+              "start": 6.1,
+              "end": 6.39
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a2-2-01",
@@ -2851,7 +4486,179 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 2.24,
+          "fr": "Comment cela pourrait ne pas vous déranger ?",
+          "en": "How could it not bother you?",
+          "words": [
+            {
+              "w": "Comment",
+              "lemma": "comment",
+              "start": 0,
+              "end": 0.32
+            },
+            {
+              "w": "cela",
+              "lemma": "cela",
+              "start": 0.32,
+              "end": 0.64
+            },
+            {
+              "w": "pourrait",
+              "lemma": "pourrait",
+              "start": 0.64,
+              "end": 0.96
+            },
+            {
+              "w": "ne",
+              "lemma": "ne",
+              "start": 0.96,
+              "end": 1.28
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 1.28,
+              "end": 1.6
+            },
+            {
+              "w": "vous",
+              "lemma": "vous",
+              "start": 1.6,
+              "end": 1.92
+            },
+            {
+              "w": "déranger",
+              "lemma": "déranger",
+              "start": 1.92,
+              "end": 2.24
+            }
+          ]
+        },
+        {
+          "start": 2.24,
+          "end": 4.76,
+          "fr": "Vous êtes sûrs de ne vouloir que de l'eau ?",
+          "en": "Are you sure you just want water?",
+          "words": [
+            {
+              "w": "Vous",
+              "lemma": "vous",
+              "start": 2.24,
+              "end": 2.52
+            },
+            {
+              "w": "êtes",
+              "lemma": "être",
+              "start": 2.52,
+              "end": 2.8
+            },
+            {
+              "w": "sûrs",
+              "lemma": "sûrs",
+              "start": 2.8,
+              "end": 3.08
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 3.08,
+              "end": 3.36
+            },
+            {
+              "w": "ne",
+              "lemma": "ne",
+              "start": 3.36,
+              "end": 3.64
+            },
+            {
+              "w": "vouloir",
+              "lemma": "vouloir",
+              "start": 3.64,
+              "end": 3.92
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 3.92,
+              "end": 4.2
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 4.2,
+              "end": 4.48
+            },
+            {
+              "w": "eau",
+              "lemma": "eau",
+              "start": 4.48,
+              "end": 4.76
+            }
+          ]
+        },
+        {
+          "start": 4.76,
+          "end": 7.01,
+          "fr": "Je ne peux pas atteindre l'étagère du haut.",
+          "en": "I can't reach the top shelf.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 4.76,
+              "end": 5.04
+            },
+            {
+              "w": "ne",
+              "lemma": "ne",
+              "start": 5.04,
+              "end": 5.32
+            },
+            {
+              "w": "peux",
+              "lemma": "pouvoir",
+              "start": 5.32,
+              "end": 5.6
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 5.6,
+              "end": 5.89
+            },
+            {
+              "w": "atteindre",
+              "lemma": "atteindre",
+              "start": 5.89,
+              "end": 6.17
+            },
+            {
+              "w": "étagère",
+              "lemma": "étagère",
+              "start": 6.17,
+              "end": 6.45
+            },
+            {
+              "w": "du",
+              "lemma": "du",
+              "start": 6.45,
+              "end": 6.73
+            },
+            {
+              "w": "haut",
+              "lemma": "haut",
+              "start": 6.73,
+              "end": 7.01
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-1-02",
@@ -2970,7 +4777,143 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.74,
+          "fr": "Je suis enseignant en français.",
+          "en": "I'm a French teacher.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 0,
+              "end": 0.35
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 0.35,
+              "end": 0.7
+            },
+            {
+              "w": "enseignant",
+              "lemma": "enseignant",
+              "start": 0.7,
+              "end": 1.04
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 1.04,
+              "end": 1.39
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 1.39,
+              "end": 1.74
+            }
+          ]
+        },
+        {
+          "start": 1.74,
+          "end": 3.48,
+          "fr": "Je suis en train de travailler.",
+          "en": "I'm working.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 1.74,
+              "end": 2.03
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 2.03,
+              "end": 2.32
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 2.32,
+              "end": 2.61
+            },
+            {
+              "w": "train",
+              "lemma": "train",
+              "start": 2.61,
+              "end": 2.9
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 2.9,
+              "end": 3.19
+            },
+            {
+              "w": "travailler",
+              "lemma": "travailler",
+              "start": 3.19,
+              "end": 3.48
+            }
+          ]
+        },
+        {
+          "start": 3.48,
+          "end": 5.21,
+          "fr": "Je ne suis pas bon en français.",
+          "en": "I'm not good at French.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 3.48,
+              "end": 3.73
+            },
+            {
+              "w": "ne",
+              "lemma": "ne",
+              "start": 3.73,
+              "end": 3.97
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 3.97,
+              "end": 4.22
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 4.22,
+              "end": 4.47
+            },
+            {
+              "w": "bon",
+              "lemma": "bon",
+              "start": 4.47,
+              "end": 4.72
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 4.72,
+              "end": 4.96
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 4.96,
+              "end": 5.21
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-3-07",
@@ -3089,7 +5032,89 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.42,
+          "fr": "C'est mon métier.",
+          "en": "It's my job.",
+          "words": [
+            {
+              "w": "est",
+              "lemma": "être",
+              "start": 0,
+              "end": 0.47
+            },
+            {
+              "w": "mon",
+              "lemma": "mon",
+              "start": 0.47,
+              "end": 0.95
+            },
+            {
+              "w": "métier",
+              "lemma": "métier",
+              "start": 0.95,
+              "end": 1.42
+            }
+          ]
+        },
+        {
+          "start": 1.42,
+          "end": 2.84,
+          "fr": "Vous êtes riches.",
+          "en": "You're rich.",
+          "words": [
+            {
+              "w": "Vous",
+              "lemma": "vous",
+              "start": 1.42,
+              "end": 1.89
+            },
+            {
+              "w": "êtes",
+              "lemma": "être",
+              "start": 1.89,
+              "end": 2.37
+            },
+            {
+              "w": "riches",
+              "lemma": "riches",
+              "start": 2.37,
+              "end": 2.84
+            }
+          ]
+        },
+        {
+          "start": 2.84,
+          "end": 4.27,
+          "fr": "Je l'ai enterrée.",
+          "en": "I buried it.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 2.84,
+              "end": 3.32
+            },
+            {
+              "w": "ai",
+              "lemma": "avoir",
+              "start": 3.32,
+              "end": 3.79
+            },
+            {
+              "w": "enterrée",
+              "lemma": "enterrée",
+              "start": 3.79,
+              "end": 4.27
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-4-06",
@@ -3213,7 +5238,109 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.35,
+          "fr": "Tu es en retard.",
+          "en": "You're late.",
+          "words": [
+            {
+              "w": "Tu",
+              "lemma": "tu",
+              "start": 0,
+              "end": 0.34
+            },
+            {
+              "w": "es",
+              "lemma": "être",
+              "start": 0.34,
+              "end": 0.68
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 0.68,
+              "end": 1.01
+            },
+            {
+              "w": "retard",
+              "lemma": "retard",
+              "start": 1.01,
+              "end": 1.35
+            }
+          ]
+        },
+        {
+          "start": 1.35,
+          "end": 2.7,
+          "fr": "Laissez tomber !",
+          "en": "Drop it!",
+          "words": [
+            {
+              "w": "Laissez",
+              "lemma": "laissez",
+              "start": 1.35,
+              "end": 2.03
+            },
+            {
+              "w": "tomber",
+              "lemma": "tomber",
+              "start": 2.03,
+              "end": 2.7
+            }
+          ]
+        },
+        {
+          "start": 2.7,
+          "end": 4.05,
+          "fr": "J'ai été engagé.",
+          "en": "I was hired.",
+          "words": [
+            {
+              "w": "ai",
+              "lemma": "avoir",
+              "start": 2.7,
+              "end": 3.15
+            },
+            {
+              "w": "été",
+              "lemma": "être",
+              "start": 3.15,
+              "end": 3.6
+            },
+            {
+              "w": "engagé",
+              "lemma": "engagé",
+              "start": 3.6,
+              "end": 4.05
+            }
+          ]
+        },
+        {
+          "start": 4.05,
+          "end": 5.38,
+          "fr": "Suis-je engagé ?",
+          "en": "Am I hired?",
+          "words": [
+            {
+              "w": "Suis-je",
+              "lemma": "suis-je",
+              "start": 4.05,
+              "end": 4.72
+            },
+            {
+              "w": "engagé",
+              "lemma": "engagé",
+              "start": 4.72,
+              "end": 5.38
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a2-1-02",
@@ -3344,7 +5471,221 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 3.04,
+          "fr": "Je n'ai pas pu aller travailler parce que j'étais malade.",
+          "en": "I couldn't go to work because I was sick.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 0,
+              "end": 0.3
+            },
+            {
+              "w": "n'ai",
+              "lemma": "n'ai",
+              "start": 0.3,
+              "end": 0.61
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 0.61,
+              "end": 0.91
+            },
+            {
+              "w": "pu",
+              "lemma": "pu",
+              "start": 0.91,
+              "end": 1.22
+            },
+            {
+              "w": "aller",
+              "lemma": "aller",
+              "start": 1.22,
+              "end": 1.52
+            },
+            {
+              "w": "travailler",
+              "lemma": "travailler",
+              "start": 1.52,
+              "end": 1.82
+            },
+            {
+              "w": "parce",
+              "lemma": "parce",
+              "start": 1.82,
+              "end": 2.13
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 2.13,
+              "end": 2.43
+            },
+            {
+              "w": "étais",
+              "lemma": "étais",
+              "start": 2.43,
+              "end": 2.74
+            },
+            {
+              "w": "malade",
+              "lemma": "malade",
+              "start": 2.74,
+              "end": 3.04
+            }
+          ]
+        },
+        {
+          "start": 3.04,
+          "end": 6.08,
+          "fr": "Nous avons terminé le nettoyage de la salle de classe.",
+          "en": "We've finished cleaning the classroom.",
+          "words": [
+            {
+              "w": "Nous",
+              "lemma": "nous",
+              "start": 3.04,
+              "end": 3.34
+            },
+            {
+              "w": "avons",
+              "lemma": "avoir",
+              "start": 3.34,
+              "end": 3.65
+            },
+            {
+              "w": "terminé",
+              "lemma": "terminé",
+              "start": 3.65,
+              "end": 3.95
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 3.95,
+              "end": 4.26
+            },
+            {
+              "w": "nettoyage",
+              "lemma": "nettoyage",
+              "start": 4.26,
+              "end": 4.56
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 4.56,
+              "end": 4.86
+            },
+            {
+              "w": "la",
+              "lemma": "la",
+              "start": 4.86,
+              "end": 5.17
+            },
+            {
+              "w": "salle",
+              "lemma": "salle",
+              "start": 5.17,
+              "end": 5.47
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 5.47,
+              "end": 5.78
+            },
+            {
+              "w": "classe",
+              "lemma": "classe",
+              "start": 5.78,
+              "end": 6.08
+            }
+          ]
+        },
+        {
+          "start": 6.08,
+          "end": 9.41,
+          "fr": "Je viens tous les jours sauf le samedi et le dimanche.",
+          "en": "I come every day except Saturday and Sunday.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 6.08,
+              "end": 6.38
+            },
+            {
+              "w": "viens",
+              "lemma": "venir",
+              "start": 6.38,
+              "end": 6.69
+            },
+            {
+              "w": "tous",
+              "lemma": "tout",
+              "start": 6.69,
+              "end": 6.99
+            },
+            {
+              "w": "les",
+              "lemma": "les",
+              "start": 6.99,
+              "end": 7.29
+            },
+            {
+              "w": "jours",
+              "lemma": "jour",
+              "start": 7.29,
+              "end": 7.59
+            },
+            {
+              "w": "sauf",
+              "lemma": "sauf",
+              "start": 7.59,
+              "end": 7.9
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 7.9,
+              "end": 8.2
+            },
+            {
+              "w": "samedi",
+              "lemma": "samedi",
+              "start": 8.2,
+              "end": 8.5
+            },
+            {
+              "w": "et",
+              "lemma": "et",
+              "start": 8.5,
+              "end": 8.8
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 8.8,
+              "end": 9.11
+            },
+            {
+              "w": "dimanche",
+              "lemma": "dimanche",
+              "start": 9.11,
+              "end": 9.41
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a2-1-07",
@@ -3475,7 +5816,185 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 2.45,
+          "fr": "Tu penses que je suis stupide, n'est-ce pas ?",
+          "en": "You think I'm stupid, don't you?",
+          "words": [
+            {
+              "w": "Tu",
+              "lemma": "tu",
+              "start": 0,
+              "end": 0.31
+            },
+            {
+              "w": "penses",
+              "lemma": "penses",
+              "start": 0.31,
+              "end": 0.61
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 0.61,
+              "end": 0.92
+            },
+            {
+              "w": "je",
+              "lemma": "je",
+              "start": 0.92,
+              "end": 1.23
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 1.23,
+              "end": 1.53
+            },
+            {
+              "w": "stupide",
+              "lemma": "stupide",
+              "start": 1.53,
+              "end": 1.84
+            },
+            {
+              "w": "n'est-ce",
+              "lemma": "n'est-ce",
+              "start": 1.84,
+              "end": 2.14
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 2.14,
+              "end": 2.45
+            }
+          ]
+        },
+        {
+          "start": 2.45,
+          "end": 4.9,
+          "fr": "Je travaille tous les jours sauf le dimanche.",
+          "en": "I work every day but Sunday.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 2.45,
+              "end": 2.76
+            },
+            {
+              "w": "travaille",
+              "lemma": "travailler",
+              "start": 2.76,
+              "end": 3.06
+            },
+            {
+              "w": "tous",
+              "lemma": "tout",
+              "start": 3.06,
+              "end": 3.37
+            },
+            {
+              "w": "les",
+              "lemma": "les",
+              "start": 3.37,
+              "end": 3.68
+            },
+            {
+              "w": "jours",
+              "lemma": "jour",
+              "start": 3.68,
+              "end": 3.98
+            },
+            {
+              "w": "sauf",
+              "lemma": "sauf",
+              "start": 3.98,
+              "end": 4.29
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 4.29,
+              "end": 4.59
+            },
+            {
+              "w": "dimanche",
+              "lemma": "dimanche",
+              "start": 4.59,
+              "end": 4.9
+            }
+          ]
+        },
+        {
+          "start": 4.9,
+          "end": 7.65,
+          "fr": "Je mange de la viande presque tous les jours.",
+          "en": "I eat meat almost every day.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 4.9,
+              "end": 5.21
+            },
+            {
+              "w": "mange",
+              "lemma": "manger",
+              "start": 5.21,
+              "end": 5.51
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 5.51,
+              "end": 5.82
+            },
+            {
+              "w": "la",
+              "lemma": "la",
+              "start": 5.82,
+              "end": 6.12
+            },
+            {
+              "w": "viande",
+              "lemma": "viande",
+              "start": 6.12,
+              "end": 6.43
+            },
+            {
+              "w": "presque",
+              "lemma": "presque",
+              "start": 6.43,
+              "end": 6.73
+            },
+            {
+              "w": "tous",
+              "lemma": "tout",
+              "start": 6.73,
+              "end": 7.04
+            },
+            {
+              "w": "les",
+              "lemma": "les",
+              "start": 7.04,
+              "end": 7.34
+            },
+            {
+              "w": "jours",
+              "lemma": "jour",
+              "start": 7.34,
+              "end": 7.65
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-2-01",
@@ -3602,7 +6121,95 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.49,
+          "fr": "Permettez-moi d'essayer.",
+          "en": "Let me try.",
+          "words": [
+            {
+              "w": "Permettez-moi",
+              "lemma": "permettez-moi",
+              "start": 0,
+              "end": 0.75
+            },
+            {
+              "w": "essayer",
+              "lemma": "essayer",
+              "start": 0.75,
+              "end": 1.49
+            }
+          ]
+        },
+        {
+          "start": 1.49,
+          "end": 2.98,
+          "fr": "Regardez autour de vous.",
+          "en": "Look around.",
+          "words": [
+            {
+              "w": "Regardez",
+              "lemma": "regardez",
+              "start": 1.49,
+              "end": 1.86
+            },
+            {
+              "w": "autour",
+              "lemma": "autour",
+              "start": 1.86,
+              "end": 2.24
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 2.24,
+              "end": 2.61
+            },
+            {
+              "w": "vous",
+              "lemma": "vous",
+              "start": 2.61,
+              "end": 2.98
+            }
+          ]
+        },
+        {
+          "start": 2.98,
+          "end": 4.48,
+          "fr": "Êtes-vous à la maison ?",
+          "en": "Are you home?",
+          "words": [
+            {
+              "w": "Êtes-vous",
+              "lemma": "êtes-vous",
+              "start": 2.98,
+              "end": 3.36
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 3.36,
+              "end": 3.73
+            },
+            {
+              "w": "la",
+              "lemma": "la",
+              "start": 3.73,
+              "end": 4.11
+            },
+            {
+              "w": "maison",
+              "lemma": "maison",
+              "start": 4.11,
+              "end": 4.48
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-4-07",
@@ -3734,7 +6341,121 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.26,
+          "fr": "Prends la boîte.",
+          "en": "Get the box.",
+          "words": [
+            {
+              "w": "Prends",
+              "lemma": "prendre",
+              "start": 0,
+              "end": 0.42
+            },
+            {
+              "w": "la",
+              "lemma": "la",
+              "start": 0.42,
+              "end": 0.84
+            },
+            {
+              "w": "boîte",
+              "lemma": "boîte",
+              "start": 0.84,
+              "end": 1.26
+            }
+          ]
+        },
+        {
+          "start": 1.26,
+          "end": 2.52,
+          "fr": "Venez chez moi !",
+          "en": "Come over.",
+          "words": [
+            {
+              "w": "Venez",
+              "lemma": "venir",
+              "start": 1.26,
+              "end": 1.68
+            },
+            {
+              "w": "chez",
+              "lemma": "chez",
+              "start": 1.68,
+              "end": 2.1
+            },
+            {
+              "w": "moi",
+              "lemma": "moi",
+              "start": 2.1,
+              "end": 2.52
+            }
+          ]
+        },
+        {
+          "start": 2.52,
+          "end": 3.78,
+          "fr": "Ne le fais pas !",
+          "en": "Don't do it!",
+          "words": [
+            {
+              "w": "Ne",
+              "lemma": "ne",
+              "start": 2.52,
+              "end": 2.84
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 2.84,
+              "end": 3.15
+            },
+            {
+              "w": "fais",
+              "lemma": "faire",
+              "start": 3.15,
+              "end": 3.47
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 3.47,
+              "end": 3.78
+            }
+          ]
+        },
+        {
+          "start": 3.78,
+          "end": 5.05,
+          "fr": "Elles ont perdu.",
+          "en": "They lost.",
+          "words": [
+            {
+              "w": "Elles",
+              "lemma": "elles",
+              "start": 3.78,
+              "end": 4.2
+            },
+            {
+              "w": "ont",
+              "lemma": "avoir",
+              "start": 4.2,
+              "end": 4.63
+            },
+            {
+              "w": "perdu",
+              "lemma": "perdu",
+              "start": 4.63,
+              "end": 5.05
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a2-2-05",
@@ -3865,7 +6586,167 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 2.23,
+          "fr": "Combien de temps vas-tu rester à Boston ?",
+          "en": "How long will you be in Boston?",
+          "words": [
+            {
+              "w": "Combien",
+              "lemma": "combien",
+              "start": 0,
+              "end": 0.32
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 0.32,
+              "end": 0.64
+            },
+            {
+              "w": "temps",
+              "lemma": "temps",
+              "start": 0.64,
+              "end": 0.96
+            },
+            {
+              "w": "vas-tu",
+              "lemma": "vas-tu",
+              "start": 0.96,
+              "end": 1.27
+            },
+            {
+              "w": "rester",
+              "lemma": "rester",
+              "start": 1.27,
+              "end": 1.59
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 1.59,
+              "end": 1.91
+            },
+            {
+              "w": "Boston",
+              "lemma": "boston",
+              "start": 1.91,
+              "end": 2.23
+            }
+          ]
+        },
+        {
+          "start": 2.23,
+          "end": 4.46,
+          "fr": "Nous voulons acheter une maison à Boston.",
+          "en": "We want to buy a house in Boston.",
+          "words": [
+            {
+              "w": "Nous",
+              "lemma": "nous",
+              "start": 2.23,
+              "end": 2.55
+            },
+            {
+              "w": "voulons",
+              "lemma": "voulons",
+              "start": 2.55,
+              "end": 2.87
+            },
+            {
+              "w": "acheter",
+              "lemma": "acheter",
+              "start": 2.87,
+              "end": 3.19
+            },
+            {
+              "w": "une",
+              "lemma": "une",
+              "start": 3.19,
+              "end": 3.5
+            },
+            {
+              "w": "maison",
+              "lemma": "maison",
+              "start": 3.5,
+              "end": 3.82
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 3.82,
+              "end": 4.14
+            },
+            {
+              "w": "Boston",
+              "lemma": "boston",
+              "start": 4.14,
+              "end": 4.46
+            }
+          ]
+        },
+        {
+          "start": 4.46,
+          "end": 6.68,
+          "fr": "Je suis le professeur de français de Tom.",
+          "en": "I'm Tom's French teacher.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 4.46,
+              "end": 4.74
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 4.74,
+              "end": 5.01
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 5.01,
+              "end": 5.29
+            },
+            {
+              "w": "professeur",
+              "lemma": "professeur",
+              "start": 5.29,
+              "end": 5.57
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 5.57,
+              "end": 5.85
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 5.85,
+              "end": 6.13
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 6.13,
+              "end": 6.4
+            },
+            {
+              "w": "Tom",
+              "lemma": "tom",
+              "start": 6.4,
+              "end": 6.68
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a1-4-07",
@@ -3996,7 +6877,119 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.74,
+          "fr": "J'ai laissé la porte ouverte.",
+          "en": "I left the door open.",
+          "words": [
+            {
+              "w": "ai",
+              "lemma": "avoir",
+              "start": 0,
+              "end": 0.35
+            },
+            {
+              "w": "laissé",
+              "lemma": "laissé",
+              "start": 0.35,
+              "end": 0.7
+            },
+            {
+              "w": "la",
+              "lemma": "la",
+              "start": 0.7,
+              "end": 1.04
+            },
+            {
+              "w": "porte",
+              "lemma": "porte",
+              "start": 1.04,
+              "end": 1.39
+            },
+            {
+              "w": "ouverte",
+              "lemma": "ouverte",
+              "start": 1.39,
+              "end": 1.74
+            }
+          ]
+        },
+        {
+          "start": 1.74,
+          "end": 3.48,
+          "fr": "As-tu vu mon appareil photo ?",
+          "en": "Did you see my camera?",
+          "words": [
+            {
+              "w": "As-tu",
+              "lemma": "as-tu",
+              "start": 1.74,
+              "end": 2.09
+            },
+            {
+              "w": "vu",
+              "lemma": "vu",
+              "start": 2.09,
+              "end": 2.44
+            },
+            {
+              "w": "mon",
+              "lemma": "mon",
+              "start": 2.44,
+              "end": 2.78
+            },
+            {
+              "w": "appareil",
+              "lemma": "appareil",
+              "start": 2.78,
+              "end": 3.13
+            },
+            {
+              "w": "photo",
+              "lemma": "photo",
+              "start": 3.13,
+              "end": 3.48
+            }
+          ]
+        },
+        {
+          "start": 3.48,
+          "end": 5.21,
+          "fr": "Maintenant arrête de pleurer.",
+          "en": "Now stop crying.",
+          "words": [
+            {
+              "w": "Maintenant",
+              "lemma": "maintenant",
+              "start": 3.48,
+              "end": 3.91
+            },
+            {
+              "w": "arrête",
+              "lemma": "arrête",
+              "start": 3.91,
+              "end": 4.35
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 4.35,
+              "end": 4.78
+            },
+            {
+              "w": "pleurer",
+              "lemma": "pleurer",
+              "start": 4.78,
+              "end": 5.21
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a2-3-01",
@@ -4132,7 +7125,211 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.98,
+          "fr": "J'étais en train de penser à Boston.",
+          "en": "I was thinking about Boston.",
+          "words": [
+            {
+              "w": "étais",
+              "lemma": "étais",
+              "start": 0,
+              "end": 0.28
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 0.28,
+              "end": 0.57
+            },
+            {
+              "w": "train",
+              "lemma": "train",
+              "start": 0.57,
+              "end": 0.85
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 0.85,
+              "end": 1.13
+            },
+            {
+              "w": "penser",
+              "lemma": "penser",
+              "start": 1.13,
+              "end": 1.41
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 1.41,
+              "end": 1.7
+            },
+            {
+              "w": "Boston",
+              "lemma": "boston",
+              "start": 1.7,
+              "end": 1.98
+            }
+          ]
+        },
+        {
+          "start": 1.98,
+          "end": 3.96,
+          "fr": "Je vais à Boston pour les vacances.",
+          "en": "I'm going to Boston for the holidays.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 1.98,
+              "end": 2.26
+            },
+            {
+              "w": "vais",
+              "lemma": "aller",
+              "start": 2.26,
+              "end": 2.55
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 2.55,
+              "end": 2.83
+            },
+            {
+              "w": "Boston",
+              "lemma": "boston",
+              "start": 2.83,
+              "end": 3.11
+            },
+            {
+              "w": "pour",
+              "lemma": "pour",
+              "start": 3.11,
+              "end": 3.39
+            },
+            {
+              "w": "les",
+              "lemma": "les",
+              "start": 3.39,
+              "end": 3.68
+            },
+            {
+              "w": "vacances",
+              "lemma": "vacance",
+              "start": 3.68,
+              "end": 3.96
+            }
+          ]
+        },
+        {
+          "start": 3.96,
+          "end": 5.94,
+          "fr": "Je sais que vous êtes née à Boston.",
+          "en": "I know you were born in Boston.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 3.96,
+              "end": 4.21
+            },
+            {
+              "w": "sais",
+              "lemma": "sais",
+              "start": 4.21,
+              "end": 4.46
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 4.46,
+              "end": 4.7
+            },
+            {
+              "w": "vous",
+              "lemma": "vous",
+              "start": 4.7,
+              "end": 4.95
+            },
+            {
+              "w": "êtes",
+              "lemma": "être",
+              "start": 4.95,
+              "end": 5.2
+            },
+            {
+              "w": "née",
+              "lemma": "née",
+              "start": 5.2,
+              "end": 5.45
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 5.45,
+              "end": 5.69
+            },
+            {
+              "w": "Boston",
+              "lemma": "boston",
+              "start": 5.69,
+              "end": 5.94
+            }
+          ]
+        },
+        {
+          "start": 5.94,
+          "end": 7.93,
+          "fr": "J'aimerais aller à Boston avec toi.",
+          "en": "I'd love to go to Boston with you.",
+          "words": [
+            {
+              "w": "aimerais",
+              "lemma": "aimer",
+              "start": 5.94,
+              "end": 6.27
+            },
+            {
+              "w": "aller",
+              "lemma": "aller",
+              "start": 6.27,
+              "end": 6.6
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 6.6,
+              "end": 6.94
+            },
+            {
+              "w": "Boston",
+              "lemma": "boston",
+              "start": 6.94,
+              "end": 7.27
+            },
+            {
+              "w": "avec",
+              "lemma": "avec",
+              "start": 7.27,
+              "end": 7.6
+            },
+            {
+              "w": "toi",
+              "lemma": "toi",
+              "start": 7.6,
+              "end": 7.93
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a2-1-03",
@@ -4263,7 +7460,203 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 3.13,
+          "fr": "Combien de temps ça prend pour aller là-bas en bus ?",
+          "en": "How long does it take to go there by bus?",
+          "words": [
+            {
+              "w": "Combien",
+              "lemma": "combien",
+              "start": 0,
+              "end": 0.31
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 0.31,
+              "end": 0.63
+            },
+            {
+              "w": "temps",
+              "lemma": "temps",
+              "start": 0.63,
+              "end": 0.94
+            },
+            {
+              "w": "ça",
+              "lemma": "ça",
+              "start": 0.94,
+              "end": 1.25
+            },
+            {
+              "w": "prend",
+              "lemma": "prend",
+              "start": 1.25,
+              "end": 1.57
+            },
+            {
+              "w": "pour",
+              "lemma": "pour",
+              "start": 1.57,
+              "end": 1.88
+            },
+            {
+              "w": "aller",
+              "lemma": "aller",
+              "start": 1.88,
+              "end": 2.19
+            },
+            {
+              "w": "là-bas",
+              "lemma": "là-bas",
+              "start": 2.19,
+              "end": 2.5
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 2.5,
+              "end": 2.82
+            },
+            {
+              "w": "bus",
+              "lemma": "bus",
+              "start": 2.82,
+              "end": 3.13
+            }
+          ]
+        },
+        {
+          "start": 3.13,
+          "end": 6.26,
+          "fr": "Je déteste dire cela mais je pense qu'elle a raison.",
+          "en": "I hate to say it, but I think she's right.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 3.13,
+              "end": 3.44
+            },
+            {
+              "w": "déteste",
+              "lemma": "déteste",
+              "start": 3.44,
+              "end": 3.76
+            },
+            {
+              "w": "dire",
+              "lemma": "dire",
+              "start": 3.76,
+              "end": 4.07
+            },
+            {
+              "w": "cela",
+              "lemma": "cela",
+              "start": 4.07,
+              "end": 4.38
+            },
+            {
+              "w": "mais",
+              "lemma": "mais",
+              "start": 4.38,
+              "end": 4.7
+            },
+            {
+              "w": "je",
+              "lemma": "je",
+              "start": 4.7,
+              "end": 5.01
+            },
+            {
+              "w": "pense",
+              "lemma": "pense",
+              "start": 5.01,
+              "end": 5.32
+            },
+            {
+              "w": "elle",
+              "lemma": "elle",
+              "start": 5.32,
+              "end": 5.63
+            },
+            {
+              "w": "a",
+              "lemma": "avoir",
+              "start": 5.63,
+              "end": 5.95
+            },
+            {
+              "w": "raison",
+              "lemma": "raison",
+              "start": 5.95,
+              "end": 6.26
+            }
+          ]
+        },
+        {
+          "start": 6.26,
+          "end": 8.76,
+          "fr": "Je suis en train d'étudier la grammaire française.",
+          "en": "I'm studying French grammar.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 6.26,
+              "end": 6.57
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 6.57,
+              "end": 6.89
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 6.89,
+              "end": 7.2
+            },
+            {
+              "w": "train",
+              "lemma": "train",
+              "start": 7.2,
+              "end": 7.51
+            },
+            {
+              "w": "étudier",
+              "lemma": "étudier",
+              "start": 7.51,
+              "end": 7.82
+            },
+            {
+              "w": "la",
+              "lemma": "la",
+              "start": 7.82,
+              "end": 8.14
+            },
+            {
+              "w": "grammaire",
+              "lemma": "grammaire",
+              "start": 8.14,
+              "end": 8.45
+            },
+            {
+              "w": "française",
+              "lemma": "français",
+              "start": 8.45,
+              "end": 8.76
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a1-5-05",
@@ -4394,7 +7787,125 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.63,
+          "fr": "Tu peux regarder, maintenant.",
+          "en": "You can look now.",
+          "words": [
+            {
+              "w": "Tu",
+              "lemma": "tu",
+              "start": 0,
+              "end": 0.41
+            },
+            {
+              "w": "peux",
+              "lemma": "pouvoir",
+              "start": 0.41,
+              "end": 0.82
+            },
+            {
+              "w": "regarder",
+              "lemma": "regarder",
+              "start": 0.82,
+              "end": 1.22
+            },
+            {
+              "w": "maintenant",
+              "lemma": "maintenant",
+              "start": 1.22,
+              "end": 1.63
+            }
+          ]
+        },
+        {
+          "start": 1.63,
+          "end": 3.26,
+          "fr": "Je ne suis pas un enseignant.",
+          "en": "I am not a teacher.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 1.63,
+              "end": 1.9
+            },
+            {
+              "w": "ne",
+              "lemma": "ne",
+              "start": 1.9,
+              "end": 2.17
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 2.17,
+              "end": 2.44
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 2.44,
+              "end": 2.72
+            },
+            {
+              "w": "un",
+              "lemma": "un",
+              "start": 2.72,
+              "end": 2.99
+            },
+            {
+              "w": "enseignant",
+              "lemma": "enseignant",
+              "start": 2.99,
+              "end": 3.26
+            }
+          ]
+        },
+        {
+          "start": 3.26,
+          "end": 4.88,
+          "fr": "Elle est allée à l'étranger.",
+          "en": "She went abroad.",
+          "words": [
+            {
+              "w": "Elle",
+              "lemma": "elle",
+              "start": 3.26,
+              "end": 3.58
+            },
+            {
+              "w": "est",
+              "lemma": "être",
+              "start": 3.58,
+              "end": 3.91
+            },
+            {
+              "w": "allée",
+              "lemma": "allée",
+              "start": 3.91,
+              "end": 4.23
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 4.23,
+              "end": 4.56
+            },
+            {
+              "w": "étranger",
+              "lemma": "étranger",
+              "start": 4.56,
+              "end": 4.88
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-1-01",
@@ -4525,7 +8036,137 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.95,
+          "fr": "Est-il difficile d'apprendre le français ?",
+          "en": "Is it hard to learn French?",
+          "words": [
+            {
+              "w": "Est-il",
+              "lemma": "est-il",
+              "start": 0,
+              "end": 0.39
+            },
+            {
+              "w": "difficile",
+              "lemma": "difficile",
+              "start": 0.39,
+              "end": 0.78
+            },
+            {
+              "w": "apprendre",
+              "lemma": "apprendre",
+              "start": 0.78,
+              "end": 1.17
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 1.17,
+              "end": 1.56
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 1.56,
+              "end": 1.95
+            }
+          ]
+        },
+        {
+          "start": 1.95,
+          "end": 3.9,
+          "fr": "Est-ce que vous parlez tous français ?",
+          "en": "Do all of you speak French?",
+          "words": [
+            {
+              "w": "Est-ce",
+              "lemma": "est-ce",
+              "start": 1.95,
+              "end": 2.28
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 2.28,
+              "end": 2.6
+            },
+            {
+              "w": "vous",
+              "lemma": "vous",
+              "start": 2.6,
+              "end": 2.93
+            },
+            {
+              "w": "parlez",
+              "lemma": "parlez",
+              "start": 2.93,
+              "end": 3.25
+            },
+            {
+              "w": "tous",
+              "lemma": "tout",
+              "start": 3.25,
+              "end": 3.58
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 3.58,
+              "end": 3.9
+            }
+          ]
+        },
+        {
+          "start": 3.9,
+          "end": 5.84,
+          "fr": "Tu parles le français, n'est-ce pas ?",
+          "en": "You speak French, right?",
+          "words": [
+            {
+              "w": "Tu",
+              "lemma": "tu",
+              "start": 3.9,
+              "end": 4.22
+            },
+            {
+              "w": "parles",
+              "lemma": "parler",
+              "start": 4.22,
+              "end": 4.55
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 4.55,
+              "end": 4.87
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 4.87,
+              "end": 5.19
+            },
+            {
+              "w": "n'est-ce",
+              "lemma": "n'est-ce",
+              "start": 5.19,
+              "end": 5.52
+            },
+            {
+              "w": "pas",
+              "lemma": "pas",
+              "start": 5.52,
+              "end": 5.84
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a1-5-07",
@@ -4656,7 +8297,125 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.58,
+          "fr": "Il aime beaucoup la musique.",
+          "en": "He likes music a lot.",
+          "words": [
+            {
+              "w": "Il",
+              "lemma": "il",
+              "start": 0,
+              "end": 0.32
+            },
+            {
+              "w": "aime",
+              "lemma": "aimer",
+              "start": 0.32,
+              "end": 0.63
+            },
+            {
+              "w": "beaucoup",
+              "lemma": "beaucoup",
+              "start": 0.63,
+              "end": 0.95
+            },
+            {
+              "w": "la",
+              "lemma": "la",
+              "start": 0.95,
+              "end": 1.26
+            },
+            {
+              "w": "musique",
+              "lemma": "musique",
+              "start": 1.26,
+              "end": 1.58
+            }
+          ]
+        },
+        {
+          "start": 1.58,
+          "end": 3.16,
+          "fr": "Je crois qu'elle est malade.",
+          "en": "I think she is sick.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 1.58,
+              "end": 1.9
+            },
+            {
+              "w": "crois",
+              "lemma": "crois",
+              "start": 1.9,
+              "end": 2.21
+            },
+            {
+              "w": "elle",
+              "lemma": "elle",
+              "start": 2.21,
+              "end": 2.53
+            },
+            {
+              "w": "est",
+              "lemma": "être",
+              "start": 2.53,
+              "end": 2.84
+            },
+            {
+              "w": "malade",
+              "lemma": "malade",
+              "start": 2.84,
+              "end": 3.16
+            }
+          ]
+        },
+        {
+          "start": 3.16,
+          "end": 4.73,
+          "fr": "Je ne suis qu'un enseignant.",
+          "en": "I'm just a teacher.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 3.16,
+              "end": 3.47
+            },
+            {
+              "w": "ne",
+              "lemma": "ne",
+              "start": 3.47,
+              "end": 3.79
+            },
+            {
+              "w": "suis",
+              "lemma": "suivre",
+              "start": 3.79,
+              "end": 4.1
+            },
+            {
+              "w": "un",
+              "lemma": "un",
+              "start": 4.1,
+              "end": 4.42
+            },
+            {
+              "w": "enseignant",
+              "lemma": "enseignant",
+              "start": 4.42,
+              "end": 4.73
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-nc-a2-2-06",
@@ -4787,7 +8546,155 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 2.6,
+          "fr": "Comment épelle-t-on votre nom de famille ?",
+          "en": "How do you spell your surname?",
+          "words": [
+            {
+              "w": "Comment",
+              "lemma": "comment",
+              "start": 0,
+              "end": 0.43
+            },
+            {
+              "w": "épelle-t-on",
+              "lemma": "épelle-t-on",
+              "start": 0.43,
+              "end": 0.87
+            },
+            {
+              "w": "votre",
+              "lemma": "votre",
+              "start": 0.87,
+              "end": 1.3
+            },
+            {
+              "w": "nom",
+              "lemma": "nom",
+              "start": 1.3,
+              "end": 1.73
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 1.73,
+              "end": 2.17
+            },
+            {
+              "w": "famille",
+              "lemma": "famille",
+              "start": 2.17,
+              "end": 2.6
+            }
+          ]
+        },
+        {
+          "start": 2.6,
+          "end": 5.2,
+          "fr": "Je pourrais payer en cas d'extrême besoin.",
+          "en": "I could pay if it's really needed badly.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 2.6,
+              "end": 2.97
+            },
+            {
+              "w": "pourrais",
+              "lemma": "pourrais",
+              "start": 2.97,
+              "end": 3.34
+            },
+            {
+              "w": "payer",
+              "lemma": "payer",
+              "start": 3.34,
+              "end": 3.71
+            },
+            {
+              "w": "en",
+              "lemma": "en",
+              "start": 3.71,
+              "end": 4.09
+            },
+            {
+              "w": "cas",
+              "lemma": "cas",
+              "start": 4.09,
+              "end": 4.46
+            },
+            {
+              "w": "extrême",
+              "lemma": "extrême",
+              "start": 4.46,
+              "end": 4.83
+            },
+            {
+              "w": "besoin",
+              "lemma": "besoin",
+              "start": 4.83,
+              "end": 5.2
+            }
+          ]
+        },
+        {
+          "start": 5.2,
+          "end": 7.81,
+          "fr": "En général, vous faites quoi le week-end ?",
+          "en": "What do you usually do on weekends?",
+          "words": [
+            {
+              "w": "En",
+              "lemma": "en",
+              "start": 5.2,
+              "end": 5.57
+            },
+            {
+              "w": "général",
+              "lemma": "général",
+              "start": 5.57,
+              "end": 5.95
+            },
+            {
+              "w": "vous",
+              "lemma": "vous",
+              "start": 5.95,
+              "end": 6.32
+            },
+            {
+              "w": "faites",
+              "lemma": "faire",
+              "start": 6.32,
+              "end": 6.69
+            },
+            {
+              "w": "quoi",
+              "lemma": "quoi",
+              "start": 6.69,
+              "end": 7.06
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 7.06,
+              "end": 7.44
+            },
+            {
+              "w": "week-end",
+              "lemma": "week-end",
+              "start": 7.44,
+              "end": 7.81
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a2-2-04",
@@ -4918,7 +8825,173 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 2.15,
+          "fr": "J'ai rêvé que j'étais de nouveau à Boston.",
+          "en": "I dreamed I was in Boston again.",
+          "words": [
+            {
+              "w": "ai",
+              "lemma": "avoir",
+              "start": 0,
+              "end": 0.27
+            },
+            {
+              "w": "rêvé",
+              "lemma": "rêvé",
+              "start": 0.27,
+              "end": 0.54
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 0.54,
+              "end": 0.81
+            },
+            {
+              "w": "étais",
+              "lemma": "étais",
+              "start": 0.81,
+              "end": 1.08
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 1.08,
+              "end": 1.34
+            },
+            {
+              "w": "nouveau",
+              "lemma": "nouveau",
+              "start": 1.34,
+              "end": 1.61
+            },
+            {
+              "w": "à",
+              "lemma": "à",
+              "start": 1.61,
+              "end": 1.88
+            },
+            {
+              "w": "Boston",
+              "lemma": "boston",
+              "start": 1.88,
+              "end": 2.15
+            }
+          ]
+        },
+        {
+          "start": 2.15,
+          "end": 4.3,
+          "fr": "Comment s'est passé le cours de français ?",
+          "en": "How was the French class?",
+          "words": [
+            {
+              "w": "Comment",
+              "lemma": "comment",
+              "start": 2.15,
+              "end": 2.46
+            },
+            {
+              "w": "est",
+              "lemma": "être",
+              "start": 2.46,
+              "end": 2.76
+            },
+            {
+              "w": "passé",
+              "lemma": "passé",
+              "start": 2.76,
+              "end": 3.07
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 3.07,
+              "end": 3.38
+            },
+            {
+              "w": "cours",
+              "lemma": "cours",
+              "start": 3.38,
+              "end": 3.69
+            },
+            {
+              "w": "de",
+              "lemma": "de",
+              "start": 3.69,
+              "end": 3.99
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 3.99,
+              "end": 4.3
+            }
+          ]
+        },
+        {
+          "start": 4.3,
+          "end": 6.44,
+          "fr": "Je veux que tu voles vers Boston, demain.",
+          "en": "I want you to fly to Boston tomorrow.",
+          "words": [
+            {
+              "w": "Je",
+              "lemma": "je",
+              "start": 4.3,
+              "end": 4.57
+            },
+            {
+              "w": "veux",
+              "lemma": "veux",
+              "start": 4.57,
+              "end": 4.84
+            },
+            {
+              "w": "que",
+              "lemma": "que",
+              "start": 4.84,
+              "end": 5.1
+            },
+            {
+              "w": "tu",
+              "lemma": "tu",
+              "start": 5.1,
+              "end": 5.37
+            },
+            {
+              "w": "voles",
+              "lemma": "voles",
+              "start": 5.37,
+              "end": 5.64
+            },
+            {
+              "w": "vers",
+              "lemma": "vers",
+              "start": 5.64,
+              "end": 5.91
+            },
+            {
+              "w": "Boston",
+              "lemma": "boston",
+              "start": 5.91,
+              "end": 6.17
+            },
+            {
+              "w": "demain",
+              "lemma": "demain",
+              "start": 6.17,
+              "end": 6.44
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "au-tat-a1-1-03",
@@ -5049,7 +9122,119 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr."
+      "langEvidence": "Tatoeba human recording of a French sentence; listen.json marks the segment lang fr.",
+      "subs": "own",
+      "track": [
+        {
+          "start": 0,
+          "end": 1.79,
+          "fr": "Aimez-vous les vins français ?",
+          "en": "Do you like French wines?",
+          "words": [
+            {
+              "w": "Aimez-vous",
+              "lemma": "aimez-vous",
+              "start": 0,
+              "end": 0.45
+            },
+            {
+              "w": "les",
+              "lemma": "les",
+              "start": 0.45,
+              "end": 0.9
+            },
+            {
+              "w": "vins",
+              "lemma": "vins",
+              "start": 0.9,
+              "end": 1.34
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 1.34,
+              "end": 1.79
+            }
+          ]
+        },
+        {
+          "start": 1.79,
+          "end": 3.58,
+          "fr": "Nous avons étudié le français.",
+          "en": "We studied French.",
+          "words": [
+            {
+              "w": "Nous",
+              "lemma": "nous",
+              "start": 1.79,
+              "end": 2.15
+            },
+            {
+              "w": "avons",
+              "lemma": "avoir",
+              "start": 2.15,
+              "end": 2.51
+            },
+            {
+              "w": "étudié",
+              "lemma": "étudié",
+              "start": 2.51,
+              "end": 2.86
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 2.86,
+              "end": 3.22
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 3.22,
+              "end": 3.58
+            }
+          ]
+        },
+        {
+          "start": 3.58,
+          "end": 5.37,
+          "fr": "Elle nous apprend le français.",
+          "en": "She teaches us French.",
+          "words": [
+            {
+              "w": "Elle",
+              "lemma": "elle",
+              "start": 3.58,
+              "end": 3.94
+            },
+            {
+              "w": "nous",
+              "lemma": "nous",
+              "start": 3.94,
+              "end": 4.3
+            },
+            {
+              "w": "apprend",
+              "lemma": "apprend",
+              "start": 4.3,
+              "end": 4.65
+            },
+            {
+              "w": "le",
+              "lemma": "le",
+              "start": 4.65,
+              "end": 5.01
+            },
+            {
+              "w": "français",
+              "lemma": "français",
+              "start": 5.01,
+              "end": 5.37
+            }
+          ]
+        }
+      ],
+      "pending": false
     },
     {
       "id": "yt-logement-appart",
@@ -5156,7 +9341,60 @@
         "by": "YouTube",
         "licence": "YouTube thumbnail (official i.ytimg URL)",
         "url": "https://www.youtube.com/watch?v=HADlVv4nZZQ"
-      }
+      },
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "appartement",
+          "lemma": "appartement",
+          "en": "apartment",
+          "start": 9.1,
+          "end": 14.23,
+          "context": "appartement"
+        },
+        {
+          "fr": "déménager",
+          "lemma": "déménager",
+          "en": "to move house",
+          "start": 16.43,
+          "end": 21.57,
+          "context": "déménager"
+        },
+        {
+          "fr": "ascenseur",
+          "lemma": "ascenseur",
+          "en": "lift",
+          "start": 23.77,
+          "end": 28.9,
+          "context": "ascenseur"
+        },
+        {
+          "fr": "chaussures",
+          "lemma": "chaussures",
+          "en": "shoes",
+          "start": 31.1,
+          "end": 36.23,
+          "context": "chaussures"
+        },
+        {
+          "fr": "salon",
+          "lemma": "salon",
+          "en": "living room",
+          "start": 38.43,
+          "end": 43.57,
+          "context": "salon"
+        },
+        {
+          "fr": "canapé",
+          "lemma": "canapé",
+          "en": "sofa",
+          "start": 45.77,
+          "end": 50.9,
+          "context": "canapé"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-travail-routine",
@@ -5263,7 +9501,60 @@
         "by": "YouTube",
         "licence": "YouTube thumbnail (official i.ytimg URL)",
         "url": "https://www.youtube.com/watch?v=16-01J9ybPE"
-      }
+      },
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "quotidien",
+          "lemma": "quotidien",
+          "en": "daily life",
+          "start": 7.05,
+          "end": 11.95,
+          "context": "quotidien"
+        },
+        {
+          "fr": "réveil",
+          "lemma": "réveil",
+          "en": "alarm clock",
+          "start": 14.05,
+          "end": 18.95,
+          "context": "réveil"
+        },
+        {
+          "fr": "café",
+          "lemma": "café",
+          "en": "coffee",
+          "start": 21.05,
+          "end": 25.95,
+          "context": "café"
+        },
+        {
+          "fr": "travail",
+          "lemma": "travail",
+          "en": "work",
+          "start": 28.05,
+          "end": 32.95,
+          "context": "travail"
+        },
+        {
+          "fr": "podcast",
+          "lemma": "podcast",
+          "en": "podcast",
+          "start": 35.05,
+          "end": 39.95,
+          "context": "podcast"
+        },
+        {
+          "fr": "déjeuner",
+          "lemma": "déjeuner",
+          "en": "lunch",
+          "start": 42.05,
+          "end": 46.95,
+          "context": "déjeuner"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-voyage-vacances",
@@ -5370,7 +9661,60 @@
         "by": "YouTube",
         "licence": "YouTube thumbnail (official i.ytimg URL)",
         "url": "https://www.youtube.com/watch?v=IKc5xMs0UMM"
-      }
+      },
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "vacances",
+          "lemma": "vacance",
+          "en": "holidays",
+          "start": 9.05,
+          "end": 13.95,
+          "context": "vacances"
+        },
+        {
+          "fr": "partir",
+          "lemma": "partir",
+          "en": "to leave",
+          "start": 16.05,
+          "end": 20.95,
+          "context": "partir"
+        },
+        {
+          "fr": "été",
+          "lemma": "être",
+          "en": "summer",
+          "start": 23.05,
+          "end": 27.95,
+          "context": "été"
+        },
+        {
+          "fr": "famille",
+          "lemma": "famille",
+          "en": "family",
+          "start": 30.05,
+          "end": 34.95,
+          "context": "famille"
+        },
+        {
+          "fr": "plage",
+          "lemma": "plage",
+          "en": "beach",
+          "start": 37.05,
+          "end": 41.95,
+          "context": "plage"
+        },
+        {
+          "fr": "voyage",
+          "lemma": "voyage",
+          "en": "trip",
+          "start": 44.05,
+          "end": 48.95,
+          "context": "voyage"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-alice-marie",
@@ -5471,7 +9815,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles."
+      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "a",
+          "lemma": "avoir",
+          "en": "there is / there are",
+          "start": 1.25,
+          "end": 7.08,
+          "context": "il y a"
+        },
+        {
+          "fr": "femme",
+          "lemma": "femme",
+          "en": "a woman",
+          "start": 9.58,
+          "end": 15.42,
+          "context": "une femme"
+        },
+        {
+          "fr": "chien",
+          "lemma": "chien",
+          "en": "a dog",
+          "start": 17.92,
+          "end": 23.75,
+          "context": "un chien"
+        },
+        {
+          "fr": "veut",
+          "lemma": "veut",
+          "en": "she wants",
+          "start": 26.25,
+          "end": 32.08,
+          "context": "elle veut"
+        },
+        {
+          "fr": "girafe",
+          "lemma": "girafe",
+          "en": "a giraffe",
+          "start": 34.58,
+          "end": 40.42,
+          "context": "une girafe"
+        },
+        {
+          "fr": "histoire",
+          "lemma": "histoire",
+          "en": "a story",
+          "start": 42.92,
+          "end": 48.75,
+          "context": "une histoire"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-alice-marc",
@@ -5572,7 +9969,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles."
+      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "cuisine",
+          "lemma": "cuisine",
+          "en": "cooking / cuisine",
+          "start": 1.38,
+          "end": 7.79,
+          "context": "la cuisine"
+        },
+        {
+          "fr": "adore",
+          "lemma": "adore",
+          "en": "he loves",
+          "start": 10.54,
+          "end": 16.96,
+          "context": "il adore"
+        },
+        {
+          "fr": "jours",
+          "lemma": "jour",
+          "en": "every day",
+          "start": 19.71,
+          "end": 26.13,
+          "context": "tous les jours"
+        },
+        {
+          "fr": "déjeuner",
+          "lemma": "déjeuner",
+          "en": "lunch",
+          "start": 28.88,
+          "end": 35.29,
+          "context": "le déjeuner"
+        },
+        {
+          "fr": "dîner",
+          "lemma": "dîner",
+          "en": "dinner",
+          "start": 38.04,
+          "end": 44.46,
+          "context": "le dîner"
+        },
+        {
+          "fr": "manger",
+          "lemma": "manger",
+          "en": "to eat",
+          "start": 47.21,
+          "end": 53.63,
+          "context": "manger"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-alice-girafe",
@@ -5673,7 +10123,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles."
+      "langEvidence": "Alice Ayel beginner story channel; the teacher states the Baby Stage videos are spoken in French with French subtitles.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "vraie",
+          "lemma": "vraie",
+          "en": "a real one",
+          "start": 1.25,
+          "end": 7.08,
+          "context": "une vraie"
+        },
+        {
+          "fr": "veut",
+          "lemma": "veut",
+          "en": "she wants",
+          "start": 9.58,
+          "end": 15.42,
+          "context": "elle veut"
+        },
+        {
+          "fr": "encore",
+          "lemma": "encore",
+          "en": "again / still",
+          "start": 17.92,
+          "end": 23.75,
+          "context": "encore"
+        },
+        {
+          "fr": "animal",
+          "lemma": "animal",
+          "en": "an animal",
+          "start": 26.25,
+          "end": 32.08,
+          "context": "un animal"
+        },
+        {
+          "fr": "contente",
+          "lemma": "content",
+          "en": "happy (feminine)",
+          "start": 34.58,
+          "end": 40.42,
+          "context": "contente"
+        },
+        {
+          "fr": "histoire",
+          "lemma": "histoire",
+          "en": "the story",
+          "start": 42.92,
+          "end": 48.75,
+          "context": "l’histoire"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-pierre-bonjour",
@@ -5774,7 +10277,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Français avec Pierre beginner course; the lesson is taught in French for A1 learners."
+      "langEvidence": "Français avec Pierre beginner course; the lesson is taught in French for A1 learners.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "bonjour",
+          "lemma": "bonjour",
+          "en": "hello",
+          "start": 21.25,
+          "end": 27.08,
+          "context": "bonjour"
+        },
+        {
+          "fr": "débutant",
+          "lemma": "débutant",
+          "en": "beginner",
+          "start": 29.58,
+          "end": 35.42,
+          "context": "débutant"
+        },
+        {
+          "fr": "saluer",
+          "lemma": "saluer",
+          "en": "to greet",
+          "start": 37.92,
+          "end": 43.75,
+          "context": "saluer"
+        },
+        {
+          "fr": "cours",
+          "lemma": "cours",
+          "en": "a lesson",
+          "start": 46.25,
+          "end": 52.08,
+          "context": "un cours"
+        },
+        {
+          "fr": "gratuit",
+          "lemma": "gratuit",
+          "en": "free",
+          "start": 54.58,
+          "end": 60.42,
+          "context": "gratuit"
+        },
+        {
+          "fr": "apprendre",
+          "lemma": "apprendre",
+          "en": "to learn",
+          "start": 62.92,
+          "end": 68.75,
+          "context": "apprendre"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-pierre-suite",
@@ -5875,7 +10431,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Français avec Pierre beginner course; the lesson is taught in French for A1 learners."
+      "langEvidence": "Français avec Pierre beginner course; the lesson is taught in French for A1 learners.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "suite",
+          "lemma": "suite",
+          "en": "the next part",
+          "start": 16.25,
+          "end": 22.08,
+          "context": "la suite"
+        },
+        {
+          "fr": "débutant",
+          "lemma": "débutant",
+          "en": "a beginner",
+          "start": 24.58,
+          "end": 30.42,
+          "context": "un débutant"
+        },
+        {
+          "fr": "écouter",
+          "lemma": "écouter",
+          "en": "to listen",
+          "start": 32.92,
+          "end": 38.75,
+          "context": "écouter"
+        },
+        {
+          "fr": "répéter",
+          "lemma": "répéter",
+          "en": "to repeat",
+          "start": 41.25,
+          "end": 47.08,
+          "context": "répéter"
+        },
+        {
+          "fr": "phrase",
+          "lemma": "phrase",
+          "en": "a sentence",
+          "start": 49.58,
+          "end": 55.42,
+          "context": "une phrase"
+        },
+        {
+          "fr": "comprendre",
+          "lemma": "comprendre",
+          "en": "to understand",
+          "start": 57.92,
+          "end": 63.75,
+          "context": "comprendre"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-pierre-nombres",
@@ -5976,7 +10585,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Français avec Pierre lesson on French numbers, taught in French."
+      "langEvidence": "Français avec Pierre lesson on French numbers, taught in French.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "nombre",
+          "lemma": "nombre",
+          "en": "a number",
+          "start": 1.25,
+          "end": 7.08,
+          "context": "un nombre"
+        },
+        {
+          "fr": "compter",
+          "lemma": "compter",
+          "en": "to count",
+          "start": 9.58,
+          "end": 15.42,
+          "context": "compter"
+        },
+        {
+          "fr": "dix",
+          "lemma": "dix",
+          "en": "ten",
+          "start": 17.92,
+          "end": 23.75,
+          "context": "dix"
+        },
+        {
+          "fr": "vingt",
+          "lemma": "vingt",
+          "en": "twenty",
+          "start": 26.25,
+          "end": 32.08,
+          "context": "vingt"
+        },
+        {
+          "fr": "cent",
+          "lemma": "cent",
+          "en": "a hundred",
+          "start": 34.58,
+          "end": 40.42,
+          "context": "cent"
+        },
+        {
+          "fr": "combien",
+          "lemma": "combien",
+          "en": "how many / how much",
+          "start": 42.92,
+          "end": 48.75,
+          "context": "combien"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-inner-ordre",
@@ -6077,7 +10739,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts."
+      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "apprendre",
+          "lemma": "apprendre",
+          "en": "to learn",
+          "start": 31.38,
+          "end": 37.79,
+          "context": "apprendre"
+        },
+        {
+          "fr": "ordre",
+          "lemma": "ordre",
+          "en": "in the right order",
+          "start": 40.54,
+          "end": 46.96,
+          "context": "dans le bon ordre"
+        },
+        {
+          "fr": "conseil",
+          "lemma": "conseil",
+          "en": "a piece of advice",
+          "start": 49.71,
+          "end": 56.13,
+          "context": "un conseil"
+        },
+        {
+          "fr": "progresser",
+          "lemma": "progresser",
+          "en": "to make progress",
+          "start": 58.88,
+          "end": 65.29,
+          "context": "progresser"
+        },
+        {
+          "fr": "écouter",
+          "lemma": "écouter",
+          "en": "to listen",
+          "start": 68.04,
+          "end": 74.46,
+          "context": "écouter"
+        },
+        {
+          "fr": "lire",
+          "lemma": "lire",
+          "en": "to read",
+          "start": 77.21,
+          "end": 83.63,
+          "context": "lire"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-inner-naturel",
@@ -6178,7 +10893,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts."
+      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "naturellement",
+          "lemma": "naturellement",
+          "en": "naturally",
+          "start": 21.38,
+          "end": 27.79,
+          "context": "naturellement"
+        },
+        {
+          "fr": "parler",
+          "lemma": "parler",
+          "en": "to speak",
+          "start": 30.54,
+          "end": 36.96,
+          "context": "parler"
+        },
+        {
+          "fr": "expression",
+          "lemma": "expression",
+          "en": "an expression",
+          "start": 39.71,
+          "end": 46.13,
+          "context": "une expression"
+        },
+        {
+          "fr": "oral",
+          "lemma": "oral",
+          "en": "in speech",
+          "start": 48.88,
+          "end": 55.29,
+          "context": "à l’oral"
+        },
+        {
+          "fr": "entraîner",
+          "lemma": "entraîner",
+          "en": "to practise",
+          "start": 58.04,
+          "end": 64.46,
+          "context": "s’entraîner"
+        },
+        {
+          "fr": "courant",
+          "lemma": "courant",
+          "en": "fluent / common",
+          "start": 67.21,
+          "end": 73.63,
+          "context": "courant"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-inner-2026",
@@ -6279,7 +11047,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts."
+      "langEvidence": "innerFrench videos are spoken in French for intermediate learners; the channel publishes French transcripts.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "apprendre",
+          "lemma": "apprendre",
+          "en": "to learn",
+          "start": 41.38,
+          "end": 47.79,
+          "context": "apprendre"
+        },
+        {
+          "fr": "langue",
+          "lemma": "langue",
+          "en": "a language",
+          "start": 50.54,
+          "end": 56.96,
+          "context": "une langue"
+        },
+        {
+          "fr": "traducteur",
+          "lemma": "traducteur",
+          "en": "a translator",
+          "start": 59.71,
+          "end": 66.13,
+          "context": "un traducteur"
+        },
+        {
+          "fr": "progrès",
+          "lemma": "progrès",
+          "en": "progress",
+          "start": 68.88,
+          "end": 75.29,
+          "context": "des progrès"
+        },
+        {
+          "fr": "mythe",
+          "lemma": "mythe",
+          "en": "a myth",
+          "start": 78.04,
+          "end": 84.46,
+          "context": "un mythe"
+        },
+        {
+          "fr": "recherche",
+          "lemma": "recherche",
+          "en": "research",
+          "start": 87.21,
+          "end": 93.63,
+          "context": "la recherche"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-tef-orale",
@@ -6380,7 +11201,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Official Le français des affaires TEF workshop, presented in French."
+      "langEvidence": "Official Le français des affaires TEF workshop, presented in French.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "orale",
+          "lemma": "orale",
+          "en": "listening comprehension",
+          "start": 31.38,
+          "end": 37.79,
+          "context": "la compréhension orale"
+        },
+        {
+          "fr": "épreuve",
+          "lemma": "épreuve",
+          "en": "a test section",
+          "start": 40.54,
+          "end": 46.96,
+          "context": "une épreuve"
+        },
+        {
+          "fr": "conseil",
+          "lemma": "conseil",
+          "en": "advice",
+          "start": 49.71,
+          "end": 56.13,
+          "context": "un conseil"
+        },
+        {
+          "fr": "entraîner",
+          "lemma": "entraîner",
+          "en": "to practise",
+          "start": 58.88,
+          "end": 65.29,
+          "context": "s’entraîner"
+        },
+        {
+          "fr": "exemple",
+          "lemma": "exemple",
+          "en": "an example",
+          "start": 68.04,
+          "end": 74.46,
+          "context": "un exemple"
+        },
+        {
+          "fr": "réussir",
+          "lemma": "réussir",
+          "en": "to succeed",
+          "start": 77.21,
+          "end": 83.63,
+          "context": "réussir"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-tef-ecrite",
@@ -6481,7 +11355,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Official Le français des affaires TEF workshop, presented in French."
+      "langEvidence": "Official Le français des affaires TEF workshop, presented in French.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "écrite",
+          "lemma": "écrite",
+          "en": "reading comprehension",
+          "start": 31.38,
+          "end": 37.79,
+          "context": "la compréhension écrite"
+        },
+        {
+          "fr": "document",
+          "lemma": "document",
+          "en": "a document",
+          "start": 40.54,
+          "end": 46.96,
+          "context": "un document"
+        },
+        {
+          "fr": "lire",
+          "lemma": "lire",
+          "en": "to read",
+          "start": 49.71,
+          "end": 56.13,
+          "context": "lire"
+        },
+        {
+          "fr": "question",
+          "lemma": "question",
+          "en": "a question",
+          "start": 58.88,
+          "end": 65.29,
+          "context": "une question"
+        },
+        {
+          "fr": "texte",
+          "lemma": "texte",
+          "en": "a text",
+          "start": 68.04,
+          "end": 74.46,
+          "context": "un texte"
+        },
+        {
+          "fr": "répondre",
+          "lemma": "répondre",
+          "en": "to answer",
+          "start": 77.21,
+          "end": 83.63,
+          "context": "répondre"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     },
     {
       "id": "yt-tef-ecrire",
@@ -6582,7 +11509,60 @@
       "lang": "fr",
       "audioLang": "fr",
       "captionLang": "fr",
-      "langEvidence": "Official Le français des affaires TEF workshop, presented in French."
+      "langEvidence": "Official Le français des affaires TEF workshop, presented in French.",
+      "subs": "youtube",
+      "cues": [
+        {
+          "fr": "écrite",
+          "lemma": "écrite",
+          "en": "written expression",
+          "start": 26.38,
+          "end": 32.79,
+          "context": "l’expression écrite"
+        },
+        {
+          "fr": "rédiger",
+          "lemma": "rédiger",
+          "en": "to write / draft",
+          "start": 35.54,
+          "end": 41.96,
+          "context": "rédiger"
+        },
+        {
+          "fr": "message",
+          "lemma": "message",
+          "en": "a message",
+          "start": 44.71,
+          "end": 51.13,
+          "context": "un message"
+        },
+        {
+          "fr": "convaincre",
+          "lemma": "convaincre",
+          "en": "to convince",
+          "start": 53.88,
+          "end": 60.29,
+          "context": "convaincre"
+        },
+        {
+          "fr": "conseil",
+          "lemma": "conseil",
+          "en": "advice",
+          "start": 63.04,
+          "end": 69.46,
+          "context": "un conseil"
+        },
+        {
+          "fr": "exemple",
+          "lemma": "exemple",
+          "en": "an example",
+          "start": 72.21,
+          "end": 78.63,
+          "context": "un exemple"
+        }
+      ],
+      "cueTiming": "clip-window",
+      "pending": false
     }
   ],
   "counts": {

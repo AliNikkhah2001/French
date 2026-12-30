@@ -66,7 +66,7 @@ jobs:
         run: node scripts/v7/validate-v7.mjs && node scripts/v7/build-textdict.mjs --check
 
       - name: Validate Reels (count, topics, YouTube embed rules, credits, tap-only quiz)
-        run: node scripts/validate-reels.mjs && node --test scripts/test-reels.mjs
+        run: node scripts/validate-reels.mjs && node --test scripts/test-reels.mjs scripts/test-reel-practice.mjs
 
       - name: Build lesson manifest and static site
         run: node scripts/build-content.mjs

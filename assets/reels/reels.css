@@ -422,7 +422,24 @@ body.reels-browse #tabbar .v6-tab.active { color: #fff; background: rgba(255, 25
   bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
   text-align: center;
 }
+.reels-sub-kind {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(12, 14, 18, .72);
+  font-size: .72rem;
+  letter-spacing: .02em;
+}
 .reels-subs { color: #fff; font-size: 1.08rem; line-height: 1.4; text-shadow: 0 1px 8px rgba(0,0,0,.75); }
+.reels-word-card .v6-chip,
+.reels-word-card .v7-gap,
+.reels-word-card .v7-slot {
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .28);
+}
 .reels-sub-line { margin: 0; }
 .reels-subs .v7-w, .reels-k-word {
   color: #fff;
