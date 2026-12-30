@@ -22,6 +22,7 @@
     "build:exam": "node scripts/build-exam-sets.mjs",
     "test:exam": "node scripts/test-exam-nclc.mjs",
     "test:step12": "node scripts/test-step12.mjs",
+    "test:book-decks": "node scripts/test-book-decks.mjs",
     "build:media": "node scripts/build-media.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
     "e2e": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-course.mjs && PLAYWRIGHT_BROWSERS_PATH=0 node scripts/e2e-contrast.mjs",

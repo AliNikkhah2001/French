@@ -150,16 +150,20 @@ export function applyImport({ cards, deckName, level, deck, srs, dict, now = Dat
     seen.add(foldKey(key));
     seen.add(foldKey(front));
     const rtl = Boolean(card.rtl) || isRtlText(back);
+    const ankiTags = String(card.tags || '').trim().split(/\s+/).filter(Boolean);
+    const ankiDeck = String(card.deck || name).trim() || name;
     nextDeck[key] = {
       at: now,
       src: 'import',
       importId: id,
       deck: name,
+      ankiDeck,
+      ankiTags,
       level: lvl,
       front,
       back,
       rtl,
-      tags: [name, lvl]
+      tags: [...new Set([name, lvl, ankiDeck, ...ankiTags])]
     };
     const srsKey = 'word:' + key;
     if (!nextSrs[srsKey]) nextSrs[srsKey] = emptyRecord(now);

@@ -59,6 +59,9 @@ jobs:
       - name: Test class sync, book checklist and channel series
         run: node scripts/test-step12.mjs
 
+      - name: Test on-device deck links for Mes livres
+        run: node scripts/test-book-decks.mjs
+
       - name: Validate the v4 course (no meta questions, no free typing, clean tiles)
         run: node scripts/validate-course.mjs
 
