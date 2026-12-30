@@ -8,6 +8,7 @@ import { noteNewWords } from '../engage/index.js';
 import { mountImportPanel } from '../mots/import-ui.js';
 import { isRtlText } from '../mots/cards.js';
 import { mountPacksPanel } from '../mots/packs-ui.js';
+import { cardsForBook, linksLoad, migrateBookDecks } from '../mots/book-decks.js';
 
 const DECK_KEY = 'lpf-deck-v1';
 const SRS_KEY = 'lpf-srs-v2';
@@ -237,5 +238,14 @@ export async function reviewDeck() {
   const deck = syncDeck();
   const list = deckExercises(D, deck);
   if (list.length < 1) { toast(t('words.needDeck')); return; }
+  startDeck(list);
+}
+
+export async function reviewBookCards(bookId) {
+  await dictData();
+  migrateBookDecks(store);
+  const deck = cardsForBook({ deck: syncDeck(), links: linksLoad(store), bookId });
+  const list = deckExercises(D, deck);
+  if (list.length < 1) { toast(t('books.needCards')); return; }
   startDeck(list);
 }

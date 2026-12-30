@@ -7,6 +7,8 @@ import {
   exportAnkiCsv, previewCards, isRtlText
 } from './cards.js';
 import { readApkg, mapApkgCards } from './apkg.js';
+import { migrateBookDecks, saveDeckLink, suggestBookId, linksLoad } from './book-decks.js';
+import { mountLinkForm } from './link-ui.js';
 
 const deckLoad = () => store.get(DECK_KEY, {});
 const srsLoad = () => store.get(SRS_KEY, {});
@@ -68,7 +70,9 @@ export function mountImportPanel(container, { dict, onChange } = {}) {
   let deckName = '';
 
   const paintImports = () => {
+    migrateBookDecks(store);
     const imports = importsLoad();
+    const links = linksLoad(store);
     const list = Object.values(imports);
     const wrap = el('div', { id: 'mots-imported-list' });
     if (!list.length) {
@@ -76,20 +80,34 @@ export function mountImportPanel(container, { dict, onChange } = {}) {
       return wrap;
     }
     list.sort((a, b) => (b.at || 0) - (a.at || 0)).forEach((item) => {
+      const link = links.links[item.id];
       wrap.append(el('div', { class: 'v6-row mots-import-row' },
-        el('div', null, el('b', null, item.name), el('p', { class: 'v6-sub' }, t('words.importMeta', { n: item.count, level: item.level }))),
-        el('button', {
-          type: 'button', class: 'v6-btn small', 'data-delete-import': item.id,
-          onClick: () => {
-            if (!confirm(t('words.importDeleteConfirm', { name: item.name }))) return;
-            const result = deleteImportedDeck({ deck: deckLoad(), srs: srsLoad(), imports: importsLoad(), importId: item.id });
-            store.set(DECK_KEY, result.deck);
-            store.set(SRS_KEY, result.srs);
-            store.set(IMPORTS_KEY, result.imports);
-            toast(t('words.importDeleted', { n: result.removed }));
-            onChange?.();
-          }
-        }, t('words.importDelete'))));
+        el('div', null,
+          el('b', null, item.name),
+          el('p', { class: 'v6-sub' }, t('words.importMeta', { n: item.count, level: item.level })),
+          el('p', { class: 'v6-sub' }, link?.confirmed ? t('books.linkOn', { n: (link.bookIds || []).length }) : t('books.linkPending'))),
+        el('div', { class: 'v6-row' },
+          el('button', {
+            type: 'button', class: 'v6-btn small', 'data-link-import': item.id,
+            onClick: () => {
+              const host = box.querySelector('#mots-import-preview');
+              mountLinkForm(host, { importId: item.id, deckName: item.name, onDone: () => onChange?.() });
+              host.scrollIntoView({ block: 'start' });
+            }
+          }, t('books.linkBtn')),
+          el('button', {
+            type: 'button', class: 'v6-btn small', 'data-delete-import': item.id,
+            onClick: () => {
+              if (!confirm(t('words.importDeleteConfirm', { name: item.name }))) return;
+              const result = deleteImportedDeck({ deck: deckLoad(), srs: srsLoad(), imports: importsLoad(), importId: item.id });
+              store.set(DECK_KEY, result.deck);
+              store.set(SRS_KEY, result.srs);
+              store.set(IMPORTS_KEY, result.imports);
+              migrateBookDecks(store);
+              toast(t('words.importDeleted', { n: result.removed }));
+              onChange?.();
+            }
+          }, t('words.importDelete')))));
     });
     return wrap;
   };
@@ -138,11 +156,20 @@ export function mountImportPanel(container, { dict, onChange } = {}) {
           const imports = importsLoad();
           imports[result.importId] = { id: result.importId, name: result.deckName, level: result.level, count: result.added, at: Date.now() };
           store.set(IMPORTS_KEY, imports);
+          const suggested = suggestBookId(result.deckName);
+          saveDeckLink(store, result.importId, {
+            bookIds: suggested ? [suggested] : [],
+            suggestedBookId: suggested,
+            confirmed: false
+          });
           toast(t('words.importDone', { added: result.added, skipped: result.skipped }));
           parsed = null;
-          preview.replaceChildren();
           status.textContent = t('words.importDone', { added: result.added, skipped: result.skipped });
-          onChange?.();
+          mountLinkForm(preview, {
+            importId: result.importId,
+            deckName: result.deckName,
+            onDone: () => onChange?.()
+          });
         }
       }, t('words.importConfirm'))
     );

@@ -61,6 +61,14 @@ html.lv-open, html.lpf-open { overflow: hidden; }
 .exam-target td { font-weight: 700; }
 #exam-write { width: 100%; min-height: 140px; }
 .books-phase { display: grid; gap: 6px; margin-top: 10px; }
+.book-card { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid var(--lpf-line); }
+.book-anki { display: grid; gap: 6px; }
+.book-anki-list { margin: 0; padding-left: 1.1rem; }
+.book-link-books { display: grid; gap: 4px; max-height: 16rem; overflow: auto; }
+#book-link-form .v6-input, #classe-sync #current-book { width: 100%; min-width: 0; }
+#link-edito-level, #link-edito-unit { flex: 1 1 9rem; min-width: 9rem; }
+#link-chapter-from, #link-chapter-to { width: 5.5rem; flex: 0 0 5.5rem; }
+#classe-sync #current-book { flex: 1 1 100%; }
 .mots-fa { margin-top: 6px; }
 #classe-sync .v6-row { flex-wrap: wrap; }
 #edito-level, #edito-unit { min-width: 8.5rem; flex: 1 1 8.5rem; }

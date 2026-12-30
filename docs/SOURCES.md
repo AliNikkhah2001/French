@@ -31,7 +31,7 @@ Objectif NCLC 7 uses the IRCC score table from Ali’s study report, including T
 
 ## Class and book sync (Step 12)
 
-The Édito unit setting stores only a level and unit number. Suggestions point at existing lessons in this app. No Édito sentence is copied. Mes livres lists the report’s buying phases and book names, without prices. Optional Persian glosses appear only from Ali’s imported decks. Reels add official IFrame series for innerFrench, Easy French, Alice Ayel, Français avec Pierre and Le français des affaires TEF workshops, with our own short glossaries and no copied captions.
+The Édito unit setting stores only a level and unit number. Suggestions point at existing lessons in this app. No Édito sentence is copied. Mes livres lists the report’s buying phases and book names, without prices. Optional Persian glosses appear only from Ali’s imported decks. Imported Anki decks can be linked to those books on the device; the decks themselves are never committed, shipped or fetched. Reels add official IFrame series for innerFrench, Easy French, Alice Ayel, Français avec Pierre and Le français des affaires TEF workshops, with our own short glossaries and no copied captions.
 
 ## Anki import (Step 9)
 
