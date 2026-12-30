@@ -123,6 +123,7 @@ export async function openWord(w) {
         el('div', null, el('h3', { lang: 'fr' }, shown), el('p', { class: 'v6-sub' }, imported.src === 'pack' ? t('packs.level.' + (imported.level || 'A1')) : t('words.importedFrom', { deck: imported.deck || '', level: imported.level || '' }))),
         el('div', { class: 'v6-row' }, speakBtn(shown), speakBtn(shown, { slow: true }))),
       el('p', { class: 'v6-gloss mots-back', lang: rtl ? 'fa' : 'en', dir: rtl ? 'rtl' : 'ltr' }, imported.back || t('words.glossMissing')),
+      settings().persianGloss && rtl ? el('p', { class: 'v6-sub' }, t('words.persianFromImport')) : null,
       speakPractice(shown)));
     box.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
     return;
@@ -140,6 +141,7 @@ export async function openWord(w) {
       el('div', { class: 'v6-row' }, speakBtn(shown), speakBtn(shown, { slow: true }))),
     el('p', { class: 'v6-ipa' }, e.ipa ? el('span', { lang: 'fr-Latn-fonipa' }, '/' + e.ipa + '/') : el('span', { class: 'v6-sub' }, t('words.ipaMissing'))),
     el('p', { class: 'v6-gloss', lang: 'en' }, e.en || t('words.glossMissing'), el('small', { class: 'v6-sub' }, e.en ? (e.es === 'c' ? t('words.fromCourse') : ' · Wiktionary') : '')),
+    settings().persianGloss ? persianLine(deck[w]) : null,
     e.ex?.length ? el('section', null, el('span', { class: 'v6-kicker' }, t('words.examples')), el('ul', { class: 'lv-list' }, e.ex.map(([fr, en]) => el('li', null, el('span', { lang: 'fr' }, fr), el('span', { class: 'gloss', lang: 'en' }, ' — ' + en), speakBtn(fr, { small: true }))))) : el('p', { class: 'v6-sub' }, t('words.noExample')),
     e.syn?.length ? el('section', null, el('span', { class: 'v6-kicker' }, t('words.synonyms')), el('div', { class: 'v6-chips' }, e.syn.map(s => D.words[s] ? el('button', { type: 'button', class: 'v6-chip', lang: 'fr', onClick: () => openWord(s) }, s) : el('span', { class: 'v6-chip static', lang: 'fr' }, s)))) : null,
     speakPractice(shown),
@@ -189,6 +191,12 @@ function speakPractice(word) {
 }
 
 /** Due cards first (shuffled), then others, up to 12 — tap-only exercises through the course engine. */
+function persianLine(entry) {
+  if (!entry?.back) return el('p', { class: 'v6-sub mots-fa' }, t('words.persianMissing'));
+  const rtl = entry.rtl || isRtlText(entry.back);
+  if (!rtl) return el('p', { class: 'v6-sub mots-fa' }, t('words.persianMissing'));
+  return el('p', { class: 'v6-gloss mots-fa', lang: 'fa', dir: 'rtl' }, entry.back);
+}
 function glossOf(dict, deck, w) {
   return dict.words[w]?.en || deck[w]?.back || '';
 }

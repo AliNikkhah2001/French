@@ -3,6 +3,8 @@
  * (lpf-srs-v2 seg:/read: keys feed the mistake queue; tapped words feed the deck lpf-deck-v1). */
 import { el, store, toast, fold, shuffle, speakBtn, loadJson } from '../v6/util.js';
 import { dictData, deckLoad } from '../v6/mots.js';
+import { settings } from '../course/engine.js';
+import { isRtlText } from '../mots/cards.js';
 import { review } from '../course/srs.js';
 import { t } from '../i18n.js';
 import { loadMedia } from '../media/media.js';
@@ -101,6 +103,7 @@ export async function openWordSheet(word, ctx = {}) {
       el('h3', { lang: 'fr', class: 'v7-word-head' }, shown, ' ', speakBtn(shown, { small: true }), linguaEntry(hit.lemma) || linguaEntry(word) ? linguaButton(linguaEntry(hit.lemma) ? hit.lemma : word, t('sheet.humanAudio', { word: hit.lemma })) : null),
       e.ipa ? el('p', { class: 'v6-ipa' }, el('span', { lang: 'fr-Latn-fonipa' }, '/' + e.ipa + '/')) : null,
       el('p', { class: 'v6-gloss', lang: 'en' }, e.en || t('sheet.glossMissing')),
+      persianSheetLine(hit.lemma),
       e.en ? '' : wiktBox(hit.lemma),
       el('p', { class: 'v6-sub' }, hit.src === 'mots' ? t('sheet.dictMots') : t('sheet.dictText')),
       el('div', { class: 'v6-row' }, addBtn, D.words[hit.lemma] && hooks.openMots ? el('button', { type: 'button', class: 'v6-btn small', onClick: () => { closeWordSheet(); hooks.openMots(hit.lemma); } }, t('sheet.openWords')) : null, yg));
@@ -114,6 +117,15 @@ export async function openWordSheet(word, ctx = {}) {
       el('header', { class: 'v6-sheet-head' }, el('span', { class: 'v6-kicker' }, t('sheet.dict')), el('button', { type: 'button', class: 'v6-icon-btn', 'aria-label': t('common.close'), id: 'v7-word-close', onClick: closeWordSheet }, '✕')), body));
   document.body.append(sheet);
   document.getElementById('v7-word-close')?.focus();
+}
+
+function persianSheetLine(lemma) {
+  if (!settings().persianGloss) return null;
+  const entry = deckLoad()[lemma];
+  if (entry?.back && (entry.rtl || isRtlText(entry.back))) {
+    return el('p', { class: 'v6-gloss mots-fa', lang: 'fa', dir: 'rtl' }, entry.back);
+  }
+  return el('p', { class: 'v6-sub mots-fa' }, t('words.persianMissing'));
 }
 
 function wiktBox(word) {

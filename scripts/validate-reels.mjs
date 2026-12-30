@@ -63,7 +63,8 @@ for (const r of data.reels || []) {
     if (r.level === 'A1' && !q.hint) err(where + ' ' + q.id, 'A1 question needs an English hint');
   });
   if (r.kind === 'youtube') {
-    if (r.channel !== 'Easy French') err(where, 'YouTube reel must be from the verified French-speaking channel Easy French');
+    const allowed = new Set(['Easy French', 'innerFrench', 'Alice Ayel', 'alice ayel', 'Français avec Pierre', 'Le français des affaires', 'Le français des affaires / CCI Paris Île-de-France']);
+    if (!allowed.has(r.channel)) err(where, 'YouTube reel must be from a verified French-speaking channel');
     if (!/^[A-Za-z0-9_-]{11}$/.test(r.videoId || '')) err(where, 'bad videoId');
     if (!(r.start >= 0) || !(r.end > r.start)) err(where, 'start/end required');
     for (const key of FORBIDDEN_YT) if (key in r) err(where, 'YouTube item must not store caption field ' + key);

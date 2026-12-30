@@ -60,6 +60,10 @@ html.lv-open, html.lpf-open { overflow: hidden; }
 .v6-table.exam-bands th, .v6-table.exam-bands td { white-space: normal; padding: 7px 3px; }
 .exam-target td { font-weight: 700; }
 #exam-write { width: 100%; min-height: 140px; }
+.books-phase { display: grid; gap: 6px; margin-top: 10px; }
+.mots-fa { margin-top: 6px; }
+#classe-sync .v6-row { flex-wrap: wrap; }
+#edito-level, #edito-unit { min-width: 8.5rem; flex: 1 1 8.5rem; }
 .v6-say { min-width: 44px; min-height: 40px; border-radius: 12px; border: 1px solid var(--lpf-line); background: var(--lpf-blue-soft); color: var(--lpf-blue-ink); cursor: pointer; font-size: 1rem; }
 .v6-say.small { min-width: 34px; min-height: 32px; margin-left: 6px; font-size: .85rem; border-radius: 10px; vertical-align: middle; }
 .v6-blank { display: inline-block; min-width: 2.2em; border-bottom: 2px solid var(--lpf-blue-ink); color: transparent; }

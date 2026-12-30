@@ -29,13 +29,17 @@ A1–B2 packs come from [natema/wordhoard](https://github.com/natema/wordhoard) 
 
 Objectif NCLC 7 uses the IRCC score table from Ali’s study report, including TEF writing and speaking 310–348 for NCLC 7. Timed reading and listening sets are built from existing licensed Écouter and Lire content. TCF speaking and writing reuse the MIT TCF tracker prompts; TEF-style tasks are original. Official samples stay as links: Le français des affaires, France Éducation international, TV5MONDE, RFI and Mocko.
 
+## Class and book sync (Step 12)
+
+The Édito unit setting stores only a level and unit number. Suggestions point at existing lessons in this app. No Édito sentence is copied. Mes livres lists the report’s buying phases and book names, without prices. Optional Persian glosses appear only from Ali’s imported decks. Reels add official IFrame series for innerFrench, Easy French, Alice Ayel, Français avec Pierre and Le français des affaires TEF workshops, with our own short glossaries and no copied captions.
+
 ## Anki import (Step 9)
 
 Mots can import an Anki `.apkg` or a CSV/TSV on the device, using sql.js (MIT) and fflate (MIT). Imported cards stay in local storage. They are not uploaded or committed.
 
 ## Reels
 
-- Easy French YouTube clips are embedded with the official IFrame player. The catalogue is `assets/data/reels.json`. Caption text is never copied.
+- Easy French, innerFrench, Alice Ayel, Français avec Pierre and Le français des affaires YouTube clips are embedded with the official IFrame player. The catalogue is `assets/data/reels.json`. Caption text is never copied.
 - Audio reels reuse Tatoeba human recordings from `assets/audio/tatoeba/` with the same licence rules as Écouter.
 - Open the Reels tab, or `#reels`, to use the feed.
 - Step 8 adds three Commons videos with human-written French TimedText, series progress, listen-first mode, and `#tcf` practice from the MIT TCF tracker.
