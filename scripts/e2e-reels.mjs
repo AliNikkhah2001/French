@@ -15,7 +15,54 @@ const BASE = 'http://localhost:' + PORT + '/French/';
 const results = [];
 const check = (name, ok, detail) => { results.push({ name, ok: Boolean(ok), detail: detail || '' }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ' — ' + detail : '')); };
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const LONG_SUB = "Je n'ai pas pu aller travailler parce que j'étais malade et je suis resté chez moi.";
 const server = spawn(process.execPath, [join(root, 'scripts/serve.mjs')], { env: { ...process.env, PORT }, stdio: 'ignore' });
+
+async function holdLongSubtitle(page) {
+  await page.evaluate((text) => {
+    const keep = () => {
+      const line = document.querySelector('.reels-sub-line');
+      if (line && line.textContent !== text) line.textContent = text;
+    };
+    keep();
+    window.__keepLongSub?.disconnect();
+    const root = document.querySelector('.reels-caption');
+    if (!root) return;
+    window.__keepLongSub = new MutationObserver(keep);
+    window.__keepLongSub.observe(root, { subtree: true, childList: true, characterData: true });
+  }, LONG_SUB);
+}
+
+async function captionClearance(page) {
+  return page.evaluate(() => {
+    const box = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height };
+    };
+    const hits = (a, b) => a && b && !(a.bottom <= b.top + 1 || b.bottom <= a.top + 1 || a.right <= b.left + 1 || b.right <= a.left + 1);
+    const player = box('.reels-player');
+    const caption = box('.reels-caption');
+    const actions = box('#reels-practice-actions');
+    const card = box('#reels-word-card');
+    const meaning = box('#reels-show-meaning') || box('#reels-got-it');
+    const bandTop = player ? player.bottom - 156 : 0;
+    const line = document.querySelector('.reels-sub-line')?.textContent || '';
+    return {
+      line,
+      twoLines: caption ? caption.height >= 70 : false,
+      captionAboveBand: caption ? caption.bottom <= bandTop + 1 : false,
+      actionsAboveBand: actions ? actions.bottom <= bandTop + 1 : false,
+      cardClear: !hits(card, caption) && !hits(card, actions),
+      actionsClear: !hits(actions, caption),
+      tap: meaning ? meaning.height >= 48 : false,
+      bandTop,
+      caption,
+      actions
+    };
+  });
+}
 
 async function runEngine(name, launcher) {
   for (const theme of ['light', 'dark']) {
@@ -46,11 +93,23 @@ async function runEngine(name, launcher) {
     }));
     check(name + ' ' + theme + ' practice word is not a cliché', !/bonjour|merci/i.test(practice.word) && practice.word.length > 1, practice.word);
     check(name + ' ' + theme + ' player labels the subtitle source', /YouTube|synchronis/i.test(practice.kind), practice.kind);
+    await holdLongSubtitle(page);
     await sleep(600);
+    const beforeReveal = await captionClearance(page);
+    check(name + ' ' + theme + ' long subtitle stays two lines', beforeReveal.twoLines && beforeReveal.line.length > 60, JSON.stringify({ h: beforeReveal.caption?.height, line: beforeReveal.line }));
+    check(name + ' ' + theme + ' meaning button stays clear of captions', beforeReveal.actionsClear && beforeReveal.captionAboveBand && beforeReveal.actionsAboveBand && beforeReveal.cardClear && beforeReveal.tap, JSON.stringify(beforeReveal));
+    const captionContrast = await contrastScan(page, '.reels-caption');
+    const actionContrast = await contrastScan(page, '#reels-practice-actions');
+    const cardContrast = await contrastScan(page, '#reels-word-card');
+    const contrastFails = [...captionContrast.fails, ...actionContrast.fails, ...cardContrast.fails];
+    check(name + ' ' + theme + ' player captions and controls meet WCAG AA', contrastFails.length === 0, contrastFails.slice(0, 3).map((f) => f.sel + ' ' + f.ratio).join('; '));
     await page.screenshot({ path: join(shots, name + '-' + theme + '-player.png') });
     await page.click('#reels-show-meaning');
     await page.waitForSelector('#reels-got-it');
+    await holdLongSubtitle(page);
     await sleep(400);
+    const afterReveal = await captionClearance(page);
+    check(name + ' ' + theme + ' Pas encore and Compris stay clear of captions', afterReveal.actionsClear && afterReveal.captionAboveBand && afterReveal.actionsAboveBand && afterReveal.cardClear && afterReveal.tap, JSON.stringify(afterReveal));
     await page.screenshot({ path: join(shots, name + '-' + theme + '-player-meaning.png') });
     for (let i = 0; i < 16; i += 1) {
       if (await page.locator('#reels-got-it').count()) await page.click('#reels-got-it');
@@ -60,6 +119,18 @@ async function runEngine(name, launcher) {
       } else break;
     }
     await page.waitForSelector('.reels-word-card.is-quiz .v7-q');
+    const quizClear = await page.evaluate(() => {
+      const card = document.querySelector('#reels-word-card')?.getBoundingClientRect();
+      const caption = document.querySelector('.reels-caption')?.getBoundingClientRect();
+      const player = document.querySelector('.reels-player')?.getBoundingClientRect();
+      const bandTop = player ? player.bottom - 156 : 0;
+      return {
+        cardBottom: card ? Math.round(card.bottom) : 0,
+        captionTop: caption ? Math.round(caption.top) : 0,
+        clear: Boolean(card && caption && card.bottom <= caption.top + 1 && card.bottom <= bandTop + 1)
+      };
+    });
+    check(name + ' ' + theme + ' quiz card stays clear of captions', quizClear.clear, JSON.stringify(quizClear));
     const quizContrast = await contrastScan(page, '.reels-word-card');
     check(name + ' ' + theme + ' quiz card text meets WCAG AA', quizContrast.fails.length === 0, quizContrast.fails.slice(0, 3).map((f) => f.sel + ' ' + f.ratio).join('; '));
     const quizPaint = await page.evaluate(() => {

@@ -64,6 +64,14 @@ test('open video reels, if any, ship a local file and human-written WebVTT', () 
   }
 });
 
+test('player CSS keeps captions and practice controls above the YouTube caption band', () => {
+  const css = readFileSync(join(root, 'assets/reels/reels.css'), 'utf8');
+  assert.match(css, /--reels-yt-captions:\s*calc\(env\(safe-area-inset-bottom, 0px\) \+ 156px\)/);
+  assert.match(css, /\.reels-caption\s*\{[^}]*bottom:\s*calc\(var\(--reels-yt-captions\) \+ 78px\)/s);
+  assert.match(css, /\.reels-practice-actions\s*\{[^}]*bottom:\s*calc\(var\(--reels-yt-captions\) \+ 12px\)/s);
+  assert.match(css, /\.reels-meaning, \.reels-gotit, \.reels-notyet\s*\{[^}]*min-height:\s*54px/s);
+});
+
 test('every reel has a tap-only quiz of gist, detail and meaning', () => {
   for (const r of data.reels) {
     assert.ok(r.qs.length >= 2 && r.qs.length <= 3);

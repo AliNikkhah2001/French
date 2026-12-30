@@ -277,7 +277,15 @@ body.reels-browse #tabbar .v6-tab.active { color: #fff; background: rgba(255, 25
 }
 .reels-filmed b { color: #fff; font-size: 1.05rem; font-weight: 750; }
 
-.reels-player { position: relative; height: 100dvh; background: #000; color: #fff; overflow: hidden; }
+.reels-player {
+  position: relative;
+  height: 100dvh;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  --reels-yt-captions: calc(env(safe-area-inset-bottom, 0px) + 156px);
+  --reels-cue-slot: 108px;
+}
 .reels-stage { position: absolute; inset: 0; background: #000; }
 .reels-stage iframe, .reels-stage video { position: absolute; inset: 0; z-index: 1; }
 .reels-stage iframe, .reels-stage video, .reels-audio-bg, .reels-audio-bg img, .reels-video-hit, .reels-video-hit img {
@@ -293,7 +301,7 @@ body.reels-browse #tabbar .v6-tab.active { color: #fff; background: rgba(255, 25
   position: absolute;
   z-index: 2;
   left: 0; right: 0; bottom: 0;
-  height: 34%;
+  height: 52%;
   background: linear-gradient(180deg, transparent, rgba(0,0,0,.72));
   pointer-events: none;
 }
@@ -333,7 +341,7 @@ body.reels-browse #tabbar .v6-tab.active { color: #fff; background: rgba(255, 25
   left: 14px;
   right: 14px;
   max-width: none;
-  max-height: calc(100dvh - 148px);
+  max-height: calc(100dvh - var(--reels-yt-captions) - var(--reels-cue-slot) - 168px);
   overflow: auto;
   display: block;
   padding: 16px 16px 14px;
@@ -419,9 +427,11 @@ body.reels-browse #tabbar .v6-tab.active { color: #fff; background: rgba(255, 25
   z-index: 5;
   left: 22px;
   right: 22px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  bottom: calc(var(--reels-yt-captions) + 78px);
   text-align: center;
+  pointer-events: none;
 }
+.reels-caption .v7-w, .reels-caption .reels-k-word { pointer-events: auto; }
 .reels-sub-kind {
   display: inline-block;
   margin: 0 0 6px;
@@ -461,7 +471,7 @@ body.reels-browse #tabbar .v6-tab.active { color: #fff; background: rgba(255, 25
   z-index: 6;
   left: 16px;
   right: 16px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  bottom: calc(var(--reels-yt-captions) + 12px);
   display: flex;
   gap: 10px;
 }
