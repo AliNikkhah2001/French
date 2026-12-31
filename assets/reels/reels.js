@@ -5,8 +5,12 @@
  */
 import { el, store, toast, loadJson } from '../v6/util.js';
 import { dicts, lookup, tappable, openWordSheet, renderQuestion, recordAnswer } from '../v7/common.js';
+import { deckLoad } from '../v6/mots.js';
+import { settings as appSettings } from '../course/engine.js';
+import { isRtlText } from '../mots/cards.js';
 import { t } from '../i18n.js';
 import { parseVtt, cueAt, wordsOf, adaptiveSort, seriesMark, seriesLoad } from './expand.js';
+import { loadReelsSettings, saveReelsSettings, presetOf, SUB_PRESETS } from './settings.js';
 import {
   pickPracticeWords, spokenFromReel, indexCefr, knownLemmas, finishedUnitLemmas,
   buildQuestions, cueAtTime
@@ -108,7 +112,7 @@ async function mountYouTube(host, reel, rateRef) {
         events: {
           onReady: (ev) => {
             try { ev.target.setPlaybackRate(rateRef.value); } catch { /* some embeds lock rate */ }
-            try { ev.target.loadModule('captions'); ev.target.setOption('captions', 'track', { languageCode: 'fr' }); } catch { /* captions optional */ }
+            applyYoutubeCaptions(ev.target);
             resolve();
           },
           onStateChange: (ev) => {
@@ -508,31 +512,218 @@ function mediaTime(reel) {
   return reel.kind === 'youtube' ? (reel.start || 0) : 0;
 }
 
+let reelSettings = null;
+let translationState = 'idle';
+
+function currentReelSettings() {
+  if (!reelSettings) reelSettings = loadReelsSettings();
+  return reelSettings;
+}
+
+function applyYoutubeCaptions(player = activePlayer) {
+  const prefs = currentReelSettings();
+  if (!player) return;
+  try {
+    if (!prefs.youtubeCc) {
+      player.unloadModule?.('captions');
+      player.setOption?.('captions', 'track', {});
+      return;
+    }
+    player.loadModule?.('captions');
+    const track = { languageCode: 'fr' };
+    if (prefs.showEn) track.translationLanguage = 'en';
+    player.setOption?.('captions', 'track', track);
+    translationState = prefs.showEn ? 'youtube' : 'idle';
+  } catch {
+    translationState = prefs.showEn ? 'missing' : 'idle';
+  }
+}
+
+function applySubtitleChrome(player) {
+  const prefs = currentReelSettings();
+  const preset = presetOf(prefs);
+  const size = { s: '.92rem', m: '1.08rem', l: '1.28rem', xl: '1.48rem' }[prefs.size] || '1.08rem';
+  player.style.setProperty('--reels-sub-size', size);
+  player.style.setProperty('--reels-sub-color', preset.color);
+  player.style.setProperty('--reels-sub-bg', preset.background);
+  player.style.setProperty('--reels-sub-nudge', prefs.nudge + 'px');
+  const caption = player.querySelector('.reels-caption');
+  if (caption) caption.hidden = !prefs.showFr;
+}
+
+function cueLineText(cue, reel) {
+  if (!cue) return '';
+  if (reel.kind === 'youtube') return cue.context || cue.fr || '';
+  return cue.fr || cue.text || '';
+}
+
+function activeCue(reel, slide) {
+  const time = mediaTime(reel);
+  if (reel.kind === 'audio' && reel.track?.length) return cueAtTime(reel.track, time) || reel.track[0];
+  if (reel.kind === 'youtube') return cueAtTime(reel.cues, time);
+  if (reel.kind === 'video') return cueAt(slide?._cues || [], time);
+  return null;
+}
+
+function karaokeWords(cue, time) {
+  if (!cue) return [];
+  if (Array.isArray(cue.words) && cue.words.length) {
+    return cue.words.map((row) => ({
+      w: row.w,
+      on: time >= row.start && time < row.end
+    }));
+  }
+  const text = cue.fr || cue.text || cue.context || '';
+  const parts = wordsOf(text).filter((part) => part && !/^\s+$/.test(part));
+  if (!parts.length) return [];
+  const start = Number(cue.start) || 0;
+  const end = Number(cue.end) || start + 1;
+  const span = Math.max(0.2, end - start);
+  const idx = Math.min(parts.length - 1, Math.max(0, Math.floor(((time - start) / span) * parts.length)));
+  return parts.map((w, i) => ({ w, on: i === idx }));
+}
+
+function glossForWord(word, reel) {
+  const clean = String(word || '').replace(/[^A-Za-zÀ-ÖØ-öø-ÿŒœÆæ'-]/g, '');
+  const folded = clean.toLowerCase();
+  const glossHit = (reel.glossary || []).find((g) => {
+    const bag = String(g.fr || '').toLowerCase();
+    const words = bag.split(/\s+/).filter((part) => part.length > 2 && !/^(les|des|une|aux)$/.test(part));
+    return bag === folded || words.includes(folded) || words.slice(-1)[0] === folded;
+  });
+  if (glossHit?.en) return { text: glossHit.en, note: t('reels.glossFromGlossary'), lang: 'en' };
+  const hit = lookupWord(clean);
+  const lemma = hit?.lemma || folded;
+  const deck = deckLoad() || {};
+  const entry = deck[lemma] || deck[clean] || deck[folded];
+  if (entry?.back && !(entry.rtl || isRtlText(entry.back))) {
+    return { text: entry.back, note: t('reels.glossFromDeck'), lang: 'en' };
+  }
+  if (appSettings().persianGloss && entry?.back && (entry.rtl || isRtlText(entry.back))) {
+    return { text: entry.back, note: t('reels.glossFromPersian'), lang: 'fa', dir: 'rtl' };
+  }
+  if (hit?.e?.en) return { text: hit.e.en, note: '', lang: 'en' };
+  if (glossHit?.en === '') return { text: t('reels.glossMissing'), note: '', lang: 'en' };
+  return { text: t('reels.glossMissing'), note: '', lang: 'en' };
+}
+
+function showGlossPop(player, word, reel) {
+  const pop = player.querySelector('#reels-gloss-pop');
+  if (!pop) return;
+  const gloss = glossForWord(word, reel);
+  const hit = lookupWord(word);
+  const lemma = hit?.lemma || String(word || '').toLowerCase();
+  const deck = deckLoad() || {};
+  const add = el('button', {
+    type: 'button',
+    class: 'reels-set-btn',
+    id: 'reels-add-word',
+    onClick: () => {
+      const next = deckLoad() || {};
+      if (!next[lemma]) next[lemma] = { at: Date.now(), src: 'reel' };
+      store.set('lpf-deck-v1', next);
+      add.textContent = t('reels.wordAdded');
+      add.disabled = true;
+    }
+  }, deck[lemma] ? t('words.inDeckDone') : t('reels.addWord'));
+  if (deck[lemma]) add.disabled = true;
+  pop.hidden = false;
+  pop.replaceChildren(...[
+    el('p', { lang: 'fr' }, word),
+    el('p', { lang: gloss.lang, dir: gloss.dir || 'ltr' }, gloss.text),
+    gloss.note ? el('p', { class: 'reels-sub-note' }, gloss.note) : null,
+    add
+  ].filter(Boolean));
+}
+
+function cueKaraokeLine(text, cue, time, player, reel) {
+  const words = karaokeWords({ ...cue, fr: text }, time);
+  return el('p', { class: 'reels-sub-line' }, words.flatMap((row, i) => {
+    const btn = el('button', {
+      type: 'button',
+      class: 'v7-w reels-k-word' + (row.on ? ' on' : ''),
+      'data-w': row.w,
+      onClick: (e) => {
+        e.stopPropagation();
+        showGlossPop(player, row.w, reel);
+      },
+      onMouseEnter: () => {
+        if (window.matchMedia('(hover: hover)').matches) showGlossPop(player, row.w, reel);
+      }
+    }, row.w);
+    return i ? [' ', btn] : [btn];
+  }));
+}
+
 function paintSyncedSubs(subs, reel, item) {
   if (!subs) return;
+  const player = subs.closest('.reels-player');
+  const prefs = currentReelSettings();
   const time = mediaTime(reel);
-  subs.hidden = false;
+  const cue = activeCue(reel, player) || (item?.sentence ? { fr: item.sentence, en: item.en || '' } : null);
+  subs.hidden = !prefs.showFr;
   subs.className = 'reels-subs';
-  if (reel.kind === 'audio' && reel.track?.length) {
-    const cue = (item?.sentence && reel.track.find((c) => c.fr === item.sentence))
-      || cueAtTime(reel.track, time)
-      || reel.track[0];
-    subs.replaceChildren(
-      el('p', { class: 'reels-sub-kind' }, t('reels.subsOwn')),
-      el('p', { class: 'reels-sub-line' }, tappable(cue.fr, { src: 'reel' }))
-    );
-  } else if (reel.kind === 'youtube') {
-    const cue = (item?.fr && { fr: item.sentence || item.fr }) || cueAtTime(reel.cues, time);
-    subs.replaceChildren(
-      el('p', { class: 'reels-sub-kind' }, t('reels.subsYoutube')),
-      cue ? el('p', { class: 'reels-sub-line' }, tappable(cue.fr, { src: 'reel' })) : el('p', { class: 'reels-credit' }, t('reels.youtubeCaptions'))
-    );
-  } else if (item?.sentence) {
-    subs.replaceChildren(el('p', { class: 'reels-sub-line' }, tappable(item.sentence, { src: 'reel' })));
+  const kind = reel.kind === 'youtube' ? t('reels.subsYoutube') : t('reels.subsOwn');
+  const text = cueLineText(cue, reel) || item?.sentence || item?.fr || '';
+  const kids = [el('p', { class: 'reels-sub-kind' }, kind)];
+  if (text && player) kids.push(cueKaraokeLine(text, cue || { fr: text, start: time, end: time + 1 }, time, player, reel));
+  else kids.push(el('p', { class: 'reels-credit' }, t('reels.youtubeCaptions')));
+  if (prefs.showEn) {
+    if (cue?.en) kids.push(el('p', { class: 'reels-sub-en', lang: 'en' }, cue.en));
+    else if (reel.kind === 'youtube' && translationState === 'missing') kids.push(el('p', { class: 'reels-sub-note' }, t('reels.translationMissing')));
+    else if (reel.kind === 'youtube') kids.push(el('p', { class: 'reels-sub-note' }, t('reels.translationYoutube')));
+    else kids.push(el('p', { class: 'reels-sub-note' }, t('reels.translationMissing')));
   }
+  subs.replaceChildren(...kids);
   if (item?.fr) {
     subs.querySelectorAll('.v7-w').forEach((btn) => btn.classList.toggle('target', marksTarget(btn.dataset.w, item.fr)));
   }
+}
+
+function settingsSheet(player, reel) {
+  const sheet = el('div', { class: 'reels-settings', id: 'reels-settings', hidden: true });
+  const card = el('div', { class: 'reels-settings-card glass', role: 'dialog', 'aria-label': t('reels.playerSettings') });
+  const paint = () => {
+    const prefs = currentReelSettings();
+    const row = (label, buttons) => el('div', null, el('p', { class: 'reels-sub-note' }, label), el('div', { class: 'reels-settings-row' }, buttons));
+    const choice = (label, pressed, onClick) => el('button', { type: 'button', 'aria-pressed': String(pressed), onClick }, label);
+    card.replaceChildren(
+      el('h2', null, t('reels.playerSettings')),
+      row(t('reels.subShow'), [
+        choice(t('reels.subShow'), prefs.showFr, () => { reelSettings = saveReelsSettings({ ...prefs, showFr: true }); refresh(); }),
+        choice(t('reels.subHide'), !prefs.showFr, () => { reelSettings = saveReelsSettings({ ...prefs, showFr: false }); refresh(); })
+      ]),
+      row(t('reels.subSize'), ['s', 'm', 'l', 'xl'].map((size) => choice(t('reels.subSize' + size.toUpperCase()), prefs.size === size, () => {
+        reelSettings = saveReelsSettings({ ...prefs, size }); refresh();
+      }))),
+      row(t('reels.subColour'), Object.keys(SUB_PRESETS).map((id) => choice(t('reels.preset.' + id), prefs.preset === id, () => {
+        reelSettings = saveReelsSettings({ ...prefs, preset: id }); refresh();
+      }))),
+      row(t('reels.subEnglish'), [
+        choice(t('reels.subEnglishOn'), prefs.showEn, () => { reelSettings = saveReelsSettings({ ...prefs, showEn: true }); refresh(); }),
+        choice(t('reels.subEnglishOff'), !prefs.showEn, () => { reelSettings = saveReelsSettings({ ...prefs, showEn: false }); refresh(); })
+      ]),
+      row(t('reels.subNudge'), [0, 12, 24, 36].map((nudge) => choice(String(nudge), prefs.nudge === nudge, () => {
+        reelSettings = saveReelsSettings({ ...prefs, nudge }); refresh();
+      }))),
+      reel.kind === 'youtube' ? row(t('reels.youtubeCc'), [
+        choice(t('reels.youtubeCcOn'), prefs.youtubeCc, () => { reelSettings = saveReelsSettings({ ...prefs, youtubeCc: true }); refresh(); }),
+        choice(t('reels.youtubeCcOff'), !prefs.youtubeCc, () => { reelSettings = saveReelsSettings({ ...prefs, youtubeCc: false }); refresh(); })
+      ]) : null,
+      el('button', { type: 'button', class: 'reels-set-btn', id: 'reels-settings-close', onClick: () => { sheet.hidden = true; } }, t('common.close'))
+    );
+  };
+  const refresh = () => {
+    applySubtitleChrome(player);
+    applyYoutubeCaptions();
+    paint();
+    const subs = player.querySelector('.reels-subs');
+    if (subs) paintSyncedSubs(subs, reel, null);
+  };
+  paint();
+  sheet.append(card);
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.hidden = true; });
+  return sheet;
 }
 
 function saveLemma(word) {
@@ -645,14 +836,26 @@ function playerNode(reel, data, opts, onBack) {
     };
     showQ();
   };
+  const glossPop = el('div', { class: 'reels-gloss-pop glass', id: 'reels-gloss-pop', hidden: true, role: 'status' });
+  const settings = settingsSheet(slide, reel);
   slide.append(
     segs,
     el('button', { type: 'button', class: 'glass-round reels-close', 'aria-label': t('common.close'), onClick: onBack }, '✕'),
+    el('button', {
+      type: 'button',
+      class: 'glass-round reels-player-tools',
+      id: 'reels-player-settings',
+      'aria-label': t('reels.playerSettings'),
+      onClick: () => { settings.hidden = false; }
+    }, '⚙'),
     stage,
     card,
     el('div', { class: 'reels-caption' }, subs),
-    actions
+    glossPop,
+    actions,
+    settings
   );
+  applySubtitleChrome(slide);
   slide.dataset.practice = '1';
   slide.addEventListener('reels-cues', () => { if (!words[index] || revealed) return; paintWord(); });
   if (cueTimer) clearInterval(cueTimer);
