@@ -6,7 +6,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   SKIP, pickPracticeWords, practiceCount, spokenFromReel, indexCefr,
-  buildQuestions, questionCount, foldWord, clipSeconds
+  buildQuestions, questionCount, foldWord, clipSeconds,
+  buildCheckpoints, checkpointDue
 } from '../assets/reels/practice.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -87,4 +88,36 @@ test('audio tracks and YouTube cues stay inside the clip', () => {
       }
     }
   }
+});
+
+test('every reel gets cue-aligned checkpoints across its length', () => {
+  for (const reel of reels.reels) {
+    const points = buildCheckpoints(reel, { interval: 8 });
+    assert.ok(points.length >= 1, reel.id + ' has no checkpoint');
+    const start = reel.kind === 'youtube' ? reel.start : 0;
+    const end = reel.kind === 'youtube' ? reel.end : reel.dur;
+    for (const point of points) {
+      assert.ok(point.at > start && point.at <= end + 0.05, reel.id + ' checkpoint outside clip');
+      assert.ok(point.question?.type);
+      assert.equal('input' in point.question, false);
+      const cues = reel.kind === 'audio' ? reel.track : reel.cues;
+      assert.ok(cues.some((cue) => Math.abs(cue.end - point.at) < 0.06), reel.id + ' checkpoint is not on a cue end');
+    }
+  }
+  assert.equal(buildCheckpoints(reels.reels[0], { interval: 0 }).length, 0);
+});
+
+test('seeking forward skips passed checkpoints and answered ones stay closed', () => {
+  const reel = reels.reels.find((row) => row.kind === 'youtube');
+  const points = buildCheckpoints(reel, { interval: 8 });
+  const answered = new Set();
+  const skipped = new Set();
+  const first = points[0];
+  const later = points[1] || points[0];
+  const due = checkpointDue(points, later.at, { answered, skipped }, first.at - 0.2);
+  assert.equal(due?.id, later.id);
+  assert.equal(skipped.has(first.id), points.length > 1);
+  answered.add(later.id);
+  const again = checkpointDue(points, later.at, { answered, skipped }, later.at - 0.2);
+  assert.equal(again, null);
 });

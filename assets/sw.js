@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atelier-francais-v48';
+const CACHE_NAME = 'atelier-francais-v49';
 const PRECACHE_URLS = [
   './',
   'index.html',

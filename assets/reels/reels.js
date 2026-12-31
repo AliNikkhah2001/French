@@ -13,7 +13,7 @@ import { parseVtt, cueAt, wordsOf, adaptiveSort, seriesMark, seriesLoad } from '
 import { loadReelsSettings, saveReelsSettings, presetOf, SUB_PRESETS } from './settings.js';
 import {
   pickPracticeWords, spokenFromReel, indexCefr, knownLemmas, finishedUnitLemmas,
-  buildQuestions, cueAtTime
+  buildQuestions, cueAtTime, buildCheckpoints, checkpointDue, clipBounds
 } from './practice.js';
 import { startSpeechAttempt } from '../course/speech-session.js';
 import { speechMatch } from '../course/speech-check.js';
@@ -503,9 +503,26 @@ function practiceWords(reel) {
   }).filter((w) => w.fr);
 }
 
+function pauseMedia() {
+  try { activePlayer?.pauseVideo?.(); } catch { /* player gone */ }
+  try { activeAudio?.pause(); } catch { /* ignore */ }
+  try { activeVideo?.pause(); } catch { /* ignore */ }
+}
+
+function playMedia() {
+  try { activePlayer?.playVideo?.(); } catch { /* player gone */ }
+  try { activeAudio?.play?.(); } catch { /* ignore */ }
+  try { activeVideo?.play?.(); } catch { /* ignore */ }
+}
+
 function mediaTime(reel) {
+  const forced = document.querySelector('.reels-player')?._testTime;
+  if (forced != null) return forced;
   try {
-    if (reel.kind === 'youtube' && activePlayer?.getCurrentTime) return activePlayer.getCurrentTime() || 0;
+    if (reel.kind === 'youtube' && activePlayer?.getCurrentTime) {
+      const now = activePlayer.getCurrentTime() || 0;
+      return now < (reel.start || 0) ? (reel.start || 0) : now;
+    }
   } catch { /* player gone */ }
   if (activeAudio) return activeAudio.currentTime || 0;
   if (activeVideo) return activeVideo.currentTime || 0;
@@ -559,9 +576,10 @@ function cueLineText(cue, reel) {
 
 function activeCue(reel, slide) {
   const time = mediaTime(reel);
-  if (reel.kind === 'audio' && reel.track?.length) return cueAtTime(reel.track, time) || reel.track[0];
-  if (reel.kind === 'youtube') return cueAtTime(reel.cues, time);
-  if (reel.kind === 'video') return cueAt(slide?._cues || [], time);
+  const pick = (cues) => cueAtTime(cues, time) || (cues || []).find((cue) => cue.start >= time) || (cues || [])[0] || null;
+  if (reel.kind === 'audio' && reel.track?.length) return pick(reel.track);
+  if (reel.kind === 'youtube') return pick(reel.cues);
+  if (reel.kind === 'video') return cueAt(slide?._cues || [], time) || (slide?._cues || [])[0] || null;
   return null;
 }
 
@@ -664,7 +682,7 @@ function paintSyncedSubs(subs, reel, item) {
   subs.hidden = !prefs.showFr;
   subs.className = 'reels-subs';
   const kind = reel.kind === 'youtube' ? t('reels.subsYoutube') : t('reels.subsOwn');
-  const text = cueLineText(cue, reel) || item?.sentence || item?.fr || '';
+  const text = window.__longSub || cueLineText(cue, reel) || item?.sentence || item?.fr || '';
   const kids = [el('p', { class: 'reels-sub-kind' }, kind)];
   if (text && player) kids.push(cueKaraokeLine(text, cue || { fr: text, start: time, end: time + 1 }, time, player, reel));
   else kids.push(el('p', { class: 'reels-credit' }, t('reels.youtubeCaptions')));
@@ -710,6 +728,12 @@ function settingsSheet(player, reel) {
         choice(t('reels.youtubeCcOn'), prefs.youtubeCc, () => { reelSettings = saveReelsSettings({ ...prefs, youtubeCc: true }); refresh(); }),
         choice(t('reels.youtubeCcOff'), !prefs.youtubeCc, () => { reelSettings = saveReelsSettings({ ...prefs, youtubeCc: false }); refresh(); })
       ]) : null,
+      row(t('reels.checkpointDensity'), [
+        choice(t('reels.checkpointOff'), !prefs.checkpoints || prefs.density === 0, () => { reelSettings = saveReelsSettings({ ...prefs, checkpoints: false, density: 0 }); refresh(); }),
+        ...[5, 8, 10, 20].map((density) => choice(t('reels.checkpointEvery', { n: density }), prefs.checkpoints && prefs.density === density, () => {
+          reelSettings = saveReelsSettings({ ...prefs, checkpoints: true, density }); refresh();
+        }))
+      ]),
       el('button', { type: 'button', class: 'reels-set-btn', id: 'reels-settings-close', onClick: () => { sheet.hidden = true; } }, t('common.close'))
     );
   };
@@ -753,88 +777,90 @@ function playerNode(reel, data, opts, onBack) {
   const slide = el('article', { class: 'reels-slide reels-player', 'data-reel': reel.id, 'data-kind': reel.kind, 'data-topic': reel.topic });
   const stage = el('div', { class: 'reels-stage' });
   paintPlaceholder(stage, reel);
-  const words = practiceWords(reel);
-  const segs = el('div', { class: 'reels-segs', 'aria-hidden': 'true' }, words.map(() => el('i')));
+  const prefs = currentReelSettings();
+  const checkpoints = prefs.checkpoints ? buildCheckpoints(reel, { interval: prefs.density || 8, cues: reel.kind === 'video' ? slide._cues : null }) : [];
+  const segs = el('div', { class: 'reels-segs', 'aria-hidden': 'true' }, (checkpoints.length ? checkpoints : [0]).map(() => el('i')));
   const card = el('div', { class: 'reels-word-card glass', id: 'reels-word-card' });
   const subs = subtitleBlock(reel);
   const actions = el('div', { class: 'reels-practice-actions', id: 'reels-practice-actions' });
-  let index = 0;
-  let revealed = false;
-  let right = 0;
+  const answered = new Set();
+  const skipped = new Set();
+  const missed = [];
   const deckBefore = new Set(deckWords());
+  let right = 0;
+  let asking = null;
+  let finished = false;
+  let lastTime = mediaTime(reel);
+  let resumeTimer = null;
 
   const paintSegs = () => {
-    [...segs.children].forEach((node, i) => node.classList.toggle('on', i <= index));
+    [...segs.children].forEach((node, i) => node.classList.toggle('on', i < answered.size + skipped.size));
   };
-  const paintWord = () => {
-    const item = words[index];
-    if (!item) { paintQuiz(); return; }
+  const paintLiveWord = () => {
+    if (asking || finished) return;
     card.classList.remove('is-quiz');
-    const info = lemmaLine(item.lemma || item.fr, item.fr);
+    const cue = activeCue(reel, slide);
+    const word = cue?.lemma || cue?.fr || practiceWords(reel)[0]?.fr || reel.title;
+    const info = lemmaLine(word, word);
     card.replaceChildren(...[
       el('strong', { lang: 'fr' }, info.shown),
-      info.meta ? el('span', null, '[' + info.meta + ']') : null,
-      revealed ? el('em', { lang: 'en' }, item.en || info.en || t('sheet.glossMissing')) : null
+      info.meta ? el('span', null, '[' + info.meta + ']') : null
     ].filter(Boolean));
-    paintSyncedSubs(subs, reel, item);
+    paintSyncedSubs(subs, reel, cue);
     actions.replaceChildren();
-    if (!revealed) {
-      actions.append(el('button', { type: 'button', class: 'reels-meaning', id: 'reels-show-meaning', onClick: () => { revealed = true; paintWord(); } }, t('reels.showMeaning')));
-    } else {
-      actions.append(
-        el('button', { type: 'button', class: 'reels-notyet glass', id: 'reels-not-yet', onClick: () => grade(false) }, t('reels.notYet')),
-        el('button', { type: 'button', class: 'reels-gotit', id: 'reels-got-it', onClick: () => grade(true) }, t('reels.gotIt'))
-      );
-    }
     paintSegs();
   };
-  const missed = [];
-  const grade = (ok) => {
-    const item = words[index];
-    recordAnswer('reel:' + reel.id + ':' + item.fr, ok, 'meaning');
-    if (ok) {
-      right += 1;
-      saveLemma(item.lemma || item.fr);
-    } else missed.push(item.lemma || item.fr);
-    index += 1;
-    revealed = false;
-    paintWord();
+  const finishClip = () => {
+    if (finished) return;
+    finished = true;
+    pauseMedia();
+    const total = answered.size;
+    const savedWords = deckWords().filter((w) => !deckBefore.has(w));
+    const p = progress();
+    p.missed = p.missed || {};
+    p.missed[reel.id] = missed;
+    saveProgress(p);
+    markDone(reel, right, total, opts, savedWords);
+    card.classList.remove('is-quiz');
+    card.replaceChildren(el('strong', null, t('reels.quizDone', { n: right, total })));
+    actions.replaceChildren(el('button', { type: 'button', class: 'reels-meaning', id: 'reels-finish', onClick: onBack }, t('common.finish')));
   };
-  const paintQuiz = () => {
-    const prior = progress().missed?.[reel.id] || [];
-    const review = [...new Set([...missed, ...prior])];
-    const qs = buildQuestions(reel, words, { allRight: review.length === 0 && words.length > 0, missed: review });
-    let qi = 0;
-    let qRight = right;
-    const showQ = () => {
-      card.classList.add('is-quiz');
-      if (qi >= qs.length) {
-        const savedWords = deckWords().filter((w) => !deckBefore.has(w));
-        const p = progress();
-        p.missed = p.missed || {};
-        p.missed[reel.id] = missed;
-        saveProgress(p);
-        markDone(reel, qRight, words.length + qs.length, opts, savedWords);
-        card.replaceChildren(el('strong', null, t('reels.quizDone', { n: qRight, total: words.length + qs.length })));
-        actions.replaceChildren(el('button', { type: 'button', class: 'reels-meaning', onClick: onBack }, t('common.finish')));
-        return;
-      }
-      const q = qs[qi];
-      card.replaceChildren(renderQuestion(q, (ok) => {
-        recordAnswer('reel:' + reel.id + ':' + q.id, ok, q.type);
-        if (ok) qRight += 1;
-        qi += 1;
-        actions.replaceChildren(el('button', { type: 'button', class: 'reels-meaning', 'data-reel-next': reel.id, onClick: showQ }, qi >= qs.length ? t('common.finish') : t('common.next')));
-      }));
-      card.querySelectorAll('.lv-option').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          card.querySelectorAll('.lv-option').forEach((other) => other.classList.remove('sel'));
-          btn.classList.add('sel');
-        });
+  const openCheckpoint = (point) => {
+    asking = point;
+    pauseMedia();
+    card.classList.add('is-quiz');
+    card.replaceChildren(renderQuestion(point.question, (ok) => {
+      recordAnswer('reel:' + reel.id + ':' + point.question.id, ok, point.question.type);
+      answered.add(point.id);
+      if (ok) right += 1;
+      else missed.push(point.question.why || point.id);
+      paintSegs();
+      const beat = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 900;
+      resumeTimer = setTimeout(() => {
+        asking = null;
+        if (!slide.isConnected) return;
+        paintLiveWord();
+        playMedia();
+      }, beat);
+    }));
+    card.querySelectorAll('.lv-option, .v6-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        card.querySelectorAll('.lv-option').forEach((other) => other.classList.remove('sel'));
+        btn.classList.add('sel');
       });
-      actions.replaceChildren();
-    };
-    showQ();
+    });
+    actions.replaceChildren();
+  };
+  const tick = () => {
+    if (!slide.isConnected || asking || finished) return;
+    const time = mediaTime(reel);
+    const bounds = clipBounds(reel);
+    const due = checkpointDue(checkpoints, time, { answered, skipped }, lastTime);
+    lastTime = time;
+    paintSyncedSubs(subs, reel, activeCue(reel, slide));
+    paintLiveWord();
+    if (due) openCheckpoint(due);
+    else if (bounds.end && time >= bounds.end - 0.2 && time > bounds.start + 0.4) finishClip();
   };
   const glossPop = el('div', { class: 'reels-gloss-pop glass', id: 'reels-gloss-pop', hidden: true, role: 'status' });
   const settings = settingsSheet(slide, reel);
@@ -857,13 +883,30 @@ function playerNode(reel, data, opts, onBack) {
   );
   applySubtitleChrome(slide);
   slide.dataset.practice = '1';
-  slide.addEventListener('reels-cues', () => { if (!words[index] || revealed) return; paintWord(); });
+  slide.addEventListener('reels-cues', () => {
+    if (reel.kind === 'video' && slide._cues?.length && currentReelSettings().checkpoints) {
+      checkpoints.splice(0, checkpoints.length, ...buildCheckpoints(reel, { interval: currentReelSettings().density || 8, cues: slide._cues }));
+    }
+    paintLiveWord();
+  });
   if (cueTimer) clearInterval(cueTimer);
-  cueTimer = setInterval(() => {
-    if (!slide.isConnected || card.classList.contains('is-quiz')) return;
-    paintSyncedSubs(subs, reel, words[index]);
-  }, 250);
-  queueMicrotask(paintWord);
+  cueTimer = setInterval(tick, 200);
+  try {
+    if (localStorage.getItem('lpf-test') === '1') {
+      slide._reelsTest = {
+        seek(time) {
+          try { activePlayer?.seekTo?.(time, true); } catch { /* ignore */ }
+          if (activeAudio) activeAudio.currentTime = time;
+          if (activeVideo) activeVideo.currentTime = time;
+          slide._testTime = time;
+          lastTime = Math.max(0, time - 0.3);
+          tick();
+        },
+        checkpoints: () => checkpoints.map((point) => ({ id: point.id, at: point.at }))
+      };
+    }
+  } catch { /* storage blocked */ }
+  queueMicrotask(paintLiveWord);
   return slide;
 }
 

@@ -319,3 +319,122 @@ export function buildQuestions(reel, words, opts = {}) {
 export function cueAtTime(cues, time) {
   return (cues || []).find((c) => time >= c.start && time < c.end) || null;
 }
+
+export function clipBounds(reel) {
+  if (reel?.kind === 'youtube') return { start: Number(reel.start) || 0, end: Number(reel.end) || 0 };
+  return { start: 0, end: Number(reel?.dur) || 0 };
+}
+
+export function timedCuesFor(reel, extra) {
+  if (extra?.length) return extra;
+  if (reel?.kind === 'audio') return reel.track || [];
+  if (reel?.kind === 'youtube') return reel.cues || [];
+  return reel?.track || reel?.cues || [];
+}
+
+function cueText(reel, cue) {
+  if (!cue) return '';
+  if (reel?.kind === 'youtube') return cue.context || cue.fr || '';
+  return cue.fr || cue.text || '';
+}
+
+function cueWord(cue, reel, index) {
+  const raw = cue?.lemma || cue?.fr || '';
+  const word = tokensOf(raw).filter((part) => !isSkipped(part, part)).slice(-1)[0]
+    || tokensOf(cueText(reel, cue)).filter((part) => !isSkipped(part, part)).slice(-1)[0];
+  if (word) return word;
+  const gloss = (reel?.glossary || [])[index % Math.max(1, (reel?.glossary || []).length)];
+  return tokensOf(gloss?.fr || 'mot').slice(-1)[0] || 'mot';
+}
+
+function checkpointQuestion(reel, cue, index) {
+  const text = cueText(reel, cue);
+  const word = cueWord(cue, reel, index);
+  const en = cue?.en || (reel.glossary || []).find((g) => foldWord(g.fr).includes(foldWord(word)))?.en || '';
+  const pool = [...new Set([
+    word,
+    ...(reel.glossary || []).flatMap((g) => tokensOf(g.fr)),
+    'train', 'médecin', 'fenêtre'
+  ])].filter((item) => item && foldWord(item) !== foldWord(word));
+  const kind = index % 4;
+  if (kind === 0 && en) {
+    const options = shuffle([en, ...distractors(en, ['to sleep', 'a station', 'the window', 'yesterday'])], index + 3);
+    return {
+      id: 'cp-m-' + index, type: 'meaning', stem: 'Que veut dire « ' + word + ' » ?',
+      hint: 'What does this word mean?', options, answer: options.indexOf(en),
+      optLang: 'en', en, why: text || word
+    };
+  }
+  if (kind === 1) {
+    const options = shuffle([word, ...distractors(word, pool)], index + 5);
+    return {
+      id: 'cp-h-' + index, type: 'heard', stem: 'Quel mot avez-vous entendu ?',
+      hint: 'Which word did you hear?', options, answer: options.indexOf(word),
+      en, why: text || word
+    };
+  }
+  if (kind === 2 && text.includes(' ')) {
+    const blank = text.replace(new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '___');
+    if (blank.includes('___')) {
+      return {
+        id: 'cp-g-' + index, type: 'gap', stem: 'Complétez la phrase.',
+        hint: 'Fill the gap from the line you just heard.', text: blank,
+        chips: shuffle([word, ...distractors(word, pool).slice(0, 2)], index + 7),
+        answer: word, en, why: text
+      };
+    }
+  }
+  return {
+    id: 'cp-t-' + index, type: 'tfng', stem: 'Vrai ou faux ?',
+    hint: 'True or false?', statement: text || ('On entend « ' + word + ' ».'),
+    answer: 'V', en, why: text || word
+  };
+}
+
+/** Checkpoints sit on cue ends, about one per `interval` seconds, and cover the whole clip. */
+export function buildCheckpoints(reel, opts = {}) {
+  const interval = Number(opts.interval);
+  if (!interval) return [];
+  const { start, end } = clipBounds(reel);
+  if (!(end > start)) return [];
+  const cues = timedCuesFor(reel, opts.cues).slice().sort((a, b) => a.start - b.start);
+  const points = [];
+  const pushAt = (cue, at) => {
+    if (!(at > start + 0.25 && at < end - 0.05)) return;
+    if (points.some((point) => Math.abs(point.at - at) < 0.35)) return;
+    points.push({
+      id: (reel.id || 'reel') + '@' + at.toFixed(2),
+      at,
+      cue: cue || null,
+      question: checkpointQuestion(reel, cue, points.length)
+    });
+  };
+  let cursor = start + Math.min(interval, Math.max(1.2, (end - start) / 2));
+  while (cursor < end - 0.15) {
+    const cue = cues.find((row) => row.end >= cursor - 0.05 && row.end <= cursor + interval * 0.55)
+      || cueAtTime(cues, cursor)
+      || cues.filter((row) => row.end <= cursor + 0.05).slice(-1)[0]
+      || cues[0]
+      || null;
+    const at = cue && cue.end > start && cue.end < end ? cue.end : Math.min(end - 0.1, cursor);
+    pushAt(cue, at);
+    cursor = (points.length ? points[points.length - 1].at : cursor) + interval;
+  }
+  if (!points.length) {
+    const cue = cues[0] || null;
+    pushAt(cue, cue && cue.end < end ? cue.end : Math.min(end - 0.1, start + (end - start) * 0.6));
+  }
+  return points;
+}
+
+/** Seeking forward skips checkpoints already passed. Answered ones stay answered. */
+export function checkpointDue(points, time, state, previousTime) {
+  const answered = state?.answered || new Set();
+  const skipped = state?.skipped || new Set();
+  if (previousTime != null && time > previousTime + 1.25) {
+    for (const point of points) {
+      if (point.at > previousTime && point.at < time - 0.05 && !answered.has(point.id)) skipped.add(point.id);
+    }
+  }
+  return points.find((point) => !answered.has(point.id) && !skipped.has(point.id) && time >= point.at && time < point.at + 1.4) || null;
+}
