@@ -207,6 +207,7 @@ On main only, it then uploads and deploys dist/ to Pages. The e2e and contrast c
 | 13 Dec 2026 | Legacy content gathered into legacy-content/ (commit 11e33f6). Then Ali said: zero more time on legacy content. | **History rewrite rejected.** Leave the old Duolingo transcripts and branch alone; no song audit. |
 | 13 Dec 2026, 08:06 | **One continuous story across Lire and Écouter**, chapter by chapter, with a real LibriVox recording and Wikisource text, and shared progress | Chosen story: Perrault, *Le Petit Chaperon rouge*. |
 | 13 Dec 2026, 09:24 | **Tatoeba CC BY-NC clips approved** for this personal app | Added as 9 extra A1/A2 sets. NC-ND clips are not used. |
+| 1 Jan 2027 | **YouTube reels off by default, with a blocked-clip fallback** (PR #46) | YouTube showed "Sign in to confirm you're not a bot" and sign-in loops in the iPhone Home Screen PWA (VPN and Iran IP, isolated PWA cookies, iOS third-party cookie blocking). Google's check cannot be fixed from app code, and YouTube video cannot be re-hosted. If an embed is blocked or never plays, the app hides its overlays and shows a glass card with Next reel, Open in YouTube and Retry, and prefers local reels for the rest of the session. Réglages has a "Show YouTube reels" toggle, off by default. Rejected: a fix that depends on cookies or youtube-nocookie.com. |
 
 ---
 
@@ -792,5 +793,6 @@ Notes:
 | #9 | v6: restructure — Parcours / Apprendre / Mots / Défis / Progrès + Réglages | v6-restructure → fix-theme-contrast | 2026-12-13 02:28 |
 | #10 | Ship v6 to main (PR #9 only merged into fix-theme-contrast) | fix-theme-contrast → main | 2026-12-13 02:48 |
 | #11 | v7: Écouter and Lire tabs | v7-ecouter-lire → main | 2026-12-13 07:05 |
+| #46 | Reels: handle blocked YouTube clips, opt-in YouTube, local-first feed | cursor/reels-youtube-blocked-fae4 → main | 1 Jan 2027 (this PR) |
 
 Tehran time is UTC+3:30, so #11 was merged at 10:35 on 13 Dec.
