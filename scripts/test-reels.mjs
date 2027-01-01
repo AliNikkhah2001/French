@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { normalizeReelsSettings } from '../assets/reels/settings.js';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -66,10 +67,26 @@ test('open video reels, if any, ship a local file and human-written WebVTT', () 
 
 test('player CSS keeps captions and practice controls above the YouTube caption band', () => {
   const css = readFileSync(join(root, 'assets/reels/reels.css'), 'utf8');
-  assert.match(css, /--reels-yt-captions:\s*calc\(env\(safe-area-inset-bottom, 0px\) \+ 156px\)/);
-  assert.match(css, /\.reels-caption\s*\{[^}]*bottom:\s*calc\(var\(--reels-yt-captions\) \+ 78px\)/s);
+  assert.match(css, /--reels-yt-captions:\s*calc\(env\(safe-area-inset-bottom, 0px\) \+ max\(156px, 20vh\)\)/);
+  assert.match(css, /\.reels-caption\s*\{[^}]*bottom:\s*calc\(var\(--reels-yt-captions\) \+ 86px \+ var\(--reels-sub-nudge\)\)/s);
   assert.match(css, /\.reels-practice-actions\s*\{[^}]*bottom:\s*calc\(var\(--reels-yt-captions\) \+ 12px\)/s);
+  assert.match(css, /@media \(orientation: landscape\), \(max-height: 640px\)/);
+  assert.match(css, /flex-direction:\s*column/);
   assert.match(css, /\.reels-meaning, \.reels-gotit, \.reels-notyet\s*\{[^}]*min-height:\s*54px/s);
+});
+
+test('reels settings keep defaults and ignore unknown values', () => {
+  const fresh = normalizeReelsSettings(null);
+  assert.equal(fresh.showFr, true);
+  assert.equal(fresh.size, 'm');
+  assert.equal(fresh.density, 8);
+  assert.equal(fresh.youtubeCc, true);
+  const cleaned = normalizeReelsSettings({ size: 'huge', preset: 'nope', density: 7, nudge: 99, showEn: true });
+  assert.equal(cleaned.size, 'm');
+  assert.equal(cleaned.preset, 'cinema');
+  assert.equal(cleaned.density, 8);
+  assert.equal(cleaned.nudge, 48);
+  assert.equal(cleaned.showEn, true);
 });
 
 test('every reel has a tap-only quiz of gist, detail and meaning', () => {

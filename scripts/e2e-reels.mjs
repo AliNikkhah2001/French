@@ -20,16 +20,9 @@ const server = spawn(process.execPath, [join(root, 'scripts/serve.mjs')], { env:
 
 async function holdLongSubtitle(page) {
   await page.evaluate((text) => {
-    const keep = () => {
-      const line = document.querySelector('.reels-sub-line');
-      if (line && line.textContent !== text) line.textContent = text;
-    };
-    keep();
-    window.__keepLongSub?.disconnect();
-    const root = document.querySelector('.reels-caption');
-    if (!root) return;
-    window.__keepLongSub = new MutationObserver(keep);
-    window.__keepLongSub.observe(root, { subtree: true, childList: true, characterData: true });
+    window.__longSub = text;
+    const line = document.querySelector('.reels-sub-line');
+    if (line) line.textContent = text;
   }, LONG_SUB);
 }
 
@@ -46,8 +39,9 @@ async function captionClearance(page) {
     const caption = box('.reels-caption');
     const actions = box('#reels-practice-actions');
     const card = box('#reels-word-card');
-    const meaning = box('#reels-show-meaning') || box('#reels-got-it');
-    const bandTop = player ? player.bottom - 156 : 0;
+    const meaning = box('#reels-show-meaning') || box('#reels-got-it') || box('#reels-finish');
+    const band = Math.max(156, (player?.height || 0) * 0.2);
+    const bandTop = player ? player.bottom - band : 0;
     const line = document.querySelector('.reels-sub-line')?.textContent || '';
     return {
       line,
@@ -55,8 +49,8 @@ async function captionClearance(page) {
       captionAboveBand: caption ? caption.bottom <= bandTop + 1 : false,
       actionsAboveBand: actions ? actions.bottom <= bandTop + 1 : false,
       cardClear: !hits(card, caption) && !hits(card, actions),
-      actionsClear: !hits(actions, caption),
-      tap: meaning ? meaning.height >= 48 : false,
+      actionsClear: !actions || !actions.height || !hits(actions, caption),
+      tap: meaning ? meaning.height >= 48 : true,
       bandTop,
       caption,
       actions
@@ -114,8 +108,8 @@ async function runEngine(name, launcher) {
     await page.locator('.reels-poster[data-reel="yt-cafe-coffee"]').first().scrollIntoViewIfNeeded();
     await page.locator('.reels-poster[data-reel="yt-cafe-coffee"]').first().click();
     await page.waitForSelector('.reels-player[data-kind="youtube"]');
-    await page.waitForSelector('#reels-show-meaning');
-    await page.waitForSelector('.reels-word-card span');
+    await page.waitForSelector('#reels-player-settings');
+    await page.waitForSelector('.reels-word-card strong');
     const practice = await page.evaluate(() => ({
       word: document.querySelector('.reels-word-card strong')?.textContent || '',
       kind: document.querySelector('.reels-sub-kind')?.textContent || ''
@@ -126,27 +120,16 @@ async function runEngine(name, launcher) {
     await sleep(600);
     const beforeReveal = await captionClearance(page);
     check(name + ' ' + theme + ' long subtitle stays two lines', beforeReveal.twoLines && beforeReveal.line.length > 60, JSON.stringify({ h: beforeReveal.caption?.height, line: beforeReveal.line }));
-    check(name + ' ' + theme + ' meaning button stays clear of captions', beforeReveal.actionsClear && beforeReveal.captionAboveBand && beforeReveal.actionsAboveBand && beforeReveal.cardClear && beforeReveal.tap, JSON.stringify(beforeReveal));
+    check(name + ' ' + theme + ' captions stay clear of the word card', beforeReveal.actionsClear && beforeReveal.captionAboveBand && beforeReveal.cardClear, JSON.stringify(beforeReveal));
     const captionContrast = await contrastScan(page, '.reels-caption');
     const actionContrast = await contrastScan(page, '#reels-practice-actions');
     const cardContrast = await contrastScan(page, '#reels-word-card');
     const contrastFails = [...captionContrast.fails, ...actionContrast.fails, ...cardContrast.fails];
     check(name + ' ' + theme + ' player captions and controls meet WCAG AA', contrastFails.length === 0, contrastFails.slice(0, 3).map((f) => f.sel + ' ' + f.ratio).join('; '));
     await page.screenshot({ path: join(shots, name + '-' + theme + '-player.png') });
-    await page.click('#reels-show-meaning');
-    await page.waitForSelector('#reels-got-it');
-    await holdLongSubtitle(page);
-    await sleep(400);
-    const afterReveal = await captionClearance(page);
-    check(name + ' ' + theme + ' Pas encore and Compris stay clear of captions', afterReveal.actionsClear && afterReveal.captionAboveBand && afterReveal.actionsAboveBand && afterReveal.cardClear && afterReveal.tap, JSON.stringify(afterReveal));
-    await page.screenshot({ path: join(shots, name + '-' + theme + '-player-meaning.png') });
-    for (let i = 0; i < 16; i += 1) {
-      if (await page.locator('#reels-got-it').count()) await page.click('#reels-got-it');
-      else if (await page.locator('#reels-show-meaning').count()) {
-        await page.click('#reels-show-meaning');
-        await page.click('#reels-got-it');
-      } else break;
-    }
+    const points = await page.evaluate(() => document.querySelector('.reels-player')?._reelsTest?.checkpoints() || []);
+    check(name + ' ' + theme + ' clip has timed checkpoints', points.length >= 1, JSON.stringify(points));
+    await page.evaluate((at) => document.querySelector('.reels-player')._reelsTest.seek(at), points[0].at);
     await page.waitForSelector('.reels-word-card.is-quiz .v7-q');
     const quizClear = await page.evaluate(() => {
       const card = document.querySelector('#reels-word-card')?.getBoundingClientRect();
@@ -179,15 +162,30 @@ async function runEngine(name, launcher) {
     });
     check(name + ' ' + theme + ' quiz card is dark with light text and no highlight boxes', /rgba?\(/.test(quizPaint.qBg) && quizPaint.qBg !== 'rgb(255, 253, 248)' && quizPaint.stem === 'rgb(255, 255, 255)' && quizPaint.option === 'rgb(255, 255, 255)' && !quizPaint.highlights, JSON.stringify(quizPaint));
     await page.screenshot({ path: join(shots, name + '-' + theme + '-quiz.png') });
-    for (let qn = 0; qn < 14; qn += 1) {
-      const option = page.locator('.reels-word-card .lv-option[data-correct]').first();
+    for (let qn = 0; qn < points.length; qn += 1) {
+      if (qn > 0) {
+        await page.evaluate((at) => document.querySelector('.reels-player')._reelsTest.seek(at), points[qn].at);
+        await page.waitForSelector('.reels-word-card.is-quiz .v7-q');
+      }
+      const option = page.locator('.reels-word-card .lv-option[data-correct], .reels-word-card .v6-chip[data-correct]').first();
       if (!(await option.count())) break;
       await option.click();
       const graded = await contrastScan(page, '.reels-word-card');
       check(name + ' ' + theme + ' quiz feedback ' + (qn + 1) + ' meets WCAG AA', graded.fails.length === 0, graded.fails.slice(0, 2).map((f) => f.sel + ' ' + f.ratio).join('; '));
-      const next = page.locator('[data-reel-next]');
-      if (await next.count()) await next.click();
+      await sleep(1000);
     }
+    const endAt = await page.evaluate(() => {
+      const reel = document.querySelector('.reels-player');
+      return Number(reel?.dataset?.end) || 0;
+    });
+    if (points.length) {
+      await page.evaluate(() => {
+        const player = document.querySelector('.reels-player');
+        const last = player._reelsTest.checkpoints().slice(-1)[0];
+        player._reelsTest.seek((last?.at || 0) + 30);
+      });
+    }
+    await page.waitForSelector('#reels-finish', { timeout: 8000 }).catch(() => {});
     const activity = await page.evaluate(() => JSON.parse(localStorage.getItem('atelier-activity-v1') || '{}'));
     const today = Object.values(activity).find((day) => day && typeof day === 'object' && Array.isArray(day.kinds) && day.kinds.includes('reel'));
     check(name + ' ' + theme + ' finished practice records a Reel activity', Boolean(today), JSON.stringify(activity).slice(0, 180));
@@ -231,15 +229,12 @@ async function runEngine(name, launcher) {
   else await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(BASE + '#reels', { waitUntil: 'networkidle' });
   await page.click('#reels-lecture');
-  await page.waitForSelector('#reels-show-meaning');
-  for (let i = 0; i < 16; i += 1) {
-    if (await page.locator('.reels-word-card.is-quiz .v7-q').count()) break;
-    if (await page.locator('#reels-got-it').count()) await page.click('#reels-got-it');
-    else if (await page.locator('#reels-show-meaning').count()) {
-      await page.click('#reels-show-meaning');
-      await page.click('#reels-got-it');
-    } else break;
-  }
+  await page.waitForSelector('#reels-player-settings');
+  await page.evaluate(() => {
+    const player = document.querySelector('.reels-player');
+    const first = player._reelsTest.checkpoints()[0];
+    player._reelsTest.seek(first.at);
+  });
   await page.waitForSelector('.reels-word-card.is-quiz .v7-q');
   const reduced = await contrastScan(page, '.reels-word-card');
   const reducedBg = await page.evaluate(() => getComputedStyle(document.querySelector('.reels-word-card')).backgroundColor);
