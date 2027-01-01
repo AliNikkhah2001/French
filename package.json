@@ -13,7 +13,7 @@
     "validate:course": "node scripts/validate-course.mjs",
     "validate:v7": "node scripts/v7/validate-v7.mjs && node scripts/v7/build-textdict.mjs --check",
     "validate:reels": "node scripts/validate-reels.mjs",
-    "test:reels": "node --test scripts/test-reels.mjs scripts/test-reel-practice.mjs",
+    "test:reels": "node --test scripts/test-reels.mjs scripts/test-reel-practice.mjs scripts/test-youtube-guard.mjs",
     "test:course": "node --test scripts/test-course.mjs scripts/test-practice-hub.mjs scripts/test-class-features.mjs scripts/test-notify.mjs scripts/test-i18n.mjs scripts/test-media.mjs && node scripts/test-engage.mjs",
     "test:engage": "node scripts/test-engage.mjs",
     "test:anki": "node scripts/test-anki-import.mjs",

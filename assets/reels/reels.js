@@ -4,9 +4,15 @@
  * Word taps reuse the v7 word sheet. Quiz answers are tap-only.
  */
 import { el, store, toast, loadJson } from '../v6/util.js';
+import { settings } from '../course/engine.js';
 import { dicts, lookup, tappable, openWordSheet, renderQuestion, recordAnswer } from '../v7/common.js';
 import { t } from '../i18n.js';
 import { parseVtt, cueAt, wordsOf, adaptiveSort, seriesMark, seriesLoad } from './expand.js';
+import {
+  youtubeReelsEnabled, sessionYoutubeBlocked, markYoutubeBlocked, clearYoutubeBlocked,
+  visibleReels, visibleSeries, nextPlayableReel, youtubeWatchUrl, watchYouTubePlayback,
+  YT_PLAY_TIMEOUT_MS, YT_EMBED_HOST
+} from './youtube-guard.js';
 import {
   pickPracticeWords, spokenFromReel, indexCefr, knownLemmas, finishedUnitLemmas,
   buildQuestions, cueAtTime
@@ -25,6 +31,7 @@ let activePlayer = null;
 let activeAudio = null;
 let activeVideo = null;
 let cueTimer = null;
+let ytWatch = null;
 const LISTEN_KEY = 'lpf-reels-listen-first';
 const ADAPT_KEY = 'lpf-reels-adaptive';
 
@@ -61,7 +68,67 @@ function loadYouTubeApi() {
   return ytReady;
 }
 
+function playTimeoutMs() {
+  const n = Number(globalThis.__LPF_YT_TIMEOUT_MS);
+  return Number.isFinite(n) && n > 0 ? n : YT_PLAY_TIMEOUT_MS;
+}
+
+function catalogOf(data) {
+  const showYoutube = youtubeReelsEnabled(settings());
+  const preferLocal = sessionYoutubeBlocked();
+  return {
+    ...data,
+    reels: visibleReels(data.reels, { showYoutube, preferLocal }),
+    series: visibleSeries(data.series || [], data.reels, { showYoutube, preferLocal })
+  };
+}
+
+function hidePracticeChrome(slide) {
+  if (!slide) return;
+  slide.classList.add('reels-yt-blocked');
+  ['.reels-word-card', '.reels-caption', '#reels-practice-actions', '.reels-segs'].forEach((sel) => {
+    const node = slide.querySelector(sel);
+    if (node) node.hidden = true;
+  });
+}
+
+function restorePracticeChrome(slide) {
+  if (!slide) return;
+  slide.classList.remove('reels-yt-blocked');
+  ['.reels-word-card', '.reels-caption', '#reels-practice-actions', '.reels-segs'].forEach((sel) => {
+    const node = slide.querySelector(sel);
+    if (node) node.hidden = false;
+  });
+}
+
+function paintBlockedCard(stage, reel, slide, handlers = {}) {
+  hidePracticeChrome(slide);
+  try { ytWatch?.cancel?.(); } catch { /* ignore */ }
+  ytWatch = null;
+  try { activePlayer?.pauseVideo?.(); } catch { /* player gone */ }
+  try { activePlayer?.destroy?.(); } catch { /* player gone */ }
+  activePlayer = null;
+  const card = el('div', {
+    class: 'reels-blocked glass',
+    id: 'reels-blocked',
+    role: 'alertdialog',
+    'aria-labelledby': 'reels-blocked-title',
+    'aria-describedby': 'reels-blocked-body'
+  },
+    el('h2', { id: 'reels-blocked-title' }, t('reels.blockedTitle')),
+    el('p', { id: 'reels-blocked-body' }, t('reels.blockedBody')),
+    el('div', { class: 'reels-blocked-actions' },
+      el('button', { type: 'button', class: 'v6-btn primary', id: 'reels-next-reel', onClick: () => handlers.onNext?.() }, t('reels.nextReel')),
+      el('a', { class: 'v6-btn', id: 'reels-open-youtube', href: youtubeWatchUrl(reel), target: '_blank', rel: 'noopener noreferrer' }, t('reels.openYoutube')),
+      el('button', { type: 'button', class: 'v6-btn', id: 'reels-retry-youtube', onClick: () => handlers.onRetry?.() }, t('reels.retry'))
+    )
+  );
+  stage.replaceChildren(card);
+}
+
 function stopMedia() {
+  try { ytWatch?.cancel?.(); } catch { /* ignore */ }
+  ytWatch = null;
   try { activePlayer?.pauseVideo?.(); } catch { /* player gone */ }
   try { activePlayer?.destroy?.(); } catch { /* player gone */ }
   activePlayer = null;
@@ -80,7 +147,11 @@ function stopMedia() {
   }
 }
 
-async function mountYouTube(host, reel, rateRef) {
+async function mountYouTube(host, reel, rateRef, slide, handlers = {}) {
+  if (sessionYoutubeBlocked() && !handlers.force) {
+    paintBlockedCard(host, reel, slide, handlers);
+    return;
+  }
   host.replaceChildren(el('p', { class: 'reels-audio-title' }, t('reels.loadingPlayer')));
   try {
     const YT = await loadYouTubeApi();
@@ -91,8 +162,16 @@ async function mountYouTube(host, reel, rateRef) {
       node
     ].filter(Boolean));
     await new Promise((resolve) => {
+      let settled = false;
+      const done = () => { if (!settled) { settled = true; resolve(); } };
+      const blocked = () => {
+        markYoutubeBlocked();
+        paintBlockedCard(host, reel, slide, handlers);
+        done();
+      };
       activePlayer = new YT.Player(node.id, {
         videoId: reel.videoId,
+        host: YT_EMBED_HOST,
         width: '100%',
         height: '100%',
         playerVars: {
@@ -109,23 +188,27 @@ async function mountYouTube(host, reel, rateRef) {
           onReady: (ev) => {
             try { ev.target.setPlaybackRate(rateRef.value); } catch { /* some embeds lock rate */ }
             try { ev.target.loadModule('captions'); ev.target.setOption('captions', 'track', { languageCode: 'fr' }); } catch { /* captions optional */ }
-            resolve();
+            ytWatch = watchYouTubePlayback(ev.target, {
+              timeoutMs: playTimeoutMs(),
+              onPlaying: () => done(),
+              onBlocked: blocked
+            });
+            done();
           },
           onStateChange: (ev) => {
+            ytWatch?.onStateChange?.(ev.data);
             if (ev.data === YT.PlayerState.ENDED && reel.end) {
               try { ev.target.seekTo(reel.start || 0, true); ev.target.pauseVideo(); } catch { /* ignore */ }
             }
           },
-          onError: () => resolve()
+          onError: (ev) => { if (ytWatch) ytWatch.onError(ev); else blocked(); }
         }
       });
+      setTimeout(() => { if (!settled) blocked(); }, 12000);
     });
   } catch {
-    host.replaceChildren(
-      el('div', { class: 'reels-audio-bg' },
-        el('p', { class: 'reels-audio-title' }, t('reels.youtubeOffline')),
-        el('a', { class: 'v6-btn', href: reel.watchUrl, target: '_blank', rel: 'noopener noreferrer' }, t('reels.openYoutube')))
-    );
+    markYoutubeBlocked();
+    paintBlockedCard(host, reel, slide, handlers);
   }
 }
 
@@ -288,16 +371,17 @@ function quizBlock(reel, slide, opts) {
   return wrap;
 }
 
-async function activateSlide(slide, reel, opts) {
+async function activateSlide(slide, reel, opts, handlers = {}) {
   stopMedia();
+  restorePracticeChrome(slide);
   const stage = slide.querySelector('.reels-stage');
   const rateRef = { value: store.get('lpf-reels-rate', 1) };
   const loopRef = { value: Boolean(store.get('lpf-reels-loop', false)) };
   if (reel.kind === 'youtube') {
     paintPlaceholder(stage, reel);
-    if (slide.classList.contains('reels-player')) await mountYouTube(stage, reel, rateRef);
+    if (slide.classList.contains('reels-player')) await mountYouTube(stage, reel, rateRef, slide, handlers);
     else {
-      const play = el('button', { type: 'button', class: 'v6-btn primary reels-yt-play', 'data-yt-play': reel.id, onClick: () => mountYouTube(stage, reel, rateRef) }, t('reels.play'));
+      const play = el('button', { type: 'button', class: 'v6-btn primary reels-yt-play', 'data-yt-play': reel.id, onClick: () => mountYouTube(stage, reel, rateRef, slide, handlers) }, t('reels.play'));
       stage.append(play);
     }
   } else if (reel.kind === 'video') await mountVideo(stage, reel, slide);
@@ -384,6 +468,10 @@ function seriesEpisodes(data, seriesId) {
 function nextEpisode(data, series) {
   const eps = seriesEpisodes(data, series.id);
   const done = seriesLoad().done[series.id] || {};
+  if (sessionYoutubeBlocked()) {
+    const local = eps.find((r) => r.kind !== 'youtube' && !done[r.id]) || eps.find((r) => r.kind !== 'youtube');
+    if (local) return local;
+  }
   return eps.find((r) => !done[r.id]) || eps[0];
 }
 
@@ -657,7 +745,7 @@ function playerNode(reel, data, opts, onBack) {
   slide.addEventListener('reels-cues', () => { if (!words[index] || revealed) return; paintWord(); });
   if (cueTimer) clearInterval(cueTimer);
   cueTimer = setInterval(() => {
-    if (!slide.isConnected || card.classList.contains('is-quiz')) return;
+    if (!slide.isConnected || card.classList.contains('is-quiz') || slide.classList.contains('reels-yt-blocked')) return;
     paintSyncedSubs(subs, reel, words[index]);
   }, 250);
   queueMicrotask(paintWord);
@@ -668,13 +756,31 @@ function showPlayer(container, data, reel, opts, back) {
   stopMedia();
   document.body.classList.add('reels-player-open');
   document.body.classList.remove('reels-browse', 'reels-series-open');
-  const slide = playerNode(reel, data, opts, () => {
+  const view = catalogOf(data);
+  const playable = view.reels.find((item) => item.id === reel.id) || reel;
+  const slide = playerNode(playable, view, opts, () => {
     stopMedia();
     document.body.classList.remove('reels-player-open');
     back();
   });
+  const handlers = {
+    onNext: () => {
+      const next = nextPlayableReel(data.reels, playable.id, {
+        showYoutube: youtubeReelsEnabled(settings()),
+        preferLocal: sessionYoutubeBlocked() || playable.kind === 'youtube'
+      });
+      if (next && next.id !== playable.id) showPlayer(container, data, next, opts, back);
+      else back();
+    },
+    onRetry: () => {
+      clearYoutubeBlocked();
+      handlers.force = true;
+      restorePracticeChrome(slide);
+      activateSlide(slide, playable, opts, handlers);
+    }
+  };
   container.replaceChildren(slide);
-  activateSlide(slide, reel, opts);
+  activateSlide(slide, playable, opts, handlers);
 }
 
 function shareSeries(series) {
@@ -688,6 +794,7 @@ function showSeries(container, data, series, opts) {
   stopMedia();
   document.body.classList.add('reels-browse', 'reels-series-open');
   document.body.classList.remove('reels-player-open');
+  data = catalogOf(data);
   const eps = seriesEpisodes(data, series.id);
   const next = nextEpisode(data, series);
   const open = (reel) => showPlayer(container, data, reel, opts, () => showSeries(container, data, series, opts));
@@ -737,15 +844,17 @@ function showHome(container, data, opts) {
   stopMedia();
   document.body.classList.add('reels-browse');
   document.body.classList.remove('reels-player-open', 'reels-series-open');
+  data = catalogOf(data);
   const topic = store.get(TOPIC_KEY, 'all');
   let list = data.reels.filter((r) => topic === 'all' || r.topic === topic);
   if (store.get(ADAPT_KEY, true)) list = adaptiveSort(list);
+  if (sessionYoutubeBlocked()) list = visibleReels(list, { preferLocal: true });
   const series = (data.series || []).filter((s) => topic === 'all' || s.topic === topic);
   const featured = series.find((s) => s.id === 'serie-cafe') || series[0] || { id: '', title: t('reels.title'), topic: 'culture' };
   const heroReel = featured.id ? nextEpisode(data, featured) : list[0];
   const open = (reel) => showPlayer(container, data, reel, opts, () => showHome(container, data, opts));
   const recent = [...data.reels].slice(-8).reverse();
-  const picks = data.reels.filter((r) => r.kind === 'youtube' || r.kind === 'video').slice(0, 8);
+  const picks = data.reels.filter((r) => r.kind === 'youtube' || r.kind === 'video' || r.kind === 'audio').slice(0, 8);
 
   const heroes = [...series].sort((a, b) => (a.id === 'serie-cafe' ? -1 : b.id === 'serie-cafe' ? 1 : 0)).slice(0, 5);
   let heroIndex = 0;
@@ -804,6 +913,11 @@ export async function mountReels(container, opts = {}) {
     try { UNITS = await loadJson('assets/data/unit-lemmas.json'); } catch { UNITS = { units: [], lemmas: {} }; }
   } catch {
     container.replaceChildren(el('p', { class: 'v6-sub' }, t('reels.loadFail')));
+    return;
+  }
+  const view = catalogOf(data);
+  if (!view.reels.length) {
+    container.replaceChildren(el('p', { class: 'v6-sub' }, t('reels.empty')));
     return;
   }
   showHome(container, data, opts);

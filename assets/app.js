@@ -172,6 +172,12 @@ function openSettings() {
       el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, t('settings.persian')),
         toggle('set-persian-gloss', t('settings.persianGloss'), s.persianGloss, (v) => { const n = settings(); n.persianGloss = v; saveSettings(n); }),
         el('p', { class: 'v6-sub' }, t('settings.persianHelp'))),
+      el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, t('settings.reels')),
+        toggle('set-youtube-reels', t('settings.showYoutubeReels'), s.showYoutubeReels === true, (v) => {
+          const n = settings(); n.showYoutubeReels = v; saveSettings(n);
+          if (current === 'reels') render('reels');
+        }),
+        el('p', { class: 'v6-sub' }, t('settings.showYoutubeReelsHelp'))),
       notifyFields(),
       (() => { const box = el('div'); mountGoalSettings(box); return box; })(),
       el('div', { class: 'v6-field' }, el('span', { class: 'v6-kicker' }, t('settings.voice')),

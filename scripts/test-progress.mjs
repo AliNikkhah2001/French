@@ -112,7 +112,7 @@ test('shell: five tabs, settings gear, no stale Atelier parts', () => {
 });
 test('service worker v47 precaches design tokens, engagement files, visual media, reels, Anki import, CEFR packs, exam track, class sync, book decks, and only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v47'"));
+  assert.ok(sw.includes("'atelier-francais-v48'"));
   assert.ok(sw.includes('assets/mots/book-decks.js'));
   assert.ok(sw.includes('assets/mots/link-ui.js'));
   assert.ok(sw.includes('assets/data/exam-sets.json'));
