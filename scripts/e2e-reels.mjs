@@ -70,7 +70,36 @@ async function runEngine(name, launcher) {
     try { browser = await launcher.launch(); }
     catch (e) { check(name + ' launch', false, e.message.split('\n')[0]); return; }
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: theme, serviceWorkers: 'block' });
-    await context.addInitScript((theme) => { try { localStorage.setItem('lpf-test', '1'); localStorage.setItem('atelier-theme', theme); localStorage.setItem('atelier-ui-lang', 'fr'); } catch { /* ignore */ } }, theme);
+    await context.addInitScript((theme) => {
+      try { localStorage.setItem('lpf-test', '1'); localStorage.setItem('atelier-theme', theme); localStorage.setItem('atelier-ui-lang', 'fr'); if (!localStorage.getItem('lpf-course-settings')) localStorage.setItem('lpf-course-settings', JSON.stringify({ showYoutubeReels: true })); } catch { /* ignore */ }
+      window.YT = {
+        PlayerState: { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 },
+        Player: class {
+          constructor(id, opts) {
+            this.opts = opts;
+            this.state = -1;
+            setTimeout(() => {
+              opts.events?.onReady?.({ target: this });
+              this.state = 3;
+              opts.events?.onStateChange?.({ data: 3, target: this });
+              setTimeout(() => {
+                this.state = 1;
+                opts.events?.onStateChange?.({ data: 1, target: this });
+              }, 30);
+            }, 10);
+          }
+          playVideo() { this.state = 1; }
+          pauseVideo() { this.state = 2; }
+          destroy() {}
+          setPlaybackRate() {}
+          loadModule() {}
+          setOption() {}
+          seekTo() {}
+          getCurrentTime() { return 1; }
+          getPlayerState() { return this.state; }
+        }
+      };
+    }, theme);
     const page = await context.newPage();
     await page.goto(BASE + '#reels', { waitUntil: 'networkidle' });
     await page.waitForSelector('#reels-home', { timeout: 15000 });
@@ -171,7 +200,31 @@ async function runEngine(name, launcher) {
   }
   const browser = await launcher.launch();
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light', serviceWorkers: 'block' });
-  await context.addInitScript(() => { try { localStorage.setItem('lpf-test', '1'); localStorage.setItem('atelier-theme', 'light'); localStorage.setItem('atelier-ui-lang', 'fr'); } catch { /* ignore */ } });
+  await context.addInitScript(() => {
+    try { localStorage.setItem('lpf-test', '1'); localStorage.setItem('atelier-theme', 'light'); localStorage.setItem('atelier-ui-lang', 'fr'); if (!localStorage.getItem('lpf-course-settings')) localStorage.setItem('lpf-course-settings', JSON.stringify({ showYoutubeReels: true })); } catch { /* ignore */ }
+    window.YT = {
+      PlayerState: { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 },
+      Player: class {
+        constructor(id, opts) {
+          this.opts = opts;
+          this.state = 1;
+          setTimeout(() => {
+            opts.events?.onReady?.({ target: this });
+            opts.events?.onStateChange?.({ data: 1, target: this });
+          }, 10);
+        }
+        playVideo() { this.state = 1; }
+        pauseVideo() { this.state = 2; }
+        destroy() {}
+        setPlaybackRate() {}
+        loadModule() {}
+        setOption() {}
+        seekTo() {}
+        getCurrentTime() { return 1; }
+        getPlayerState() { return this.state; }
+      }
+    };
+  });
   const page = await context.newPage();
   const session = await context.newCDPSession(page).catch(() => null);
   if (session) await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
