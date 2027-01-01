@@ -110,9 +110,9 @@ test('shell: five tabs, settings gear, no stale Atelier parts', () => {
   assert.ok(html.includes('assets/ui/glass.css'));
   ['library-button', 'slow-speech', 'ios-tabbar', 'dashboard-view', 'library-panel', 'Bibliothèque', 'Révision', 'jszip', 'styles.css'].forEach(s => assert.ok(!html.includes(s), s + ' removed'));
 });
-test('service worker v49 precaches design tokens, engagement files, visual media, reels, Anki import, CEFR packs, exam track, class sync, book decks, and only files that exist', () => {
+test('service worker v50 precaches design tokens, engagement files, visual media, reels, Anki import, CEFR packs, exam track, class sync, book decks, and only files that exist', () => {
   const sw = fs.readFileSync('assets/sw.js', 'utf8');
-  assert.ok(sw.includes("'atelier-francais-v49'"));
+  assert.ok(sw.includes("'atelier-francais-v50'"));
   assert.ok(sw.includes('assets/reels/settings.js'));
   assert.ok(sw.includes('assets/mots/book-decks.js'));
   assert.ok(sw.includes('assets/mots/link-ui.js'));
