@@ -44,6 +44,7 @@ const PRECACHE_URLS = [
   'assets/reels/reels.css',
   'assets/reels/expand.js',
   'assets/reels/practice.js',
+  'assets/reels/youtube-guard.js',
   'assets/reels/settings.js',
   'assets/data/unit-lemmas.json',
   'assets/reels/tcf.js',
